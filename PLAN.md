@@ -1,0 +1,87 @@
+# CleanZip plan
+A free archive app for Android that opens, extracts and makes archives with WinRAR's tools, in a clear, moving interface.
+**Must work perfectly:** opening and extracting, without ever losing or damaging a file.
+**Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
+
+## One use, from start to end
+You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tap two files, or none. You press "Extract all". Each file gets its check mark while the button fills evenly and says Stop. The archive closes, and the new folder Trip lands above it in green. You press "Open Trip".
+
+## When this happens, the app does that
+| When | Then | Test |
+|---|---|---|
+| Extract is pressed | A new folder with the archive's name, beside it. Hold Extract: choose another place | yes |
+| A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
+| Stop at 64% | Finished files stay, the half-written one is removed | yes |
+| The phone turns off while compressing | The half-made archive is removed at the next start, originals are untouched | yes |
+| Add or delete in a RAR | Offers a ZIP copy. The RAR stays | yes |
+| Delete inside a ZIP or 7z | Asks first, writes a new archive, checks it, then swaps. No undo | yes |
+| Five jobs | One after the other, in order | yes |
+| The archive is locked | Asks for the password. Remember is off until ticked | yes |
+| Saved passwords | Encrypted on the phone, opened with finger or face | yes |
+| Wrong password, broken or empty archive | A clear message, no half files | yes |
+| Too little space | Says how much is missing, before it starts | yes |
+| A part of a split archive is missing | Names the missing part | yes |
+| A file inside wants to be written outside the folder (`../`) | It is refused, and the message says so | yes |
+| A tiny archive that would grow huge | Warns with the real size before it starts | yes |
+| No access to all files | Opens and shares through Android's own file picker | yes |
+| An archive is opened from another app | CleanZip shows it opened, nothing is extracted yet | yes |
+| Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
+
+## Screens
+| Screen | What is on it | Main button |
+|---|---|---|
+| Folders | Path, files, Search, More; an archive opens in the list | Compress, or Extract all when one is open |
+| Inside a big archive | The full list, folders, search, choosing | Extract |
+| Compress | Name, ZIP / 7z / TAR, level, password, split, more | Compress |
+| Jobs | Running, waiting, done | Stop |
+| Tools (More) | Test, repair ZIP, convert, info and comment, rename, favorites, passwords, speed test | One each |
+| Settings, About | Theme, language, updates, privacy | none |
+
+## What is saved
+| Thing | What it holds | Until when | Leaves the phone? |
+|---|---|---|---|
+| Settings, favorites | Choices and folder paths | Removed by the person | No |
+| Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
+| Job list | Names and state of open jobs | Done or stopped | No |
+| Crash report | Error text without file names | Sent or deleted | Only with one tap |
+
+## Look
+From: film A, chosen 2026-12-30 (`docs/design/film-light.js`, `film-dark.js`)
+Style: light, calm list, one strong cobalt; dark theme too
+Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
+Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
+| Color | Light | Dark |
+|---|---|---|
+| Background | #F4F6FB | #0F1220 |
+| Card | #FFFFFF | #1B2136 |
+| Text | #141A2E | #E8EBF7 |
+| Second text | #5A6380 | #A7B0CE |
+| Main | #2747D9 | #3452E1, icons #AFC0FF |
+| Done | #0B7A50 on #D5F0E3 | #7BDCB0 on #15392B |
+
+## Setup
+Privacy: Balanced. Finished: Strict. How much: Everything, tidy. Look and motion: Special. Price: free, no ads.
+Not as usual: not asked
+
+## Decided
+App id `com.cleanzip.app`, for ever. Public repository, straight to `main`. Folders first. GitHub and Google Play. Updates inside the app only in the GitHub version, as a sheet from below (A). Name CleanZip.
+Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Settings, About and the dark look as in `docs/design/`. Quick things: long press on the icon (Open an archive, Compress files, Jobs) and a live notification with Stop.
+
+## Decided for you
+- I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
+- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
+- Originals stay after compressing, unless "Delete originals" is ticked for that job.
+- Engine: 7-Zip through 7-Zip-JBinding, built from the current source. Ready Android build 16.02-2.4 is the fallback: it has RAR5 and 16 KB pages, but its 7-Zip is from 2016.
+
+## Known limits
+- Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
+- The engine makes the app about 10 to 20 MB. Its licenses (LGPL, unRAR) are shown in About.
+- The size "after" compressing is a guess until the work is done.
+
+## Versions
+| Version | What | Done when |
+|---|---|---|
+| 0.0.1 | Engine, folders, the archive that opens, extract, passwords, Stop | Tried on a real phone |
+| 0.1.0 | Compress to ZIP, 7z, TAR; split; jobs; notification | Every line above for them has a test |
+| 0.2.0 | Add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
+| 1.0.0 | Google Play and GitHub, updates | Approved and published |
