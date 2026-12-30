@@ -44,4 +44,33 @@ sealed class Problem : Exception() {
 
     /** The folder cannot be written, as on a card that is locked. */
     class CannotWrite : Problem()
+
+    /** A card with an older order takes no file of more than 4 GB. */
+    class TooBig : Problem()
+
+    class CannotRead(
+        val name: String,
+    ) : Problem()
+
+    /** The new archive is not right, so it was removed. */
+    class NotMade : Problem()
 }
+
+/** Why [file], which has [length] bytes now, cannot grow. [needed] is what was still to come. */
+internal fun writeProblem(
+    file: File,
+    needed: Long,
+    length: Long,
+): Problem {
+    val folder = file.absoluteFile.parentFile
+    return when {
+        folder?.isDirectory != true -> Problem.CannotWrite()
+        folder.usableSpace < NEARLY_FULL -> Problem.NoSpace(needed.coerceAtLeast(NEARLY_FULL))
+        length > MOST_ON_OLD_CARD - NEARLY_FULL -> Problem.TooBig()
+        else -> Problem.CannotWrite()
+    }
+}
+
+/** Less free space than this, and an error while writing means that the phone is full. */
+internal const val NEARLY_FULL = 1_000_000L
+private const val MOST_ON_OLD_CARD = 4_294_967_295L

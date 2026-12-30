@@ -3,6 +3,6 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.cleanzip.engine</groupId>
   <artifactId>sevenzipjbinding-android</artifactId>
-  <version>26.06-2.4</version>
+  <version>26.07-2.4</version>
   <packaging>aar</packaging>
 </project>

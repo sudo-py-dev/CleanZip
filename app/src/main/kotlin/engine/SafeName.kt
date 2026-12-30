@@ -43,10 +43,18 @@ object SafeName {
     }
 
     /** Trip.txt becomes Trip (2).txt, the first number that is free. */
-    fun free(file: File): File {
-        if (!file.exists()) return file
+    fun free(file: File): File = free(file) { it.exists() }
+
+    /** The same for an archive, which can also be there in parts. */
+    fun freeArchive(file: File): File = free(file) { it.exists() || partOf(it, 1).exists() }
+
+    private fun free(
+        file: File,
+        isTaken: (File) -> Boolean,
+    ): File {
+        if (!isTaken(file)) return file
         val ending = file.extension.let { if (it.isEmpty() || file.name.startsWith(".$it")) "" else ".$it" }
         val bare = file.name.removeSuffix(ending)
-        return generateSequence(2) { it + 1 }.map { file.resolveSibling("$bare ($it)$ending") }.first { !it.exists() }
+        return generateSequence(2) { it + 1 }.map { file.resolveSibling("$bare ($it)$ending") }.first { !isTaken(it) }
     }
 }

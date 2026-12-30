@@ -111,9 +111,4 @@ class Archives(
                 getProperty(at, PropID.ENCRYPTED) == true,
             )
         }
-
-    companion object {
-        /** Less free space than this, and an error while writing means that the phone is full. */
-        internal const val NEARLY_FULL = 1_000_000L
-    }
 }

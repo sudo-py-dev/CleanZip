@@ -14,7 +14,6 @@ import java.io.IOException
 private class Half(
     val entry: Entry,
     val target: File,
-    val half: File,
     val out: FileOutputStream,
 )
 
@@ -22,6 +21,8 @@ private class Half(
 internal class Unpacker(
     private val order: Order,
     private val base: File,
+    /** Where a file is until it is whole. */
+    private val half: File,
     private val watcher: Watcher,
 ) : IArchiveExtractCallback,
     ICryptoGetTextPassword,
@@ -31,6 +32,7 @@ internal class Unpacker(
     private val newFolders = ArrayList<File>()
     private val broken = ArrayList<String>()
     private val refused = ArrayList<String>()
+    private val seen = HashSet<Int>()
 
     // why: the engine calls one after the other, and each call goes on where the last one ended
     private var now: Half? = null
@@ -64,6 +66,7 @@ internal class Unpacker(
         val entry = entries[index]
         if (mode != ExtractAskMode.EXTRACT || entry == null) return null
         reached = index
+        seen += index
         val place = SafeName.placeIn(base, entry.path)
         if (place == null) {
             refused += entry.path
@@ -82,21 +85,19 @@ internal class Unpacker(
         entry: Entry,
         target: File,
     ): ISequentialOutStream {
-        val half = target.resolveSibling(".cleanzip-${entry.index}.half")
         val out =
             try {
                 FileOutputStream(half)
             } catch (_: IOException) {
                 stopFor(Problem.CannotWrite())
             }
-        now = Half(entry, target, half, out)
+        now = Half(entry, target, out)
         return ISequentialOutStream { data ->
             if (watcher.isStopped) throw Enough()
             try {
                 out.write(data)
             } catch (_: IOException) {
-                val isFull = base.usableSpace < Archives.NEARLY_FULL + data.size
-                stopFor(if (isFull) Problem.NoSpace(entry.size ?: data.size.toLong()) else Problem.CannotWrite())
+                stopFor(writeProblem(half, entry.size ?: data.size.toLong(), half.length()))
             }
             data.size
         }
@@ -131,15 +132,27 @@ internal class Unpacker(
         now = null
         done.out.close()
         if (result == ExtractOperationResult.OK) return finish(done)
-        done.half.delete()
-        val isLock = result == ExtractOperationResult.WRONG_PASSWORD || (done.entry.isLocked && written.isEmpty())
-        if (isLock) stopFor(Problem.WrongPassword())
+        half.delete()
+        if (result == ExtractOperationResult.WRONG_PASSWORD) stopFor(Problem.WrongPassword())
+        checkPassword(done.entry)
         broken += done.entry.path
     }
 
+    /** The very first is broken, and it is locked: then it is the password. */
+    private fun checkPassword(entry: Entry) {
+        if (entry.isLocked && bytes == 0L) stopFor(Problem.WrongPassword())
+    }
+
+    /** When a whole block of an archive is broken, the engine does not name the files. Nobody may miss them unknowing. */
+    fun lookForLost() {
+        val lost = entries.values.filter { !it.isFolder && it.index !in seen }
+        lost.firstOrNull { it.size != 0L }?.let(::checkPassword)
+        broken += lost.map { it.path }
+    }
+
     private fun finish(done: Half) {
-        if (!done.half.renameTo(done.target)) {
-            done.half.delete()
+        if (!half.renameTo(done.target)) {
+            half.delete()
             stopFor(Problem.CannotWrite())
         }
         done.entry.time?.let(done.target::setLastModified)
@@ -155,7 +168,7 @@ internal class Unpacker(
     override fun close() {
         now?.let {
             it.out.close()
-            it.half.delete()
+            half.delete()
         }
         now = null
     }

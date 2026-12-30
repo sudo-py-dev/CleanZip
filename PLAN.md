@@ -71,7 +71,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
 - Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
-- Engine: 7-Zip 26.06 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
+- Engine: 7-Zip 26.07 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
 
 ## Known limits
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.

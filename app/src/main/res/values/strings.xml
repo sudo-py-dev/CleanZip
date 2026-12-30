@@ -84,6 +84,9 @@
     <string name="missing_part">%1$s is missing. Put all parts in one folder.</string>
     <string name="no_space">Not enough space. Free %1$s more.</string>
     <string name="cannot_write">This folder cannot be changed. Hold Extract to choose another place.</string>
+    <string name="too_big">This card takes no file of more than 4 GB. Split the archive, or choose another place.</string>
+    <string name="cannot_read">%1$s could not be read, or it changed meanwhile. Nothing was changed.</string>
+    <string name="not_made">The new archive was not right, so it was removed. Your files are as before.</string>
     <string name="stopped">Stopped. Nothing was extracted.</string>
     <plurals name="stopped_with">
         <item quantity="one">Stopped. %1$d finished file stays.</item>

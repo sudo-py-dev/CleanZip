@@ -3,6 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Choice
+import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.PASSWORD
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.sample
@@ -38,10 +39,11 @@ class DeskTest {
     private val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"))
+        val halves = Halves(folder.root.resolve("halves"))
         Desk(
             Folders { listOf(phone) },
             archives,
-            Worker(archives, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
+            Worker(archives, halves, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
             CoroutineScope(Dispatchers.Unconfined),
             Dispatchers.IO,
         ).apply { refresh() }

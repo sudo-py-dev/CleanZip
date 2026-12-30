@@ -38,6 +38,7 @@ class ExtractorTest {
     @get:Rule val folder = TemporaryFolder()
     private val root get() = folder.root
     private val archives by lazy { Archives(root.resolve("inner")) }
+    private val halves by lazy { Halves(root.resolve("halves")) }
     private val target get() = root.resolve("Trip")
 
     private fun extract(
@@ -47,7 +48,10 @@ class ExtractorTest {
         choose: (Entry) -> Boolean = { true },
     ): Outcome {
         val contents = archives.open(file, password)
-        return Extractor(archives).extract(Order(contents, contents.entries.filter(choose), target, password), watch)
+        return Extractor(
+            archives,
+            halves,
+        ).extract(Order(contents, contents.entries.filter(choose), target, password), watch)
     }
 
     /** Every file below a folder, half ones and hidden ones too. */
@@ -201,7 +205,7 @@ class ExtractorTest {
         val huge = Entry(0, "a.txt", false, Long.MAX_VALUE, null, false)
         val problem =
             assertThrows(Problem.NoSpace::class.java) {
-                Extractor(archives).extract(Order(contents, listOf(huge), target, null), Watch())
+                Extractor(archives, halves).extract(Order(contents, listOf(huge), target, null), Watch())
             }
         assertEquals(Long.MAX_VALUE - root.usableSpace, problem.missing.coerceAtMost(Long.MAX_VALUE), 1e12.toLong())
         assertFalse(target.exists())

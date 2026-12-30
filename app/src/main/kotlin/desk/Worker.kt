@@ -4,6 +4,7 @@ import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Extractor
+import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Order
 import com.cleanzip.app.engine.Outcome
 import com.cleanzip.app.engine.PictureCatcher
@@ -20,6 +21,7 @@ import java.io.File
 /** The long work, away from the screen. One extraction at a time. */
 class Worker(
     private val archives: Archives,
+    private val halves: Halves,
     private val io: CoroutineDispatcher,
     private val clock: () -> Long,
 ) {
@@ -37,7 +39,7 @@ class Worker(
         return try {
             withContext(io) {
                 val order = Order(plan.contents, plan.entries, plan.target, plan.password)
-                Extractor(archives).extract(order, run)
+                Extractor(archives, halves).extract(order, run)
             }
         } finally {
             running = null

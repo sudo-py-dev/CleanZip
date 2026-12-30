@@ -83,7 +83,7 @@ kotlin {
 
 // why: tests run on a computer, so they get the same engine for computers
 configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
-    exclude(group = "com.cleanzip.engine")
+    exclude(group = "com.cleanzip.engine", module = "sevenzipjbinding-android")
 }
 
 dependencies {
@@ -99,8 +99,7 @@ dependencies {
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.test)
     testImplementation(libs.coroutines.test)
-    testImplementation(libs.engine.desktop)
-    testImplementation(libs.engine.desktop.linux)
+    testImplementation(libs.engine.linux)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
 }

@@ -88,6 +88,9 @@
     <string name="missing_part">%1$s חסר. צריך לשים את כל החלקים בתיקייה אחת.</string>
     <string name="no_space">אין מספיק מקום. צריך לפנות עוד %1$s.</string>
     <string name="cannot_write">אי אפשר לשנות את התיקייה הזאת. לחיצה ארוכה על חילוץ מאפשרת לבחור מקום אחר.</string>
+    <string name="too_big">הכרטיס הזה לא מקבל קובץ גדול מ-4 GB. אפשר לפצל את הארכיון או לבחור מקום אחר.</string>
+    <string name="cannot_read">אי אפשר היה לקרוא את %1$s, או שהוא השתנה בינתיים. שום דבר לא השתנה.</string>
+    <string name="not_made">הארכיון החדש לא היה תקין ולכן הוסר. הקבצים שלך נשארו כמו שהיו.</string>
     <string name="stopped">נעצר. שום קובץ לא חולץ.</string>
     <plurals name="stopped_with">
         <item quantity="one">נעצר. קובץ אחד שהושלם נשאר.</item>

@@ -19,8 +19,8 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 app/src/main/kotlin/
   CleanZipApp               what lives as long as the app
   AppRoot                   connects the screens with the desk and Android
-  engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Problem is what
-                            can go wrong. SafeName decides where a file may land, Names knows archives and their parts
+  engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
+                            archives, Halves removes what was not finished, Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
   desk/                     Desk is what a person does. Shelf reads a folder, Extracting runs the work, DeskState is what the
                             screens show, Questions are the dialogs
@@ -31,7 +31,7 @@ app/src/main/kotlin/
   ui/                       parts used by two screens or more, and theme/
 ```
 
-`engine/` is 7-Zip for Android, built from its source. `engine/README.md` says how. The tests use the same binding for computers, with an older 7-Zip.
+`engine/` is 7-Zip for Android, built from its source. `engine/README.md` says how. The tests use the same version, built for a computer with Linux.
 
 ## Rules
 

@@ -6,6 +6,7 @@ import com.cleanzip.app.crash.CrashActivity
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Worker
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
 import kotlinx.coroutines.Dispatchers
@@ -17,11 +18,12 @@ import java.io.File
 class CleanZipApp : Application() {
     private val scope = MainScope()
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
+    private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
     val folders by lazy { Folders(::storages) }
 
     val desk by lazy {
-        val worker = Worker(archives, Dispatchers.IO, SystemClock::elapsedRealtime)
+        val worker = Worker(archives, halves, Dispatchers.IO, SystemClock::elapsedRealtime)
         Desk(folders, archives, worker, scope, Dispatchers.IO)
     }
 

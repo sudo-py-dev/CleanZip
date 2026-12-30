@@ -114,4 +114,7 @@ private fun textOf(problem: Problem): String =
         is Problem.MissingPart -> stringResource(R.string.missing_part, together(problem.name))
         is Problem.NoSpace -> stringResource(R.string.no_space, sizeText(problem.missing))
         is Problem.CannotWrite -> stringResource(R.string.cannot_write)
+        is Problem.TooBig -> stringResource(R.string.too_big)
+        is Problem.CannotRead -> stringResource(R.string.cannot_read, together(problem.name))
+        is Problem.NotMade -> stringResource(R.string.not_made)
     }

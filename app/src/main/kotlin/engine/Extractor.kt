@@ -1,6 +1,5 @@
 package com.cleanzip.app.engine
 
-import net.sf.sevenzipjbinding.SevenZipException
 import java.io.File
 
 enum class Choice { REPLACE, SKIP, KEEP_BOTH }
@@ -10,8 +9,8 @@ class Answer(
     val isForAll: Boolean,
 )
 
-/** Hears how far the work is, and is asked. All of it on the thread of the work, so it may wait for a person. */
-interface Watcher {
+/** Hears how far the work is, and can end it. */
+interface Progress {
     val isStopped: Boolean
 
     /** [part] from 0 to 1 of all bytes. [reached] is the number of the file it is at. */
@@ -19,7 +18,10 @@ interface Watcher {
         part: Float,
         reached: Int,
     )
+}
 
+/** Is asked too, on the thread of the work, so it may wait for a person. */
+interface Watcher : Progress {
     fun sameName(file: File): Answer
 }
 
@@ -43,6 +45,7 @@ class Outcome(
 
 class Extractor(
     private val archives: Archives,
+    private val halves: Halves,
 ) {
     /** Throws a [Problem]. What was finished before it stays, a half file never does. */
     fun extract(
@@ -51,15 +54,20 @@ class Extractor(
     ): Outcome {
         check(order)
         val roots = folderFor(order)
-        val unpacker = Unpacker(order, roots, watcher)
+        val half = halves.begin(roots, order.contents.file.name)
+        val unpacker = Unpacker(order, roots, half, watcher)
         val problem =
             try {
                 archives.extract(order.contents, order.password, order.chosen, unpacker)
+                unpacker.lookForLost()
                 null
             } catch (problem: Problem) {
                 problem
+            } catch (_: Enough) {
+                null // it left its reason
             } finally {
                 unpacker.close()
+                halves.end(half)
             }
         // Without all parts nearly everything ends broken. The part is the reason, not the files
         val isBroken = problem != null || unpacker.hasBroken
@@ -93,6 +101,3 @@ class Extractor(
         return if (isSame) order.target.absoluteFile.parentFile ?: order.target else order.target
     }
 }
-
-/** Thrown through the engine to end its work. */
-internal class Enough : SevenZipException("Enough")

@@ -30,7 +30,12 @@ internal class Parts(
 
     val weight get() = open.values.sumOf { it.length() }
 
-    fun start(): IInStream = JoinedParts.of(first, ::file) ?: RandomAccessFileInStream(file(first))
+    fun start(): IInStream {
+        val joined = JoinedParts.of(first, ::file) ?: return RandomAccessFileInStream(file(first))
+        // It is one file now. With the name of a part the engine would look for the other parts again
+        last = first.name.removeSuffix(".001")
+        return joined
+    }
 
     private fun file(part: File) = open.getOrPut(part.name) { RandomAccessFile(part, "r") }
 
