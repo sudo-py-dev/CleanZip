@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CleanZip</string>
+
+    <!-- Everywhere -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="stop">Stop</string>
+    <string name="open">Open</string>
+
+    <!-- Sizes -->
+    <string name="bytes">%1$s bytes</string>
+    <string name="kilobytes">%1$s KB</string>
+    <string name="megabytes">%1$s MB</string>
+    <string name="gigabytes">%1$s GB</string>
+
+    <!-- The access to files -->
+    <string name="access_title">Your archives, right where they are</string>
+    <string name="access_about">To show your folders and to put files beside an archive, CleanZip needs access to all files. Everything stays on your phone.</string>
+    <string name="allow_access">Allow access to files</string>
+    <string name="access_no_page">This phone does not show the switch. Look for CleanZip in the settings of Android.</string>
+
+    <!-- Folders -->
+    <string name="phone">Phone</string>
+    <string name="memory_card">Memory card</string>
+    <string name="storages">All storages</string>
+    <string name="reading">Reading the folder</string>
+    <string name="empty_folder">This folder is empty</string>
+    <plurals name="items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+
+    <!-- An archive -->
+    <string name="is_open">Open</string>
+    <string name="is_closed">Closed</string>
+    <string name="show_all">Show all</string>
+    <string name="sizes">%1$s here, %2$s when extracted</string>
+    <plurals name="chosen">
+        <item quantity="one">%1$d file chosen, %2$s</item>
+        <item quantity="other">%1$d files chosen, %2$s</item>
+    </plurals>
+    <string name="choose_name">Choose %1$s</string>
+    <string name="extract">Extract</string>
+    <string name="extract_all">Extract all</string>
+    <plurals name="extract_files">
+        <item quantity="one">Extract %1$d file</item>
+        <item quantity="other">Extract %1$d files</item>
+    </plurals>
+    <string name="other_place">Choose another place</string>
+    <string name="open_folder">Open %1$s</string>
+    <string name="done_of">%1$s of %2$s</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%1$d second left</item>
+        <item quantity="other">%1$d seconds left</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="one">%1$d minute left</item>
+        <item quantity="other">%1$d minutes left</item>
+    </plurals>
+
+    <!-- Questions -->
+    <string name="is_locked">This archive is locked</string>
+    <string name="password">Password</string>
+    <string name="show_password">Show the password</string>
+    <string name="hide_password">Hide the password</string>
+    <string name="unlock">Unlock</string>
+    <string name="wrong_password">This password is wrong</string>
+    <string name="same_name">This file exists</string>
+    <string name="same_name_about">%1$s is already in the folder.</string>
+    <string name="same_for_all">The same for all</string>
+    <string name="keep_both">Keep both</string>
+    <string name="replace">Replace</string>
+    <string name="skip">Skip</string>
+    <string name="huge">This becomes very big</string>
+    <string name="huge_about">This small archive becomes %1$s. Some archives are made to fill a phone. Extract it only if you know where it is from.</string>
+
+    <!-- What happened -->
+    <string name="unreadable">This archive is broken, or it is another kind of file</string>
+    <string name="missing_part">%1$s is missing. Put all parts in one folder.</string>
+    <string name="no_space">Not enough space. Free %1$s more.</string>
+    <string name="cannot_write">This folder cannot be changed. Hold Extract to choose another place.</string>
+    <string name="stopped">Stopped. Nothing was extracted.</string>
+    <plurals name="stopped_with">
+        <item quantity="one">Stopped. %1$d finished file stays.</item>
+        <item quantity="other">Stopped. %1$d finished files stay.</item>
+    </plurals>
+    <plurals name="broken_files">
+        <item quantity="one">%1$d file is broken and was left out.</item>
+        <item quantity="other">%1$d files are broken and were left out.</item>
+    </plurals>
+    <plurals name="refused_files">
+        <item quantity="one">%1$d file wanted to go outside of the folder and was refused.</item>
+        <item quantity="other">%1$d files wanted to go outside of the folder and were refused.</item>
+    </plurals>
+    <string name="busy">Another archive is at work. Wait, or press Stop.</string>
+    <string name="no_app">No app on this phone opens this file</string>
+    <string name="wrong_place">Files cannot go there. Choose a folder on the phone or on a card.</string>
+
+    <!-- After a crash -->
+    <string name="crash_title">CleanZip closed by itself</string>
+    <string name="crash_about">Your archives are safe. This report has no names of files. Send it, and it can be repaired.</string>
+    <string name="crash_report">Crash report</string>
+    <string name="crash_no_browser">No browser found. Copy the report instead.</string>
+    <string name="open_again">Open again</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="report_on_github">Report on GitHub</string>
+</resources>

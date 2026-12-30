@@ -1,0 +1,138 @@
+package com.cleanzip.app
+
+import android.Manifest.permission.READ_EXTERNAL_STORAGE
+import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+import android.app.Application
+import android.content.Intent
+import android.os.Environment
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.cleanzip.app.engine.zip
+import com.cleanzip.app.inside.Tree
+import com.cleanzip.app.inside.contents
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** The whole app on an older Android, where the access can be given to a test. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [29], qualifiers = "w411dp-h891dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AppTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    private val app: Application = RuntimeEnvironment.getApplication()
+    private val download by lazy { Environment.getExternalStorageDirectory().resolve("Download").apply { mkdirs() } }
+
+    private fun begin(fill: (File) -> Unit) {
+        fill(download)
+        shadowOf(app).grantPermissions(READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE)
+        compose.activityRule.scenario.recreate()
+    }
+
+    /** The texts have signs that nobody sees, which hold a name together. */
+    private fun has(text: String) =
+        SemanticsMatcher("has $text") { node ->
+            node.config
+                .getOrNull(SemanticsProperties.Text)
+                .orEmpty()
+                .any { it.text.filterNot(::isUnseen) == text }
+        }
+
+    private fun isUnseen(char: Char) = char.category == CharCategory.FORMAT
+
+    private fun shows(text: String) =
+        compose.waitUntil("$text is shown", 10_000) { compose.onAllNodes(has(text)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun press(text: String) {
+        shows(text)
+        compose.onNode(has(text)).performClick()
+    }
+
+    @Test
+    fun `without the access it asks for it`() {
+        shows("Allow access to files")
+        compose.onNodeWithText("Allow access to files").assertIsDisplayed()
+    }
+
+    @Test
+    fun `open, extract, and look into the new folder`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
+        press("Trip.zip")
+        press("Extract all")
+        press("Open Trip")
+        shows("Phone \u203A Download \u203A Trip")
+        assertEquals(9L, download.resolve("Trip/a.txt").length())
+    }
+
+    @Test
+    fun `an open archive and a choice in it outlive a turn of the phone`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
+        press("Trip.zip")
+        press("a.txt")
+        shows("Extract 1 file")
+        compose.activityRule.scenario.recreate()
+        shows("Extract 1 file")
+    }
+
+    @Test
+    fun `back goes out of the folder in the archive, then closes it`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
+        press("Trip.zip")
+        press("b")
+        shows("c.txt")
+        back()
+        shows("a.txt")
+        back()
+        compose.waitUntil(10_000) {
+            (app as CleanZipApp)
+                .desk.state.value.opened == null
+        }
+        shows("Trip.zip")
+    }
+
+    private fun back() = compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+
+    @Test
+    fun `an ordinary file opens in another app, which may only read it`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        press("a.txt")
+        assertNull(
+            (app as CleanZipApp)
+                .desk.state.value.notice,
+        )
+        val sent = compose.runOnIdle { shadowOf(app).nextStartedActivity }
+        assertEquals(Intent.ACTION_VIEW, sent.action)
+        assertEquals(
+            Intent.FLAG_GRANT_READ_URI_PERMISSION,
+            sent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION.inv() and 3,
+        )
+        assertTrue(sent.data.toString().startsWith("content://"))
+    }
+
+    @Test
+    fun `the way up in an archive ends where it began`() {
+        fun startOf(vararg paths: String) = Tree.startOf(Tree.of(contents(*paths)))
+        val short = startOf("a/b/c.txt", "d.txt")
+        assertEquals("a", above("a/b", short))
+        assertNull(above("a", short))
+        val long = startOf("a/b/c.txt", "1", "2", "3", "4")
+        assertEquals("", above("a", long))
+        assertNull(above("", long))
+        assertNull(above("Trip", startOf("Trip/1", "Trip/2")))
+    }
+}

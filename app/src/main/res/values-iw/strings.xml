@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="back">חזרה</string>
+    <string name="cancel">ביטול</string>
+    <string name="stop">עצירה</string>
+    <string name="open">פתיחה</string>
+
+    <!-- Sizes -->
+    <string name="bytes">%1$s בייטים</string>
+    <string name="kilobytes">%1$s KB</string>
+    <string name="megabytes">%1$s MB</string>
+    <string name="gigabytes">%1$s GB</string>
+
+    <!-- The access to files -->
+    <string name="access_title">הארכיונים שלך, בדיוק במקום שלהם</string>
+    <string name="access_about">כדי להציג את התיקיות ולשים קבצים ליד הארכיון, CleanZip צריכה גישה לכל הקבצים. הכול נשאר בטלפון.</string>
+    <string name="allow_access">מתן גישה לקבצים</string>
+    <string name="access_no_page">הטלפון הזה לא מציג את המתג. אפשר לחפש את CleanZip בהגדרות של Android.</string>
+
+    <!-- Folders -->
+    <string name="phone">טלפון</string>
+    <string name="memory_card">כרטיס זיכרון</string>
+    <string name="storages">כל האחסונים</string>
+    <string name="reading">קריאת התיקייה</string>
+    <string name="empty_folder">התיקייה ריקה</string>
+    <plurals name="items">
+        <item quantity="one">פריט אחד</item>
+        <item quantity="two">שני פריטים</item>
+        <item quantity="other">%1$d פריטים</item>
+    </plurals>
+    <plurals name="files">
+        <item quantity="one">קובץ אחד</item>
+        <item quantity="two">שני קבצים</item>
+        <item quantity="other">%1$d קבצים</item>
+    </plurals>
+
+    <!-- An archive -->
+    <string name="is_open">פתוח</string>
+    <string name="is_closed">סגור</string>
+    <string name="show_all">הצגת הכול</string>
+    <string name="sizes">כאן %1$s, אחרי חילוץ %2$s</string>
+    <plurals name="chosen">
+        <item quantity="one">נבחר קובץ אחד, %2$s</item>
+        <item quantity="two">נבחרו שני קבצים, %2$s</item>
+        <item quantity="other">נבחרו %1$d קבצים, %2$s</item>
+    </plurals>
+    <string name="choose_name">בחירה של %1$s</string>
+    <string name="extract">חילוץ</string>
+    <string name="extract_all">חילוץ הכול</string>
+    <plurals name="extract_files">
+        <item quantity="one">חילוץ קובץ אחד</item>
+        <item quantity="two">חילוץ שני קבצים</item>
+        <item quantity="other">חילוץ %1$d קבצים</item>
+    </plurals>
+    <string name="other_place">בחירת מקום אחר</string>
+    <string name="open_folder">פתיחת %1$s</string>
+    <string name="done_of">%1$s מתוך %2$s</string>
+    <plurals name="seconds_left">
+        <item quantity="one">נותרה שנייה אחת</item>
+        <item quantity="two">נותרו שתי שניות</item>
+        <item quantity="other">נותרו %1$d שניות</item>
+    </plurals>
+    <plurals name="minutes_left">
+        <item quantity="one">נותרה דקה אחת</item>
+        <item quantity="two">נותרו שתי דקות</item>
+        <item quantity="other">נותרו %1$d דקות</item>
+    </plurals>
+
+    <!-- Questions -->
+    <string name="is_locked">הארכיון נעול</string>
+    <string name="password">סיסמה</string>
+    <string name="show_password">הצגת הסיסמה</string>
+    <string name="hide_password">הסתרת הסיסמה</string>
+    <string name="unlock">פתיחת הנעילה</string>
+    <string name="wrong_password">הסיסמה שגויה</string>
+    <string name="same_name">הקובץ כבר קיים</string>
+    <string name="same_name_about">%1$s כבר נמצא בתיקייה.</string>
+    <string name="same_for_all">אותו דבר לכולם</string>
+    <string name="keep_both">שמירת שניהם</string>
+    <string name="replace">החלפה</string>
+    <string name="skip">דילוג</string>
+    <string name="huge">זה יהיה גדול מאוד</string>
+    <string name="huge_about">הארכיון הקטן הזה יהפוך ל-%1$s. יש ארכיונים שנועדו למלא את הטלפון. כדאי לחלץ רק אם ברור מאיפה הוא הגיע.</string>
+
+    <!-- What happened -->
+    <string name="unreadable">הארכיון פגום, או שזה סוג אחר של קובץ</string>
+    <string name="missing_part">%1$s חסר. צריך לשים את כל החלקים בתיקייה אחת.</string>
+    <string name="no_space">אין מספיק מקום. צריך לפנות עוד %1$s.</string>
+    <string name="cannot_write">אי אפשר לשנות את התיקייה הזאת. לחיצה ארוכה על חילוץ מאפשרת לבחור מקום אחר.</string>
+    <string name="stopped">נעצר. שום קובץ לא חולץ.</string>
+    <plurals name="stopped_with">
+        <item quantity="one">נעצר. קובץ אחד שהושלם נשאר.</item>
+        <item quantity="two">נעצר. שני קבצים שהושלמו נשארו.</item>
+        <item quantity="other">נעצר. %1$d קבצים שהושלמו נשארו.</item>
+    </plurals>
+    <plurals name="broken_files">
+        <item quantity="one">קובץ אחד פגום ולא חולץ.</item>
+        <item quantity="two">שני קבצים פגומים ולא חולצו.</item>
+        <item quantity="other">%1$d קבצים פגומים ולא חולצו.</item>
+    </plurals>
+    <plurals name="refused_files">
+        <item quantity="one">קובץ אחד ניסה לצאת מהתיקייה ונחסם.</item>
+        <item quantity="two">שני קבצים ניסו לצאת מהתיקייה ונחסמו.</item>
+        <item quantity="other">%1$d קבצים ניסו לצאת מהתיקייה ונחסמו.</item>
+    </plurals>
+    <string name="busy">ארכיון אחר בעבודה. אפשר לחכות, או ללחוץ על עצירה.</string>
+    <string name="no_app">אין בטלפון אפליקציה שפותחת את הקובץ הזה</string>
+    <string name="wrong_place">אי אפשר לשים שם קבצים. צריך לבחור תיקייה בטלפון או בכרטיס.</string>
+
+    <!-- After a crash -->
+    <string name="crash_title">CleanZip נסגרה מעצמה</string>
+    <string name="crash_about">הארכיונים בטוחים. בדוח הזה אין שמות של קבצים. אם תשלחו אותו, אפשר יהיה לתקן.</string>
+    <string name="crash_report">דוח קריסה</string>
+    <string name="crash_no_browser">לא נמצא דפדפן. אפשר להעתיק את הדוח.</string>
+    <string name="open_again">פתיחה מחדש</string>
+    <string name="copy">העתקה</string>
+    <string name="copied">הועתק</string>
+    <string name="report_on_github">דיווח ב-GitHub</string>
+</resources>

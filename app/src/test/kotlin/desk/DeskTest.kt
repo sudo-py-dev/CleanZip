@@ -1,0 +1,252 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.Answer
+import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Choice
+import com.cleanzip.app.engine.PASSWORD
+import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.engine.sample
+import com.cleanzip.app.engine.zip
+import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.Kind
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+import kotlin.random.Random
+
+/** The real engine and real files, from a tap to the end. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class DeskTest {
+    @get:Rule val folder = TemporaryFolder()
+    private val phone by lazy { folder.newFolder("0") }
+    private val download by lazy { phone.resolve("Download").apply { mkdir() } }
+    private val desk by lazy {
+        download
+        val archives = Archives(folder.root.resolve("inner"))
+        Desk(
+            Folders { listOf(phone) },
+            archives,
+            Worker(archives, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
+            CoroutineScope(Dispatchers.Unconfined),
+            Dispatchers.IO,
+        ).apply { refresh() }
+    }
+
+    private fun until(test: (DeskState) -> Boolean): DeskState =
+        runBlocking {
+            withTimeout(20_000) { desk.state.first(test) }
+        }
+
+    private fun tap(file: File) = desk.tap(Item(file, Kind.of(file.name), file.length()))
+
+    private fun open(file: File) {
+        tap(file)
+        until { it.opened?.inside != null }
+    }
+
+    private fun work(): DeskState {
+        desk.extract()
+        return until { it.fresh != null || it.notice != null || it.question != null }
+    }
+
+    @Test
+    fun `an archive opens in the list, and comes out beside it`() {
+        open(download.zip("Trip.zip", "a.txt" to ByteArray(3), "b/c.txt" to ByteArray(4)))
+        assertEquals(
+            listOf("b", "a.txt"),
+            desk.state.value.opened
+                ?.inside
+                ?.start
+                ?.children
+                ?.map { it.name },
+        )
+        val state = work()
+        assertEquals(download.resolve("Trip"), state.fresh?.folder)
+        assertEquals(2, state.fresh?.files)
+        assertNull(state.opened)
+        until { all -> all.items?.any { it.file.name == "Trip" } == true }
+    }
+
+    @Test
+    fun `an archive from another part opens too`() {
+        (1..5).forEach { download.sample("split.part00$it.rar") }
+        open(download.resolve("split.part003.rar"))
+        assertEquals(
+            "split.part001.rar",
+            desk.state.value.opened
+                ?.inside
+                ?.contents
+                ?.file
+                ?.name,
+        )
+        assertEquals("split", work().fresh?.folder?.name)
+    }
+
+    @Test
+    fun `a locked archive asks, asks again, and then works`() {
+        val file = download.sample("rar5-hidden.rar")
+        tap(file)
+        assertFalse((until { it.question != null }.question as Question.Password).wasWrong)
+        desk.unlock("wrong")
+        assertTrue(
+            (until { (it.question as? Question.Password)?.wasWrong == true }.question as Question.Password).wasWrong,
+        )
+        desk.unlock(PASSWORD)
+        until { it.opened?.inside != null }
+        assertEquals(9, work().fresh?.files) // it does not ask a second time
+    }
+
+    @Test
+    fun `a locked archive that shows its names asks when it is extracted`() {
+        open(download.sample("rar4-locked.rar"))
+        assertTrue(work().question is Question.Password)
+        desk.unlock(PASSWORD)
+        assertEquals(9, until { it.fresh != null }.fresh?.files)
+    }
+
+    @Test
+    fun `without a password the list is as before`() {
+        tap(download.sample("rar5-hidden.rar"))
+        until { it.question != null }
+        desk.leaveQuestion()
+        assertNull(desk.state.value.opened)
+        assertNull(desk.state.value.question)
+    }
+
+    @Test
+    fun `the same name asks, and the answer counts`() {
+        download.resolve("Trip").mkdir()
+        download.resolve("Trip/a.txt").writeText("old")
+        open(download.zip("Trip.zip", "a.txt" to "new".toByteArray()))
+        val question = work().question as Question.SameName
+        assertEquals("a.txt", question.name)
+        question.answer(Answer(Choice.KEEP_BOTH, false))
+        until { it.fresh != null }
+        assertEquals("old", download.resolve("Trip/a.txt").readText())
+        assertEquals("new", download.resolve("Trip/a (2).txt").readText())
+    }
+
+    @Test
+    fun `Stop works while it waits for an answer`() {
+        download.resolve("Trip").mkdir()
+        download.resolve("Trip/a.txt").writeText("old")
+        open(download.zip("Trip.zip", "a.txt" to "new".toByteArray()))
+        work()
+        desk.stop()
+        assertTrue(until { it.notice != null }.notice is Notice.Stopped)
+        assertEquals("old", download.resolve("Trip/a.txt").readText())
+    }
+
+    @Test
+    fun `only chosen files come out`() {
+        open(download.zip("Trip.zip", "a.txt" to ByteArray(3), "b.txt" to ByteArray(4)))
+        val nodes =
+            checkNotNull(
+                desk.state.value.opened
+                    ?.inside,
+            ).start.children
+        nodes.forEach(desk::choose)
+        desk.choose(nodes.first())
+        assertEquals(
+            setOf(1),
+            desk.state.value.opened
+                ?.chosen,
+        )
+        work()
+        assertEquals(listOf("b.txt"), download.resolve("Trip").list()?.asList())
+    }
+
+    @Test
+    fun `another place gets the folder`() {
+        open(download.zip("Trip.zip", "a.txt" to ByteArray(3)))
+        val music = phone.resolve("Music").apply { mkdir() }
+        desk.extract(music)
+        until { it.fresh != null }
+        assertTrue(music.resolve("Trip/a.txt").isFile)
+        assertFalse(download.resolve("Trip").exists())
+    }
+
+    @Test
+    fun `broken things say what is wrong, and the list stays`() {
+        val file = download.resolve("bad.zip").apply { writeText("no archive") }
+        tap(file)
+        val state = until { it.notice != null }
+        assertTrue((state.notice as Notice.Failed).problem is Problem.Unreadable)
+        assertNull(state.opened)
+    }
+
+    @Test
+    fun `work goes on in another folder, and a second archive has to wait`() {
+        open(download.zip("Trip.zip", *Array(5) { "$it.bin" to Random(it).nextBytes(8_000_000) }))
+        val other = phone.zip("Other.zip", "a.txt" to ByteArray(1))
+        desk.extract()
+        desk.go(phone)
+        tap(other)
+        assertTrue(desk.state.value.notice is Notice.Busy)
+        assertEquals(
+            "Trip.zip",
+            desk.state.value.opened
+                ?.item
+                ?.name,
+        )
+        assertEquals(5, until { it.fresh != null }.fresh?.files)
+    }
+
+    @Test
+    fun `Back closes the archive, then goes up, then leaves`() {
+        open(download.zip("Trip.zip", "a.txt" to ByteArray(3)))
+        assertTrue(desk.back())
+        assertNull(desk.state.value.opened)
+        assertTrue(desk.back())
+        assertEquals(phone, desk.state.value.folder)
+        assertFalse(desk.back())
+    }
+
+    @Test
+    fun `a folder that was deleted meanwhile leads to the start`() {
+        val gone = phone.resolve("Gone").apply { mkdir() }
+        desk.go(gone)
+        gone.delete()
+        desk.refresh()
+        until { it.folder == download && it.items != null }
+    }
+
+    @Test
+    fun `a small archive that becomes huge asks first`() {
+        val inside =
+            com.cleanzip.app.inside
+                .contents("a.bin", size = 5_000_000_000)
+        assertTrue(Plan(inside, emptySet(), phone, null).isHuge)
+        assertFalse(
+            Plan(
+                com.cleanzip.app.inside
+                    .contents("a.bin", size = 9_000),
+                emptySet(),
+                phone,
+                null,
+            ).isHuge,
+        )
+    }
+
+    @Test
+    fun `the time that is left is only told when it is known`() {
+        assertNull(secondsLeft(500, 0.5f))
+        assertNull(secondsLeft(5_000, 0.001f))
+        assertEquals(11, secondsLeft(10_000, 0.5f))
+    }
+}

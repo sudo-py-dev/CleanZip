@@ -1,0 +1,137 @@
+package com.cleanzip.app.desk
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import com.cleanzip.app.R
+import com.cleanzip.app.engine.Answer
+import com.cleanzip.app.engine.Choice
+import com.cleanzip.app.ui.PasswordField
+import com.cleanzip.app.ui.QuietButton
+import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.theme.Corner
+import com.cleanzip.app.ui.theme.Size
+import com.cleanzip.app.ui.theme.Space
+import com.cleanzip.app.ui.together
+
+class QuestionActions(
+    val onPassword: (String) -> Unit = {},
+    val onHuge: () -> Unit = {},
+    val onStop: () -> Unit = {},
+    val onLeave: () -> Unit = {},
+)
+
+@Composable
+fun QuestionDialog(
+    question: Question,
+    actions: QuestionActions,
+) = when (question) {
+    is Question.Password -> PasswordDialog(question.wasWrong, actions)
+    is Question.SameName -> SameNameDialog(question, actions.onStop)
+    is Question.Huge ->
+        AlertDialog(
+            onDismissRequest = actions.onLeave,
+            title = { Text(stringResource(R.string.huge)) },
+            text = { Text(stringResource(R.string.huge_about, sizeText(question.size))) },
+            confirmButton = { QuietButton(stringResource(R.string.extract), actions.onHuge) },
+            dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
+            shape = RoundedCornerShape(Corner.sheet),
+        )
+}
+
+@Composable
+private fun PasswordDialog(
+    wasWrong: Boolean,
+    actions: QuestionActions,
+) {
+    val typed = remember { TextFieldState() } // a password is never saved with the screen
+    val focus = remember { FocusRequester() }
+    val send = { if (typed.text.isNotEmpty()) actions.onPassword(typed.text.toString()) }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    AlertDialog(
+        onDismissRequest = actions.onLeave,
+        title = { Text(stringResource(R.string.is_locked)) },
+        text = {
+            val error = if (wasWrong) stringResource(R.string.wrong_password) else null
+            PasswordField(typed, error, send, Modifier.focusRequester(focus))
+        },
+        confirmButton = { QuietButton(stringResource(R.string.unlock), send) },
+        dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
+        shape = RoundedCornerShape(Corner.sheet),
+    )
+}
+
+/** A touch beside it does nothing: a file of the person is at stake, so they have to choose. */
+@Composable
+private fun SameNameDialog(
+    question: Question.SameName,
+    onStop: () -> Unit,
+) {
+    var isForAll by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it in here
+    AlertDialog(
+        onDismissRequest = {},
+        title = { Text(stringResource(R.string.same_name)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.same_name_about, together(question.name)))
+                ForAll(isForAll) { isForAll = it }
+            }
+        },
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                listOf(
+                    Choice.KEEP_BOTH to R.string.keep_both,
+                    Choice.REPLACE to R.string.replace,
+                    Choice.SKIP to R.string.skip,
+                ).forEach { (choice, text) ->
+                    QuietButton(stringResource(text), { question.answer(Answer(choice, isForAll)) })
+                }
+                QuietButton(stringResource(R.string.stop), onStop)
+            }
+        },
+        shape = RoundedCornerShape(Corner.sheet),
+    )
+}
+
+@Composable
+private fun ForAll(
+    isOn: Boolean,
+    onTurn: (Boolean) -> Unit,
+) = Row(
+    Modifier
+        .fillMaxWidth()
+        .padding(top = Space.s)
+        .toggleable(isOn, role = Role.Checkbox, onValueChange = onTurn)
+        .heightIn(min = Size.touchMin),
+    Arrangement.spacedBy(Space.m),
+    Alignment.CenterVertically,
+) {
+    Checkbox(isOn, onCheckedChange = null, colors = CheckboxDefaults.colors(MaterialTheme.colorScheme.secondary))
+    Text(stringResource(R.string.same_for_all))
+}

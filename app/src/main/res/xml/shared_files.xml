@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- The inner storage and memory cards. One file at a time is shown to another app, when the person taps it.
+         "phone" is there because a few phones keep the inner storage in another place -->
+    <external-path
+        name="phone"
+        path="." />
+    <root-path
+        name="storage"
+        path="storage/" />
+</paths>

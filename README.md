@@ -1,1 +1,53 @@
-# CleanZip
+<p align="center"><img src="docs/design/icon.svg" width="88" alt="CleanZip icon"></p>
+
+<h1 align="center">CleanZip for Android</h1>
+
+<p align="center"><b>Opens your archives right where they are.</b></p>
+
+<p align="center">Free, no ads, no account · Android 8 and newer · English and Hebrew</p>
+
+<p align="center">
+  <a href="https://github.com/sudo-py-dev/CleanZip/actions/workflows/ci.yml"><img src="https://github.com/sudo-py-dev/CleanZip/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/opened.png" width="240" alt="An archive that opens inside the list of files">
+  <img src="docs/screenshots/working.png" width="240" alt="Files get a check mark as they come out">
+  <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in a big archive, in dark mode">
+</p>
+
+<p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
+
+**CleanZip is being built.** There is no version to download yet. What comes when is in [PLAN.md](PLAN.md).
+
+## What it does now
+
+- **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2 and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
+- **Extracts** everything, or only the files you choose, into a new folder beside the archive. Hold the button to choose another place.
+- **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all.
+- **Stop** keeps the finished files and removes the half one.
+
+It opens RAR archives but never makes them, because their license does not allow it. Making ZIP, 7z and TAR comes next.
+
+## How it keeps you safe
+
+- An archive cannot write outside its folder. Files that try are refused, and you are told.
+- A small archive that would fill the phone shows its real size first.
+- It knows before it starts if there is too little space.
+
+## Privacy
+
+Everything happens on your phone. CleanZip has no access to the internet. After a crash you see a report without names of files, and nothing is sent until you send it.
+
+| Permission | Why |
+|---|---|
+| All files | To show your folders, and to put files beside their archive |
+
+## For developers
+
+Java 21 and the Android SDK. Run `scripts/init.sh`, then read [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE), and [what CleanZip is made with](NOTICE.md).

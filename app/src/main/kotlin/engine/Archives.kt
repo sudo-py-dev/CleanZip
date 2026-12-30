@@ -1,0 +1,119 @@
+package com.cleanzip.app.engine
+
+import net.sf.sevenzipjbinding.IArchiveExtractCallback
+import net.sf.sevenzipjbinding.IInArchive
+import net.sf.sevenzipjbinding.PropID
+import net.sf.sevenzipjbinding.SevenZip
+import net.sf.sevenzipjbinding.SevenZipException
+import java.io.File
+import java.io.IOException
+import java.io.OutputStream
+import java.util.Date
+
+/**
+ * Reads archives with 7-Zip. Each call opens the file and closes it again, so nothing stays open when a person walks on.
+ * [innerFolder] is for the TAR inside a .tar.gz, which has to be unpacked to be read.
+ */
+class Archives(
+    private val innerFolder: File,
+) {
+    /** Throws a [Problem]. */
+    fun open(
+        file: File,
+        password: String? = null,
+    ): Contents =
+        reading(file, password) { archive, parts ->
+            Contents(file, archive.entries(Names.folderFor(file.name)), parts.weight, parts.missing)
+        }
+
+    /** Gives the chosen files one after the other to [receiver]. */
+    internal fun extract(
+        contents: Contents,
+        password: String?,
+        chosen: List<Entry>,
+        receiver: IArchiveExtractCallback,
+    ) = reading(contents.file, password) { archive, _ ->
+        archive.extract(chosen.map { it.index }.sorted().toIntArray(), false, receiver)
+    }
+
+    /** What was unpacked only to read [file]. */
+    fun forget(file: File) {
+        innerOf(file).delete()
+    }
+
+    /** What an earlier start of the app left. */
+    fun forgetAll() {
+        innerFolder.deleteRecursively()
+    }
+
+    private fun innerOf(file: File) =
+        innerFolder.resolve("${file.path.hashCode()}-${file.length()}-${file.lastModified()}.tar")
+
+    private fun <T> reading(
+        file: File,
+        password: String?,
+        use: (IInArchive, Parts) -> T,
+    ): T {
+        val tar = if (Names.holdsTar(file.name)) innerTar(file) else null
+        val parts = Parts(tar ?: file, password)
+        return try {
+            parts.use { SevenZip.openInArchive(null, it.start(), it).use { archive -> use(archive, it) } }
+        } catch (_: SevenZipException) {
+            throw when {
+                parts.wasAsked && password == null -> Problem.NeedsPassword()
+                parts.wasAsked -> Problem.WrongPassword()
+                else -> parts.missing?.let { Problem.MissingPart(it) } ?: Problem.Unreadable()
+            }
+        } catch (_: IOException) {
+            throw Problem.Unreadable()
+        }
+    }
+
+    /** Unpacked once, and kept until the archive is closed. */
+    private fun innerTar(file: File): File {
+        val tar = innerOf(file)
+        if (tar.isFile) return tar
+        innerFolder.mkdirs()
+        val half = File.createTempFile("half", null, innerFolder)
+        val parts = Parts(file, null)
+        try {
+            parts.use { half.outputStream().use { out -> unpackOne(it, out) } }
+        } catch (_: SevenZipException) {
+            half.delete()
+            throw if (innerFolder.usableSpace < NEARLY_FULL) Problem.NoSpace(NEARLY_FULL) else Problem.Unreadable()
+        }
+        half.renameTo(tar)
+        return tar
+    }
+
+    private fun unpackOne(
+        parts: Parts,
+        out: OutputStream,
+    ) = SevenZip.openInArchive(null, parts.start(), parts).use { archive ->
+        archive.extractSlow(0) { data ->
+            try {
+                out.write(data)
+                data.size
+            } catch (e: IOException) {
+                throw SevenZipException(e)
+            }
+        }
+    }
+
+    private fun IInArchive.entries(fallback: String) =
+        List(numberOfItems) { at ->
+            Entry(
+                at,
+                (getProperty(at, PropID.PATH) as? String).orEmpty().ifEmpty { fallback },
+                getProperty(at, PropID.IS_FOLDER) == true,
+                (getProperty(at, PropID.SIZE) as? Number)?.toLong(),
+                (getProperty(at, PropID.LAST_MODIFICATION_TIME) as? Date)?.time,
+                getProperty(at, PropID.ENCRYPTED) == true,
+            )
+        }
+
+    companion object {
+        /** Less free space than this, and an error while writing means that the phone is full. */
+        internal const val NEARLY_FULL = 1_000_000L
+    }
+}

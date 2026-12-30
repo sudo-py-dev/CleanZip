@@ -69,13 +69,14 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 
 ## Decided for you
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
-- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
+- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
-- Engine: 7-Zip through 7-Zip-JBinding, built from the current source. Ready Android build 16.02-2.4 is the fallback: it has RAR5 and 16 KB pages, but its 7-Zip is from 2016.
+- Engine: 7-Zip 26.06 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
 
 ## Known limits
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
-- The engine makes the app about 10 to 20 MB. Its licenses (LGPL, unRAR) are shown in About.
+- The engine takes about 2 MB for each type of phone, and the app with all four about 9 MB. Its licenses (LGPL, unRAR) are shown in About.
+- ZST cannot be opened: the engine for Android does not know it yet.
 - The size "after" compressing is a guess until the work is done.
 
 ## Versions
