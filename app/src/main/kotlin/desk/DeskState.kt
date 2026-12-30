@@ -17,18 +17,31 @@ data class DeskState(
     /** Null while it is read for the first time. */
     val items: List<Item>? = null,
     val opened: Opened? = null,
-    val question: Question? = null,
+    /** The files that are chosen to be compressed. Null: nobody is choosing. */
+    val picked: Set<File>? = null,
+    val jobs: List<Job> = emptyList(),
+    /** What the person has to say now. */
+    val asked: Question? = null,
     val notice: Notice? = null,
     /** What was made last. It is shown until the next touch. */
     val fresh: Fresh? = null,
-)
+) {
+    /** The own question goes before the one of a job. */
+    val question get() = asked ?: jobs.firstNotNullOfOrNull { it.asks }
 
-/** The new [folder], and the archive that it came out of. */
+    /** The job that runs or comes next, unless it is seen in the open archive already. */
+    val otherJob get() = jobs.firstOrNull { it.isOpen && !(opened != null && it.isFor(opened.item)) }
+}
+
+/** The new folder or archive with its parts, and the file that it stands beside. */
 class Fresh(
-    val folder: File,
-    val archive: File,
-    val files: Int,
-)
+    val made: List<File>,
+    val beside: File,
+    /** Files came out. Otherwise an archive was made. */
+    val isFolder: Boolean = true,
+) {
+    val first get() = made.first()
+}
 
 /** The archive that is open in the list. */
 data class Opened(
@@ -55,14 +68,6 @@ class Shot(
     val picture: Bitmap,
 )
 
-data class Work(
-    val size: Long,
-    val part: Float = 0f,
-    /** The number of the file it is at. */
-    val reached: Int = 0,
-    val secondsLeft: Int? = null,
-)
-
 sealed interface Question {
     class Password(
         val wasWrong: Boolean,
@@ -81,8 +86,10 @@ sealed interface Question {
 
 /** One line for the person, until the next touch. */
 sealed interface Notice {
+    /** [name] is of the archive, when it is not in front of the person. */
     class Failed(
         val problem: Problem,
+        val name: String? = null,
     ) : Notice
 
     /** It is out, but not all of it. */
@@ -95,7 +102,10 @@ sealed interface Notice {
         val files: Int,
     ) : Notice
 
-    data object Busy : Notice
+    /** The phone or the app ended while it worked. */
+    class Unfinished(
+        val name: String,
+    ) : Notice
 
     data object NoApp : Notice
 
@@ -110,4 +120,11 @@ internal fun MutableStateFlow<DeskState>.change(
     if (opened?.item == file) state.copy(opened = how(opened)) else state
 }
 
-internal fun MutableStateFlow<DeskState>.ask(question: Question) = update { it.copy(question = question) }
+internal fun MutableStateFlow<DeskState>.ask(question: Question?) = update { it.copy(asked = question) }
+
+/** The open archive shows the job that is about it. */
+internal fun DeskState.with(jobs: List<Job>): DeskState {
+    val opened = opened ?: return copy(jobs = jobs)
+    val job = jobs.find { it.isFor(opened.item) }
+    return copy(jobs = jobs, opened = opened.copy(work = job?.work, chosen = job?.chosen ?: opened.chosen))
+}

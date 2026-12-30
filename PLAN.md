@@ -42,7 +42,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 |---|---|---|---|
 | Settings, favorites | Choices and folder paths | Removed by the person | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
-| Job list | Names and state of open jobs | Done or stopped | No |
+| Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
+| Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
 | Crash report | Error text without file names | Sent or deleted | Only with one tap |
 
 ## Look
@@ -83,6 +84,6 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | Version | What | Done when |
 |---|---|---|
 | 0.0.1 | Engine, folders, the archive that opens, extract, passwords, Stop | Tried on a real phone |
-| 0.1.0 | Compress to ZIP, 7z, TAR; split; jobs; notification | Every line above for them has a test |
-| 0.2.0 | Add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
+| 0.1.0 | Compress to ZIP, 7z, TAR; split; jobs; notification; long press on the icon | Every line above for them has a test |
+| 0.2.0 | Settings and About, search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
 | 1.0.0 | Google Play and GitHub, updates | Approved and published |

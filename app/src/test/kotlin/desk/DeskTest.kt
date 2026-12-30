@@ -39,12 +39,14 @@ class DeskTest {
     private val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"))
+        val scope = CoroutineScope(Dispatchers.Unconfined)
         val halves = Halves(folder.root.resolve("halves"))
         Desk(
             Folders { listOf(phone) },
             archives,
-            Worker(archives, halves, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
-            CoroutineScope(Dispatchers.Unconfined),
+            halves,
+            Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
+            scope,
             Dispatchers.IO,
         ).apply { refresh() }
     }
@@ -60,6 +62,11 @@ class DeskTest {
         tap(file)
         until { it.opened?.inside != null }
     }
+
+    private fun done() =
+        desk.jobs.all.value
+            .last()
+            .ending as Ending.Done
 
     private fun work(): DeskState {
         desk.extract()
@@ -78,8 +85,8 @@ class DeskTest {
                 ?.map { it.name },
         )
         val state = work()
-        assertEquals(download.resolve("Trip"), state.fresh?.folder)
-        assertEquals(2, state.fresh?.files)
+        assertEquals(download.resolve("Trip"), state.fresh?.first)
+        assertEquals(2, done().files)
         assertNull(state.opened)
         until { all -> all.items?.any { it.file.name == "Trip" } == true }
     }
@@ -96,7 +103,7 @@ class DeskTest {
                 ?.file
                 ?.name,
         )
-        assertEquals("split", work().fresh?.folder?.name)
+        assertEquals("split", work().fresh?.first?.name)
     }
 
     @Test
@@ -110,7 +117,7 @@ class DeskTest {
         )
         desk.unlock(PASSWORD)
         until { it.opened?.inside != null }
-        assertEquals(9, work().fresh?.files) // it does not ask a second time
+        assertEquals(9, work().run { done().files }) // it does not ask a second time
     }
 
     @Test
@@ -118,7 +125,7 @@ class DeskTest {
         open(download.sample("rar4-locked.rar"))
         assertTrue(work().question is Question.Password)
         desk.unlock(PASSWORD)
-        assertEquals(9, until { it.fresh != null }.fresh?.files)
+        assertEquals(9, until { it.fresh != null }.run { done().files })
     }
 
     @Test
@@ -192,21 +199,56 @@ class DeskTest {
         assertNull(state.opened)
     }
 
+    private fun big(name: String) = download.zip(name, *Array(5) { "$it.bin" to Random(it).nextBytes(8_000_000) })
+
     @Test
-    fun `work goes on in another folder, and a second archive has to wait`() {
-        open(download.zip("Trip.zip", *Array(5) { "$it.bin" to Random(it).nextBytes(8_000_000) }))
+    fun `work goes on in another folder, and nobody is disturbed there`() {
+        open(big("Trip.zip"))
         val other = phone.zip("Other.zip", "a.txt" to ByteArray(1))
         desk.extract()
         desk.go(phone)
-        tap(other)
-        assertTrue(desk.state.value.notice is Notice.Busy)
         assertEquals(
             "Trip.zip",
-            desk.state.value.opened
-                ?.item
+            desk.state.value.otherJob
+                ?.file
                 ?.name,
         )
-        assertEquals(5, until { it.fresh != null }.fresh?.files)
+        open(other)
+        val state = until { !it.jobs.single().isOpen }
+        assertEquals(5, done().files)
+        assertEquals("Other.zip", state.opened?.item?.name)
+        assertNull(state.fresh)
+        desk.showMade(state.jobs.single())
+        assertEquals(download.resolve("Trip"), desk.state.value.folder)
+    }
+
+    @Test
+    fun `an archive that is opened again shows its work`() {
+        open(big("Trip.zip"))
+        desk.extract()
+        desk.extract()
+        desk.back()
+        assertNull(desk.state.value.opened)
+        tap(download.resolve("Trip.zip"))
+        val again = desk.state.value
+        assertEquals(1, again.jobs.size)
+        assertTrue(again.opened?.work != null)
+        assertNull(again.otherJob)
+        desk.stop()
+        assertTrue(until { it.notice != null }.notice is Notice.Stopped)
+    }
+
+    @Test
+    fun `a job that fails far away says its name`() {
+        open(download.sample("rar4-locked.rar"))
+        desk.extract()
+        desk.leaveQuestion()
+        until { it.jobs.isEmpty() }
+        desk.unlock("wrong")
+        desk.go(phone)
+        val state = until { it.notice != null }
+        assertEquals("rar4-locked.rar", (state.notice as Notice.Failed).name)
+        assertNull(state.question)
     }
 
     @Test
@@ -217,6 +259,9 @@ class DeskTest {
         assertTrue(desk.back())
         assertEquals(phone, desk.state.value.folder)
         assertFalse(desk.back())
+        desk.compressing.begin()
+        assertTrue(desk.back())
+        assertNull(desk.state.value.picked)
     }
 
     @Test

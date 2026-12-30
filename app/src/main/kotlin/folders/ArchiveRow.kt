@@ -9,7 +9,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,6 +48,8 @@ import com.cleanzip.app.ui.theme.Size
 internal fun ArchiveRow(
     item: Item,
     opened: Opened?,
+    /** Just made, and green like everything new. */
+    isFresh: Boolean,
     actions: FoldersActions,
     modifier: Modifier,
 ) {
@@ -59,7 +61,15 @@ internal fun ArchiveRow(
     val shape = RoundedCornerShape(Corner.card)
     val body by change.color("body") { if (it) surfaceContainer else background }
     Column(modifier.clip(shape).background(body)) {
-        val cover by change.color("cover") { if (it) primary else background }
+        val cover by change.color("cover") {
+            if (it) {
+                primary
+            } else if (isFresh) {
+                tertiaryContainer
+            } else {
+                background
+            }
+        }
         val said = stringResource(if (opened != null) R.string.is_open else R.string.is_closed)
         ThingRow(
             item.kind.icon,
@@ -68,9 +78,12 @@ internal fun ArchiveRow(
             Modifier
                 .clip(shape)
                 .background(cover)
-                .clickable { actions.onItem(item) }
+                .combinedClickable(
+                    onLongClickLabel = stringResource(R.string.choose_name, item.file.name),
+                    onLongClick = { actions.onPick(item) },
+                ) { actions.onItem(item) }
                 .semantics { stateDescription = said },
-            change.coverInk(),
+            change.coverInk(isFresh),
         )
         AnimatedVisibility(
             hasInside,
@@ -92,11 +105,36 @@ private fun Transition<Boolean>.color(
 ) = animateColor({ Motion.calm() }, label = name) { MaterialTheme.colorScheme.pick(it) }
 
 @Composable
-private fun Transition<Boolean>.coverInk(): RowInk {
+private fun Transition<Boolean>.coverInk(isFresh: Boolean): RowInk {
     val text by color("text") { if (it) onPrimary else onSurface }
-    val quiet by color("quiet") { if (it) onPrimary else onSurfaceVariant }
-    val icon by color("icon") { if (it) onPrimary else secondary }
-    val box by color("box") { if (it) onPrimary.copy(alpha = ON_COVER) else secondaryContainer }
+    val quiet by color("quiet") {
+        if (it) {
+            onPrimary
+        } else if (isFresh) {
+            tertiary
+        } else {
+            onSurfaceVariant
+        }
+    }
+    val icon by color("icon") {
+        if (it) {
+            onPrimary
+        } else if (isFresh) {
+            tertiary
+        } else {
+            secondary
+        }
+    }
+    val box by
+        color("box") {
+            if (it) {
+                onPrimary.copy(alpha = ON_COVER)
+            } else if (isFresh) {
+                background
+            } else {
+                secondaryContainer
+            }
+        }
     return RowInk(text, quiet, icon, box)
 }
 

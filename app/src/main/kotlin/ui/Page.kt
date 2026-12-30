@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +35,7 @@ fun Page(
     title: String,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    end: @Composable RowScope.() -> Unit = {},
     bottom: (@Composable () -> Unit)? = null,
     content: @Composable (Modifier) -> Unit,
 ) = Box(modifier.windowInsetsPadding(WindowInsets.safeDrawing), Alignment.TopCenter) {
@@ -58,6 +60,7 @@ fun Page(
                 maxLines = 2,
                 style = MaterialTheme.typography.headlineSmall,
             )
+            end()
         }
         content(Modifier.weight(1f).fillMaxWidth())
         if (bottom != null) {

@@ -14,6 +14,7 @@
 <p align="center">
   <img src="docs/screenshots/opened.png" width="240" alt="An archive that opens inside the list of files">
   <img src="docs/screenshots/working.png" width="240" alt="Files get a check mark as they come out">
+  <img src="docs/screenshots/compress.png" width="240" alt="Making an archive: its name, kind, strength and password">
   <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in a big archive, in dark mode">
 </p>
 
@@ -26,14 +27,17 @@
 - **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2 and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive. Hold the button to choose another place.
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all.
+- **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
+- **Works in the background.** Jobs run one after the other, and a notification shows how far it is.
 - **Stop** keeps the finished files and removes the half one.
 
-It opens RAR archives but never makes them, because their license does not allow it. Making ZIP, 7z and TAR comes next.
+It opens RAR archives but never makes them, because their license does not allow it.
 
 ## How it keeps you safe
 
 - An archive cannot write outside its folder. Files that try are refused, and you are told.
 - A small archive that would fill the phone shows its real size first.
+- Originals are deleted only if you ask for it, and only after the new archive was read again and every byte is the same.
 - It knows before it starts if there is too little space.
 
 ## Privacy
@@ -43,6 +47,8 @@ Everything happens on your phone. CleanZip has no access to the internet. After 
 | Permission | Why |
 |---|---|
 | All files | To show your folders, and to put files beside their archive |
+| Notifications | To show long work with a Stop button. It works without it too |
+| Work in the background, keep awake | So long work does not break off when the screen goes dark |
 
 ## For developers
 

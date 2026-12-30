@@ -1,17 +1,16 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Compressor
+import com.cleanzip.app.engine.Extractor
+import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Names
-import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.inside.Node
-import com.cleanzip.app.inside.Tree
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,37 +25,65 @@ import java.io.File
  */
 class Desk(
     private val folders: Folders,
-    private val archives: Archives,
-    private val worker: Worker,
-    private val scope: CoroutineScope,
-    private val io: CoroutineDispatcher,
+    archives: Archives,
+    halves: Halves,
+    val jobs: Jobs,
+    scope: CoroutineScope,
+    io: CoroutineDispatcher,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
 
-    private var opening: Job? = null // why: the same for an archive
-    private var password: String? = null // why: it is asked once for as long as the archive is open
-
     private val shelf = Shelf(folders, now, scope, io, ::go)
-    private val extracting = Extracting(now, worker, scope, ::failed, ::ended)
+    private val opening = Opening(now, archives, jobs, scope, io)
+    private val extracting = Extracting(now, jobs, Extractor(archives, halves), ::ended)
+    val compressing = Compressing(now, jobs, Compressor(archives, halves), ::ended)
 
-    private val isWorking get() = now.value.opened?.work != null
+    init {
+        scope.launch { jobs.all.collect { all -> now.update { it.with(all) } } }
+        scope.launch {
+            val name = withContext(io) { halves.clean() }.lastOrNull()
+            if (name != null) say(Notice.Unfinished(name))
+        }
+    }
 
     /** Where storage access was just given, or when the person comes back to the app. */
     fun refresh() = if (now.value.folder == null) go(folders.start()) else shelf.read(now.value.folder)
 
     fun go(folder: File?) {
-        now.update { it.copy(folder = folder, items = null, notice = null, fresh = null) }
-        if (!isWorking) close()
+        opening.close()
+        now.update {
+            val picked = it.picked?.let { emptySet<File>() }
+            it.copy(folder = folder, items = null, notice = null, fresh = null, picked = picked)
+        }
         shelf.read(folder)
+    }
+
+    fun up() = go(now.value.folder?.let(folders::parentOf))
+
+    /** The folder that the app begins with. */
+    fun home() {
+        compressing.leave()
+        go(folders.start())
+    }
+
+    /** Where the job put it. */
+    fun showMade(job: Job) {
+        val made = job.ending?.made?.firstOrNull() ?: return
+        compressing.leave()
+        go(if (job.kind == JobKind.EXTRACT) made else made.parentFile)
+        now.tell(job)
     }
 
     /** False when there is nothing to go back from, and Android may close the screen. */
     fun back(): Boolean {
         val state = now.value
-        if (state.opened != null && !isWorking) return true.also { close() }
-        val folder = state.folder?.takeIf(folders::canGoUp) ?: return false
-        go(folders.parentOf(folder))
+        when {
+            state.picked != null -> compressing.leave()
+            state.opened != null -> opening.close()
+            folders.canGoUp(state.folder) -> up()
+            else -> return false
+        }
         return true
     }
 
@@ -65,74 +92,28 @@ class Desk(
         now.update { it.copy(notice = null, fresh = null) }
         when {
             item.isFolder -> go(item.file)
-            now.value.opened?.item == item.file -> if (!isWorking) close()
+            now.value.picked != null -> compressing.turn(item.file)
+            now.value.opened?.item == item.file -> opening.close()
             item.kind != Kind.ARCHIVE -> return false
-            isWorking -> now.update { it.copy(notice = Notice.Busy) }
-            else -> open(item.file)
+            else -> opening.open(item.file)
         }
         return true
     }
 
     fun say(notice: Notice) = now.update { it.copy(notice = notice) }
 
-    private fun open(file: File) {
-        close()
-        now.update { it.copy(opened = Opened(file)) }
-        look(file)
-    }
-
-    private fun look(file: File) {
-        opening =
-            scope.launch {
-                try {
-                    val inside = withContext(io) { inside(file) }
-                    now.change(file) { it.copy(inside = inside) }
-                    worker.pictures(inside, password) { shot ->
-                        now.change(file) { it.copy(pictures = it.pictures + shot) }
-                    }
-                } catch (problem: Problem) {
-                    failed(file, problem)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    failed(file, Problem.Unreadable()) // whatever a strange file does, the app goes on
-                }
-            }
-    }
-
-    private fun inside(file: File): Inside {
-        val contents = archives.open(Names.firstPart(file), password)
-        val root = Tree.of(contents)
-        return Inside(contents, root, Tree.startOf(root))
-    }
-
-    private fun failed(
-        file: File,
-        problem: Problem,
-    ) {
-        if (now.value.opened?.item != file) return
-        when (problem) {
-            is Problem.NeedsPassword -> now.ask(Question.Password(wasWrong = false))
-            is Problem.WrongPassword -> now.ask(Question.Password(wasWrong = true))
-            else -> {
-                if (now.value.opened?.inside == null) close()
-                say(Notice.Failed(problem))
-            }
-        }
-    }
-
     /** The person typed it. It is tried at once. */
     fun unlock(typed: String) {
-        password = typed
+        opening.password = typed
+        now.ask(null)
         val opened = now.value.opened ?: return
-        now.update { it.copy(question = null) }
-        if (opened.inside == null) look(opened.item) else begin(isHugeFine = true)
+        if (opened.inside == null) opening.look(opened.item) else begin(isHugeFine = true)
     }
 
     /** No password, no huge archive: back to the list. */
     fun leaveQuestion() {
-        now.update { it.copy(question = null) }
-        if (now.value.opened?.inside == null) close()
+        now.ask(null)
+        if (now.value.opened?.inside == null) opening.close()
     }
 
     /** All files of [node] at once, or none of them. */
@@ -152,35 +133,41 @@ class Desk(
     }
 
     fun extractHuge() {
-        now.update { it.copy(question = null) }
+        now.ask(null)
         begin(isHugeFine = true)
     }
 
     private fun begin(isHugeFine: Boolean) {
-        if (extracting.begin(password, isHugeFine)) opening?.cancel()
+        if (extracting.begin(opening.password, isHugeFine)) opening.rest()
     }
 
-    /** Some files can be there also when it gave up, and then the archive stays open for the next try. */
-    private fun ended(isDone: Boolean) {
-        if (isDone) close()
+    /** Some files can be there also when it gave up. Then the archive stays open for the next try. */
+    private fun ended(job: Job) {
+        val isInFront = job.kind == JobKind.EXTRACT && now.value.opened?.item == job.file
+        val ending = job.ending
+        if (ending is Ending.Failed && isInFront) {
+            jobs.forget(job.id) // it is told right here, and the next try is a job of its own
+            opening.failed(job.file, ending.problem)
+        } else {
+            if (isInFront) opening.close()
+            now.tell(job)
+            opening.letGo(job.file)
+        }
         shelf.read(now.value.folder)
     }
 
-    fun stop() {
-        worker.stop()
-        now.update { if (it.question is Question.SameName) it.copy(question = null) else it }
+    /** Stop, pressed in the question of a job. */
+    fun stopAsking() {
+        jobs.all.value
+            .find { it.asks != null }
+            ?.let { jobs.stop(it.id) }
     }
 
-    private fun close() {
-        opening?.cancel()
-        password = null
-        extracting.into = null
-        val file =
-            now.value.opened
-                ?.inside
-                ?.contents
-                ?.file
-        now.update { it.copy(opened = null, question = null) }
-        if (file != null) scope.launch(io) { archives.forget(file) }
+    /** The job of the open archive. */
+    fun stop() {
+        val archive = now.value.opened?.item ?: return
+        jobs.all.value
+            .find { it.isFor(archive) }
+            ?.let { jobs.stop(it.id) }
     }
 }

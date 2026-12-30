@@ -4,27 +4,35 @@ import android.app.Application
 import android.os.SystemClock
 import com.cleanzip.app.crash.CrashActivity
 import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Worker
+import com.cleanzip.app.desk.Jobs
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
+import com.cleanzip.app.jobs.keepAlive
+import com.cleanzip.app.quick.Jump
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
 
 /** What lives as long as the app. */
 class CleanZipApp : Application() {
-    private val scope = MainScope()
+    val scope = MainScope()
+
+    /** Where a long press on the icon or a notification leads. Null: it was followed already. */
+    val jump = MutableStateFlow<Jump?>(null)
+
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
     val folders by lazy { Folders(::storages) }
 
     val desk by lazy {
-        val worker = Worker(archives, halves, Dispatchers.IO, SystemClock::elapsedRealtime)
-        Desk(folders, archives, worker, scope, Dispatchers.IO)
+        val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
+        keepAlive(jobs, scope)
+        Desk(folders, archives, halves, jobs, scope, Dispatchers.IO)
     }
 
     override fun onCreate() {

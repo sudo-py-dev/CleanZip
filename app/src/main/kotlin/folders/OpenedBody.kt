@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
@@ -17,10 +16,9 @@ import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Inside
 import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.desk.Work
 import com.cleanzip.app.inside.NodeRow
+import com.cleanzip.app.jobs.howFar
 import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.gliding
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Space
@@ -86,19 +84,4 @@ internal fun howMuch(
     }
     val size = inside.contents.files.sumOf { if (it.index in chosen) it.size ?: 0 else 0 }
     return pluralStringResource(R.plurals.chosen, chosen.size, chosen.size, sizeText(size))
-}
-
-/** The number runs together with the button. */
-@Composable
-private fun howFar(work: Work): String {
-    val part by gliding(work.part)
-    val done = stringResource(R.string.done_of, sizeText((work.size * part.toDouble()).toLong()), sizeText(work.size))
-    val left = work.secondsLeft ?: return done
-    val time =
-        if (left < 60) {
-            pluralStringResource(R.plurals.seconds_left, left, left)
-        } else {
-            pluralStringResource(R.plurals.minutes_left, (left + 30) / 60, (left + 30) / 60)
-        }
-    return "$done, $time"
 }

@@ -48,7 +48,7 @@ class SwipeTest {
             if (state.opened == null) {
                 state.copy(opened = Opened(archive, inside), fresh = null)
             } else {
-                state.copy(items = all.drop(4) + made, opened = null, fresh = Fresh(made.file, archive, 1))
+                state.copy(items = all.drop(4) + made, opened = null, fresh = Fresh(listOf(made.file), archive))
             }
     }
 

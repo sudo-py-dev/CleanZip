@@ -6,9 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -20,13 +18,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Opened
 import com.cleanzip.app.folders.DoneMark
+import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Corner
@@ -99,23 +96,11 @@ private fun Mark(
     opened: Opened,
     onChoose: () -> Unit,
 ) {
-    val name = stringResource(R.string.choose_name, node.name)
-    val colors = MaterialTheme.colorScheme
-    val canChoose = opened.work == null && node.files.isNotEmpty()
-    val press =
-        if (node.isFolder && canChoose) {
-            Modifier
-                .triStateToggleable(state, role = Role.Checkbox, onClick = onChoose)
-                .semantics { contentDescription = name }
-        } else {
-            Modifier
-        }
-    Box(Modifier.size(Size.touchMin).then(press), Alignment.Center) {
-        if (canChoose) {
-            val ink = CheckboxDefaults.colors(colors.secondary, checkmarkColor = colors.background)
-            TriStateCheckbox(state, onClick = null, colors = ink)
-        } else if (partOut(node, opened) >= 1f && node.files.isNotEmpty()) {
-            DoneMark()
+    if (opened.work == null && node.files.isNotEmpty()) {
+        RowCheck(state, stringResource(R.string.choose_name, node.name), onChoose.takeIf { node.isFolder })
+    } else {
+        Box(Modifier.size(Size.touchMin), Alignment.Center) {
+            if (partOut(node, opened) >= 1f && node.files.isNotEmpty()) DoneMark()
         }
     }
 }

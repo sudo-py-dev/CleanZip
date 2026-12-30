@@ -63,6 +63,67 @@
         <item quantity="other">%1$d minutes left</item>
     </plurals>
 
+    <!-- Choosing files and making an archive -->
+    <string name="compress">Compress</string>
+    <string name="choose_files">Choose files</string>
+    <string name="choose_all">All</string>
+    <string name="leave_choosing">Stop choosing</string>
+    <plurals name="compress_items">
+        <item quantity="one">Compress %1$d item</item>
+        <item quantity="other">Compress %1$d items</item>
+    </plurals>
+    <string name="from_folder">%1$s, from %2$s</string>
+    <string name="name">Name</string>
+    <string name="name_exists">This name exists, so a number is added.</string>
+    <string name="zip_about">Opens on every phone and computer.</string>
+    <string name="seven_about">The smallest. Opens with 7-Zip, WinRAR and CleanZip.</string>
+    <string name="tar_about">Puts all in one file and makes nothing smaller. For Linux.</string>
+    <string name="strength">How strong</string>
+    <string name="level_none">None</string>
+    <string name="level_fast">Fast</string>
+    <string name="level_normal">Normal</string>
+    <string name="level_smallest">Strong</string>
+    <string name="password_if">Password, if you want one</string>
+    <string name="zip_password">A ZIP takes only English letters, digits and signs. A 7z takes all.</string>
+    <string name="password_lost">Keep it safe. Without it nobody can open the archive.</string>
+    <string name="hide_names">Hide the names too</string>
+    <string name="hide_names_about">Without the password nobody sees what is inside.</string>
+    <string name="split">Split into parts</string>
+    <string name="one_file">One file</string>
+    <string name="other_size">Other</string>
+    <string name="part_size">Size of a part, in MB</string>
+    <string name="delete_originals">Delete the originals</string>
+    <string name="delete_originals_about">Only after the new archive is compared with them. There is no undo.</string>
+    <string name="share_archive">Share %1$s</string>
+
+    <!-- Jobs -->
+    <string name="jobs">Jobs</string>
+    <string name="no_jobs">Nothing is at work. What you extract or compress is shown here.</string>
+    <string name="extracting">Extracting %1$s</string>
+    <string name="making">Making %1$s</string>
+    <string name="waits">Waits for the one before it</string>
+    <string name="needs_answer">Waits for your answer</string>
+    <plurals name="more_waiting">
+        <item quantity="one">%1$d more waits</item>
+        <item quantity="other">%1$d more wait</item>
+    </plurals>
+    <string name="ready">Ready, %1$s</string>
+    <string name="remove">Remove %1$s</string>
+    <string name="clear_list">Clear the list</string>
+    <string name="is_ready">%1$s is ready</string>
+    <string name="not_finished">%1$s was not finished</string>
+    <string name="asks_you">%1$s waits for your answer</string>
+    <string name="work_extract">Extracting</string>
+    <string name="work_compress">Making an archive</string>
+    <string name="channel_work">Work that runs</string>
+    <string name="channel_news">Questions and results</string>
+    <string name="unfinished">%1$s was not finished, because the app was closed. Your files are as before.</string>
+    <string name="named">%1$s: %2$s</string>
+
+    <!-- The long press on the icon -->
+    <string name="open_archive">Open an archive</string>
+    <string name="compress_files">Compress files</string>
+
     <!-- Questions -->
     <string name="is_locked">This archive is locked</string>
     <string name="password">Password</string>
@@ -83,11 +144,11 @@
     <string name="unreadable">This archive is broken, or it is another kind of file</string>
     <string name="missing_part">%1$s is missing. Put all parts in one folder.</string>
     <string name="no_space">Not enough space. Free %1$s more.</string>
-    <string name="cannot_write">This folder cannot be changed. Hold Extract to choose another place.</string>
+    <string name="cannot_write">This folder cannot be changed. Choose another place.</string>
     <string name="too_big">This card takes no file of more than 4 GB. Split the archive, or choose another place.</string>
     <string name="cannot_read">%1$s could not be read, or it changed meanwhile. Nothing was changed.</string>
     <string name="not_made">The new archive was not right, so it was removed. Your files are as before.</string>
-    <string name="stopped">Stopped. Nothing was extracted.</string>
+    <string name="stopped">Stopped. Nothing was changed.</string>
     <plurals name="stopped_with">
         <item quantity="one">Stopped. %1$d finished file stays.</item>
         <item quantity="other">Stopped. %1$d finished files stay.</item>
@@ -100,7 +161,6 @@
         <item quantity="one">%1$d file wanted to go outside of the folder and was refused.</item>
         <item quantity="other">%1$d files wanted to go outside of the folder and were refused.</item>
     </plurals>
-    <string name="busy">Another archive is at work. Wait, or press Stop.</string>
     <string name="no_app">No app on this phone opens this file</string>
     <string name="wrong_place">Files cannot go there. Choose a folder on the phone or on a card.</string>
 

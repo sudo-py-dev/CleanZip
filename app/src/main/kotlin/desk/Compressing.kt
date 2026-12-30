@@ -1,0 +1,57 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.Compressor
+import com.cleanzip.app.engine.Recipe
+import com.cleanzip.app.files.Item
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import java.io.File
+
+/** Choosing files in a folder, and making a job out of them. */
+class Compressing internal constructor(
+    private val now: MutableStateFlow<DeskState>,
+    private val jobs: Jobs,
+    private val compressor: Compressor,
+    private val onEnd: (Job) -> Unit,
+) {
+    /** With [first], when a long press on it began the choosing. */
+    fun begin(first: File? = null) =
+        now.update { it.copy(picked = setOfNotNull(first), opened = null, notice = null, fresh = null) }
+
+    fun leave() = now.update { it.copy(picked = null) }
+
+    fun turn(file: File) =
+        now.update { state ->
+            val picked = state.picked ?: return@update state
+            state.copy(picked = if (file in picked) picked - file else picked + file)
+        }
+
+    /** Everything here, or nothing when all is chosen already. */
+    fun turnAll() =
+        now.update { state ->
+            val all =
+                state.items
+                    .orEmpty()
+                    .map(Item::file)
+                    .toSet()
+            state.copy(picked = if (state.picked == all) emptySet() else all)
+        }
+
+    fun start(recipe: Recipe) {
+        val size =
+            now.value.items
+                .orEmpty()
+                .filter { it.file in recipe.sources && !it.isFolder }
+                .sumOf { it.amount ?: 0 }
+        leave()
+        jobs.add(
+            Job(0, JobKind.COMPRESS, recipe.target, Work(size), recipe.sources.first()),
+            { watcher ->
+                val made = compressor.compress(recipe, watcher)
+                if (made == null) Ending.Stopped(0, emptyList()) else Ending.Done(made.files, made.count, made.weight)
+            },
+            onEnd,
+        )
+        now.update { it.with(jobs.all.value) }
+    }
+}

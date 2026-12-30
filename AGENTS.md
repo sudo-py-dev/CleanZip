@@ -18,14 +18,17 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanZipApp               what lives as long as the app
-  AppRoot                   connects the screens with the desk and Android
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives, Halves removes what was not finished, Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
-  desk/                     Desk is what a person does. Shelf reads a folder, Extracting runs the work, DeskState is what the
-                            screens show, Questions are the dialogs
+  desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
+                            Compressing begin the work, Jobs runs it one after the other. DeskState is what the screens show
   folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos
   inside/                   Tree sorts an archive into folders. The full list, and NodeRow, one line of it
+  compress/                 what the chosen files become. Draft is what was chosen until now
+  jobs/                     the list of jobs, the strip above the button, and the notification with its service
+  quick/                    the long press on the icon, and the live notification
   access/                   the access to the files
   crash/                    the screen after a crash, in a process of its own
   ui/                       parts used by two screens or more, and theme/

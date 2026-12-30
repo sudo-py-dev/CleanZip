@@ -15,13 +15,13 @@ class InOrderTest {
 
     @Test
     fun `the new folder stands above its archive`() {
-        val fresh = Fresh(File("/p/Trip"), File("/p/Trip.zip"), 3)
+        val fresh = Fresh(listOf(File("/p/Trip")), File("/p/Trip.zip"))
         assertEquals(listOf("Work", "a.zip", "Trip", "Trip.zip"), order(fresh))
     }
 
     @Test
     fun `extracted to another place, the list stays as it was`() {
         assertEquals(items.map { it.file.name }, order(null))
-        assertEquals(items.map { it.file.name }, order(Fresh(File("/q/Trip"), File("/p/Trip.zip"), 3)))
+        assertEquals(items.map { it.file.name }, order(Fresh(listOf(File("/q/Trip")), File("/p/Trip.zip"))))
     }
 }

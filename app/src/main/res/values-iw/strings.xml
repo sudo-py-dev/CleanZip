@@ -67,6 +67,69 @@
         <item quantity="other">נותרו %1$d דקות</item>
     </plurals>
 
+    <!-- Choosing files and making an archive -->
+    <string name="compress">כיווץ</string>
+    <string name="choose_files">בחירת קבצים</string>
+    <string name="choose_all">הכול</string>
+    <string name="leave_choosing">סיום הבחירה</string>
+    <plurals name="compress_items">
+        <item quantity="one">כיווץ פריט אחד</item>
+        <item quantity="two">כיווץ שני פריטים</item>
+        <item quantity="other">כיווץ %1$d פריטים</item>
+    </plurals>
+    <string name="from_folder">%1$s, מתוך %2$s</string>
+    <string name="name">שם</string>
+    <string name="name_exists">השם הזה כבר קיים, לכן נוסף מספר.</string>
+    <string name="zip_about">נפתח בכל טלפון ומחשב.</string>
+    <string name="seven_about">הקטן ביותר. נפתח עם 7-Zip, WinRAR ו-CleanZip.</string>
+    <string name="tar_about">מאחד הכול לקובץ אחד בלי להקטין. בשביל Linux.</string>
+    <string name="strength">עוצמה</string>
+    <string name="level_none">בלי</string>
+    <string name="level_fast">מהיר</string>
+    <string name="level_normal">רגיל</string>
+    <string name="level_smallest">חזק</string>
+    <string name="password_if">סיסמה, אם רוצים</string>
+    <string name="zip_password">ZIP מקבל רק אותיות באנגלית, ספרות וסימנים. 7z מקבל הכול.</string>
+    <string name="password_lost">כדאי לשמור אותה היטב. בלעדיה אי אפשר לפתוח את הארכיון.</string>
+    <string name="hide_names">להסתיר גם את השמות</string>
+    <string name="hide_names_about">בלי הסיסמה אי אפשר לראות מה יש בפנים.</string>
+    <string name="split">פיצול לחלקים</string>
+    <string name="one_file">קובץ אחד</string>
+    <string name="other_size">אחר</string>
+    <string name="part_size">גודל של חלק, ב-MB</string>
+    <string name="delete_originals">מחיקת המקור</string>
+    <string name="delete_originals_about">רק אחרי שהארכיון החדש הושווה אליהם. אי אפשר לבטל.</string>
+    <string name="share_archive">שיתוף %1$s</string>
+
+    <!-- Jobs -->
+    <string name="jobs">עבודות</string>
+    <string name="no_jobs">אין עבודות עכשיו. כל חילוץ או כיווץ יופיע כאן.</string>
+    <string name="extracting">חילוץ %1$s</string>
+    <string name="making">יצירת %1$s</string>
+    <string name="waits">מחכה לעבודה שלפניה</string>
+    <string name="needs_answer">מחכה לתשובה שלך</string>
+    <plurals name="more_waiting">
+        <item quantity="one">עוד אחת מחכה</item>
+        <item quantity="two">עוד שתיים מחכות</item>
+        <item quantity="other">עוד %1$d מחכות</item>
+    </plurals>
+    <string name="ready">מוכן, %1$s</string>
+    <string name="remove">הסרת %1$s</string>
+    <string name="clear_list">ניקוי הרשימה</string>
+    <string name="is_ready">%1$s מוכן</string>
+    <string name="not_finished">%1$s לא הושלם</string>
+    <string name="asks_you">%1$s מחכה לתשובה שלך</string>
+    <string name="work_extract">חילוץ קבצים</string>
+    <string name="work_compress">יצירת ארכיון</string>
+    <string name="channel_work">עבודה שפועלת</string>
+    <string name="channel_news">שאלות ותוצאות</string>
+    <string name="unfinished">%1$s לא הושלם, כי האפליקציה נסגרה. הקבצים שלך נשארו כמו שהיו.</string>
+    <string name="named">%1$s: %2$s</string>
+
+    <!-- The long press on the icon -->
+    <string name="open_archive">פתיחת ארכיון</string>
+    <string name="compress_files">כיווץ קבצים</string>
+
     <!-- Questions -->
     <string name="is_locked">הארכיון נעול</string>
     <string name="password">סיסמה</string>
@@ -87,11 +150,11 @@
     <string name="unreadable">הארכיון פגום, או שזה סוג אחר של קובץ</string>
     <string name="missing_part">%1$s חסר. צריך לשים את כל החלקים בתיקייה אחת.</string>
     <string name="no_space">אין מספיק מקום. צריך לפנות עוד %1$s.</string>
-    <string name="cannot_write">אי אפשר לשנות את התיקייה הזאת. לחיצה ארוכה על חילוץ מאפשרת לבחור מקום אחר.</string>
+    <string name="cannot_write">אי אפשר לשנות את התיקייה הזאת. צריך לבחור מקום אחר.</string>
     <string name="too_big">הכרטיס הזה לא מקבל קובץ גדול מ-4 GB. אפשר לפצל את הארכיון או לבחור מקום אחר.</string>
     <string name="cannot_read">אי אפשר היה לקרוא את %1$s, או שהוא השתנה בינתיים. שום דבר לא השתנה.</string>
     <string name="not_made">הארכיון החדש לא היה תקין ולכן הוסר. הקבצים שלך נשארו כמו שהיו.</string>
-    <string name="stopped">נעצר. שום קובץ לא חולץ.</string>
+    <string name="stopped">נעצר. שום דבר לא השתנה.</string>
     <plurals name="stopped_with">
         <item quantity="one">נעצר. קובץ אחד שהושלם נשאר.</item>
         <item quantity="two">נעצר. שני קבצים שהושלמו נשארו.</item>
@@ -107,7 +170,6 @@
         <item quantity="two">שני קבצים ניסו לצאת מהתיקייה ונחסמו.</item>
         <item quantity="other">%1$d קבצים ניסו לצאת מהתיקייה ונחסמו.</item>
     </plurals>
-    <string name="busy">ארכיון אחר בעבודה. אפשר לחכות, או ללחוץ על עצירה.</string>
     <string name="no_app">אין בטלפון אפליקציה שפותחת את הקובץ הזה</string>
     <string name="wrong_place">אי אפשר לשים שם קבצים. צריך לבחור תיקייה בטלפון או בכרטיס.</string>
 

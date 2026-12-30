@@ -43,6 +43,7 @@ class ButtonJob(
     val text: String,
     @param:DrawableRes val icon: Int,
     val part: Float? = null,
+    val isOn: Boolean = true,
     /** What a long press does, in words, and the press. */
     val held: Pair<String, () -> Unit>? = null,
     val onPress: () -> Unit,
@@ -64,7 +65,7 @@ fun WorkButton(
             .givesWay(touch)
             .clip(ControlShape)
             .drawBehind {
-                drawRect(lerp(colors.primary, colors.inversePrimary, atWork))
+                drawRect(if (job.isOn) lerp(colors.primary, colors.inversePrimary, atWork) else colors.inversePrimary)
                 if (job.part == null) return@drawBehind
                 val wide = size.width * filled.value
                 val start = if (layoutDirection == LayoutDirection.Rtl) size.width - wide else 0f
@@ -72,6 +73,7 @@ fun WorkButton(
             }.combinedClickable(
                 touch,
                 ripple(),
+                job.isOn,
                 role = Role.Button,
                 onLongClickLabel = job.held?.first,
                 onLongClick = job.held?.second,

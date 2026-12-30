@@ -10,14 +10,19 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.content.FileProvider
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.zip
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,6 +42,17 @@ class AppTest {
 
     private val app: Application = RuntimeEnvironment.getApplication()
     private val download by lazy { Environment.getExternalStorageDirectory().resolve("Download").apply { mkdirs() } }
+
+    /** It remembers the storage of the first test, but each test has another one. */
+    @Before
+    fun forgetStorage() {
+        val known =
+            FileProvider::class.java
+                .getDeclaredField("sCache")
+                .apply { isAccessible = true }
+                .get(null)
+        (known as MutableMap<*, *>).clear()
+    }
 
     private fun begin(fill: (File) -> Unit) {
         fill(download)
@@ -60,7 +76,7 @@ class AppTest {
 
     private fun press(text: String) {
         shows(text)
-        compose.onNode(has(text)).performClick()
+        compose.onAllNodes(has(text)).onLast().performClick() // the button is under a title with the same word
     }
 
     @Test
@@ -103,6 +119,40 @@ class AppTest {
                 .desk.state.value.opened == null
         }
         shows("Trip.zip")
+    }
+
+    @Test
+    fun `choose a file, compress it, and share the archive`() {
+        begin { it.resolve("a.txt").writeText("some text") }
+        press("Compress")
+        press("a.txt")
+        press("Compress 1 item")
+        shows("7z")
+        press("Compress")
+        press("Share a.zip")
+        assertTrue(download.resolve("a.zip").length() > 0)
+        val sent = compose.runOnIdle { shadowOf(app).nextStartedActivity }
+        assertEquals(Intent.ACTION_CHOOSER, sent.action)
+    }
+
+    @Test
+    fun `what a long press on the icon offers leads to its place`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        val shortcuts = ShortcutManagerCompat.getDynamicShortcuts(app).sortedBy { it.rank }
+        assertEquals(listOf("open", "compress", "jobs"), shortcuts.map { it.id })
+
+        fun jump(at: Int) =
+            compose.runOnUiThread {
+                getInstrumentation().callActivityOnNewIntent(compose.activity, shortcuts[at].intent)
+            }
+        jump(1)
+        shows("Choose files")
+        jump(2)
+        shows("Nothing is at work. What you extract or compress is shown here.")
+        jump(0)
+        shows("Download")
+        shows("Compress")
     }
 
     private fun back() = compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }

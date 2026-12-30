@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleanzip.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.0.1"
+        versionCode = 2
+        versionName = "0.1.0"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {
@@ -68,7 +68,7 @@ android {
             it.environment("LC_ALL", "C.UTF-8") // or names in Hebrew cannot be written on some computers
             // The engine can be loaded only once, so Robolectric must not make a copy of it
             it.systemProperty("org.robolectric.packagesToNotAcquire", "net.sf.sevenzipjbinding")
-            it.maxParallelForks = 3
+            it.maxParallelForks = Runtime.getRuntime().availableProcessors().coerceAtMost(4)
             it.maxHeapSize = "2g"
             it.systemProperty("pictures", rootProject.file("build/pictures").path)
             it.systemProperty("looks", providers.gradleProperty("looks").getOrElse(""))

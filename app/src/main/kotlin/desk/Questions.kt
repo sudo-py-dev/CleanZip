@@ -79,7 +79,7 @@ private fun PasswordDialog(
         title = { Text(stringResource(R.string.is_locked)) },
         text = {
             val error = if (wasWrong) stringResource(R.string.wrong_password) else null
-            PasswordField(typed, error, send, Modifier.focusRequester(focus))
+            PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus))
         },
         confirmButton = { QuietButton(stringResource(R.string.unlock), send) },
         dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },

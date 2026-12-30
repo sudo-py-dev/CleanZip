@@ -1,0 +1,94 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Names
+import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.inside.Tree
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+/** Opens an archive in the list, asks for its password, and closes it again. */
+internal class Opening(
+    private val now: MutableStateFlow<DeskState>,
+    private val archives: Archives,
+    private val jobs: Jobs,
+    private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher,
+) {
+    private var looking: Job? = null // why: another archive makes the last look useless
+
+    /** It is asked once for as long as the archive is open. */
+    var password: String? = null
+
+    fun open(file: File) {
+        close()
+        now.update { it.copy(opened = Opened(file)).with(jobs.all.value) }
+        look(file)
+    }
+
+    fun look(file: File) {
+        looking =
+            scope.launch {
+                try {
+                    val inside = withContext(io) { inside(file) }
+                    now.change(file) { it.copy(inside = inside) }
+                    archives.pictures(inside, password, io) { shot ->
+                        now.change(file) { it.copy(pictures = it.pictures + shot) }
+                    }
+                } catch (problem: Problem) {
+                    failed(file, problem)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    failed(file, Problem.Unreadable()) // whatever a strange file does, the app goes on
+                }
+            }
+    }
+
+    private fun inside(file: File): Inside {
+        val contents = archives.open(Names.firstPart(file), password)
+        val root = Tree.of(contents)
+        return Inside(contents, root, Tree.startOf(root))
+    }
+
+    fun failed(
+        file: File,
+        problem: Problem,
+    ) {
+        if (now.value.opened?.item != file) return
+        when (problem) {
+            is Problem.NeedsPassword -> now.ask(Question.Password(wasWrong = false))
+            is Problem.WrongPassword -> now.ask(Question.Password(wasWrong = true))
+            else -> {
+                if (now.value.opened?.inside == null) close()
+                now.update { it.copy(notice = Notice.Failed(problem)) }
+            }
+        }
+    }
+
+    /** No more photos, because the files themselves come now. */
+    fun rest() {
+        looking?.cancel()
+    }
+
+    fun close() {
+        rest()
+        password = null
+        val opened = now.value.opened ?: return
+        now.update { it.copy(opened = null, asked = null) }
+        letGo(opened.item)
+    }
+
+    /** What was unpacked only to read it, once neither a person nor a job needs it. */
+    fun letGo(archive: File) {
+        val isNeeded = now.value.opened?.item == archive || jobs.all.value.any { it.isFor(archive) }
+        if (!isNeeded) scope.launch(io) { archives.forget(Names.firstPart(archive)) }
+    }
+}

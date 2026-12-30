@@ -1,0 +1,164 @@
+package com.cleanzip.app.compress
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.cleanzip.app.R
+import com.cleanzip.app.engine.Amount
+import com.cleanzip.app.engine.Format
+import com.cleanzip.app.engine.Level
+import com.cleanzip.app.engine.Recipe
+import com.cleanzip.app.ui.AppCard
+import com.cleanzip.app.ui.ButtonJob
+import com.cleanzip.app.ui.Chips
+import com.cleanzip.app.ui.LineField
+import com.cleanzip.app.ui.Page
+import com.cleanzip.app.ui.PasswordField
+import com.cleanzip.app.ui.SwitchRow
+import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.WorkButton
+import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.theme.Space
+import com.cleanzip.app.ui.together
+import java.io.File
+
+/** What the chosen files become. The top says it at once, and everything below changes it. */
+@Composable
+fun CompressScreen(
+    sources: List<File>,
+    /** Null while it is counted, or when it cannot be. */
+    amount: Amount?,
+    onBack: () -> Unit,
+    onStart: (Recipe) -> Unit,
+    draft: Draft = rememberDraft(sources),
+) = Page(
+    stringResource(R.string.compress),
+    onBack = onBack,
+    bottom = {
+        val text = stringResource(R.string.compress)
+        WorkButton(ButtonJob(text, R.drawable.ic_compress, isOn = draft.isGood) { onStart(draft.recipe(sources)) })
+    },
+) { modifier ->
+    Column(
+        modifier.imePadding().verticalScroll(rememberScrollState()).padding(vertical = Space.s),
+        Arrangement.spacedBy(Space.m),
+    ) {
+        Result(sources, amount, draft)
+        AppCard { NameAndKind(draft) }
+        AnimatedVisibility(draft.format.canLock) { AppCard { Lock(draft) } }
+        AppCard { More(draft) }
+    }
+}
+
+@Composable
+private fun Result(
+    sources: List<File>,
+    amount: Amount?,
+    draft: Draft,
+) = AppCard {
+    val target = draft.target(sources)
+    val folder = sources.first().parentFile
+    val files = amount?.files ?: sources.size
+    val count = pluralStringResource(R.plurals.files, files, files)
+    ThingRow(
+        R.drawable.ic_archive,
+        target.name,
+        amount?.let { sizeText(it.bytes) },
+        inset = 0.dp,
+        under = {
+            Quiet(stringResource(R.string.from_folder, count, together(folder?.name.orEmpty())))
+            if (target.name != draft.fullName()) Quiet(stringResource(R.string.name_exists))
+        },
+    )
+}
+
+@Composable
+private fun Quiet(text: String) =
+    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+
+@Composable
+private fun Title(text: String) = Text(text, style = MaterialTheme.typography.titleMedium)
+
+@Composable
+private fun ColumnScope.NameAndKind(draft: Draft) {
+    LineField(draft.name, { draft.name = it }, stringResource(R.string.name))
+    Chips(
+        listOf(Format.ZIP to "ZIP", Format.SEVEN_ZIP to "7z", Format.TAR to "TAR"),
+        draft.format,
+        { draft.format = it },
+    )
+    Quiet(
+        stringResource(
+            when (draft.format) {
+                Format.ZIP -> R.string.zip_about
+                Format.SEVEN_ZIP -> R.string.seven_about
+                Format.TAR -> R.string.tar_about
+            },
+        ),
+    )
+    AnimatedVisibility(draft.format != Format.TAR) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+            Title(stringResource(R.string.strength))
+            val levels =
+                listOf(
+                    Level.NONE to R.string.level_none,
+                    Level.FAST to R.string.level_fast,
+                    Level.NORMAL to R.string.level_normal,
+                    Level.SMALLEST to R.string.level_smallest,
+                )
+            Chips(levels.map { (level, text) -> level to stringResource(text) }, draft.level, { draft.level = it })
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.Lock(draft: Draft) {
+    val isWrong = !draft.isPasswordGood
+    val hint = if (isWrong) R.string.zip_password else R.string.password_lost
+    val hasPassword = draft.password.text.isNotEmpty()
+    PasswordField(
+        draft.password,
+        if (hasPassword) stringResource(hint) else null,
+        isWrong,
+        onDone = {},
+        label = stringResource(R.string.password_if),
+    )
+    AnimatedVisibility(hasPassword && draft.format == Format.SEVEN_ZIP) {
+        SwitchRow(stringResource(R.string.hide_names), stringResource(R.string.hide_names_about), draft.hidesNames) {
+            draft.hidesNames = it
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.More(draft: Draft) {
+    Title(stringResource(R.string.split))
+    val sizes = PART_SIZES.map { it to sizeText(it) }
+    val all =
+        listOf(WHOLE to stringResource(R.string.one_file)) + sizes + (OTHER to stringResource(R.string.other_size))
+    Chips(all, draft.part, { draft.part = it }, inLine = 3)
+    AnimatedVisibility(draft.part == OTHER) {
+        LineField(
+            draft.otherPart,
+            { draft.otherPart = it.filter(Char::isDigit).take(MOST_DIGITS) },
+            stringResource(R.string.part_size),
+            keyboard = DIGITS,
+        )
+    }
+    SwitchRow(
+        stringResource(R.string.delete_originals),
+        stringResource(R.string.delete_originals_about),
+        draft.deletesSources,
+    ) { draft.deletesSources = it }
+}

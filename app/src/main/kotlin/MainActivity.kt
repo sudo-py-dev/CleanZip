@@ -1,17 +1,36 @@
 package com.cleanzip.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.content.pm.ShortcutManagerCompat
+import com.cleanzip.app.quick.jumpFrom
+import com.cleanzip.app.quick.showJumps
 import com.cleanzip.app.ui.theme.AppTheme
 import com.cleanzip.app.ui.theme.Appearance
 
 class MainActivity : ComponentActivity() {
+    private val app get() = application as CleanZipApp
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val desk = (application as CleanZipApp).desk
-        setContent { AppTheme(Appearance.SYSTEM) { AppRoot(desk) } }
+        showJumps(this, MainActivity::class, Jumps.all)
+        if (savedInstanceState == null) jump(intent)
+        setContent { AppTheme(Appearance.SYSTEM) { AppRoot(app.desk) } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        jump(intent)
+    }
+
+    private fun jump(intent: Intent) {
+        Jumps.all.jumpFrom(intent)?.let {
+            app.jump.value = it
+            ShortcutManagerCompat.reportShortcutUsed(this, it.id) // the most used can stand first
+        }
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
@@ -21,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -36,7 +38,10 @@ class RowInk(
 @Composable
 fun rowInk() = MaterialTheme.colorScheme.run { RowInk(onSurface, onSurfaceVariant, secondary, secondaryContainer) }
 
-/** A file or folder, on the phone or in an archive: its icon in a box, its name, and one fact. */
+/**
+ * A file or folder, on the phone or in an archive: its icon in a box, its name, and one fact. More about it can stand
+ * [under] the name. In a card, which has its own edge, the [inset] is 0.
+ */
 @Composable
 fun ThingRow(
     @DrawableRes icon: Int,
@@ -44,9 +49,11 @@ fun ThingRow(
     fact: String?,
     modifier: Modifier = Modifier,
     ink: RowInk = rowInk(),
+    inset: Dp = Space.s,
+    under: @Composable ColumnScope.() -> Unit = {},
     end: @Composable RowScope.() -> Unit = {},
 ) = Row(
-    modifier.heightIn(min = Size.row).padding(horizontal = Space.s, vertical = Space.xs),
+    modifier.heightIn(min = Size.row).padding(horizontal = inset, vertical = Space.xs),
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
@@ -54,15 +61,13 @@ fun ThingRow(
         Icon(painterResource(icon), null, Modifier.size(Size.icon), ink.icon)
     }
     // With big text the fact goes under the name, or no name could be read
-    if (LocalDensity.current.fontScale >= BIG_TEXT) {
-        Column(Modifier.weight(1f)) {
-            Name(name, ink)
-            Fact(fact, ink)
-        }
-    } else {
-        Name(name, ink, Modifier.weight(1f))
-        Fact(fact, ink)
+    val isBig = LocalDensity.current.fontScale >= BIG_TEXT
+    Column(Modifier.weight(1f)) {
+        Name(name, ink)
+        if (isBig) Fact(fact, ink)
+        under()
     }
+    if (!isBig) Fact(fact, ink)
     end()
 }
 
@@ -70,11 +75,9 @@ fun ThingRow(
 private fun Name(
     name: String,
     ink: RowInk,
-    modifier: Modifier = Modifier,
 ) = Text(
     together(name),
-    modifier,
-    ink.text,
+    color = ink.text,
     overflow = TextOverflow.MiddleEllipsis,
     maxLines = 1,
     style = MaterialTheme.typography.titleMedium,

@@ -1,0 +1,97 @@
+package com.cleanzip.app
+
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import com.cleanzip.app.Scene.actions
+import com.cleanzip.app.Scene.download
+import com.cleanzip.app.Scene.item
+import com.cleanzip.app.Scene.items
+import com.cleanzip.app.Scene.opened
+import com.cleanzip.app.Scene.state
+import com.cleanzip.app.Scene.trip
+import com.cleanzip.app.Scene.way
+import com.cleanzip.app.compress.CompressScreen
+import com.cleanzip.app.compress.Draft
+import com.cleanzip.app.compress.OTHER
+import com.cleanzip.app.desk.Ending
+import com.cleanzip.app.desk.Fresh
+import com.cleanzip.app.desk.Job
+import com.cleanzip.app.desk.JobKind
+import com.cleanzip.app.desk.Work
+import com.cleanzip.app.engine.Amount
+import com.cleanzip.app.engine.Format
+import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.folders.FoldersScreen
+import com.cleanzip.app.jobs.JobsActions
+import com.cleanzip.app.jobs.JobsScreen
+import com.cleanzip.app.ui.Look
+import com.cleanzip.app.ui.Pictures
+import org.junit.Test
+
+/** Choosing, compressing and the jobs. */
+class WorkPicturesTest(
+    look: Look,
+) : Pictures(look) {
+    private val making = Job(1, JobKind.COMPRESS, download.resolve("Work.7z"), Work(402_000_000, 0.42f, 9, 75))
+    private val waiting = Job(2, JobKind.EXTRACT, trip, Work(402_000_000, isWaiting = true))
+    private val made = Ending.Done(listOf(download.resolve("Work.7z")), 12, 88_000_000)
+    private val jobs =
+        listOf(
+            making.copy(id = 3, file = download.resolve("Photos of the summer holiday.zip"), ending = made),
+            waiting.copy(id = 4, ending = Ending.Failed(Problem.MissingPart("Trip.part3.rar"))),
+            waiting.copy(id = 5, ending = Ending.Stopped(3, listOf(download.resolve("Trip")))),
+            making,
+            waiting,
+        )
+
+    @Test fun picking() =
+        draw("picking") {
+            val picked = setOf(download.resolve("Work"), download.resolve("Sunset.jpg"))
+            FoldersScreen(way, state.copy(picked = picked), actions)
+        }
+
+    @Test fun besides() =
+        draw("strip") { FoldersScreen(way, state.copy(opened = opened, jobs = listOf(making, waiting)), actions) }
+
+    @Test fun shared() =
+        draw("made") {
+            val zip = download.resolve("Work.zip")
+            val items = items + item("Work.zip", 9_000_000)
+            FoldersScreen(way, state.copy(items = items, fresh = Fresh(listOf(zip), items[1].file, false)), actions)
+        }
+
+    @Test fun jobs() = draw("jobs") { JobsScreen(jobs, JobsActions()) }
+
+    @Test fun noJobs() = draw("jobs-empty") { JobsScreen(emptyList(), JobsActions()) }
+
+    private fun compress(
+        name: String,
+        press: (ComposeContentTestRule) -> Unit = {},
+        change: Draft.() -> Unit,
+    ) = draw(name, press) {
+        val sources = listOf(download.resolve("Work"), download.resolve("Sunset.jpg"))
+        val draft = remember { Draft("Download").apply(change) }
+        CompressScreen(sources, Amount(13, 402_000_000), {}, {}, draft)
+    }
+
+    @Test fun compress() = compress("compress") { }
+
+    @Test fun compressAll() =
+        compress("compress-full", {
+            it.onNode(hasScrollAction() and hasAnyDescendant(isToggleable())).performTouchInput { swipeUp() }
+        }) {
+            format = Format.SEVEN_ZIP
+            password.setTextAndPlaceCursorAtEnd("secret")
+            part = OTHER
+            otherPart = "700"
+            deletesSources = true
+        }
+
+    @Test fun compressWrong() = compress("compress-wrong") { password.setTextAndPlaceCursorAtEnd("\u05E1\u05D5\u05D3") }
+}
