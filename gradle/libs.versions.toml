@@ -1,0 +1,33 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+ktlint = "15.0.1"
+compose = "2026.12.00"
+activity = "1.13.1"
+lifecycle = "2.11.1"
+core = "1.20.0"
+coroutines = "1.11.0"
+junit = "4.13.2"
+robolectric = "4.18.1"
+engine = "26.06-2.4"
+
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-test = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+lifecycle-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+engine = { module = "com.cleanzip.engine:sevenzipjbinding-android", version.ref = "engine" }
+engine-desktop = { module = "net.sf.sevenzipjbinding:sevenzipjbinding", version.ref = "engine" }
+engine-desktop-linux = { module = "net.sf.sevenzipjbinding:sevenzipjbinding-linux-amd64", version.ref = "engine" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }

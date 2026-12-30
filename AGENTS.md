@@ -1,0 +1,50 @@
+# CleanZip for Android
+
+An archive app that opens and extracts, and never loses or damages a file. What it does, and what comes in which version, is in `PLAN.md`. Change the plan first, then the code.
+
+## Commands
+
+```bash
+./gradlew ktlintFormat                                   # style
+./gradlew testDebugUnitTest --tests '*ExtractorTest*'
+./gradlew testDebugUnitTest --tests '*PicturesTest*' -Plooks=LIGHT,SMALL_BIG_TEXT   # pictures in build/pictures
+./gradlew ktlintCheck testDebugUnitTest lintRelease assembleRelease assemblePreview
+```
+
+`assemblePreview` makes the test app: the small code of the release, its own id, and the public key `test.p12`. Never sign a release with that key.
+
+## Tree
+
+```
+app/src/main/kotlin/
+  CleanZipApp               what lives as long as the app
+  AppRoot                   connects the screens with the desk and Android
+  engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Problem is what
+                            can go wrong. SafeName decides where a file may land, Names knows archives and their parts
+  files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
+  desk/                     Desk is what a person does. Shelf reads a folder, Extracting runs the work, DeskState is what the
+                            screens show, Questions are the dialogs
+  folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos
+  inside/                   Tree sorts an archive into folders. The full list, and NodeRow, one line of it
+  access/                   the access to the files
+  crash/                    the screen after a crash, in a process of its own
+  ui/                       parts used by two screens or more, and theme/
+```
+
+`engine/` is 7-Zip for Android, built from its source. `engine/README.md` says how. The tests use the same binding for computers, with an older 7-Zip.
+
+## Rules
+
+- Only `engine/` writes files. Nothing else in the app creates, changes or deletes one.
+- Every place for a file comes from `SafeName`. A name in an archive is never trusted.
+- An archive is strange data: any error in it becomes a `Problem`, and the app goes on.
+- Never code that makes RAR archives. The unRAR license forbids it.
+- A half-written file never stays.
+- A new format gets a test in `ArchivesTest` with a real archive.
+- Every progress is smooth: `gliding`, never a bar that jumps.
+- Sizes, colors and times are in `ui/theme`. Texts are in `strings.xml`, in English and Hebrew, in the same commit.
+- `val`, not `var`. No `!!`. An exception has a `// why:` note.
+- Files under 200 lines. No duplicate and no dead code.
+- As few permissions as possible. Each one has its reason in the README.
+- Never write the name of a file into a log or a crash report.
+- To add a language: one word in `languages` in `app/build.gradle.kts`, then translate `values/strings.xml`.
