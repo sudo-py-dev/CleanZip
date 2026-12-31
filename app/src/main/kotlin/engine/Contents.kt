@@ -100,6 +100,17 @@ sealed class Problem : Exception() {
     /** A memory card does not take it, or nobody could see the end of it. */
     class BadName : Problem()
 
+    /** Longer than any page can show. */
+    class TooLong : Problem()
+
+    /** Only a machine understands what is in it. */
+    class NoText(
+        val name: String,
+    ) : Problem()
+
+    /** The old letters of the file do not have every sign that was written. */
+    class OtherLetters : Problem()
+
     /** A folder cannot go into itself. */
     class IntoItself : Problem()
 }

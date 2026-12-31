@@ -22,6 +22,9 @@ internal class Shelf(
 ) {
     private var reading: Job? = null // why: a newer look at a folder makes the older one useless
 
+    /** The open folder once more, because something in it is new. */
+    fun again() = read(now.value.folder)
+
     fun read(folder: File?) {
         reading?.cancel()
         reading =

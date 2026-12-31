@@ -58,6 +58,25 @@ class Changing internal constructor(
         ask(from, change) { run(from, change) }
     }
 
+    /**
+     * [file] takes the place of the one with its name in the folder [into] of [archive], which has to be open.
+     * [onDone] says if it is in.
+     */
+    internal fun put(
+        archive: File,
+        file: File,
+        into: String,
+        onDone: (Boolean) -> Unit,
+    ) {
+        val opened = now.value.opened?.takeIf { it.item == archive && it.work == null }
+        val contents = opened?.inside?.contents ?: return onDone(false)
+        val change = Change(more = listOf(file), into = into)
+        run(Adding(archive, contents, into, opening.password), change, Notice.Saved(archive.name)) {
+            onEnd(it)
+            onDone(it.ending is Ending.Done)
+        }
+    }
+
     private fun ask(
         from: Adding,
         change: Change,
@@ -72,8 +91,10 @@ class Changing internal constructor(
     private fun run(
         from: Adding,
         change: Change,
+        note: Notice = Notice.Changed(change.more.size, change.without.size),
+        ended: (Job) -> Unit = onEnd,
     ) {
-        opening.again = { run(Adding(from.archive, from.contents, from.into, opening.password), change) }
+        opening.again = { run(Adding(from.archive, from.contents, from.into, opening.password), change, note, ended) }
         now.update { it.copy(notice = null) }
         val size = from.contents.size + change.more.sumOf { it.length() }
         if (from.contents.format == null) return copy(from, change, size)
@@ -84,11 +105,10 @@ class Changing internal constructor(
                 if (made == null) {
                     Ending.Stopped(0, emptyList())
                 } else {
-                    val note = Notice.Changed(change.more.size, change.without.size)
                     Ending.Done(emptyList(), made.count, made.weight, note)
                 }
             },
-            onEnd,
+            ended,
         )
     }
 

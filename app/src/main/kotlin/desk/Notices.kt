@@ -29,12 +29,14 @@ internal fun NoticeLine(notice: Notice) {
         notice is Notice.Stopped ||
             notice is Notice.Unfinished ||
             notice is Notice.Changed ||
+            notice is Notice.Saved ||
+            notice is Notice.Restored ||
             (notice is Notice.Carried && notice.left == 0) ||
             (notice is Notice.PutBack && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
     val colors = MaterialTheme.colorScheme
-    val isDone = isCalm && notice !is Notice.Stopped && notice !is Notice.Unfinished
+    val isDone = isCalm && notice !is Notice.Stopped && notice !is Notice.Unfinished && notice !is Notice.Restored
     val (icon, tint) =
         when {
             isDone -> R.drawable.ic_check to colors.tertiary
@@ -97,6 +99,9 @@ internal fun textOf(notice: Notice): String =
         is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
         Notice.TickFirst -> stringResource(R.string.tick_first)
+        is Notice.Saved -> stringResource(R.string.saved_as, short(notice.name))
+        Notice.Restored -> stringResource(R.string.restored)
+        Notice.TooMuch -> stringResource(R.string.too_much)
         Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)
     }
@@ -141,5 +146,8 @@ internal fun textOf(problem: Problem): String =
         is Problem.IntoItself -> stringResource(R.string.into_itself)
         is Problem.NameTaken -> stringResource(R.string.name_taken)
         is Problem.BadName -> stringResource(R.string.bad_name)
+        is Problem.TooLong -> stringResource(R.string.text_too_long)
+        is Problem.NoText -> stringResource(R.string.no_text, short(problem.name))
+        is Problem.OtherLetters -> stringResource(R.string.other_letters)
         is Problem.NotMade -> stringResource(R.string.not_made)
     }

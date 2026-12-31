@@ -9,6 +9,7 @@ import com.cleanzip.app.desk.Jobs
 import com.cleanzip.app.desk.Traces
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
+import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
@@ -59,6 +60,8 @@ class CleanFolderApp : Application() {
     }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
+    private val drafts by lazy { Drafts(filesDir.resolve("drafts")) }
+
     /** An archive from another app. Null: it was taken already. */
     val link = MutableStateFlow<Uri?>(null)
 
@@ -87,6 +90,7 @@ class CleanFolderApp : Application() {
             borrowed,
             viewed,
             halves,
+            drafts,
             jobs,
             scope,
             Dispatchers.IO,
@@ -106,6 +110,7 @@ class CleanFolderApp : Application() {
             archives.forgetAll()
             borrowed.clean()
             viewed.clean()
+            drafts.clean()
         }
     }
 }

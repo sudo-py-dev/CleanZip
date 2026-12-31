@@ -19,6 +19,9 @@ sealed interface Step {
         val hasNoApp: Boolean,
     ) : Step
 
+    /** It can be read and written here. */
+    data object Text : Step
+
     /** An archive under a name that does not say so. */
     data object Archive : Step
 }
@@ -41,7 +44,12 @@ class Opener(
             val own = endingOf(file.name)?.let { chosen()[it] }
             if (own != null && apps.find(own) != null) return Step.Start(known, own)
         }
-        if (!asks) types.forEach { each -> apps.usual(each)?.let { return Step.Start(each, it) } }
+        if (!asks) {
+            types.forEach { each ->
+                if (each == TEXT) return Step.Text
+                apps.usual(each)?.let { return Step.Start(each, it) }
+            }
+        }
         val (best, all) =
             types.map { it to apps.all(it) }.firstOrNull { it.second.isNotEmpty() }
                 ?: return Step.Unknown(true)

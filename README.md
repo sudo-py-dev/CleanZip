@@ -35,7 +35,7 @@ What comes next is in [PLAN.md](PLAN.md).
 
 ## What it does now
 
-- **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
+- **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST and ISO, also locked and split ones. A touch opens an archive like a folder, with its size now and when extracted.
 - **Shows your files.** Photos and videos as small previews, other files with the icon of the app that opens them.
 - **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
@@ -45,6 +45,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Has a bin.** Deleted files wait 7 days, on their own storage, and go back to where they were.
 - **Renames many files at once,** with a number or the date, and shows all new names before.
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
+- **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
 - **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
@@ -62,6 +63,7 @@ It opens RAR archives but never makes them, because their license does not allow
 - An archive cannot write outside its folder. Files that try are refused, and you are told.
 - A small archive that becomes huge asks first. One that lies about its size is stopped on the way, and 100 MB always stay free.
 - Originals are deleted only if you ask for it, and only after the new archive was read again and every byte is the same.
+- A text is written beside the old file and read back before it takes its place. An HTML page runs nothing and loads nothing.
 - It knows before it starts if there is too little space.
 
 ## Privacy

@@ -24,5 +24,9 @@
         <exclude
             domain="sharedpref"
             path="benchmark.xml" />
+        <!-- The files that these texts belong to are not on the other phone -->
+        <exclude
+            domain="file"
+            path="drafts" />
     </device-transfer>
 </data-extraction-rules>

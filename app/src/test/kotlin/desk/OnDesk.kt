@@ -2,6 +2,7 @@ package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
+import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.Viewed
@@ -41,6 +42,7 @@ abstract class OnDesk {
             borrowed,
             Viewed(folder.root.resolve("viewed"), archives, halves),
             halves,
+            Drafts(folder.root.resolve("drafts")),
             Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
             scope,
             Dispatchers.IO,

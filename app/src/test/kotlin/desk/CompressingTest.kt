@@ -2,6 +2,7 @@ package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
+import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Recipe
@@ -47,6 +48,7 @@ class CompressingTest {
             Borrowed(folder.root.resolve("borrowed")),
             Viewed(folder.root.resolve("viewed"), archives, halves),
             halves,
+            Drafts(folder.root.resolve("drafts")),
             jobs,
             scope,
             Dispatchers.IO,

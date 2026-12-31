@@ -53,7 +53,7 @@ fun SearchScreen(
     Column(modifier) {
         val top = Modifier.fillMaxWidth().lineBelow().padding(Space.l, Space.s)
         Column(top, Arrangement.spacedBy(Space.s)) {
-            SearchField(found.text, actions.onType)
+            SearchField(found.text, onType = actions.onType)
             if (found.folder != null) {
                 val choices = listOf(false to short(place), true to stringResource(R.string.everywhere))
                 Chips(choices, found.isEverywhere, actions.onEverywhere)

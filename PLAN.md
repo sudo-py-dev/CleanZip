@@ -63,6 +63,18 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | No app can open it | It says so, and offers to open it as another kind | yes |
 | The chosen app is not on the phone any more | The one of Android opens the file. Settings says that it is gone | yes |
 | A photo or film cannot be read | It keeps an icon, and the list goes on | yes |
+| A text file is touched (0.8.0, down to "Its line is too long") | It opens inside the app: text, code, JSON, XML, CSV and logs to write, Markdown, HTML and SVG to read first. An app that the person chose for always still opens it, and "Open with" is in the three dots | `OpenerTest`, `AppTest` |
+| The eye or the pencil is pressed | The page turns: all signs with line numbers, or clean to read. The place stays about the same, and nothing that was written is lost | `WritingTest`, `WritePicturesTest` |
+| Save is pressed | The new text is written beside the old file, read back, and only then takes its place. The kind of letters and line ends stay as they were | `TextsTest` |
+| Another app changed the file meanwhile | Nothing is overwritten. It asks: save anyway, or save a copy | `TextsTest`, `WritingTest` |
+| A sign does not fit into the old letters of the file, as an emoji in windows-1255 | It asks to save as UTF-8. Never a question mark in its place | `TextsTest`, `WritingTest` |
+| Back without saving | It asks: save, do not save, or stay | `WritingTest`, `AppTest` |
+| The app is closed or ends while something is not saved | It is kept in a private place, and is there when the same file is opened again | `TextsTest`, `WritingTest` |
+| A box in a Markdown list is touched while reading | It is ticked, and Save comes | `WritingTest`, `MarkdownTest` |
+| A text in a ZIP or 7z is saved | It asks, then the archive is written again and checked, as with Add | `WritingTest` |
+| A text in another archive is saved | A copy beside the archive, or in Download | `WritingTest` |
+| An HTML page wants to load or run something | Nothing runs and nothing comes from the internet. A link asks first and shows its address | `PenTest` |
+| A text is very long (more than 300 000 signs), or its line is too long | It opens to read, with line numbers, and says why it cannot be changed. More than 16 MB: other apps are offered | `TextsTest`, `WritePicturesTest` |
 | Something is searched | By any part of the name, below this folder or on the whole phone, the nearest first. At most 500, and it says when there are more. A folder or archive is shown in its place | yes |
 | Something is searched in an open archive | In all its folders. What is chosen stays chosen | yes |
 | A new version is there (GitHub only) | It looks each day at about 10:00, also when the app is closed, and tells it with one notification. In the app a sheet from below, with Update, Ignore (until the next one) and Later (a day). A new install looks at once. Settings says the hour and the last check | yes |
@@ -111,6 +123,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Bin (0.7.0) | From the side menu: each file, where it was, the days left, a box | Put back, and Delete beside it |
 | New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
+| Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
 | What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files and double files | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
@@ -127,6 +140,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Benchmark | The two speeds of the last run, not in backups | The next run | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
+| What was written and not saved | In the private files, not in backups | It is saved or given up, or after 30 days | No |
 | A lent archive | A copy in the private cache | It is closed, or the next start | No |
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
 | Tray (0.7.0) | The paths of its files | Moved, copied, or the cross | No |
@@ -142,6 +156,7 @@ An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and t
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
+Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
 Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them
 Copy and move: "A. The tray", chosen 2026-12-31 (`docs/design/tray.png`). One number leads it: how far the tray is up. The files fly from their lines into it, and from it into the new folder
 Bin, new names, big view, side menu, and "C. Lines that open" for what fills the phone: chosen 2026-12-31 (`docs/design/explorer.png`)
@@ -197,4 +212,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
 | 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
+| 0.8.0 | Reads and writes what AnyRead does, in three steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read | The same |
 | 1.0.0 | Google Play too | Approved and published |

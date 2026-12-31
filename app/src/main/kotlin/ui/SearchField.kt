@@ -25,6 +25,7 @@ import com.cleanzip.app.R
 @Composable
 fun SearchField(
     text: String,
+    label: String = stringResource(R.string.part_of_name),
     onType: (String) -> Unit,
 ) {
     val focus = remember { FocusRequester() }
@@ -40,7 +41,7 @@ fun SearchField(
         field,
         write,
         Modifier.focusRequester(focus).fillMaxWidth(),
-        label = { Text(stringResource(R.string.part_of_name)) },
+        label = { Text(label) },
         leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
         trailingIcon = {
             if (field.text.isNotEmpty()) {

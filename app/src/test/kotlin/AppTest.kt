@@ -9,6 +9,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.os.Environment
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -32,6 +35,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
+import androidx.core.view.children
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Manner
@@ -58,6 +62,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.util.zip.ZipFile
 
 /** The whole app on an older Android, where the access can be given to a test. */
 @RunWith(RobolectricTestRunner::class)
@@ -202,8 +207,8 @@ class AppTest {
     @Test
     fun `an ordinary file opens in another app, which may only read it`() {
         reader("Reader")
-        begin { it.resolve("a.txt").writeText("x") }
-        press("a.txt")
+        begin { it.resolve("a.pdf").writeText("x") }
+        press("a.pdf")
         waitForAnotherApp()
         assertNull(
             (app as CleanFolderApp)
@@ -218,7 +223,7 @@ class AppTest {
         assertTrue(sent.data.toString().startsWith("content://"))
     }
 
-    /** An app that shows texts. */
+    /** An app that shows texts and PDF. */
     private fun reader(name: String) {
         val place = ComponentName("com.example.${name.lowercase()}", "Show")
         val phone = shadowOf(app.packageManager)
@@ -231,6 +236,7 @@ class AppTest {
             IntentFilter(Intent.ACTION_VIEW).apply {
                 addCategory(Intent.CATEGORY_DEFAULT)
                 addDataType("text/plain")
+                addDataType("application/pdf")
             },
         )
     }
@@ -249,14 +255,75 @@ class AppTest {
     @Test
     fun `a touch on a file in an archive opens it, and nothing comes into the folder`() {
         reader("Reader")
-        begin { it.zip("Trip.zip", "b/a.txt" to "hello".toByteArray(), "c.txt" to ByteArray(3)) }
+        begin { it.zip("Trip.zip", "b/a.pdf" to "hello".toByteArray(), "c.txt" to ByteArray(3)) }
         press("Trip.zip")
         press("b")
-        press("a.txt")
+        press("a.pdf")
         val sent = opened()
         assertEquals("com.example.reader", sent.component?.packageName)
         val seen = sent.data?.let { app.contentResolver.openInputStream(it) }?.use { it.reader().readText() }
         assertEquals("hello", seen)
+        assertEquals(listOf("Trip.zip"), download.list()?.asList())
+    }
+
+    private fun pen(): EditText {
+        fun find(view: View): EditText? =
+            view as? EditText ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull(::find)
+        compose.waitUntil(10_000) { compose.runOnUiThread { find(compose.activity.window.decorView) } != null }
+        return checkNotNull(find(compose.activity.window.decorView))
+    }
+
+    private fun write(text: String) {
+        val pen = pen()
+        compose.runOnUiThread { pen.append(text) }
+    }
+
+    @Test
+    fun `a text opens inside the app, a turn of the phone keeps it, and it is saved only with Save`() {
+        val file = download.resolve("a.txt")
+        begin { file.writeText("one") }
+        press("a.txt")
+        write(" two")
+        shows("Save")
+        compose.activityRule.scenario.recreate()
+        shows("Save")
+        assertEquals("one two", pen().text.toString())
+        assertEquals("one", file.readText())
+        press("Save")
+        compose.waitUntil(10_000) {
+            compose.waitForIdle()
+            file.readText() == "one two"
+        }
+        back()
+        shows("/Phone/Download")
+        press("a.txt")
+        write(" three")
+        shows("Save")
+        back()
+        shows("Save it first?")
+        press("Do not save")
+        shows("/Phone/Download")
+        assertEquals("one two", file.readText())
+    }
+
+    @Test
+    fun `a text in a ZIP is changed inside the ZIP, after a question`() {
+        begin { it.zip("Trip.zip", "b/a.txt" to "one".toByteArray(), "c.txt" to ByteArray(3)) }
+        press("Trip.zip")
+        press("b")
+        press("a.txt")
+        write(" two")
+        press("Save")
+        shows("Save in the archive?")
+        press("Save")
+        val archive = download.resolve("Trip.zip")
+        compose.waitUntil(20_000) {
+            compose.waitForIdle()
+            ZipFile(archive).use { it.getInputStream(it.getEntry("b/a.txt")).reader().readText() } == "one two"
+        }
+        compose.waitUntil(10_000) { compose.onAllNodes(has("Save")).fetchSemanticsNodes().isEmpty() }
+        back()
+        shows("a.txt") // still in the folder of the archive
         assertEquals(listOf("Trip.zip"), download.list()?.asList())
     }
 
@@ -296,6 +363,7 @@ class AppTest {
         shows("What is this file?")
         reader("Reader")
         press("Text")
+        press("Reader") // it is no text, so nothing can be shown here
         assertEquals("text/plain", opened().type)
     }
 

@@ -20,6 +20,8 @@ class View(
     val file: File,
     /** The person wants to say with which app. */
     val asks: Boolean,
+    /** Where it stands in the archive. */
+    val way: String,
 )
 
 /** Opens one file of the open archive without extracting the archive. */
@@ -67,7 +69,7 @@ class Viewing internal constructor(
                 val file = result.getOrNull() ?: return@launch
                 opening.fits(opened.item)
                 if (Kind.of(file.name) == Kind.ARCHIVE && !asks) return@launch onArchive(file)
-                now.update { it.copy(view = View(file, asks)) }
+                now.update { it.copy(view = View(file, asks, entry.way)) }
             }
     }
 

@@ -1,6 +1,7 @@
 package com.cleanzip.app.engine
 
 import java.io.File
+import java.util.UUID
 
 /**
  * Takes one file out of an archive, only to look at it. It lies in a private place, and other apps read it from there.
@@ -24,6 +25,13 @@ class Viewed(
             .forEach { it.deleteRecursively() }
 
     fun isIn(file: File) = file.parentFile?.parentFile == home
+
+    /** A place for a file with this name that is on its way into an archive. It is empty, and nobody else has it. */
+    fun placeFor(name: String): File {
+        val folder = home.resolve("new-${UUID.randomUUID()}")
+        folder.mkdirs()
+        return folder.resolve(name)
+    }
 
     /** Throws a [Problem]. Null when it was stopped. */
     fun take(

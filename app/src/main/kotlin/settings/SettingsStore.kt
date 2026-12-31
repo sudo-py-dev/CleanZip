@@ -39,6 +39,23 @@ data class Listing(
     val hasHistory: Boolean = true,
 )
 
+/** The page to write. */
+data class TextLook(
+    val letters: Int = 15,
+    /** A long line goes on below. Otherwise the page moves to the side. */
+    val wraps: Boolean = true,
+) {
+    fun bigger() = copy(letters = (letters + STEP).coerceAtMost(BIGGEST))
+
+    fun smaller() = copy(letters = (letters - STEP).coerceAtLeast(SMALLEST))
+
+    private companion object {
+        const val SMALLEST = 9
+        const val BIGGEST = 33
+        const val STEP = 2
+    }
+}
+
 /** What a person chose. */
 data class Settings(
     val appearance: Appearance = Appearance.SYSTEM,
@@ -52,6 +69,7 @@ data class Settings(
     val listing: Listing = Listing(),
     /** The app that always opens files with this ending. */
     val openers: Map<String, String> = emptyMap(),
+    val text: TextLook = TextLook(),
 )
 
 class SettingsStore(
@@ -70,6 +88,8 @@ class SettingsStore(
             putString(FORMAT, next.format.name)
             putString(FAVORITES, next.favorites.joinToString(BETWEEN))
             putString(OPENERS, next.openers.entries.joinToString(BETWEEN) { "${it.key}$IS${it.value}" })
+            putInt(LETTERS, next.text.letters)
+            putBoolean(WRAPS, next.text.wraps)
             next.extracting.run {
                 putString(EXTRACT_TO, to.name)
                 putString(FOLDER, folder)
@@ -102,6 +122,7 @@ class SettingsStore(
             saved.getString(FAVORITES, null)?.split(BETWEEN)?.filter { it.isNotEmpty() } ?: first.favorites,
             readListing(first.listing),
             readOpeners(),
+            TextLook(saved.getInt(LETTERS, first.text.letters), saved.getBoolean(WRAPS, first.text.wraps)),
         )
     }
 
@@ -146,6 +167,8 @@ class SettingsStore(
         const val FORMAT = "format"
         const val FAVORITES = "favorites"
         const val OPENERS = "openers"
+        const val LETTERS = "letters"
+        const val WRAPS = "wrapsLines"
         const val EXTRACT_TO = "extractTo"
         const val FOLDER = "extractFolder"
         const val OWN_FOLDER = "ownFolder"

@@ -8,6 +8,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
@@ -172,7 +173,9 @@ fun AppTheme(
         }
     MaterialTheme(colorScheme = (if (dark) Dark else Light).colors(), typography = AppType) {
         ClockFor(dark)
-        Surface(Modifier.fillMaxSize(), content = content)
+        CompositionLocalProvider(LocalInk provides if (dark) DarkInk else LightInk) {
+            Surface(Modifier.fillMaxSize(), content = content)
+        }
     }
 }
 

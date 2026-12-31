@@ -68,6 +68,17 @@ sealed interface Notice {
         val name: String,
     ) : Notice
 
+    /** A text is in the file or archive with this name. */
+    class Saved(
+        val name: String,
+    ) : Notice
+
+    /** What was written before the app ended is on the page again. */
+    data object Restored : Notice
+
+    /** So many letters that no other app could take them. */
+    data object TooMuch : Notice
+
     data object NoApp : Notice
 
     /** The button needs something that is chosen. */

@@ -4,8 +4,10 @@ import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Bin
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
+import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
+import com.cleanzip.app.engine.Texts
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
@@ -31,6 +33,7 @@ class Desk(
     borrowed: Borrowed,
     private val viewed: Viewed,
     halves: Halves,
+    drafts: Drafts,
     val jobs: Jobs,
     scope: CoroutineScope,
     io: CoroutineDispatcher,
@@ -53,6 +56,7 @@ class Desk(
     val tools = Tools(now, jobs, opening, engines, after::ended)
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
+    val writing = Writing(now, changing, Texts(halves), viewed, folders, drafts, scope, io, shelf::again)
     private val bin = Bin(folders.storages)
     val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
@@ -65,13 +69,12 @@ class Desk(
     init {
         scope.launch { jobs.all.collect { all -> now.update { it.with(all) } } }
         scope.launch {
-            val name = withContext(io) { halves.clean().also { bin.clean() } }.lastOrNull()
-            if (name != null) say(Notice.Unfinished(name))
+            withContext(io) { halves.clean().also { bin.clean() } }.lastOrNull()?.let { say(Notice.Unfinished(it)) }
         }
     }
 
     /** Where storage access was just given, or when the person comes back to the app. */
-    fun refresh() = if (now.value.folder == null) enter(folders.home()) else shelf.read(now.value.folder)
+    fun refresh() = if (now.value.folder == null) enter(folders.home()) else shelf.again()
 
     fun go(folder: File?) {
         now.update { it.rested() }
@@ -127,11 +130,10 @@ class Desk(
 
     /** False when there is nothing to go back from, and Android may close the screen. */
     fun back(): Boolean {
-        val state = now.value
         when {
-            state.picked != null || state.adding != null -> changing.leave()
-            state.opened != null -> opening.close().also { visiting.leave() }
-            folders.canGoUp(state.folder) -> up()
+            now.value.picked != null || now.value.adding != null -> changing.leave()
+            now.value.opened != null -> opening.close().also { visiting.leave() }
+            folders.canGoUp(now.value.folder) -> up()
             else -> return false
         }
         return true

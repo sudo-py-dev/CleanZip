@@ -1,5 +1,16 @@
 # Changes
 
+## 0.8.0
+
+- Text files open inside the app, and you can change them: notes, code, JSON, XML, CSV, logs, Markdown and HTML.
+- Two pages: one to write, with line numbers and colors, and one to read clean. The eye turns between them.
+- A row above the keyboard: undo, redo, bold, lists, boxes and links, or the signs that code needs.
+- A file changes only when you press Save, and the new one is checked before it takes the place of the old one.
+- What you did not save is still there after a crash.
+- A text inside a ZIP or 7z can be changed right there.
+- Hebrew texts from before Unicode are read right, and stay as they were when you save.
+- An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.
+
 ## 0.7.0
 
 - Copy and move files: they lie at the bottom and come along until you put them down. Undo brings them back.

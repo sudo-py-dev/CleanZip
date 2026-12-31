@@ -15,13 +15,14 @@ import com.cleanzip.app.desk.Coming
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Notice
+import com.cleanzip.app.desk.canBeShown
+import com.cleanzip.app.files.Kind
 import com.cleanzip.app.opening.Apps
 import com.cleanzip.app.opening.Asked
 import com.cleanzip.app.opening.OpenActions
 import com.cleanzip.app.opening.OpenSheet
 import com.cleanzip.app.opening.Opener
 import com.cleanzip.app.opening.OpenerApp
-import com.cleanzip.app.opening.OpenersScreen
 import com.cleanzip.app.opening.Remembered
 import com.cleanzip.app.opening.Step
 import com.cleanzip.app.opening.endingOf
@@ -60,6 +61,8 @@ class Openings(
         file: File,
         asks: Boolean = false,
         type: String? = null,
+        /** Where it stands in the open archive. */
+        way: String? = null,
     ) {
         now.value = null
         scope.launch {
@@ -67,10 +70,19 @@ class Openings(
                 is Step.Start -> if (!context.show(file, step.type, step.app)) open(context, file, true, type)
                 is Step.Ask -> now.value = Asked(file.name, file, step.type, step.apps, chosen = chosenFor(file.name))
                 is Step.Unknown -> now.value = Asked(file.name, file, hasNoApp = step.hasNoApp)
+                Step.Text -> write(context, file, way, type)
                 Step.Archive -> desk().showFound(file)
             }
         }
     }
+
+    /** Here, and with another app only when it is no text. */
+    fun write(
+        context: Context,
+        file: File,
+        way: String? = null,
+        type: String? = null,
+    ) = desk().writing.open(file, way) { open(context, file, asks = true, type) }
 
     /** In Settings, for all files with this [ending]. */
     fun change(ending: String) {
@@ -125,8 +137,12 @@ internal fun OpenPart(
     LaunchedEffect(state.view) {
         val view = state.view ?: return@LaunchedEffect
         desk.viewing.seen()
-        val isShown = !view.asks && app.isShownHere(view.file)
-        if (isShown) desk.showing.openAlone(view.file) else openings.open(context, view.file, view.asks)
+        val isOurs = !view.asks && app.isOurs(view.file)
+        when {
+            isOurs && Kind.of(view.file.name).canBeShown -> desk.showing.openAlone(view.file)
+            isOurs -> openings.write(context, view.file, view.way)
+            else -> openings.open(context, view.file, view.asks, way = view.way)
+        }
     }
     asked?.let { now ->
         val actions =
@@ -167,23 +183,5 @@ internal fun Taking(
     Column(verticalArrangement = Arrangement.spacedBy(Space.l)) {
         Text(stringResource(R.string.taking_out))
         SmoothBar(taking.part ?: 0f)
-    }
-}
-
-/** In Settings: which app always opens which files. */
-@Composable
-internal fun OpenersPart(onBack: () -> Unit) {
-    val context = LocalContext.current
-    val app = context.applicationContext as CleanFolderApp
-    val openings = app.openings
-    val settings by app.settings.state.collectAsStateWithLifecycle()
-    val asked by openings.asked.collectAsStateWithLifecycle()
-    val all by produceState<List<Remembered>?>(null, settings.openers) {
-        value = withContext(Dispatchers.IO) { openings.remembered(settings.openers) }
-    }
-    OpenersScreen(all, openings::change, openings::forget, onBack)
-    asked?.let { now ->
-        val pick = { it: OpenerApp, isAlways: Boolean -> openings.choose(context, now, it, isAlways) }
-        OpenSheet(now, OpenActions(pick, onClose = openings::leave))
     }
 }

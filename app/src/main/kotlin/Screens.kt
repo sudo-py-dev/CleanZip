@@ -36,6 +36,7 @@ internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMAR
 private const val COMING = "coming"
 private const val SEARCH = "search"
 private const val VIEW = "view"
+private const val WRITE = "write"
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -54,6 +55,7 @@ internal fun Screens(desk: Desk) {
         }
         desk.finding.leave()
         desk.showing.leave()
+        desk.writing.leave()
         desk.filling.leave()
         app.jump.value = null
     }
@@ -61,6 +63,7 @@ internal fun Screens(desk: Desk) {
     val toFolders = { screen = Screen.FOLDERS }
     TakeLink(desk) {
         desk.showing.leave()
+        desk.writing.leave()
         desk.filling.leave()
         toFolders()
     }
@@ -72,10 +75,12 @@ internal fun Screens(desk: Desk) {
     val coming = state.coming
     val found by desk.finding.state.collectAsStateWithLifecycle()
     val shown by desk.showing.state.collectAsStateWithLifecycle()
+    val written by desk.writing.state.collectAsStateWithLifecycle()
     val stage =
         when {
             coming != null -> COMING
             shown != null -> VIEW
+            written != null -> WRITE
             screen == Screen.FOLDERS && found != null -> SEARCH
             else -> screen.name
         }
@@ -87,6 +92,7 @@ internal fun Screens(desk: Desk) {
         when {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
             shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
+            written != null -> written?.let { WritePart(desk, it, state.notice) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
                 BackHandler(onBack = toFolders)

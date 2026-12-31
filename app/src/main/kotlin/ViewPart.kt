@@ -16,22 +16,28 @@ import com.cleanzip.app.desk.Shown
 import com.cleanzip.app.desk.canBeShown
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.TextKind
 import com.cleanzip.app.opening.endingOf
 import com.cleanzip.app.tools.RenameDialog
 import com.cleanzip.app.view.ViewActions
 import com.cleanzip.app.view.ViewScreen
 import java.io.File
 
-/** A photo or a video is shown here. For everything else, and where the person chose an app, that app opens. */
-internal fun CleanFolderApp.isShownHere(file: File) =
-    Kind.of(file.name).canBeShown && endingOf(file.name) !in settings.state.value.openers
+/** Photos, videos and texts open here, unless the person chose an app for them. */
+internal fun CleanFolderApp.isOurs(file: File) =
+    (Kind.of(file.name).canBeShown || TextKind.of(file.name) != null) &&
+        endingOf(file.name) !in settings.state.value.openers
 
 internal fun CleanFolderApp.open(
     context: Context,
     item: Item,
     among: List<Item>,
     canChange: Boolean,
-) = if (isShownHere(item.file)) desk.showing.open(item.file, among, canChange) else openings.open(context, item.file)
+) = when {
+    !isOurs(item.file) -> openings.open(context, item.file)
+    item.kind.canBeShown -> desk.showing.open(item.file, among, canChange)
+    else -> openings.write(context, item.file)
+}
 
 /** Connects the big view with the desk and with other apps. */
 @Composable

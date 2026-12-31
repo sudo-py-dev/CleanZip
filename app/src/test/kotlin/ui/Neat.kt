@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
@@ -34,7 +35,9 @@ val PHONE_BARS: WindowInsetsCompat =
  */
 fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     val page = onAllNodes(isRoot()).fetchSemanticsNodes().first().boundsInRoot
-    val pressed = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }
+    // A link is a word in its sentence, and stands where the sentence has it
+    val nodes = onAllNodes(hasClickAction()).fetchSemanticsNodes().filterNot { it.config.any(::isLink) }
+    val pressed = nodes.map { Thing(it, page) }
     // The round tools stand on a curve on purpose, and what covers the page is no part of it
     val all = pressed.filterNot { it.isRound || it.covers(page) }
     // What is in a line that is only half in sight is not judged either
@@ -50,6 +53,8 @@ fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
         (if (hasKeys) emptyList() else things.filter { it.isBareNumber }.map { "${it.name}: a number of what?" }) +
         if (isPhonePage) places(things, page) else emptyList()
 }
+
+private fun isLink(entry: Map.Entry<SemanticsPropertyKey<*>, Any?>) = entry.key.name == "LinkTestMarker"
 
 private fun places(
     things: List<Thing>,
@@ -127,7 +132,8 @@ private fun brokenText(node: SemanticsNode): String? {
     val text = layout.layoutInput.text.text
     val lines = 0 until layout.lineCount
     val isEllipsized = lines.any(layout::isLineEllipsized)
-    val isWider = lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }
+    val slides = SemanticsProperties.HorizontalScrollAxisRange in node.config
+    val isWider = !slides && lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }
     val isHigher = layout.getLineBottom(layout.lineCount - 1) > node.size.height + 1
     val isInWord = { at: Int ->
         at in 1 until text.length &&
