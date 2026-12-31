@@ -77,10 +77,10 @@ class Archives(
         innerOf(file).delete()
     }
 
-    /** What an earlier start of the app left. */
-    fun forgetAll() {
-        innerFolder.deleteRecursively()
-    }
+    /** What an earlier start of the app left goes once, before the first new one comes. */
+    private val isClean by lazy { innerFolder.deleteRecursively() }
+
+    fun forgetAll() = isClean
 
     private fun innerOf(file: File) =
         innerFolder.resolve("${file.path.hashCode()}-${file.length()}-${file.lastModified()}.tar")
@@ -107,6 +107,7 @@ class Archives(
 
     /** Unpacked once, and kept until the archive is closed. */
     private fun innerTar(file: File): File {
+        forgetAll()
         val tar = innerOf(file)
         if (tar.isFile) return tar
         innerFolder.mkdirs()

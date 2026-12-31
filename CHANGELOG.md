@@ -3,6 +3,7 @@
 ## 0.5.1
 
 - Opens ZST and TAR.ZST files too.
+- A TAR.GZ that another app opens in CleanZip no longer fails now and then when CleanZip just starts.
 
 ## 0.5.0
 

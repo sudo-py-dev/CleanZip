@@ -93,7 +93,8 @@ class Borrowed(
         return true
     }
 
-    /** Nobody needs it any more. Any other archive stays where it is. */
+    /** Nobody needs it any more. Any other archive stays where it is. The desk and a job can both say so. */
+    @Synchronized
     fun forget(archive: File) {
         val folder = archive.parentFile ?: return
         if (isIn(folder)) folder.deleteRecursively()

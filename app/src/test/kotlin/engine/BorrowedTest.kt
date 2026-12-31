@@ -11,6 +11,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.IOException
 import java.io.InputStream
+import java.util.concurrent.Executors
 import kotlin.random.Random
 
 class BorrowedTest {
@@ -76,5 +77,18 @@ class BorrowedTest {
         checkNotNull(take())
         Borrowed(home).clean()
         assertFalse(home.exists())
+    }
+
+    @Test
+    fun `two that let go of it at the same time do not disturb each other`() {
+        val home = folder.newFolder("twice")
+        val both = Borrowed(home)
+        val pool = Executors.newFixedThreadPool(4)
+        repeat(300) { round ->
+            val archive = home.resolve("$round/a.zip").apply { parentFile?.mkdirs() }.apply { writeText("x") }
+            List(4) { pool.submit { both.forget(archive) } }.forEach { it.get() }
+        }
+        pool.shutdown()
+        assertEquals(0, home.list()?.size)
     }
 }

@@ -15,6 +15,7 @@ class Viewed(
     private val extractor = Extractor(archives, halves)
 
     /** Not at each start, because Android can end this app while another one still reads. After a day nobody does. */
+    @Synchronized
     fun clean() =
         home
             .listFiles()

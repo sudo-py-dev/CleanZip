@@ -2,6 +2,7 @@ package com.cleanzip.app.engine
 
 import net.sf.sevenzipjbinding.ArchiveFormat
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -96,6 +97,17 @@ class ArchivesTest {
         assertEquals(1, root.resolve("inner").list()?.size)
         archives.forget(file)
         assertEquals(0, root.resolve("inner").list()?.size)
+    }
+
+    @Test
+    fun `cleaning at the start takes only what an earlier start left, never an archive that opens already`() {
+        val old = root.resolve("inner/old.tar").apply { parentFile?.mkdirs() }.apply { writeText("old") }
+        val file = root.gzip(root.archive("Trip.tar", ArchiveFormat.TAR, "a.txt" to hello))
+        val contents = archives.open(file)
+        assertFalse(old.exists())
+        archives.forgetAll()
+        assertEquals(1, root.resolve("inner").list()?.size)
+        assertEquals(1, contents.files.size)
     }
 
     @Test
