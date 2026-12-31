@@ -2,7 +2,7 @@
 
 7-Zip 26.07 for Android, through [7-Zip-JBinding](https://github.com/borisbrodski/sevenzipjbinding). It does the opening, the extracting and the making of archives.
 
-**There is no finished file in this repository,** only the way to make it: `build.sh` gets the source of exactly these versions, builds it and puts two files into `com/`, which git leaves out. It needs the Android NDK r29, CMake, a C++ compiler and Java 21, and runs once. `scripts/init.sh` starts it when it is needed. A release is always built from the source, on GitHub, where everybody can see it.
+**There is no finished file in this repository,** only the way to make it: `build.sh` gets the source of exactly these versions, builds it and puts two files into `com/`, which git leaves out. It needs the Android NDK r29, CMake 3, a C++ compiler and Java 21, and runs once. `scripts/init.sh` starts it when it is needed. A release is always built from the source, on GitHub, where everybody can see it.
 
 | | |
 |---|---|

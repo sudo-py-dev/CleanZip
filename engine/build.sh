@@ -2,6 +2,9 @@
 # Builds the engine from its source, as engine/README.md says. Needs the Android NDK, CMake and Java.
 set -euo pipefail
 [ -n "${ANDROID_NDK_HOME:-}" ] || { echo "Set ANDROID_NDK_HOME to the Android NDK r29."; exit 1; }
+# CMake 4 cannot build the binding any more. The Android SDK still has a CMake 3: sdkmanager "cmake;3.31.6"
+[ -d "${ANDROID_HOME:-}/cmake/3.31.6" ] && PATH="$ANDROID_HOME/cmake/3.31.6/bin:$PATH"
+cmake --version | grep -q "version 3\." || { echo "This needs CMake 3: sdkmanager \"cmake;3.31.6\""; exit 1; }
 
 binding=0036c451ceea507c12636df561156155de26fe3a   # it has 7-Zip 26.06 inside
 old=d3296e39e1f1f92c7b41c0c3848e65640428d42d       # 7-Zip 26.06
@@ -29,9 +32,6 @@ git -C "$work/7zip" diff --binary "$old" "$new" -- . ':!CPP/7zip/Archive/Tar/Tar
 git -C "$work/source" apply --directory=7zip --ignore-whitespace --whitespace=nowarn "$work/new.patch"
 sed -i "s/26\.06-2\.4)/$version)/" "$work/source/CMakeLists.txt"
 sed -i "s/VERSION = \"26\.06-2\.4\"/VERSION = \"$version\"/" "$work/source/jbinding-java/src/net/sf/sevenzipjbinding/SevenZip.java"
-
-# The binding is written for an old CMake, and CMake 4 wants to be told that this is fine
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 # Java prints these into the engine's own list of facts, and then it cannot be built
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS

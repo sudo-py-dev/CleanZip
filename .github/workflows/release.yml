@@ -23,7 +23,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Build 7-Zip from its source
         run: |
-          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865" > /dev/null
+          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865" "cmake;3.31.6" > /dev/null
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865" engine/build.sh
       - run: ./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease
       - id: version

@@ -27,7 +27,7 @@ jobs:
       - name: Build 7-Zip from its source
         if: steps.engine.outputs.cache-hit != 'true'
         run: |
-          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865" > /dev/null
+          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865" "cmake;3.31.6" > /dev/null
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865" engine/build.sh
       - run: ./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease compilePlayReleaseKotlin --continue
       - if: failure()           # the reports say why it failed

@@ -64,7 +64,7 @@ Your files never leave your phone. CleanZip uses the internet for one thing: eac
 
 ## For developers
 
-Java 21, the Android SDK, its NDK r29, CMake and a C++ compiler. Run `scripts/init.sh`, then read [AGENTS.md](AGENTS.md).
+Java 21, the Android SDK, its NDK r29 and CMake 3, and a C++ compiler. Run `scripts/init.sh`, then read [AGENTS.md](AGENTS.md).
 
 ## License
 
