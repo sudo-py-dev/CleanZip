@@ -6,6 +6,7 @@
 - A file that goes to a card is read back and compared before the first one is deleted.
 - New folder.
 - A bin: files that you delete wait there for 7 days, and go back to where they were with one touch.
+- One new name for many files: Trip 1, Trip 2, or with the date. You see all names before.
 
 ## 0.6.0
 

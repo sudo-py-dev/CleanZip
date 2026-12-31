@@ -30,7 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN }
+internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN, NAMES }
 
 private const val COMING = "coming"
 private const val SEARCH = "search"
@@ -58,7 +58,9 @@ internal fun Screens(desk: Desk) {
     TakeLink(desk, toFolders)
     val picked = state.picked.orEmpty()
     // After Android closed the app nothing is chosen any more
-    LaunchedEffect(picked.isEmpty()) { if (picked.isEmpty() && screen == Screen.COMPRESS) toFolders() }
+    LaunchedEffect(picked.isEmpty()) {
+        if (picked.isEmpty() && (screen == Screen.COMPRESS || screen == Screen.NAMES)) toFolders()
+    }
     val coming = state.coming
     val found by desk.finding.state.collectAsStateWithLifecycle()
     val stage =
@@ -94,6 +96,7 @@ internal fun Screens(desk: Desk) {
                     askForNotes()
                 }, rememberDraft(stuff, settings.format))
             }
+            screen == Screen.NAMES && picked.isNotEmpty() -> NamesPart(desk, picked, toFolders)
             screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
             screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
             screen == Screen.BIN -> BinPart(desk, state.notice, toFolders)

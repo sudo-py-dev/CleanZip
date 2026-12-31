@@ -1,13 +1,20 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Bin
+import com.cleanzip.app.engine.Numbering
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.Removed
 import com.cleanzip.app.engine.newFolder
+import com.cleanzip.app.engine.newNames
 import com.cleanzip.app.engine.rename
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
+import com.cleanzip.app.engine.renameAll as giveAll
 
 /** Deletes what is chosen in the list, or gives it another name. */
 class Picking internal constructor(
@@ -17,6 +24,8 @@ class Picking internal constructor(
     private val onEnd: (Job) -> Unit,
     private val onRenamed: () -> Unit,
     private val go: (File) -> Unit,
+    private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher,
 ) {
     /** It asks first. Then they wait in the bin. */
     fun delete() {
@@ -68,6 +77,29 @@ class Picking internal constructor(
             }
         now.update { it.copy(notice = problem?.let(Notice::Failed)) }
         onRenamed()
+    }
+
+    /** All of them, or none. */
+    fun renameAll(
+        files: List<File>,
+        bare: String,
+        numbering: Numbering,
+    ) {
+        scope.launch {
+            val new = withContext(io) { runCatching { newNames(files, bare, numbering).also(::giveAll).map { it.to } } }
+            now.update { state ->
+                val made = new.getOrNull().orEmpty()
+                val problem = new.exceptionOrNull()
+                when {
+                    problem != null -> state.copy(notice = Notice.Failed(problem as? Problem ?: Problem.CannotWrite()))
+                    // Who has walked on is not disturbed
+                    state.folder == made.first().parentFile ->
+                        state.rested().copy(picked = null, fresh = Fresh(made, made.first(), isFolder = false))
+                    else -> state
+                }
+            }
+            onRenamed()
+        }
     }
 }
 

@@ -1,10 +1,6 @@
 package com.cleanzip.app.bin
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,11 +10,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -39,6 +30,7 @@ import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.ui.BIG_TEXT
 import com.cleanzip.app.ui.Beside
 import com.cleanzip.app.ui.Buttons
+import com.cleanzip.app.ui.ComesUp
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.MainButton
 import com.cleanzip.app.ui.Message
@@ -76,14 +68,7 @@ fun BinScreen(
     },
     foot = {
         if (notice != null) Buttons { NoticeLine(notice) }
-        val count = bin.ticked.size
-        var last by remember { mutableIntStateOf(count) } // why: the buttons keep their words while they go
-        if (count > 0) last = count
-        AnimatedVisibility(
-            count > 0,
-            enter = expandVertically(Motion.soft(), Alignment.Top),
-            exit = shrinkVertically(Motion.calm(), Alignment.Top),
-        ) { Column { Buttons { Both(last, actions) } } }
+        ComesUp(bin.ticked.size.takeIf { it > 0 }) { Buttons { Both(it, actions) } }
     },
     isWide = true,
 ) { modifier ->

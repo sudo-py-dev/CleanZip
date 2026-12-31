@@ -562,6 +562,28 @@ class AppTest {
     }
 
     @Test
+    fun `many files get a new name, and all names are shown before`() {
+        begin { folder ->
+            listOf("x.txt", "y.txt").forEachIndexed { at, name ->
+                folder.resolve(name).apply { writeText(name) }.setLastModified(1_700_000_000_000 + at * 60_000)
+            }
+        }
+        touch("Choose x.txt")
+        press("y.txt")
+        more("Rename")
+        shows("x.txt")
+        compose.onNodeWithText("Date").assertExists()
+        compose.onNode(hasSetTextAction()).performTextInput("Trip")
+        shows("Trip 2.txt")
+        press("01, 02, 03")
+        shows("Trip 02.txt")
+        press("Rename 2 items")
+        shows("CleanFolder") // back in the folder, and nothing is chosen
+        shows("Trip 01.txt")
+        assertEquals(listOf("Trip 01.txt", "Trip 02.txt"), download.list()?.sorted())
+    }
+
+    @Test
     fun `a tool with nothing chosen says what to do first`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")

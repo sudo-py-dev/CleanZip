@@ -54,7 +54,7 @@ class Desk(
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
     private val bin = Bin(folders.storages)
-    val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go)
+    val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
     val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
     val benchmark = Benchmarking(scope, io, lastSpeed)

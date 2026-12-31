@@ -523,4 +523,11 @@
         <item quantity="one">%1$d could not be put back.</item>
         <item quantity="other">%1$d could not be put back.</item>
     </plurals>
+    <string name="new_name">New name</string>
+    <string name="date">Date</string>
+    <string name="oldest_first">So they will be called, the oldest first</string>
+    <plurals name="rename_items">
+        <item quantity="one">Rename %1$d item</item>
+        <item quantity="other">Rename %1$d items</item>
+    </plurals>
 </resources>

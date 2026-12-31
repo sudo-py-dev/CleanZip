@@ -560,4 +560,12 @@
         <item quantity="two">שני פריטים לא חזרו.</item>
         <item quantity="other">%1$d פריטים לא חזרו.</item>
     </plurals>
+    <string name="new_name">שם חדש</string>
+    <string name="date">תאריך</string>
+    <string name="oldest_first">כך יקראו להם, הישן קודם</string>
+    <plurals name="rename_items">
+        <item quantity="one">שם חדש לפריט אחד</item>
+        <item quantity="two">שם חדש לשני פריטים</item>
+        <item quantity="other">שם חדש ל-%1$d פריטים</item>
+    </plurals>
 </resources>

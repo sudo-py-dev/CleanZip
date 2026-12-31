@@ -29,6 +29,7 @@ import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
 import com.cleanzip.app.tools.FolderDialog
 import com.cleanzip.app.tools.RenameDialog
+import java.io.File
 
 /** What lies over the folders. */
 internal enum class Over { INFO, RENAME, FOLDER }
@@ -79,7 +80,7 @@ internal fun moreActions(
         onTest = desk.tools::test,
         onRepair = { state.opened?.let { desk.tools.mend(it.item) } },
         onConvert = { onScreen(Screen.CONVERT) },
-        onRename = { onOver(Over.RENAME) },
+        onRename = { if (state.named() == null) onScreen(Screen.NAMES) else onOver(Over.RENAME) },
         onSend = {
             val files = state.opened?.let { listOf(it.item) } ?: state.picked.orEmpty().toList()
             if (!context.send(files)) desk.say(Notice.NoApp)
@@ -104,6 +105,11 @@ private fun DeskState.chosenNode(): Node? {
     return opened.inside?.let { Tree.fileWith(it.root, one) }
 }
 
+private fun isPartOrInUse(
+    file: File,
+    state: DeskState,
+) = Names.isPart(file.name) || state.jobs.any { it.needs(file) }
+
 internal fun usable(state: DeskState): Usable {
     val contents = state.opened?.inside?.contents
     val file = state.named()
@@ -116,7 +122,13 @@ internal fun usable(state: DeskState): Usable {
         canMakeFolder = state.folder != null && !state.isGuest && state.opened == null && state.picked == null,
         hasArchive = contents != null,
         canRepair = !state.isGuest && contents?.format == Format.ZIP,
-        canRename = !state.isGuest && file != null && isWhole && state.jobs.none { it.needs(file) },
+        canRename =
+            when {
+                state.isGuest -> false
+                file != null -> isWhole && state.jobs.none { it.needs(file) }
+                // A part of an archive finds the others by its name
+                else -> picked.size > 1 && picked.none { one -> isPartOrInUse(one.file, state) }
+            },
         canOpenWith = picked.singleOrNull()?.isFolder == false || state.opened?.chosen?.size == 1,
         canSend = contents?.isOneFile ?: (picked.isNotEmpty() && picked.none { it.isFolder }),
     )

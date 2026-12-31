@@ -18,7 +18,7 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanFolderApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart,
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart, NamesPart,
                             SearchPart, OpenPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives and Writer writes them (a TAR.GZ in two steps), Originals deletes what was compressed, Halves removes what was not finished, Changer adds and deletes, Remover deletes
@@ -26,6 +26,7 @@ app/src/main/kotlin/
                             Viewed takes one file out to be looked at,
                             Mover copies and moves (Haul is one trip, Carbon writes and compares one file),
                             Bin keeps deleted files for 7 days,
+                            NewNames gives many files one name with a number,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
                             Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts,
                             OldLetters reads Hebrew names from before Unicode
@@ -35,6 +36,7 @@ app/src/main/kotlin/
                             Jobs runs it one after the other. DeskState is what the screens show
   folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
   bin/                      the page of the bin
+  names/                    the page with one name for many files
   opening/                  which app opens a file. FileType knows what it is, Apps asks Android, Opener decides, OpenSheet asks.
                             Faces has the preview or the icon of each file
   live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work

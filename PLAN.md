@@ -86,7 +86,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | The 7 days are over | Gone at the next start of the app. The bin says how many days are left | `BinTest` |
 | Deleted in the bin, or the bin is emptied | Asks first. No undo | `BinTest`, `BinningTest` |
 | The clock of the phone is wrong | A date in the future counts from now, so nothing goes too early | `BinTest` |
-| Many files get a new name | All new names are shown before. The endings stay. When one name is taken, nothing starts. When one fails, all get their old names back | not yet |
+| Many files get a new name | All new names are shown before. The endings stay. When one name is taken, nothing starts. When one fails, all get their old names back | `NewNamesTest`, `AppTest` |
 | A photo or video is touched | It opens big, inside the app, with a swipe to the next one in the folder. "Open with" stays | not yet |
 | It is deleted in the big view | It goes into the bin, and the next one is shown | not yet |
 | What fills the phone | Counts while it already shows. "Apps and Android" is what is left, because Android does not show it to apps | not yet |
