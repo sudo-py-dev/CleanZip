@@ -84,6 +84,12 @@ internal fun MoreLines(
             act()
         }
     }
+    // These never change their place
+    Line(R.drawable.ic_search, R.string.search, then(onSearch))
+    Line(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
+    Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
+    Line(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
+    if (usable.hasAny) HorizontalDivider()
     if (usable.hasArchive) Line(R.drawable.ic_verified, R.string.test, then(actions.onTest))
     if (usable.canRepair) Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
     if (usable.hasArchive) Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))
@@ -91,11 +97,6 @@ internal fun MoreLines(
     if (usable.canOpenWith) Line(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
     if (usable.canSend) Line(R.drawable.ic_share, R.string.send, then(actions.onSend))
     if (usable.hasArchive) Line(R.drawable.ic_info, R.string.info, then(actions.onInfo))
-    if (usable.hasAny) HorizontalDivider()
-    Line(R.drawable.ic_search, R.string.search, then(onSearch))
-    Line(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
-    Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
-    Line(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
 }
 
 @Composable
