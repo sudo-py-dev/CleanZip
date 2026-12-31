@@ -4,12 +4,19 @@ A free archive app for Android that opens, extracts and makes archives with WinR
 **Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
 
 ## One use, from start to end
-You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tap two files, or none. You press "Extract all". Each file gets its check mark while the button fills evenly and says Stop. The archive closes, and the new folder Trip lands above it in green. You press "Open Trip".
+You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tick two files: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
 
 ## When this happens, the app does that
 | When | Then | Test |
 |---|---|---|
-| Extract is pressed | A new folder with the archive's name, beside it. Hold Extract: choose another place | yes |
+| Extract is pressed | A page asks where to, what to do with a file that is already there, and more. Settings can turn the page off | yes |
+| Extracted without a change | A new folder with the archive's name, beside it, and then it is shown | yes |
+| Several archives are ticked | Each one comes into a folder of its own, one job after the other. A locked one says that it must be opened first | yes |
+| "Replace it" or "Skip it" is chosen | No question comes | yes |
+| "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
+| "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
+| Files of the phone are deleted | Asks first and says how many. No undo. Stop keeps what is not deleted yet | yes |
+| Add, Extract or Delete without a tick | It says to tick something first, and nothing happens | yes |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
 | The phone turns off while compressing | The half-made archive is removed at the next start, originals are untouched | yes |
@@ -42,23 +49,30 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Android does not allow it to install yet | The sheet says why and opens the switch. Back from it, it goes on by itself | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
 | Theme or language is changed | It is there at once, and nothing that was open is lost | yes |
+| Folders and archives are opened | The last ones are in the side menu, until the history is cleared or turned off | yes |
+| A file is ticked | The bar opens. The last tick away, or the cross, closes it | yes |
+| Something else is touched while the ring runs, or Hide | The bar closes, and the work goes on in one line at the bottom | yes |
+| The phone lies sideways | The bar stays a bar, because the list needs the room. Work is shown at the bottom | yes |
 | Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
 
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Path, files, Search, More; an archive opens in the list | Compress, or Extract all when one is open |
+| Folders | Bar with Add, Extract, Delete and the three dots; "Up one level" with the space of the phone; a box on every line; the path at the bottom; an archive opens in the list | Extract |
+| Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
+| Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside a big archive | The full list, folders, search, choosing | Extract |
 | Compress | Name, ZIP / 7z / TAR, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
-| Tools (More) | Test, repair ZIP, convert, info and comment, rename, favorites, passwords, speed test | One each |
-| Settings | Theme, language, where to extract, the first kind of archive, updates, what is new, feedback | none |
+| Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, speed test | One each |
+| Settings | Theme, language, order and look of the file list, first folder, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
 | About | Version, source code, privacy, licenses, the last crash report | none |
 
 ## What is saved
 | Thing | What it holds | Until when | Leaves the phone? |
 |---|---|---|---|
 | Settings, favorites | Choices and folder paths | Removed by the person | No |
+| History | The paths of the last 20 folders and archives, not in backups | Cleared, or turned off | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
 | A lent archive | A copy in the private cache | It is closed, or the next start | No |
@@ -67,9 +81,10 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Updates | The number and news of the newest version, and when it asked | The next answer | It asks GitHub for that number, and nothing else. Not in the Play version |
 
 ## Look
-From: film A, chosen 2026-12-30 (`docs/design/film-light.js`, `film-dark.js`)
-Style: light, calm list, one strong cobalt; dark theme too
+From: "A with 1", chosen 2026-12-31 (`docs/design/winrar-list.png`, `winrar-menus.png`, `winrar-settings.png`), after WinRAR for Android
+Style: flat, lines from edge to edge, a cobalt bar with small icons, square corners; light and dark
 Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
+Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
 | Color | Light | Dark |
 |---|---|---|
@@ -92,13 +107,13 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
 - Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
 - Two builds, `github` and `play`. Only `github` has the internet and the permission to install updates.
-- "Extract to" has two answers: a new folder beside the archive, or ask each time. Loose files in a folder are not offered, because they cannot be told apart later.
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
 - Engine: 7-Zip 26.07 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
 
 ## Known limits
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
 - The engine takes about 2 MB for each type of phone, and the app with all four about 9 MB. Its licenses (LGPL, unRAR) are shown in About.
+- Names in an old ZIP that is not in Unicode can look wrong. A choice of the letters is not there yet.
 - ZST cannot be opened: the engine for Android does not know it yet.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
 - The size "after" compressing is a guess until the work is done.
@@ -110,4 +125,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.1.0 | Compress to ZIP, 7z, TAR; split; jobs; notification; long press on the icon | Every line above for them has a test |
 | 0.1.1 | Settings, About, what is new, updates inside the app | The same |
 | 0.2.0 | Search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
+| 0.3.0 | The whole app in the look and order of WinRAR: bar, boxes, side menu, options of extracting, the bar that opens, several archives at once, deleting files of the phone, sorting, history, help | The same |
 | 1.0.0 | Google Play and GitHub | Approved and published |
