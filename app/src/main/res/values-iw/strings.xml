@@ -88,6 +88,8 @@
     <string name="zip_about">נפתח בכל טלפון ומחשב.</string>
     <string name="seven_about">הקטן ביותר. נפתח עם 7-Zip, WinRAR ו-CleanZip.</string>
     <string name="tar_about">מאחד הכול לקובץ אחד בלי להקטין. בשביל Linux.</string>
+    <string name="tar_gz_about">קטן מ-TAR, ומהיר. נפתח בכל Linux ו-Mac.</string>
+    <string name="tar_xz_about">קטן מ-TAR.GZ, אבל איטי יותר. בשביל Linux.</string>
     <string name="strength">עוצמה</string>
     <string name="level_none">בלי</string>
     <string name="level_fast">מהיר</string>

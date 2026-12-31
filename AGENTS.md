@@ -21,7 +21,7 @@ app/src/main/kotlin/
   AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart,
                             SearchPart, OpenPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
-                            archives, Halves removes what was not finished, Changer adds and deletes, Remover deletes
+                            archives and Writer writes them (a TAR.GZ in two steps), Originals deletes what was compressed, Halves removes what was not finished, Changer adds and deletes, Remover deletes
                             files of the phone, Converter,
                             Viewed takes one file out to be looked at,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.

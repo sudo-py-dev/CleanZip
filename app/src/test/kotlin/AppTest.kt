@@ -3,6 +3,7 @@ package com.cleanzip.app
 import android.Manifest.permission.READ_EXTERNAL_STORAGE
 import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -28,6 +30,7 @@ import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Manner
+import com.cleanzip.app.engine.sample
 import com.cleanzip.app.engine.zip
 import com.cleanzip.app.files.linkIn
 import com.cleanzip.app.inside.Tree
@@ -121,6 +124,21 @@ class AppTest {
         shows("1 chosen")
         compose.activityRule.scenario.recreate()
         shows("1 chosen")
+    }
+
+    @Test
+    fun `a phone without a lock of its own does not offer to remember a password`() {
+        begin { it.sample("rar5-hidden.rar") }
+        val lock = shadowOf(app.getSystemService(KeyguardManager::class.java))
+        listOf(false, true).forEach { isSecure ->
+            lock.setIsDeviceSecure(isSecure)
+            shows("rar5-hidden.rar")
+            compose.onAllNodes(has("rar5-hidden.rar")).onFirst().performClick() // the last one is in the history
+            shows("This archive is locked")
+            assertEquals(if (isSecure) 1 else 0, compose.onAllNodes(has("Remember it")).fetchSemanticsNodes().size)
+            press("Cancel")
+            compose.waitForIdle()
+        }
     }
 
     @Test

@@ -6,6 +6,7 @@ import java.io.File
 object SafeName {
     private const val MOST_BYTES = 200 // why: a phone allows 255, and "Keep both" adds a number
     private const val MOST_IN_PATH = 3_800 // why: Android refuses more than 4096
+    private const val MOST_IN_ENDING = 11
     private val forbidden = Regex("[\\x00-\\x1F\\x7F:*?\"<>|/\\\\]")
 
     /** The place of [path] below [folder], or null when it wants to go somewhere else. */
@@ -25,11 +26,7 @@ object SafeName {
         if (clean.isEmpty()) return "_"
         if (clean.toByteArray().size <= MOST_BYTES) return clean
         val ending =
-            clean
-                .substringAfterLast('.', "")
-                .takeIf { it.length in 1..10 }
-                ?.let { ".$it" }
-                .orEmpty()
+            Names.endingOf(clean).takeIf { it.length <= MOST_IN_ENDING }.orEmpty()
         return shorten(clean.removeSuffix(ending), MOST_BYTES - ending.toByteArray().size) + ending
     }
 
@@ -53,7 +50,7 @@ object SafeName {
         isTaken: (File) -> Boolean,
     ): File {
         if (!isTaken(file)) return file
-        val ending = file.extension.let { if (it.isEmpty() || file.name.startsWith(".$it")) "" else ".$it" }
+        val ending = Names.endingOf(file.name).let { if (file.name.startsWith(it)) "" else it }
         val bare = file.name.removeSuffix(ending)
         return generateSequence(2) { it + 1 }.map { file.resolveSibling("$bare ($it)$ending") }.first { !isTaken(it) }
     }

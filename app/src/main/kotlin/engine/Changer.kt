@@ -103,7 +103,7 @@ class Changer(
             feeder.use {
                 out.use {
                     val changed = archive.connectedOutArchive
-                    changed.set(order.format, Level.NORMAL, order.password != null, order.hidesNames, cores)
+                    changed.set(order.format.engine, Level.NORMAL, order.password != null, order.hidesNames, cores)
                     changed.updateItems(out, old.size + order.new.size, feeder)
                 }
             }

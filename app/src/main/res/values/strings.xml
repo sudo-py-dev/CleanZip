@@ -85,6 +85,8 @@
     <string name="zip_about">Opens on every phone and computer.</string>
     <string name="seven_about">The smallest. Opens with 7-Zip, WinRAR and CleanZip.</string>
     <string name="tar_about">Puts all in one file and makes nothing smaller. For Linux.</string>
+    <string name="tar_gz_about">Smaller than TAR, and quick. Opens on every Linux and Mac.</string>
+    <string name="tar_xz_about">Smaller than TAR.GZ, but slower. For Linux.</string>
     <string name="strength">How strong</string>
     <string name="level_none">None</string>
     <string name="level_fast">Fast</string>

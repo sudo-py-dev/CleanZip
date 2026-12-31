@@ -40,6 +40,9 @@ class Draft(
     var otherPart by mutableStateOf("")
     var deletesSources by mutableStateOf(false)
 
+    /** Not each kind has each level. What was chosen comes back with a kind that has it. */
+    val strength get() = level.takeIf { it in format.levels } ?: Level.NORMAL
+
     /** It is never saved with the screen, so it has to be typed again when Android closed the app. */
     val password = TextFieldState()
 
@@ -63,7 +66,7 @@ class Draft(
             stuff.sources,
             target(stuff.folder),
             format,
-            level,
+            strength,
             password.text.toString().takeIf { it.isNotEmpty() && format.canLock },
             hidesNames && format == Format.SEVEN_ZIP,
             partSize(),

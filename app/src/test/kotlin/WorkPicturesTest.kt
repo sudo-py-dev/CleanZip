@@ -129,5 +129,7 @@ class WorkPicturesTest(
             deletesSources = true
         }
 
+    @Test fun compressPacked() = compress("compress-packed") { format = Format.TAR_GZ }
+
     @Test fun compressWrong() = compress("compress-wrong") { password.setTextAndPlaceCursorAtEnd("\u05E1\u05D5\u05D3") }
 }

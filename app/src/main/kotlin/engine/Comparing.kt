@@ -64,13 +64,6 @@ internal class Comparing(
         }
     }
 
-    private fun DataInputStream.hasNext(data: ByteArray) =
-        try {
-            ByteArray(data.size).also(::readFully).contentEquals(data)
-        } catch (_: IOException) {
-            false
-        }
-
     override fun setOperationResult(result: ExtractOperationResult) {
         val (original, file) = now ?: return
         val isAtEnd = isSame && file.read() < 0
@@ -83,3 +76,11 @@ internal class Comparing(
         now = null
     }
 }
+
+/** The next bytes in here are just like [data]. */
+internal fun DataInputStream.hasNext(data: ByteArray) =
+    try {
+        ByteArray(data.size).also(::readFully).contentEquals(data)
+    } catch (_: IOException) {
+        false
+    }

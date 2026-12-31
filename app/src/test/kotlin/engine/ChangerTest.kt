@@ -40,10 +40,13 @@ class ChangerTest {
         return changer.change(contents, password, Change(without, more, into), run)
     }
 
+    /** What is packed as a whole can only be made anew. */
+    private val changeable = Format.entries.filter { it.packer == null }
+
     @Test
     fun `files are added and deleted in each format, open and locked, and the rest stays the same`() {
         val ways = listOf(null to false, "secret" to false, "secret" to true)
-        Format.entries.flatMap { format -> ways.map { format to it } }.forEach { (format, way) ->
+        changeable.flatMap { format -> ways.map { format to it } }.forEach { (format, way) ->
             val (password, hides) = way
             if (password != null && !format.canLock || hides && format != Format.SEVEN_ZIP) return@forEach
             val name = "$format $password $hides"
@@ -110,7 +113,7 @@ class ChangerTest {
 
     @Test
     fun `the last file can go too`() {
-        Format.entries.forEach { format ->
+        changeable.forEach { format ->
             val file = bench.make(format)
             assertEquals(0, change(file) { true }?.count)
             assertEquals(
@@ -157,7 +160,8 @@ class ChangerTest {
     @Test
     fun `only a whole ZIP, 7z or TAR can be changed in its place`() {
         fun can(file: File) = bench.archives.open(file, PASSWORD).format
-        Format.entries.forEach { assertEquals(it, can(bench.make(it))) }
+        changeable.forEach { assertEquals(it, can(bench.make(it))) }
+        (Format.entries - changeable).forEach { assertNull(can(bench.make(it))) }
         assertNull(can(bench.phone.sample("rar5.rar")))
         assertNull(can(bench.phone.gzip(bench.make(Format.TAR))))
         assertNull(can(bench.make(Format.SEVEN_ZIP, partSize = 100_000)))

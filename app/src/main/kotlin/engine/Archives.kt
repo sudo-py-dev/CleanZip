@@ -105,15 +105,22 @@ class Archives(
         }
     }
 
+    /** The bytes of [file] with all its parts, as they lie on the phone. */
+    internal fun weightOf(file: File) =
+        Parts(file, null).use {
+            it.start()
+            it.weight
+        }
+
     /** Unpacked once, and kept until the archive is closed. */
     private fun innerTar(file: File): File {
         forgetAll()
         val tar = innerOf(file)
         if (tar.isFile) return tar
         innerFolder.mkdirs()
+        val limit = limit(file, weightOf(file), innerFolder)
         val half = File.createTempFile("half", null, innerFolder)
         val parts = Parts(file, null)
-        val limit = limit(file, file.length(), innerFolder)
         var reason: Problem? = null // why: the engine turns every error into its own
         try {
             parts.use {
@@ -121,12 +128,13 @@ class Archives(
                     unpackOne(it, out) { count -> limit.after(count).also { reason = it } }
                 }
             }
+            half.renameTo(tar)
         } catch (_: SevenZipException) {
-            half.delete()
             throw reason
                 ?: if (innerFolder.usableSpace < NEARLY_FULL) Problem.NoSpace(NEARLY_FULL) else Problem.Unreadable()
+        } finally {
+            half.delete()
         }
-        half.renameTo(tar)
         return tar
     }
 

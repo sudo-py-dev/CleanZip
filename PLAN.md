@@ -22,6 +22,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | The phone turns off while compressing | The half-made archive is removed at the next start, originals are untouched | yes |
 | Add or delete in a RAR | Offers a ZIP copy. The RAR stays | yes |
 | Files are added to an archive | They are chosen in any folder, and go into the folder of the archive that was open. A new file takes the place of one with its name | yes |
+| A TAR.GZ or TAR.XZ is made | The TAR first, hidden, and then it is packed. The bar runs once over both, Stop removes both. Originals are deleted only when it unpacks to exactly this TAR | yes |
+| A TAR.GZ is split, renamed, or its name is taken | It opens from its first part, and keeps the whole ending: "Trip (2).tar.gz" | yes |
 | An archive is tested | Every file is read to its end, nothing is written. It says how many are broken | yes |
 | An archive is converted | A new one beside it, and the old one stays. One broken file inside, and nothing is made | yes |
 | A ZIP is repaired | A new ZIP "Name.fixed.zip" with all that is still whole. It says how many files were too broken | yes |
@@ -78,7 +80,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside a big archive | The full list, folders, search, choosing | Extract |
-| Compress | Name, ZIP / 7z / TAR, level, password, split, more | Compress |
+| Compress | Name, ZIP / 7z / TAR / TAR.GZ / TAR.XZ, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
@@ -127,7 +129,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 
 ## Decided for you
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
-- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
+- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO. Makes: ZIP, 7z, TAR, TAR.GZ, TAR.XZ. No GZ or XZ of one file alone.
 - Two builds, `github` and `play`. Only `github` has the internet and the permission to install updates.
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
 - Engine: 7-Zip 26.07 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
@@ -138,6 +140,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - An archive can ask for more memory than a small phone has. Then Android can close the app. Half files are removed at the next start.
 - Names in an old archive that is not in Unicode are read when they are Hebrew. In other languages they can look wrong.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
+- A TAR.GZ or TAR.XZ needs room for the TAR too, until it is done. Files cannot be added or deleted in it: that makes a ZIP copy.
 - The size "after" compressing is a guess until the work is done.
 
 ## Versions
@@ -154,4 +157,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.4.2 | Hebrew names in old archives | The same |
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
+| 0.6.0 | Makes TAR.GZ and TAR.XZ | Every line above for them has a test |
 | 1.0.0 | Google Play too | Approved and published |

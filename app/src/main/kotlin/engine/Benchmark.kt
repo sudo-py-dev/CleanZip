@@ -96,7 +96,7 @@ class Benchmark(
         onBytes: (Long) -> Unit,
     ) = unlessStopped(eyes) {
         SevenZip.openOutArchive(Format.SEVEN_ZIP.engine).use { archive ->
-            archive.set(Format.SEVEN_ZIP, Level.NORMAL, isLocked = false, hidesNames = false, cores)
+            archive.set(Format.SEVEN_ZIP.engine, Level.NORMAL, isLocked = false, hidesNames = false, cores)
             archive.createArchive(out, 1, One(sample, eyes, onBytes))
         }
     }

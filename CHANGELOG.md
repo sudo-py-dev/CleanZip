@@ -1,5 +1,11 @@
 # Changes
 
+## 0.6.0
+
+- Makes TAR.GZ and TAR.XZ, for Linux and Mac.
+- Opens a TAR.GZ that was cut into parts.
+- A new name for a TAR.GZ keeps its whole ending.
+
 ## 0.5.1
 
 - Opens ZST and TAR.ZST files too.

@@ -90,6 +90,7 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
         Format.entries.map { it to it.title },
         draft.format,
         { draft.format = it },
+        inLine = 3,
     )
     Quiet(
         stringResource(
@@ -97,10 +98,12 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
                 Format.ZIP -> R.string.zip_about
                 Format.SEVEN_ZIP -> R.string.seven_about
                 Format.TAR -> R.string.tar_about
+                Format.TAR_GZ -> R.string.tar_gz_about
+                Format.TAR_XZ -> R.string.tar_xz_about
             },
         ),
     )
-    AnimatedVisibility(draft.format != Format.TAR) {
+    AnimatedVisibility(draft.format.levels.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
             Title(stringResource(R.string.strength))
             val levels =
@@ -110,7 +113,8 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
                     Level.NORMAL to R.string.level_normal,
                     Level.SMALLEST to R.string.level_smallest,
                 )
-            Chips(levels.map { (level, text) -> level to stringResource(text) }, draft.level, { draft.level = it })
+            val offered = levels.filter { (level, _) -> level in draft.format.levels }
+            Chips(offered.map { (level, text) -> level to stringResource(text) }, draft.strength, { draft.level = it })
         }
     }
 }

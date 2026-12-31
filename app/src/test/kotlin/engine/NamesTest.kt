@@ -37,6 +37,7 @@ class NamesTest {
             "Trip.tgz" to "Trip",
             "Trip.tar.zst" to "Trip",
             "Trip.7z.001" to "Trip",
+            "Trip.tar.gz.001" to "Trip",
             "Notes.txt.gz" to "Notes.txt",
             "v1.2.zip" to "v1.2",
         ).forEach { (name, wanted) -> assertEquals(wanted, Names.folderFor(name)) }

@@ -1,25 +1,35 @@
 package com.cleanzip.app.engine
 
 import net.sf.sevenzipjbinding.ArchiveFormat
-import net.sf.sevenzipjbinding.SevenZip
-import net.sf.sevenzipjbinding.SevenZipException
 import java.io.File
-import java.io.IOException
 
 /** What CleanZip makes. Never RAR: its license forbids it. */
 enum class Format(
     val ending: String,
     internal val engine: ArchiveFormat,
+    /** Makes the finished TAR smaller. A TAR alone only puts files together. */
+    internal val packer: ArchiveFormat? = null,
 ) {
     ZIP("zip", ArchiveFormat.ZIP),
     SEVEN_ZIP("7z", ArchiveFormat.SEVEN_ZIP),
     TAR("tar", ArchiveFormat.TAR),
+    TAR_GZ("tar.gz", ArchiveFormat.TAR, ArchiveFormat.GZIP),
+    TAR_XZ("tar.xz", ArchiveFormat.TAR, ArchiveFormat.XZ),
     ;
 
     /** As people write it. */
     val title get() = if (this == SEVEN_ZIP) ending else ending.uppercase()
 
-    val canLock get() = this != TAR
+    val canLock get() = engine != ArchiveFormat.TAR
+
+    /** Which of them make a difference. Who wants a TAR that is not smaller takes a TAR. */
+    val levels: List<Level>
+        get() =
+            when {
+                canLock -> Level.entries
+                packer != null -> Level.entries - Level.NONE
+                else -> emptyList()
+            }
 
     /** A ZIP knows only the signs of an English keyboard in its password. */
     fun takes(password: String) = this != ZIP || (password.length <= MOST_SIGNS && password.all { it in ' '..'~' })
@@ -57,8 +67,9 @@ class Made(
 class Compressor(
     archives: Archives,
     private val halves: Halves,
-    private val cores: Int = Runtime.getRuntime().availableProcessors(),
+    cores: Int = Runtime.getRuntime().availableProcessors(),
 ) {
+    private val writer = Writer(cores)
     private val originals = Originals(archives)
 
     /** Throws a [Problem]. Null when it was stopped: then nothing is new, and nothing is gone. */
@@ -75,58 +86,52 @@ class Compressor(
         val folder = recipe.target.absoluteFile.parentFile ?: throw Problem.CannotWrite()
         check(recipe, things, folder)
         val half = halves.begin(folder, recipe.target.name)
+        val tar = recipe.format.packer?.let { halves.begin(folder, recipe.target.name) }
         try {
             val first = if (recipe.deletesSources) Stretch(progress, 0f, MAKING) else progress
-            val files = write(recipe, things, half, first)
-            if (progress.isStopped) return null
+            val files = write(recipe, things, half, tar, first) ?: return null
             val made = name(files, recipe)
             if (recipe.deletesSources &&
-                !originals.delete(recipe, things, made, Stretch(progress, MAKING, 1f))
+                !originals.delete(recipe, things, made, tar, Stretch(progress, MAKING, 1f))
             ) {
                 return null
             }
             return Made(made, things.count { !it.isFolder }, things.sumOf { it.size })
         } finally {
             halves.end(half)
+            tar?.let(halves::end)
         }
     }
 
-    /** Without compression the size is known before. */
+    /** Without compression the size is known before. A TAR needs it too, also when it is packed afterwards. */
     private fun check(
         recipe: Recipe,
         things: List<Thing>,
         folder: File,
     ) {
-        if (recipe.format != Format.TAR && recipe.level != Level.NONE) return
+        if (recipe.format.canLock && recipe.level != Level.NONE) return
         val missing = things.sumOf { it.size } - folder.usableSpace
         if (missing > 0) throw Problem.NoSpace(missing)
     }
 
+    /** Null when it was stopped. A [tar] is packed in a second step, because the engine cannot do both at once. */
     private fun write(
         recipe: Recipe,
         things: List<Thing>,
         half: File,
+        tar: File?,
         progress: Progress,
-    ): List<File> {
-        val password = recipe.password?.takeIf { it.isNotEmpty() && recipe.format.canLock }
-        val feeder = if (password == null) Feeder(things, progress) else LockingFeeder(things, progress, password)
-        val size = things.sumOf { it.size }
-        val out = PartsOut(half, recipe.partSize) { at -> feeder.stopFor(writeProblem(half, size - at, at)) }
-        try {
-            feeder.use {
-                out.use {
-                    SevenZip.openOutArchive(recipe.format.engine).use { archive ->
-                        archive.set(recipe.format, recipe.level, password != null, recipe.hidesNames, cores)
-                        archive.createArchive(out, things.size, feeder)
-                    }
-                }
+    ): List<File>? {
+        val packer = recipe.format.packer
+        val files =
+            if (packer == null || tar == null) {
+                writer.write(recipe, things, half, progress)
+            } else {
+                writer.write(recipe, things, tar, Stretch(progress, 0f, JOINING))
+                if (progress.isStopped) return null
+                writer.pack(packer, recipe, tar, half, Stretch(progress, JOINING, 1f, things.size))
             }
-        } catch (_: SevenZipException) {
-            if (!progress.isStopped) throw feeder.problem ?: Problem.NotMade()
-        } catch (_: IOException) {
-            throw writeProblem(half, size, 0)
-        }
-        return out.files
+        return files.takeIf { !progress.isStopped }
     }
 
     /** Its real name, and never the one of a file that exists. */
@@ -145,5 +150,8 @@ class Compressor(
     private companion object {
         /** So much of the way is the making, and the rest is the check. */
         const val MAKING = 0.7f
+
+        /** A TAR is only copied together, and that is quick beside packing it. */
+        const val JOINING = 0.2f
     }
 }

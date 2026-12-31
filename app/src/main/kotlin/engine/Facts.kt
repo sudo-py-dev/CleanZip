@@ -38,11 +38,17 @@ fun Archives.facts(
                 .toList()
         val tar = Names.holdsTar(contents.file.name)
         Facts(
-            if (tar) "TAR, ${contents.file.extension.uppercase()}" else titleOf(archive.archiveFormat),
+            if (tar) {
+                "TAR, ${Names.whole(
+                    contents.file.name,
+                ).substringAfterLast('.').uppercase()}"
+            } else {
+                titleOf(archive.archiveFormat)
+            },
             contents.files.size,
             contents.entries.size - contents.files.size,
             contents.size,
-            if (tar) contents.file.length() else contents.weight,
+            if (tar) weightOf(contents.file) else contents.weight,
             contents.files.any { it.isLocked },
             archive.getArchiveProperty(PropID.SOLID) == true,
             methods,

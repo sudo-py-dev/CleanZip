@@ -40,7 +40,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all. You can also decide it before.
-- **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
+- **Compresses** files and folders to ZIP, 7z, TAR, TAR.GZ or TAR.XZ, in parts, and as strong as you like. ZIP and 7z also with a password.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
 - **Shows what it does.** Tick a file and the bar opens. It becomes a ring that fills while your files come out.
