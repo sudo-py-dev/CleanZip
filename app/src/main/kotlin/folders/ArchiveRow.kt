@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +37,7 @@ import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.live.rises
+import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.RowInk
@@ -55,6 +57,7 @@ internal fun ArchiveRow(
     item: Item,
     state: DeskState,
     actions: FoldersActions,
+    boxes: State<Float>,
     modifier: Modifier,
 ) {
     val opened = state.opened?.takeIf { it.item == item.file }
@@ -80,7 +83,7 @@ internal fun ArchiveRow(
         val choose = stringResource(R.string.choose_name, item.file.name)
         val pick = { actions.onPick(item) }.takeIf { canPick(item, state) }
         val isOpen = opened != null
-        val box = @Composable { RowCheck(ToggleableState.Off, choose, pick, isOnCover = isOpen) }
+        val box = @Composable { RowCheck(ToggleableState.Off, choose, isOnCover = isOpen) }
         ThingRow(
             { Box(Modifier.rises(item.file.path, item.kind, false)) { KindIcon(item.kind, isOnCover = isOpen) } },
             item.file.name,
@@ -91,7 +94,7 @@ internal fun ArchiveRow(
                 .combinedClickable(onLongClickLabel = choose, onLongClick = pick) { actions.onItem(item) }
                 .semantics { stateDescription = said },
             change.coverInk(isFresh),
-            end = if (pick == null) null else ({ box() }),
+            end = if (pick == null) null else ({ ComingBox(boxes, box) }),
         )
         AnimatedVisibility(
             hasInside,

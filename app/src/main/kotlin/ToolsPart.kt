@@ -182,7 +182,17 @@ internal fun BinPart(
     val bin by binning.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { binning.open() }
     SideEffect { Place.screen = "bin" }
-    BackHandler(onBack = onBack)
-    val actions = BinActions(binning::turn, binning::turnAll, binning::putBack, binning::delete, onBack)
+    // As in the folders, Back first ends the choosing
+    val leave = { if (bin.chosen.isEmpty()) onBack() else binning.chooseNone() }
+    BackHandler(onBack = leave)
+    val actions =
+        BinActions(
+            onTurn = binning::turn,
+            onHint = { desk.say(Notice.TickFirst) },
+            onTurnAll = binning::turnAll,
+            onPutBack = binning::putBack,
+            onDelete = binning::delete,
+            onBack = leave,
+        )
     BinScreen(bin, notice, actions)
 }

@@ -1,6 +1,7 @@
 package com.cleanzip.app.bin
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -10,6 +11,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -31,12 +33,14 @@ import com.cleanzip.app.ui.BIG_TEXT
 import com.cleanzip.app.ui.Beside
 import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.ComesUp
+import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.MainButton
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.boxesOf
 import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
@@ -46,6 +50,8 @@ import com.cleanzip.app.ui.theme.softError
 
 class BinActions(
     val onTurn: (Binned) -> Unit = {},
+    /** A touch while nothing is chosen. Nothing in here can be opened. */
+    val onHint: () -> Unit = {},
     val onTurnAll: () -> Unit = {},
     val onPutBack: () -> Unit = {},
     val onDelete: () -> Unit = {},
@@ -77,12 +83,21 @@ fun BinScreen(
         val empty = pluralStringResource(R.plurals.bin_empty, Bin.DAYS, Bin.DAYS)
         return@Page Message(R.drawable.ic_delete, empty, modifier)
     }
+    val isChoosing = bin.chosen.isNotEmpty()
+    val boxes = boxesOf(isChoosing)
     LazyColumn(modifier) {
         item { WaitRow(Modifier.animateItem()) }
         items(items, key = { it.file.path }) { binned ->
-            BinRow(binned, binned.file in bin.chosen, Modifier.animateItem(placementSpec = Motion.open())) {
-                actions.onTurn(binned)
-            }
+            val turn = { actions.onTurn(binned) }
+            val isChosen = binned.file in bin.chosen
+            val choose = stringResource(R.string.choose_name, binned.home.name)
+            val touch =
+                if (isChoosing) {
+                    Modifier.toggleable(isChosen, role = Role.Checkbox) { turn() }
+                } else {
+                    Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = turn, onClick = actions.onHint)
+                }
+            BinRow(binned, isChosen, boxes, Modifier.animateItem(placementSpec = Motion.open()), touch)
         }
     }
 }
@@ -128,8 +143,9 @@ private fun WaitRow(modifier: Modifier) =
 private fun BinRow(
     binned: Binned,
     isChosen: Boolean,
+    boxes: State<Float>,
     modifier: Modifier,
-    onTurn: () -> Unit,
+    touch: Modifier,
 ) {
     val name = binned.home.name
     val kind = if (binned.isFolder) Kind.FOLDER else Kind.of(name)
@@ -154,10 +170,10 @@ private fun BinRow(
         modifier
             .background(if (isChosen) colors.secondaryContainer else colors.background)
             .lineBelow()
-            .toggleable(isChosen, role = Role.Checkbox) { onTurn() },
+            .then(touch),
         under = { if (isBig) days() },
     ) {
         if (!isBig) days()
-        RowCheck(ToggleableState(isChosen), name)
+        ComingBox(boxes) { RowCheck(ToggleableState(isChosen), name) }
     }
 }

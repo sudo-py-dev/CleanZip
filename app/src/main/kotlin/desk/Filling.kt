@@ -132,6 +132,8 @@ class Filling internal constructor(
             }
     }
 
+    fun chooseNone() = shown.update { it?.copy(chosen = emptySet()) }
+
     /** Of the same files one always stays. */
     fun tick(file: File) {
         now.update { it.rested() }

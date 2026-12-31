@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -25,6 +26,7 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.WorkButton
+import com.cleanzip.app.ui.boxesOf
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
 import java.io.File
@@ -66,6 +68,7 @@ fun FillScreen(
     val shares = sharesOf(filled)
     val most = shares.maxOfOrNull { it.size ?: 0 } ?: 0
     val list = rememberLazyListState()
+    val boxes = boxesOf(filled.chosen.isNotEmpty())
     LaunchedEffect(filled.open) {
         val at = shares.indexOfFirst { it.line != null && it.line == filled.open } + 1 // the head comes first
         if (at > 0) list.showFrom(at)
@@ -81,8 +84,8 @@ fun FillScreen(
             }
             when {
                 !isOpen -> Unit
-                line == FillLine.Doubles -> doubles(filled, actions)
-                else -> files(filled, actions)
+                line == FillLine.Doubles -> doubles(filled, actions, boxes)
+                else -> files(filled, actions, boxes)
             }
         }
         if (!fill.isDone) item(COUNTING) { Quiet(pluralStringResource(R.plurals.counting, fill.files, fill.files)) }
@@ -99,9 +102,10 @@ private suspend fun LazyListState.showFrom(at: Int) {
 private fun LazyListScope.files(
     filled: Filled,
     actions: FillActions,
+    boxes: State<Float>,
 ) {
     items(filled.items, key = { it.file.path }) {
-        FileRow(it, it.file in filled.chosen, actions, Modifier.animateItem())
+        FileRow(it, it.file in filled.chosen, actions, boxes, filled.chosen.isNotEmpty(), Modifier.animateItem())
     }
     if (filled.items.size >= Fill.MOST && filled.open is FillLine.Of) {
         item(MOST) { Quiet(stringResource(R.string.only_biggest)) }
@@ -111,6 +115,7 @@ private fun LazyListScope.files(
 private fun LazyListScope.doubles(
     filled: Filled,
     actions: FillActions,
+    boxes: State<Float>,
 ) {
     val twins = filled.twins
     when {
@@ -125,7 +130,7 @@ private fun LazyListScope.doubles(
                     onClick = actions.onTickDoubles,
                 )
             }
-            twins.forEach { same -> one(same, filled, actions) }
+            twins.forEach { same -> one(same, filled, actions, boxes) }
         }
     }
 }
@@ -134,6 +139,7 @@ private fun LazyListScope.one(
     same: Twins,
     filled: Filled,
     actions: FillActions,
+    boxes: State<Float>,
 ) {
     val size = same.items.first().amount ?: 0
     item("twins ${same.items.first().file.path}") {
@@ -141,7 +147,15 @@ private fun LazyListScope.one(
         Quiet(pluralStringResource(R.plurals.the_same, count, count, sizeText(size)))
     }
     items(same.items, key = { it.file.path }) {
-        FileRow(it, it.file in filled.chosen, actions, Modifier.animateItem(), hasWay = true)
+        FileRow(
+            it,
+            it.file in filled.chosen,
+            actions,
+            boxes,
+            filled.chosen.isNotEmpty(),
+            Modifier.animateItem(),
+            hasWay = true,
+        )
     }
 }
 

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -21,6 +22,7 @@ import com.cleanzip.app.live.rises
 import com.cleanzip.app.opening.FaceIcon
 import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.settings.Listing
+import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.dateText
@@ -30,12 +32,13 @@ import com.cleanzip.app.ui.sizeText
 /** What a person wants to see of each file. */
 val LocalListing = staticCompositionLocalOf { Listing() }
 
-/** A line that is no open archive. Its box chooses it. While a person chooses, a touch on a file does that too. */
+/** A line that is no open archive. A long press chooses it. From then on all have a box, and a touch on a file is enough. */
 @Composable
 internal fun ItemRow(
     item: Item,
     state: DeskState,
     actions: FoldersActions,
+    boxes: State<Float>,
     modifier: Modifier,
 ) = FreshOr(state.fresh?.made?.contains(item.file) == true, modifier) { ink ->
     val name =
@@ -54,11 +57,7 @@ internal fun ItemRow(
         if (isTurned) {
             Modifier.triStateToggleable(isPicked, role = Role.Checkbox) { actions.onPick(item) }
         } else {
-            val ask = { actions.onOpenWith(item) }
-            val label = if (item.hasFace) stringResource(R.string.open_with) else choose
-            Modifier.combinedClickable(onLongClickLabel = label, onLongClick = if (item.hasFace) ask else pick) {
-                actions.onItem(item)
-            }
+            Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = pick) { actions.onItem(item) }
         }
     val tint =
         if (isPicked == ToggleableState.On) {
@@ -77,7 +76,7 @@ internal fun ItemRow(
         factOf(item),
         tint.lineBelow().then(touch),
         ink,
-        end = if (pick == null) null else ({ box() }),
+        end = if (pick == null) null else ({ ComingBox(boxes, box) }),
     )
 }
 

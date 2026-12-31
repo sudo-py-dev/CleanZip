@@ -117,8 +117,14 @@ private fun Nodes(
 ) = LazyColumn(modifier) {
     // Two files can have one name, so the number is a part of the key
     itemsIndexed(nodes, key = { at, node -> "$at ${node.path}" }) { _, node ->
-        val view = { asks: Boolean -> actions.onView(node, asks) }
-        NodeRow(node, opened, { actions.onChoose(node) }, { onOpen(node) }, view, place = placeOf(node))
+        NodeRow(
+            node,
+            opened,
+            { actions.onChoose(node) },
+            { onOpen(node) },
+            { actions.onView(node) },
+            place = placeOf(node),
+        )
     }
 }
 

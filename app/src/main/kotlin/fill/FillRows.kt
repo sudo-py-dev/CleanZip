@@ -3,15 +3,18 @@ package com.cleanzip.app.fill
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -20,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
@@ -32,6 +36,7 @@ import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.opening.FaceIcon
 import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.ui.BIG_TEXT
+import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.RowCheck
@@ -92,12 +97,15 @@ internal fun ShareRow(
     }
 }
 
-/** A touch looks at it, and the box ticks it. */
+/** A touch looks at it, and a long press chooses it. From then on a touch is enough. */
 @Composable
 internal fun FileRow(
     item: Item,
     isTicked: Boolean,
     actions: FillActions,
+    boxes: State<Float>,
+    /** Some file is chosen already. */
+    isChoosing: Boolean,
     modifier: Modifier,
     /** With the whole way to it, where the name alone tells nothing. */
     hasWay: Boolean = false,
@@ -106,6 +114,14 @@ internal fun FileRow(
     val colors = MaterialTheme.colorScheme
     val way = wayTo(item.file.parentFile)
     val more = if (hasWay) dateText(item.time) else short(way.name)
+    val choose = stringResource(R.string.choose_name, name)
+    val tick = { actions.onTick(item.file) }
+    val touch =
+        if (isChoosing) {
+            Modifier.toggleable(isTicked, role = Role.Checkbox) { tick() }
+        } else {
+            Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = tick) { actions.onLook(item) }
+        }
     ThingRow(
         { FaceIcon(item.kind, if (item.kind == Kind.ARCHIVE) null else faceOf(name, item.file)) },
         name,
@@ -113,10 +129,10 @@ internal fun FileRow(
         modifier
             .background(if (isTicked) colors.secondaryContainer else colors.surfaceContainer)
             .lineBelow()
-            .clickable { actions.onLook(item) },
+            .then(touch),
         under = { if (hasWay) PlaceOf(way.path) },
     ) {
-        RowCheck(ToggleableState(isTicked), stringResource(R.string.choose_name, name), { actions.onTick(item.file) })
+        ComingBox(boxes) { RowCheck(ToggleableState(isTicked), choose) }
     }
 }
 

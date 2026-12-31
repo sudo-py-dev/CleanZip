@@ -41,6 +41,8 @@ class Binning internal constructor(
         read()
     }
 
+    fun chooseNone() = shown.update { it.copy(chosen = emptySet()) }
+
     fun read() {
         scope.launch {
             val items = withContext(io) { bin.all() }

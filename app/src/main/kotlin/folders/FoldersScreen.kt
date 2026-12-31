@@ -27,10 +27,8 @@ class FoldersActions(
     val onItem: (Item) -> Unit = {},
     val onChoose: (Node) -> Unit = {},
     val onInside: (Node) -> Unit = {},
-    /** A file, with the app that the person chooses now. */
-    val onOpenWith: (Item) -> Unit = {},
-    /** The same for a file in the open archive. The second is true when the person wants to choose. */
-    val onView: (Node, Boolean) -> Unit = { _, _ -> },
+    /** A file in the open archive is opened. */
+    val onView: (Node) -> Unit = {},
     /** The three at the top. */
     val onAdd: () -> Unit = {},
     val onExtract: () -> Unit = {},

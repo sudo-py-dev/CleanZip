@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.ui.boxesOf
 import com.cleanzip.app.ui.theme.Motion
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
@@ -25,6 +26,7 @@ internal fun Items(
     modifier: Modifier,
 ) {
     val list = rememberLazyListState()
+    val boxes = boxesOf(state.picked != null)
     val opened = state.opened
     // The photos come a moment later, and then it grows once more
     LaunchedEffect(opened?.item, opened?.inside != null, opened?.pictures.isNullOrEmpty()) {
@@ -47,10 +49,11 @@ internal fun Items(
                     item,
                     state,
                     actions,
+                    boxes,
                     Modifier.animateItem(placementSpec = Motion.open()),
                 )
             } else {
-                ItemRow(item, state, actions, Modifier.animateItem(placementSpec = Motion.open()))
+                ItemRow(item, state, actions, boxes, Modifier.animateItem(placementSpec = Motion.open()))
             }
         }
     }

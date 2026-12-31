@@ -15,6 +15,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
@@ -124,7 +125,7 @@ class AppTest {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")
         shows("a.txt")
-        touch("Choose a.txt")
+        hold("a.txt")
         shows("1 chosen")
         compose.activityRule.scenario.recreate()
         shows("1 chosen")
@@ -164,7 +165,7 @@ class AppTest {
     @Test
     fun `choose a file, compress it, and share the archive`() {
         begin { it.resolve("a.txt").writeText("some text") }
-        touch("Choose a.txt")
+        hold("a.txt")
         touch("Compress")
         shows("7z")
         press("Compress")
@@ -262,8 +263,9 @@ class AppTest {
         reader("Writer")
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
-        compose.onNode(has("a.txt")).performTouchInput { longClick() }
-        shows("Open with")
+        hold("a.txt")
+        touch("More")
+        press("Open with")
         press("Always for .txt files")
         compose
             .onAllNodes(has("Writer"))
@@ -271,6 +273,7 @@ class AppTest {
             .performScrollTo()
             .performClick()
         assertEquals("com.example.writer", opened().component?.packageName)
+        touch("Stop choosing")
         press("a.txt")
         assertEquals("com.example.writer", opened().component?.packageName)
         settings()
@@ -280,7 +283,7 @@ class AppTest {
             compose.onAllNodes(remove, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNode(remove, useUnmergedTree = true).performClick()
-        shows("No app is chosen yet. Hold a file, tick Always, and choose an app.")
+        shows("No app is chosen yet. Hold a file, touch Open with in the three dots, tick Always, and choose an app.")
     }
 
     @Test
@@ -368,11 +371,17 @@ class AppTest {
         more("Search")
         compose.onNode(hasSetTextAction()).performTextInput("A.")
         shows("a.txt")
-        touch("Choose a.txt")
+        hold("a.txt")
         shows("1 chosen")
         back()
         shows("c.txt")
         shows("1 chosen")
+    }
+
+    /** The first one is chosen by a long press. After that a touch is enough. */
+    private fun hold(name: String) {
+        shows(name)
+        compose.onAllNodes(has(name)).onLast().performTouchInput { longClick() }
     }
 
     private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()
@@ -415,7 +424,7 @@ class AppTest {
         press("Theme")
         press("Dark")
         touch("Back")
-        touch("Choose a.txt")
+        hold("a.txt")
         touch("Compress")
         shows("a.7z")
         assertEquals(
@@ -466,7 +475,7 @@ class AppTest {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b.txt" to ByteArray(7)) }
         press("Trip.zip")
         shows("a.txt")
-        touch("Choose a.txt")
+        hold("a.txt")
         shows("1 chosen")
         touch("Delete")
         shows("Delete 1 file?")
@@ -532,7 +541,7 @@ class AppTest {
             it.resolve("a.txt").writeText("x")
             it.resolve("b.txt").writeText("x")
         }
-        touch("Choose a.txt")
+        hold("a.txt")
         touch("Delete")
         shows("Delete a.txt?")
         press("Delete")
@@ -541,7 +550,7 @@ class AppTest {
         touch("Menu")
         press("Bin")
         shows("7 days left")
-        press("a.txt")
+        hold("a.txt")
         press("Put back 1")
         shows("1 item is back in its place.")
         assertEquals(listOf("a.txt", "b.txt"), download.list()?.sorted())
@@ -550,7 +559,7 @@ class AppTest {
     @Test
     fun `chosen files come along into a new folder, are put down there, and Undo brings them back`() {
         begin { it.resolve("a.txt").writeText("x") }
-        touch("Choose a.txt")
+        hold("a.txt")
         touch("Move")
         shows("Where to?")
         shows("Open a folder first")
@@ -572,7 +581,7 @@ class AppTest {
                 folder.resolve(name).apply { writeText(name) }.setLastModified(1_700_000_000_000 + at * 60_000)
             }
         }
-        touch("Choose x.txt")
+        hold("x.txt")
         press("y.txt")
         more("Rename")
         shows("x.txt")
@@ -622,7 +631,7 @@ class AppTest {
         press("What fills the phone")
         press("Videos")
         shows("a.mp4")
-        touch("Choose a.mp4")
+        hold("a.mp4")
         press("Delete 1, 3\u00A0KB")
         press("Move to the bin")
         shows("1 item is in the bin now.")
@@ -636,12 +645,29 @@ class AppTest {
     }
 
     @Test
+    fun `the boxes are only there while a person chooses`() {
+        begin { all -> listOf("a.txt", "b.txt").forEach { all.resolve(it).writeText("x") } }
+        shows("b.txt")
+        val boxes = { compose.onAllNodes(isToggleable()).fetchSemanticsNodes().size }
+        assertEquals(0, boxes())
+        hold("a.txt")
+        shows("1 chosen")
+        assertEquals(2, boxes())
+        press("b.txt")
+        shows("2 chosen")
+        press("a.txt")
+        press("b.txt")
+        shows("CleanFolder")
+        assertEquals(0, boxes())
+    }
+
+    @Test
     fun `a tool with nothing chosen says what to do first`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
         touch("Extract")
-        shows("Tick files first")
-        touch("Choose a.txt")
+        shows("Hold a file to choose it")
+        hold("a.txt")
         compose.onNodeWithContentDescription("Extract").assertDoesNotExist() // nothing there can be extracted
         touch("Stop choosing")
         shows("CleanFolder")

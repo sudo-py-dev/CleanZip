@@ -2,7 +2,6 @@ package com.cleanzip.app.inside
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -28,24 +27,26 @@ import com.cleanzip.app.live.rises
 import com.cleanzip.app.opening.Face
 import com.cleanzip.app.opening.FaceIcon
 import com.cleanzip.app.opening.faceOf
+import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.boxesOf
 import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** A touch opens a file or a folder, and the box chooses it. While a person chooses, a touch on a file does that too. */
+/** A touch opens a file or a folder, and a long press chooses it. From then on a touch on a file is enough. */
 @Composable
 fun NodeRow(
     node: Node,
     opened: Opened,
     onChoose: () -> Unit,
     onOpen: () -> Unit,
-    /** A file is opened without extracting it. True: with another app than usual. */
-    onView: (Boolean) -> Unit,
+    /** A file is opened without extracting it. */
+    onView: () -> Unit,
     modifier: Modifier = Modifier,
     /** Where it is, when the other lines are from other folders. */
     place: String? = null,
@@ -54,18 +55,26 @@ fun NodeRow(
 ) {
     val isChosen = remember(node, opened.chosen) { chosenState(node, opened.chosen) }
     val isAtWork = opened.work != null
+    val boxes = boxesOf(isAtWork || opened.chosen.isNotEmpty())
     val isTurned = !node.isFolder && opened.chosen.isNotEmpty()
     val face = nodeFace(node, opened)
+    val canChoose = !isAtWork && node.files.isNotEmpty()
+    val choose = stringResource(R.string.choose_name, node.name)
+    val hold = onChoose.takeIf { canChoose }
     val touch =
         when {
-            node.isFolder -> Modifier.clickable(onClickLabel = stringResource(R.string.open), onClick = onOpen)
-            isAtWork || node.files.isEmpty() -> Modifier
-            isTurned -> Modifier.triStateToggleable(isChosen, role = Role.Checkbox, onClick = onChoose)
-            else -> {
-                val label = stringResource(R.string.open_with)
-                val ask = { onView(true) }
-                Modifier.combinedClickable(onLongClickLabel = label, onLongClick = ask) { onView(false) }
+            node.isFolder -> {
+                val open = stringResource(R.string.open)
+                Modifier.combinedClickable(
+                    onClickLabel = open,
+                    onLongClickLabel = choose,
+                    onLongClick = hold,
+                    onClick = onOpen,
+                )
             }
+            !canChoose -> Modifier
+            isTurned -> Modifier.triStateToggleable(isChosen, role = Role.Checkbox, onClick = onChoose)
+            else -> Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = hold, onClick = onView)
         }
     val fact =
         if (node.isFolder) {
@@ -90,7 +99,7 @@ fun NodeRow(
             .then(touch),
         start = if (isUnder) Space.xl else Space.l,
         under = { if (!place.isNullOrEmpty()) PlaceOf(place) },
-    ) { Mark(node, isChosen, opened, onChoose.takeUnless { isTurned }) }
+    ) { ComingBox(boxes) { Mark(node, isChosen, opened, onChoose.takeUnless { isTurned }) } }
 }
 
 /** The first photos of an archive are read already. Of all others the app is known. */

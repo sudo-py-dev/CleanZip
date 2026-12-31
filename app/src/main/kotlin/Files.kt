@@ -61,8 +61,7 @@ internal fun Files(
             },
             onChoose = desk::choose,
             onInside = { inside = it.path },
-            onOpenWith = { app.openings.open(context, it.file, asks = true) },
-            onView = desk.viewing::open,
+            onView = { desk.viewing.open(it) },
             // New files come where the person looks: in the open folder, or in the one that the list shows
             onAdd = {
                 desk.add(

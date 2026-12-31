@@ -29,8 +29,16 @@ internal fun FillPart(
     LaunchedEffect(Unit) { filling.open() }
     SideEffect { Place.screen = "fill" }
     val leave = {
-        filling.leave()
-        onBack()
+        // As in the folders, Back first ends the choosing
+        if (filling.state.value
+                ?.chosen
+                .isNullOrEmpty()
+        ) {
+            filling.leave()
+            onBack()
+        } else {
+            filling.chooseNone()
+        }
     }
     BackHandler(onBack = leave)
     val filled = state ?: return

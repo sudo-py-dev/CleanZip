@@ -199,11 +199,11 @@
     <string name="as_video">סרטון</string>
     <string name="taking_out">הקובץ יוצא מהארכיון</string>
     <string name="opening_apps">אפליקציות לפתיחת קבצים</string>
-    <string name="no_openers">עוד לא נבחרה אפליקציה. מחזיקים אצבע על קובץ, מסמנים תמיד ובוחרים אפליקציה.</string>
+    <string name="no_openers">עוד לא נבחרה אפליקציה. מחזיקים אצבע על קובץ, נוגעים ב״פתיחה באמצעות״ בשלוש הנקודות, מסמנים תמיד ובוחרים אפליקציה.</string>
     <string name="openers_about">הקבצים האלה נפתחים באפליקציה שבחרת. נגיעה בשורה מחליפה אותה.</string>
     <string name="app_gone">האפליקציה הזאת כבר לא בטלפון</string>
     <string name="help_files">פתיחת קובץ</string>
-    <string name="help_files_about">נגיעה פותחת אותו, גם בתוך ארכיון. החזקה מאפשרת לבחור אפליקציה.</string>
+    <string name="help_files_about">נגיעה פותחת אותו, גם בתוך ארכיון. החזקה בוחרת אותו, ואז נוגעים בעוד קבצים. פתיחה באמצעות נמצאת בשלוש הנקודות.</string>
     <string name="wrong_place">אי אפשר לשים שם קבצים. צריך לבחור תיקייה בטלפון או בכרטיס.</string>
 
     <!-- Settings -->
@@ -392,7 +392,7 @@
     <string name="add_this_folder">הוספת התיקייה הזאת</string>
     <string name="history">היסטוריה</string>
     <string name="no_history">כאן מופיעות התיקיות והארכיונים שפתחת.</string>
-    <string name="tick_first">קודם צריך לסמן קבצים</string>
+    <string name="tick_first">מחזיקים אצבע על קובץ כדי לבחור אותו</string>
     <string name="cannot_change">אי אפשר לשנות כאן את הארכיון הזה. קודם צריך לחלץ אותו.</string>
     <string name="open_locked">לארכיון הזה יש סיסמה. צריך לפתוח אותו לבד.</string>
     <string name="open_huge">הארכיון הזה הופך לגדול מאוד. צריך לפתוח אותו לבד.</string>
@@ -493,7 +493,7 @@
     <string name="name_taken">השם הזה תפוס</string>
     <string name="bad_name">בשם אי אפשר : * ? \" &lt; &gt; | / \\, והוא לא יכול להיות ארוך כל כך</string>
     <string name="help_move">העתקה והעברה</string>
-    <string name="help_move_about">מסמנים קבצים ונוגעים בהעתקה או בהעברה. הם מחכים למטה ובאים יחד. פותחים את התיקייה שאליה הם הולכים ונוגעים בכפתור.</string>
+    <string name="help_move_about">בוחרים קבצים ונוגעים בהעתקה או בהעברה. הם מחכים למטה ובאים יחד. פותחים את התיקייה שאליה הם הולכים ונוגעים בכפתור.</string>
     <plurals name="are_in">
         <item quantity="one">פריט אחד נמצא ב-%2$s</item>
         <item quantity="two">שני פריטים נמצאים ב-%2$s</item>

@@ -37,7 +37,7 @@ internal fun OpenedBody(
                 opened,
                 onChoose = { actions.onChoose(node) },
                 onOpen = { actions.onInside(node) },
-                onView = { actions.onView(node, it) },
+                onView = { actions.onView(node) },
                 isUnder = true,
             )
         }

@@ -191,11 +191,11 @@
     <string name="as_video">Video</string>
     <string name="taking_out">Taking the file out of the archive</string>
     <string name="opening_apps">Apps that open files</string>
-    <string name="no_openers">No app is chosen yet. Hold a file, tick Always, and choose an app.</string>
+    <string name="no_openers">No app is chosen yet. Hold a file, touch Open with in the three dots, tick Always, and choose an app.</string>
     <string name="openers_about">These files open with the app that you chose. Touch one to choose another app.</string>
     <string name="app_gone">This app is not on the phone any more</string>
     <string name="help_files">Open a file</string>
-    <string name="help_files_about">Touch it, also inside an archive. Hold it to choose the app.</string>
+    <string name="help_files_about">Touch it, also inside an archive. Hold it to choose it, and then touch more of them. Open with is in the three dots.</string>
     <string name="wrong_place">Files cannot go there. Choose a folder on the phone or on a card.</string>
 
     <!-- Settings -->
@@ -372,7 +372,7 @@
     <string name="add_this_folder">Add this folder</string>
     <string name="history">History</string>
     <string name="no_history">Folders and archives that you open are shown here.</string>
-    <string name="tick_first">Tick files first</string>
+    <string name="tick_first">Hold a file to choose it</string>
     <string name="cannot_change">This archive cannot be changed here. Extract it first.</string>
     <string name="open_locked">This one has a password. Open it by itself.</string>
     <string name="open_huge">This one becomes very big. Open it by itself.</string>
@@ -426,9 +426,9 @@
     <string name="clear_history">Clear the history</string>
     <string name="help_open">Open an archive</string>
     <string name="help_open_about">Touch it in the list. Its files come out below it. Touch it again to close it.</string>
-    <string name="help_extract_about">For the open archive, or for the archives that you ticked. Tick files inside to take out only those.</string>
-    <string name="help_add_about">Tick files and folders to make an archive of them. With an open archive, it adds files to it.</string>
-    <string name="help_delete_about">Deletes what you ticked, after a question. Files of the phone wait in the bin, in the side menu. Out of an archive they are gone at once.</string>
+    <string name="help_extract_about">For the open archive, or for the archives that you chose. Choose files inside to take out only those.</string>
+    <string name="help_add_about">Choose files and folders to make an archive of them. With an open archive, it adds files to it.</string>
+    <string name="help_delete_about">Deletes what you chose, after a question. Files of the phone wait in the bin, in the side menu. Out of an archive they are gone at once.</string>
     <string name="help_more_about">Test, repair, convert, rename, send and info. Also search, jobs and settings.</string>
     <string name="help_menu_about">Phone and memory card, the bin, what fills the phone, your favorite folders, and where you were last.</string>
     <plurals name="are_chosen">
@@ -468,7 +468,7 @@
     <string name="name_taken">This name is taken</string>
     <string name="bad_name">A name cannot have : * ? \" &lt; &gt; | / \\, or be so long</string>
     <string name="help_move">Copy and move</string>
-    <string name="help_move_about">Tick files, then touch Copy or Move. They lie at the bottom and come along. Open the folder where they go, and touch the button.</string>
+    <string name="help_move_about">Choose files, then touch Copy or Move. They lie at the bottom and come along. Open the folder where they go, and touch the button.</string>
     <plurals name="are_in">
         <item quantity="one">%1$d item is in %2$s</item>
         <item quantity="other">%1$d items are in %2$s</item>

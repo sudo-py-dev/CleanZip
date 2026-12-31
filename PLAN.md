@@ -4,7 +4,7 @@ A free archive app for Android that opens, extracts and makes archives with WinR
 **Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
 
 ## One use, from start to end
-You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tick two files: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
+You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You hold one file and touch another: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
 
 ## When this happens, the app does that
 | When | Then | Test |
@@ -15,7 +15,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | "Replace it" or "Skip it" is chosen | No question comes | yes |
 | "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
 | "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
-| Add, Extract or Delete without a tick | It says to tick something first, and nothing happens | yes |
+| Add, Extract or Delete with nothing chosen | It says to hold a file to choose it, and nothing happens | yes |
+| A file, folder or archive is held (0.7.0) | It is chosen, and only now all lines have a box. A touch chooses more. Without a chosen file the boxes are gone. The same in the bin and in what fills the phone | `AppTest` |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
 | The phone turns off while compressing | The half-made archive is removed at the next start, originals are untouched | yes |
@@ -52,8 +53,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | The lent archive is closed, or the app starts again | The copy is removed, but never while a job reads it | yes |
 | A name is very long | One line everywhere. The middle is left out, so its beginning and its kind stay. A way loses its beginning. The whole name is in Info | yes |
 | A file is touched | The app that the person chose for its kind opens it, or else the one of Android. With several and no default, a sheet asks. The other app may read only this file | yes |
-| A file is held, or "Open with..." | The sheet with all apps that can open it, and "Always for these files". On a folder or an archive, holding ticks it | yes |
-| A file inside an archive is touched | Only this one comes out, into a private place, with a bar and Stop when it takes long. Nothing comes into the folder. The box ticks. While something is ticked, a touch ticks too | yes |
+| "Open with" in the three dots, with one file chosen | The sheet with all apps that can open it, and "Always for these files" | yes |
+| A file inside an archive is touched | Only this one comes out, into a private place, with a bar and Stop when it takes long. Nothing comes into the folder. A long press chooses. While something is chosen, a touch chooses too | yes |
 | It is locked, or huge | It asks for the password and goes on, or says how much space is missing | yes |
 | It is an archive itself | It opens too, and Back leads to the first one | yes |
 | Nobody knows what a file is | The app looks at how it begins. If that says nothing, it asks: text, picture, sound or video | yes |
@@ -98,7 +99,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Bar with Add, Extract, Delete and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line; the path at the bottom; an archive opens in the list | Extract |
+| Folders | Bar with Add, Extract, Delete and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens in the list | Extract |
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside a big archive | The full list, folders, search, choosing | Extract |
