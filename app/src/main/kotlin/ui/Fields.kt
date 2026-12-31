@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -92,8 +91,6 @@ fun RowCheck(
     state: ToggleableState,
     name: String,
     onPress: (() -> Unit)? = null,
-    /** On the cobalt cover it is white. */
-    isOnCover: Boolean = false,
 ) {
     val press =
         if (onPress == null) {
@@ -104,9 +101,7 @@ fun RowCheck(
                 .semantics { contentDescription = name }
         }
     Box(Modifier.size(Size.touchMin).then(press), Alignment.Center) {
-        val white = MaterialTheme.colorScheme.onPrimary
-        val ink = if (isOnCover) CheckboxDefaults.colors(uncheckedColor = white) else checkColors()
-        TriStateCheckbox(state, onClick = null, colors = ink)
+        TriStateCheckbox(state, onClick = null, colors = checkColors())
     }
 }
 

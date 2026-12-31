@@ -51,6 +51,7 @@ import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Usable
 import com.cleanzip.app.folders.Way
 import com.cleanzip.app.folders.WithSide
+import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
 import com.cleanzip.app.tools.RenameDialog
@@ -64,7 +65,7 @@ class ToolsPicturesTest(
     look: Look,
 ) : Pictures(look) {
     @Composable
-    private fun Behind() = FoldersScreen(way, state.copy(opened = opened), actions)
+    private fun Behind() = InsideScreen(Scene.inside.start, state.copy(opened = opened), way, actions) {}
 
     /** Only its lines. A menu has a window of its own, and that cannot be drawn here. */
     private fun menu(
@@ -198,12 +199,18 @@ class ToolsPicturesTest(
     @Test fun testing() =
         draw("testing") {
             val job = Job(1, JobKind.TEST, trip, Work(402_000_000, 0.42f, 9, 5))
-            FoldersScreen(way, state.copy(opened = opened, jobs = listOf(job)), actions)
+            InsideScreen(Scene.inside.start, state.copy(opened = opened, jobs = listOf(job)), way, actions) {}
         }
 
     @Test fun tested() =
         draw("tested") {
-            FoldersScreen(way, state.copy(opened = opened, notice = Notice.Tested("Trip.rar", 12, 0)), actions)
+            InsideScreen(
+                Scene.inside.start,
+                state.copy(opened = opened, notice = Notice.Tested("Trip.rar", 12, 0)),
+                way,
+                actions,
+            ) {
+            }
         }
 }
 

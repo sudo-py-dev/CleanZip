@@ -18,11 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** The colors of one line. The cover of an open archive has other ones. */
+/** The colors of one line. What is new or wrong has other ones. */
 class RowInk(
     val text: Color,
     val quiet: Color,
@@ -42,15 +41,13 @@ fun ThingRow(
     fact: String?,
     modifier: Modifier = Modifier,
     ink: RowInk = rowInk(),
-    /** What is in something else begins later. */
-    start: Dp = Space.l,
     under: @Composable ColumnScope.() -> Unit = {},
     end: (@Composable RowScope.() -> Unit)? = null,
 ) = Row(
     modifier
         .fillMaxWidth()
         .heightIn(min = Size.row)
-        .padding(start, Space.s, if (end == null) Space.l else Space.xs, Space.s),
+        .padding(Space.l, Space.s, if (end == null) Space.l else Space.xs, Space.s),
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {

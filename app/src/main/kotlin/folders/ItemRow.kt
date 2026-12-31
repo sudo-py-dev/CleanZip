@@ -32,7 +32,7 @@ import com.cleanzip.app.ui.sizeText
 /** What a person wants to see of each file. */
 val LocalListing = staticCompositionLocalOf { Listing() }
 
-/** A line that is no open archive. A long press chooses it. From then on all have a box, and a touch on a file is enough. */
+/** A long press chooses it. From then on all have a box, and a touch on a file is enough. */
 @Composable
 internal fun ItemRow(
     item: Item,
@@ -59,8 +59,10 @@ internal fun ItemRow(
         } else {
             Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = pick) { actions.onItem(item) }
         }
+    // An archive on its way open. Most are read before the eye sees it
+    val isOpening = state.opened?.item == item.file
     val tint =
-        if (isPicked == ToggleableState.On) {
+        if (isPicked == ToggleableState.On || isOpening) {
             Modifier.background(MaterialTheme.colorScheme.secondaryContainer)
         } else {
             Modifier

@@ -4,7 +4,7 @@ A free archive app for Android that opens, extracts and makes archives with WinR
 **Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
 
 ## One use, from start to end
-You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You hold one file and touch another: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
+You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.rar. It opens like a folder, and two bars on top show how big it is now and how big it becomes. You hold one file and touch another: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
 
 ## When this happens, the app does that
 | When | Then | Test |
@@ -15,6 +15,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | "Replace it" or "Skip it" is chosen | No question comes | yes |
 | "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
 | "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
+| An archive is touched (0.7.0) | It opens as a page of its own, like a folder. Back lets go of what is chosen, and then closes it. The list is still where it was | `AppTest` |
+| It is bigger than the free space (0.7.0) | The line on top says so in red, with how much is free | The picture `opened-full` |
 | Nothing is chosen (0.7.0) | The bar has only Search and the three dots. Compress, Extract, Copy, Move and Delete come when a file is chosen, and Search is in the three dots then. With an open archive Add and Extract are there too | `AppTest` |
 | A file, folder or archive is held (0.7.0) | It is chosen, and only now all lines have a box. A touch chooses more. Without a chosen file the boxes are gone. The same in the bin and in what fills the phone | `AppTest` |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
@@ -99,10 +101,10 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens in the list | Extract |
+| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens like a folder | Extract |
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
-| Inside a big archive | The full list, folders, search, choosing | Extract |
+| Inside an archive | On top: two bars, how big it is now and when extracted, its kind, how many files, and if there is room. Then its files and folders as in every folder, search, choosing | Extract |
 | Compress | Name, ZIP / 7z / TAR / TAR.GZ / TAR.XZ, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
 | Tray (0.7.0) | At the bottom of Folders: the files, how many and how big, the cross | Move here or Copy here, then Stop, then Undo |
@@ -135,7 +137,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 ## Look
 From: "A with 1", chosen 2026-12-31 (`docs/design/winrar-list.png`, `winrar-menus.png`, `winrar-settings.png`), after WinRAR for Android
 Style: flat, lines from edge to edge, a cobalt bar with small icons, square corners; light and dark
-Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
+Its own thing: the bar at the top that opens, swallows the files and becomes the ring
+An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and the bar of the extracted size grows out of the size now. What is chosen changes it. Before that the archive opened inside the list
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement

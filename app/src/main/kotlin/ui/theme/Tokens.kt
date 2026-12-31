@@ -24,7 +24,6 @@ object Corner {
     /** Buttons and fields. */
     val control = 10.dp
     val sheet = 16.dp
-    val tooth = 2.dp
 }
 
 /** What can be pressed is never under [touchMin], also when it looks smaller. */
@@ -51,7 +50,7 @@ object Size {
     val rowSmall = 56.dp
     val line = 1.dp
 
-    /** The bar with what fills the phone. */
+    /** The bars with what fills the phone, and with the sizes of an archive. */
     val fillBar = 12.dp
     val iconSmall = 20.dp
     val icon = 24.dp
@@ -76,10 +75,6 @@ object Size {
     val medal = 88.dp
     val picture = 72.dp
 
-    /** One tooth of the zipper at the edge of an open archive, and the way to the next one. */
-    val toothWide = 8.dp
-    val toothHigh = 7.dp
-    val toothStep = 14.dp
     val contentMax = 640.dp
     val side = 312.dp
     val menu = 232.dp
@@ -89,11 +84,8 @@ object Motion {
     /** What a finger touched, and check marks. */
     fun <T> touch() = spring<T>(dampingRatio = 0.6f, stiffness = 800f)
 
-    /** The archive opens, and the list makes room for it. */
+    /** A line goes to its new place in the list. */
     fun <T> open() = spring<T>(dampingRatio = 0.78f, stiffness = 220f)
-
-    /** After this time [open] is at rest. */
-    const val OPEN_MILLIS = 1_000L
 
     /** The bar opens, and all that is in it goes to its place. */
     fun <T> scene() = spring<T>(dampingRatio = 0.72f, stiffness = 130f)

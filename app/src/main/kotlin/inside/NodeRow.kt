@@ -4,8 +4,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.triStateToggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -22,7 +27,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Opened
 import com.cleanzip.app.files.Kind
-import com.cleanzip.app.folders.DoneMark
 import com.cleanzip.app.live.rises
 import com.cleanzip.app.opening.Face
 import com.cleanzip.app.opening.FaceIcon
@@ -50,8 +54,6 @@ fun NodeRow(
     modifier: Modifier = Modifier,
     /** Where it is, when the other lines are from other folders. */
     place: String? = null,
-    /** It hangs under its archive in the list. */
-    isUnder: Boolean = false,
 ) {
     val isChosen = remember(node, opened.chosen) { chosenState(node, opened.chosen) }
     val isAtWork = opened.work != null
@@ -97,7 +99,6 @@ fun NodeRow(
             .filling(node, opened)
             .lineBelow()
             .then(touch),
-        start = if (isUnder) Space.xl else Space.l,
         under = { if (!place.isNullOrEmpty()) PlaceOf(place) },
     ) { ComingBox(boxes) { Mark(node, isChosen, opened, onChoose.takeUnless { isTurned }) } }
 }
@@ -166,5 +167,13 @@ internal fun chosenState(
         0 -> ToggleableState.Off
         node.files.size -> ToggleableState.On
         else -> ToggleableState.Indeterminate
+    }
+}
+
+@Composable
+private fun DoneMark() {
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.size(Size.check).background(colors.tertiary, CircleShape), Alignment.Center) {
+        Icon(painterResource(R.drawable.ic_check), null, Modifier.padding(Space.hair).fillMaxSize(), colors.onTertiary)
     }
 }

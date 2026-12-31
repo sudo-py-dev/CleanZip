@@ -11,6 +11,7 @@
 - What fills the phone: how much each kind takes, the biggest files, and files that are there twice. Choose, delete, and there is room.
 - Cleaner lists: the boxes come only when you hold a file, and go when nothing is chosen. "Open with" is in the three dots then.
 - A tidy bar at the top: Search is always there, and the other tools come when they have something to work on.
+- An archive opens like a folder. Two bars show how big it is now and how big it becomes, and if there is room for it.
 - The list stays where it was when you come back to it.
 - When work was not finished because the phone turned off, the next start always says so.
 

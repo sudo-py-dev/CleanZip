@@ -53,15 +53,11 @@
     <string name="more">עוד</string>
 
     <!-- An archive -->
-    <string name="is_open">פתוח</string>
-    <string name="is_closed">סגור</string>
-    <string name="show_all">הצגת הכול</string>
     <string name="sizes">כאן %1$s, אחרי חילוץ %2$s</string>
-    <plurals name="chosen">
-        <item quantity="one">נבחר קובץ אחד, %2$s</item>
-        <item quantity="two">נבחרו שני קבצים, %2$s</item>
-        <item quantity="other">נבחרו %1$d קבצים, %2$s</item>
-    </plurals>
+    <string name="size_now">עכשיו</string>
+    <string name="size_extracted">אחרי חילוץ</string>
+    <string name="it_fits">יש מקום, %1$s פנויים</string>
+    <string name="does_not_fit">אין מספיק מקום, רק %1$s פנויים</string>
     <string name="choose_name">בחירה של %1$s</string>
     <string name="extract">חילוץ</string>
     <string name="open_folder">פתיחת התיקייה</string>
@@ -445,7 +441,7 @@
     <string name="keep_history">לזכור תיקיות וארכיונים</string>
     <string name="clear_history">ניקוי ההיסטוריה</string>
     <string name="help_open">פתיחת ארכיון</string>
-    <string name="help_open_about">נגיעה בו ברשימה. הקבצים שלו מופיעים מתחתיו. נגיעה נוספת סוגרת אותו.</string>
+    <string name="help_open_about">נגיעה בו ברשימה. הוא נפתח כמו תיקייה. למעלה רואים כמה הוא שוקל עכשיו וכמה אחרי חילוץ. חזרה סוגרת אותו.</string>
     <string name="help_extract_about">לארכיון הפתוח, או לארכיונים שסימנת. סימון קבצים בפנים מוציא רק אותם.</string>
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
     <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>

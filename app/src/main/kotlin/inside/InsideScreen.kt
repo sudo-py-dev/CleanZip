@@ -38,7 +38,7 @@ import com.cleanzip.app.ui.wayText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** The whole archive, one folder after the other. */
+/** An archive looks like a folder of the phone. Only its first page has a head, with how big it is and becomes. */
 @Composable
 fun InsideScreen(
     node: Node,
@@ -62,7 +62,7 @@ fun InsideScreen(
                 val title = titleOf(node, opened, isSearching = text != null)
                 FilesBar(title, live, state, actions, usable, { text = "" }, if (text != null) leave else onBack)
             },
-            foot = { Foot(placeOf(way, opened, node), state, actions, live) },
+            foot = { Foot(placeOf(way, opened, node, state.isGuest), state, actions, live) },
             isWide = true,
         ) { modifier ->
             Column(modifier) {
@@ -75,7 +75,19 @@ fun InsideScreen(
                 if (node.children.isEmpty()) {
                     Message(R.drawable.ic_folder, stringResource(R.string.empty_folder), Modifier.weight(1f))
                 } else {
-                    Nodes(node.children, opened, actions, Modifier.weight(1f))
+                    // It stays out of the list, or the bar would grow again each time it comes back into sight
+                    val growth = growthOf(inside, opened.chosen)
+                    val head = @Composable { ArchiveHead(opened, inside, state.space, growth::value) }
+                    Nodes(
+                        node.children,
+                        opened,
+                        actions,
+                        Modifier.weight(1f),
+                        head.takeIf {
+                            node.path ==
+                                inside.start.path
+                        },
+                    )
                 }
             }
         }
@@ -93,7 +105,12 @@ private fun titleOf(
     return when {
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         isSearching -> stringResource(R.string.search)
-        else -> short(node.name.ifEmpty { opened.item.name })
+        // Its first page is the archive, also when all of it is in one folder
+        node.path ==
+            opened.inside
+                ?.start
+                ?.path -> short(opened.item.name)
+        else -> short(node.name)
     }
 }
 
@@ -101,7 +118,12 @@ private fun placeOf(
     way: Way,
     opened: Opened,
     node: Node,
+    isGuest: Boolean,
 ): String {
+    if (node.path == opened.inside?.start?.path) {
+        // The place of a lent archive is only a sentence
+        return if (isGuest) way.path else way.path + wayText(listOf(opened.item.name))
+    }
     val steps = listOf(opened.item.name) + node.path.split('/').filter { it.isNotEmpty() }
     return way.path + wayText(steps)
 }
@@ -112,9 +134,11 @@ private fun Nodes(
     opened: Opened,
     actions: FoldersActions,
     modifier: Modifier,
+    head: (@Composable () -> Unit)? = null,
     placeOf: (Node) -> String? = { null },
     onOpen: (Node) -> Unit = actions.onInside,
 ) = LazyColumn(modifier) {
+    if (head != null) item(HEAD) { head() }
     // Two files can have one name, so the number is a part of the key
     itemsIndexed(nodes, key = { at, node -> "$at ${node.path}" }) { _, node ->
         NodeRow(
@@ -127,6 +151,8 @@ private fun Nodes(
         )
     }
 }
+
+private const val HEAD = "head"
 
 /** From the whole archive, whatever folder is open. Files that are chosen here stay chosen. */
 @Composable
@@ -147,7 +173,7 @@ private fun InsideResults(
         nodes == null -> Message(R.drawable.ic_search, stringResource(R.string.search_about), modifier)
         nodes.isEmpty() -> Message(R.drawable.ic_search, stringResource(R.string.nothing_found), modifier)
         else ->
-            Nodes(nodes, opened, actions, modifier, { it.path.substringBeforeLast('/', "") }) {
+            Nodes(nodes, opened, actions, modifier, placeOf = { it.path.substringBeforeLast('/', "") }) {
                 onLeave()
                 actions.onInside(it)
             }

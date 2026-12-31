@@ -14,7 +14,9 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
@@ -24,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.core.content.FileProvider
@@ -313,7 +316,7 @@ class AppTest {
         settings()
         shows("Settings")
         visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
-        shows("From another place")
+        shows("Extracts to Download")
         assertEquals(listOf("a.txt"), download.list()?.asList())
         touch("Extract")
         press("Extract")
@@ -357,7 +360,7 @@ class AppTest {
         touch("Search")
         compose.onNode(hasSetTextAction()).performTextInput("trip hol")
         press("Holiday Trip.zip")
-        shows("/Phone/Download/b/c")
+        shows("/Phone/Download/b/c/Holiday Trip.zip")
         shows("x.txt")
         assertFalse(download.resolve("b/c/Holiday Trip").exists())
     }
@@ -446,14 +449,44 @@ class AppTest {
     }
 
     @Test
+    fun `an archive opens like a folder and says how big it is and becomes, and Back closes it where it was`() {
+        begin {
+            repeat(40) { n -> it.resolve("a$n.txt").writeText("x") }
+            it.zip("Trip.zip", "a.txt" to ByteArray(3_000), "b.txt" to ByteArray(9_000))
+        }
+        shows("a1.txt")
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(has("Trip.zip"))
+        press("Trip.zip")
+        shows("b.txt")
+        compose.onNode(has("a39.txt")).assertDoesNotExist() // a page of its own
+        compose.onNode(hasText("ZIP", substring = true) and hasText("2 files", substring = true)).assertIsDisplayed()
+        val out = { size: String ->
+            val said =
+                SemanticsMatcher("$size when extracted") { node ->
+                    node.config
+                        .getOrNull(SemanticsProperties.ContentDescription)
+                        .orEmpty()
+                        .any { it.filterNot(::isUnseen).endsWith("$size when extracted") }
+                }
+            compose.waitUntil(10_000) { compose.onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+        }
+        out("12\u00A0KB")
+        hold("b.txt")
+        out("9\u00A0KB")
+        back() // first only what was chosen
+        out("12\u00A0KB")
+        back()
+        shows("Trip.zip")
+        compose.onNode(has("a39.txt")).assertIsDisplayed()
+    }
+
+    @Test
     fun `the way up in an archive ends where it began`() {
         fun startOf(vararg paths: String) = Tree.startOf(Tree.of(contents(*paths)))
-        val short = startOf("a/b/c.txt", "d.txt")
-        assertEquals("a", above("a/b", short))
-        assertNull(above("a", short))
-        val long = startOf("a/b/c.txt", "1", "2", "3", "4")
-        assertEquals("", above("a", long))
-        assertNull(above("", long))
+        val start = startOf("a/b/c.txt", "d.txt")
+        assertEquals("a", above("a/b", start))
+        assertEquals("", above("a", start))
+        assertNull(above("", start))
         assertNull(above("Trip", startOf("Trip/1", "Trip/2")))
     }
 
@@ -717,7 +750,7 @@ class AppTest {
         shows("/Phone/Download")
         touch("Menu")
         press("Trip.zip")
-        shows("/Phone/Download/Work")
+        shows("/Phone/Download/Work/Trip.zip")
         shows("a.txt")
     }
 

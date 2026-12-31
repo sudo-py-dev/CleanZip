@@ -34,7 +34,7 @@ app/src/main/kotlin/
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
                             Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Viewing a file inside an archive, Showing the big view, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
-  folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
+  folders/                  the list of files. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
   bin/                      the page of the bin
   fill/                     the page of what fills the phone: a Share is one line, which opens with its files
   names/                    the page with one name for many files
@@ -43,7 +43,7 @@ app/src/main/kotlin/
                             Faces has the preview or the icon of each file
   live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work
   extract/                  the page before files come out
-  inside/                   Tree sorts an archive into folders. The full list, and NodeRow, one line of it
+  inside/                   Tree sorts an archive into folders. InsideScreen shows them, ArchiveHead the two sizes on top, NodeRow one line
   compress/                 what the chosen files become. Draft is what was chosen until now
   tools/                    the sheets and screens of the three dots: info, a new name or folder, and the benchmark: Dial flies, Print has the rays, Told the result
   passwords/                the saved ones. Vault closes them, Unlock asks for the finger

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/opened.png" width="240" alt="An archive that opens inside the list of files">
+  <img src="docs/screenshots/opened.png" width="240" alt="An open archive, with its size now and when extracted">
   <img src="docs/screenshots/working.png" width="240" alt="The ring that shows how far the work is">
   <img src="docs/screenshots/chosen.png" width="240" alt="Two files are chosen, and the bar is open with its tools">
   <img src="docs/screenshots/compress.png" width="240" alt="Making an archive: its name, kind, strength and password">

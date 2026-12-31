@@ -1,11 +1,11 @@
 package com.cleanzip.app
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,7 +22,6 @@ import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.LocalListing
-import com.cleanzip.app.folders.MOST_LINES
 import com.cleanzip.app.folders.TrayActions
 import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.inside.InsideScreen
@@ -44,11 +43,13 @@ internal fun Files(
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
-    var inside by rememberSaveable { mutableStateOf<String?>(null) } // why: Compose keeps it over a turn of the phone
-    var over by rememberSaveable { mutableStateOf<Over?>(null) } // why: the same
     val opened = state.opened
-    val node = opened?.inside?.let { all -> inside?.let { Tree.find(all.root, it) } }
-    LaunchedEffect(opened == null) { if (opened == null) inside = null }
+    // why: Compose keeps it over a turn of the phone. Null is the first page
+    var inside by rememberSaveable(opened?.item) { mutableStateOf<String?>(null) }
+    var over by rememberSaveable { mutableStateOf<Over?>(null) } // why: the same
+    val node = opened?.inside?.let { all -> inside?.let { Tree.find(all.root, it) } ?: all.start }
+    // Out of an archive, the list is still where it was
+    val list = rememberSaveable(state.folder, saver = LazyListState.Saver) { LazyListState() }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val canGoUp = remember(state.folder) { app.folders.canGoUp(state.folder) }
@@ -62,15 +63,11 @@ internal fun Files(
             onChoose = desk::choose,
             onInside = { inside = it.path },
             onView = { desk.viewing.open(it) },
-            // New files come where the person looks: in the open folder, or in the one that the list shows
+            // New files come where the person looks
             onAdd = {
                 desk.add(
                     state,
-                    node?.path ?: opened
-                        ?.inside
-                        ?.start
-                        ?.path
-                        .orEmpty(),
+                    node?.path.orEmpty(),
                 ) { onScreen(Screen.COMPRESS) }
             },
             onExtract = rememberExtract(desk, state, askForNotes) { onScreen(Screen.EXTRACT) },
@@ -107,7 +104,14 @@ internal fun Files(
         val depth = stepsOf(state.folder?.path) + if (node == null) 0 else INSIDE + stepsOf(node.path)
         Stage(state.folder to node?.path, depth, isReady = node != null || state.items != null) {
             if (node != null) {
-                val up = { inside = above(node.path, start = opened.inside.start) }
+                val up: () -> Unit = {
+                    val next = above(node.path, start = opened.inside.start)
+                    when {
+                        next != null -> inside = next
+                        state.ticked > 0 -> desk.chooseNone()
+                        else -> desk.back()
+                    }
+                }
                 BackHandler(onBack = up)
                 InsideScreen(node, state, way, actions, usable(state), live, up)
             } else {
@@ -120,7 +124,7 @@ internal fun Files(
                     { onScreen(Screen.BIN) },
                     { onScreen(Screen.FILL) },
                 ) {
-                    FoldersScreen(way, state, actions, usable(state), live)
+                    FoldersScreen(way, state, actions, usable(state), live, list)
                 }
             }
         }
@@ -132,15 +136,11 @@ private fun stepsOf(path: String?) = path.orEmpty().split('/').count { it.isNotE
 
 private const val INSIDE = 1_000
 
-/** Null: out of the archive, back to the list, which shows the start itself when that is short. */
+/** Null: out of the archive, back to the list. */
 internal fun above(
     path: String,
-    start: Node?,
-): String? {
-    if (start == null || path == start.path) return null
-    val up = path.substringBeforeLast('/', "")
-    return up.takeUnless { it == start.path && start.children.size <= MOST_LINES }
-}
+    start: Node,
+): String? = if (path == start.path) null else path.substringBeforeLast('/', "")
 
 /** The chosen files become an archive, or files are chosen for the open one. */
 private fun Desk.add(

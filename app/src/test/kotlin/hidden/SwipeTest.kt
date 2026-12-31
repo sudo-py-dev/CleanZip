@@ -40,13 +40,13 @@ class SwipeTest {
     private val start = DeskState(place, all)
     private var state by mutableStateOf(start) // why: archives open and files leave
 
-    /** The first change opens an archive, the next one closes it, with a new folder and fewer files. */
+    /** The first change begins to open an archive, the next one is after it: a new folder and fewer files. */
     private fun change() {
         val archive = place.resolve("a6.zip")
         val made = Item(place.resolve("a6"), Kind.FOLDER, 1)
         state =
             if (state.opened == null) {
-                state.copy(opened = Opened(archive, inside), fresh = null)
+                state.copy(opened = Opened(archive), fresh = null)
             } else {
                 state.copy(items = all.drop(4) + made, opened = null, fresh = Fresh(listOf(made.file), archive))
             }

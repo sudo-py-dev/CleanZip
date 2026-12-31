@@ -53,14 +53,11 @@
     <string name="more">More</string>
 
     <!-- An archive -->
-    <string name="is_open">Open</string>
-    <string name="is_closed">Closed</string>
-    <string name="show_all">Show all</string>
     <string name="sizes">%1$s here, %2$s when extracted</string>
-    <plurals name="chosen">
-        <item quantity="one">%1$d file chosen, %2$s</item>
-        <item quantity="other">%1$d files chosen, %2$s</item>
-    </plurals>
+    <string name="size_now">Now</string>
+    <string name="size_extracted">Extracted</string>
+    <string name="it_fits">fits, %1$s free</string>
+    <string name="does_not_fit">does not fit, only %1$s free</string>
     <string name="choose_name">Choose %1$s</string>
     <string name="extract">Extract</string>
     <string name="open_folder">Open the folder</string>
@@ -425,7 +422,7 @@
     <string name="keep_history">Remember folders and archives</string>
     <string name="clear_history">Clear the history</string>
     <string name="help_open">Open an archive</string>
-    <string name="help_open_about">Touch it in the list. Its files come out below it. Touch it again to close it.</string>
+    <string name="help_open_about">Touch it in the list. It opens like a folder. On top is how big it is now and when extracted. Back closes it.</string>
     <string name="help_extract_about">For the open archive, or for the archives that you chose. Choose files inside to take out only those.</string>
     <string name="help_add_about">Choose files and folders to make an archive of them. With an open archive, it adds files to it.</string>
     <string name="help_delete_about">Deletes what you chose, after a question. Files of the phone wait in the bin, in the side menu. Out of an archive they are gone at once.</string>

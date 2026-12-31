@@ -40,7 +40,13 @@ class PicturesTest(
             val from = stringResource(R.string.from_other_app)
             val way = Way(from, stringResource(R.string.goes_to_download), from)
             val only = Scene.items.filter { it.file == Scene.trip }
-            FoldersScreen(way, Scene.state.copy(items = only, space = null, opened = Scene.opened), Scene.actions)
+            InsideScreen(
+                Scene.inside.start,
+                Scene.state.copy(items = only, space = null, guest = Scene.download, opened = Scene.opened),
+                way,
+                Scene.actions,
+            ) {
+            }
         }
 
     @Test fun folders() = draw("folders") { FoldersScreen(way, state, actions) }

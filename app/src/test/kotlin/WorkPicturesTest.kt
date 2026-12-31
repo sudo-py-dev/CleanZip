@@ -35,6 +35,7 @@ import com.cleanzip.app.engine.Amount
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.folders.FoldersScreen
+import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.jobs.JobsActions
 import com.cleanzip.app.jobs.JobsScreen
 import com.cleanzip.app.ui.Look
@@ -93,7 +94,14 @@ class WorkPicturesTest(
     @Test fun ring() = draw("ring") { FoldersScreen(way, state.copy(jobs = listOf(making, waiting)), actions) }
 
     @Test fun besides() =
-        draw("strip") { FoldersScreen(way, state.copy(opened = opened, jobs = listOf(making, waiting)), actions) }
+        draw("strip") {
+            InsideScreen(
+                Scene.inside.start,
+                state.copy(opened = opened, jobs = listOf(making, waiting)),
+                way,
+                actions,
+            ) {}
+        }
 
     @Test fun shared() =
         draw("made") {

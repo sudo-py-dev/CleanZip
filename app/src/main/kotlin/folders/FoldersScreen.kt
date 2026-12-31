@@ -1,6 +1,8 @@
 package com.cleanzip.app.folders
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -20,7 +22,6 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.LateLoading
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.short
 
 /** What a person can press here. */
 class FoldersActions(
@@ -65,6 +66,8 @@ fun FoldersScreen(
     actions: FoldersActions,
     usable: Usable = Usable(),
     live: Live = remember { Live() },
+    /** Where the person is in the list. */
+    list: LazyListState = rememberLazyListState(),
 ) = CompositionLocalProvider(LocalLive provides live) {
     Page(
         titleOf(state),
@@ -81,7 +84,7 @@ fun FoldersScreen(
         isWide = true,
     ) { modifier ->
         val items = state.items
-        if (!items.isNullOrEmpty()) return@Page Items(inOrder(items, state), way, state, actions, modifier)
+        if (!items.isNullOrEmpty()) return@Page Items(inOrder(items, state), way, state, actions, list, modifier)
         Column(modifier) {
             if (state.folder != null) UpRow(way, state, actions)
             val rest = Modifier.weight(1f)
@@ -98,10 +101,10 @@ fun FoldersScreen(
 private fun titleOf(state: DeskState): String {
     val count = state.ticked
     return when {
-        state.isCarrying && state.opened == null -> stringResource(R.string.where_to)
+        state.isCarrying -> stringResource(R.string.where_to)
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         state.isChoosing -> stringResource(R.string.choose_files)
-        else -> state.opened?.let { short(it.item.name) } ?: stringResource(R.string.app_name)
+        else -> stringResource(R.string.app_name)
     }
 }
 

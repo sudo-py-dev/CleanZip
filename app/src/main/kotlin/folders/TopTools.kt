@@ -75,7 +75,7 @@ private fun toolsFor(
     usable: Usable,
     onSearch: () -> Unit,
 ): List<Tool> {
-    val isInside = state.opened != null
+    val isInside = state.opened?.inside != null
     if (state.isCarrying && !isInside) {
         val make =
             Tool(stringResource(R.string.new_folder), actions.more.onNewFolder) { PlainTool(R.drawable.ic_folder_new) }
