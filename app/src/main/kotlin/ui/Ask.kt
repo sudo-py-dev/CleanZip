@@ -26,7 +26,6 @@ fun Ask(
 ) = AlertDialog(
     onDismissRequest = onClose,
     confirmButton = confirm,
-    modifier = Modifier.popsIn(from = NEARLY),
     dismissButton = dismiss,
     icon =
         if (hasRoom()) {
@@ -42,5 +41,3 @@ fun Ask(
 /** On a low screen the choices need the place of the icon. */
 @Composable
 private fun hasRoom() = LocalWindowInfo.current.containerDpSize.height >= Size.roomy
-
-private const val NEARLY = 0.9f

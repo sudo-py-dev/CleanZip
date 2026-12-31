@@ -30,11 +30,13 @@ class ArriveTest {
     @get:Rule val compose = createComposeRule()
     private var steps by mutableStateOf(listOf("home")) // why: the person goes on
 
+    private var isReady by mutableStateOf(true) // why: a list is read
+
     private fun begin(direction: LayoutDirection = LayoutDirection.Ltr) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
-                Stage(steps.last(), steps.size) {
+                Stage(steps.last(), steps.size, isReady = isReady) {
                     Box(Modifier.fillMaxSize().arrives()) { Box(Modifier.size(9.dp).testTag("page")) }
                 }
             }
@@ -43,12 +45,15 @@ class ArriveTest {
     }
 
     /** Where the page is a moment after each step, and at the end. */
-    private fun go(vararg next: String): Pair<Float, Float> {
+    private fun go(
+        vararg next: String,
+        moments: Int = 4,
+    ): Pair<Float, Float> {
         compose.runOnUiThread {
             steps = next.asList()
             Snapshot.sendApplyNotifications()
         }
-        repeat(4) { compose.mainClock.advanceTimeByFrame() }
+        repeat(moments) { compose.mainClock.advanceTimeByFrame() }
         val early = left()
         compose.mainClock.advanceTimeBy(2_000)
         return early - rest to left() - rest
@@ -67,11 +72,20 @@ class ArriveTest {
         begin()
         assertEquals(0f, left(), 0f)
         val (deeper, there) = go("home", "settings")
-        assertTrue("it began at $deeper", deeper > 9f)
+        assertTrue("it began at $deeper", deeper > 5f)
         assertEquals(0f, there, 0.5f)
         val (back, home) = go("home")
         assertTrue("it began at $back", back < 0f)
         assertEquals(0f, home, 0.5f)
+    }
+
+    @Test
+    fun `a page without its lines waits for them, but not for ever`() {
+        begin()
+        isReady = false
+        val waits = go("home", "folder", moments = 12).first
+        assertEquals("it stands where it begins", 20f, waits, 0.1f)
+        assertEquals("a slow one comes without them", 0f, left(), 0.5f)
     }
 
     @Test
@@ -87,7 +101,7 @@ class ArriveTest {
     fun `a page inside of another one comes only with its own step`() {
         begin()
         go("home", "settings")
-        assertTrue(go("home", "settings", "about").first > 9f)
+        assertTrue(go("home", "settings", "about").first > 5f)
         assertTrue(go("home", "settings").first < 0f)
     }
 }

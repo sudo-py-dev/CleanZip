@@ -13,7 +13,7 @@ object Space {
     val xl = 24.dp
 
     /** So far a new page comes from the side. */
-    val way = 56.dp
+    val way = 20.dp
 }
 
 object Corner {
@@ -94,6 +94,9 @@ object Motion {
 
     /** What is done sooner needs no window. */
     const val PATIENCE_MILLIS = 400L
+
+    /** A page or an icon that comes in: light, short, and without a swing. */
+    fun <T> soft() = spring<T>(dampingRatio = 1f, stiffness = 260f)
 
     /** Half a wave of what floats while something is at work. */
     const val FLOAT_MILLIS = 1_600

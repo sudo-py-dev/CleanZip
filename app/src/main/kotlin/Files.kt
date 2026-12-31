@@ -95,7 +95,7 @@ internal fun Files(
     CompositionLocalProvider(LocalListing provides settings.listing) {
         // A folder inside of an archive is deeper than any folder of the phone
         val depth = stepsOf(state.folder?.path) + if (node == null) 0 else INSIDE + stepsOf(node.path)
-        Stage(state.folder to node?.path, depth) {
+        Stage(state.folder to node?.path, depth, isReady = node != null || state.items != null) {
             if (node != null) {
                 val up = { inside = above(node.path, start = opened.inside.start) }
                 BackHandler(onBack = up)

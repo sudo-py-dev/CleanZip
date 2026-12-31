@@ -8,11 +8,14 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
+import kotlinx.coroutines.delay
 
 /** A page on its way in. One number leads all that is on it. */
 class Arrival(
@@ -43,6 +46,8 @@ fun <T> Stage(
     depth: Int,
     /** The one with the menu. */
     home: T? = null,
+    /** An empty page waits a moment for its lines, so both come as one. */
+    isReady: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val outer = LocalArrival.current
@@ -56,7 +61,10 @@ fun <T> Stage(
         before.now = now
         before.depth = depth
     }
-    LaunchedEffect(arrival) { arrival?.part?.animateTo(1f, Motion.open()) }
+    LaunchedEffect(arrival, isReady) {
+        if (!isReady) delay(Motion.PATIENCE_MILLIS)
+        arrival?.part?.animateTo(1f, Motion.soft())
+    }
     CompositionLocalProvider(LocalArrival provides (arrival ?: outer), content = content)
 }
 
@@ -67,7 +75,7 @@ internal fun Modifier.arrives(): Modifier {
     val isTurned = LocalLayoutDirection.current == LayoutDirection.Rtl
     val side = if (arrival.isDeeper != isTurned) 1 else -1
     return graphicsLayer {
-        alpha = arrival.part.value.coerceIn(0f, 1f)
+        fades(arrival.part.value)
         translationX = side * (1 - arrival.part.value) * Space.way.toPx()
     }
 }
@@ -77,24 +85,27 @@ internal fun Modifier.arrives(): Modifier {
 internal fun Modifier.risesUp(): Modifier {
     val arrival = LocalArrival.current ?: return this
     return graphicsLayer {
-        alpha = arrival.part.value.coerceIn(0f, 1f)
-        translationY = (1 - arrival.part.value) * Space.xl.toPx()
+        fades(arrival.part.value)
+        translationY = (1 - arrival.part.value) * Space.s.toPx()
     }
 }
 
-/** Springs to its size when it is new, and again for each new [key]. */
+/** It can be seen early, so the screen is never empty for long. Each part fades by itself, which is light for the phone. */
+private fun GraphicsLayerScope.fades(part: Float) {
+    alpha = (part * 2).coerceIn(0f, 1f)
+    compositingStrategy = CompositingStrategy.ModulateAlpha
+}
+
+/** Grows a little into its place when it is new, and again for each new [key]. */
 @Composable
-fun Modifier.popsIn(
-    key: Any? = Unit,
-    from: Float = SMALL,
-): Modifier {
+fun Modifier.popsIn(key: Any? = Unit): Modifier {
     val part = remember(key) { Animatable(0f) }
-    LaunchedEffect(key) { part.animateTo(1f, Motion.scene()) }
+    LaunchedEffect(key) { part.animateTo(1f, Motion.soft()) }
     return graphicsLayer {
         alpha = (part.value * 2).coerceIn(0f, 1f)
-        scaleX = from + (1 - from) * part.value
+        scaleX = SMALL + (1 - SMALL) * part.value
         scaleY = scaleX
     }
 }
 
-private const val SMALL = 0.6f
+private const val SMALL = 0.88f

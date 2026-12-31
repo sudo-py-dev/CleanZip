@@ -39,7 +39,7 @@ internal fun LineIcon(
     // why: the first picture is the icon of the page before, and then it turns
     var shown by remember { mutableStateOf(if (turns) lines.other else lines) }
     LaunchedEffect(lines) { shown = lines }
-    val ends = shown.ends.map { animateFloatAsState(it, Motion.open(), label = "line") }
+    val ends = shown.ends.map { animateFloatAsState(it, Motion.soft(), label = "line") }
     val color = LocalContentColor.current
     Canvas(Modifier.size(Size.icon)) {
         val one = size.width / BOX

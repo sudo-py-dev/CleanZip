@@ -68,10 +68,10 @@ fun ChangingIcon(
 ) = AnimatedContent(
     icon,
     transitionSpec = {
-        (fadeIn() + scaleIn(Motion.touch(), SMALL)) togetherWith (fadeOut() + scaleOut(targetScale = SMALL))
+        (fadeIn() + scaleIn(Motion.soft(), SMALL)) togetherWith (fadeOut() + scaleOut(targetScale = SMALL))
     },
     contentAlignment = Alignment.Center,
     label = "icon",
 ) { Icon(painterResource(it), name, modifier, tint) }
 
-private const val SMALL = 0.5f
+private const val SMALL = 0.8f
