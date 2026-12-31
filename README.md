@@ -16,7 +16,7 @@
   <img src="docs/screenshots/working.png" width="240" alt="The ring that shows how far the work is">
   <img src="docs/screenshots/chosen.png" width="240" alt="Two files are chosen, and the bar is open with its tools">
   <img src="docs/screenshots/compress.png" width="240" alt="Making an archive: its name, kind, strength and password">
-  <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in a big archive, in dark mode">
+  <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in an archive, in dark mode">
 </p>
 
 <p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
