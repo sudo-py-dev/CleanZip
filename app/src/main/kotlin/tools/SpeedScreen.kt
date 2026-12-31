@@ -67,11 +67,11 @@ private fun Number(
     speed: Long?,
     modifier: Modifier,
 ) = Surface(modifier, RoundedCornerShape(Corner.card), MaterialTheme.colorScheme.primary) {
-    Column(Modifier.fillMaxWidth().padding(Space.l), Arrangement.spacedBy(Space.xs)) {
+    Column(Modifier.fillMaxWidth().padding(Space.m), Arrangement.spacedBy(Space.xs)) {
         Text(name, style = MaterialTheme.typography.titleMedium)
         Text(
             speed?.let { stringResource(R.string.in_a_second, sizeText(it)) } ?: "\u2013",
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.titleLarge,
         )
     }
 }
