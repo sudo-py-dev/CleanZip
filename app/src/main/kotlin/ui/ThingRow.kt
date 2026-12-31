@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import com.cleanzip.app.ui.theme.Corner
@@ -90,3 +91,16 @@ private fun Fact(
 ) {
     if (fact != null) Text(fact, color = ink.quiet, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
 }
+
+/** Where something is, when its name alone does not tell. The end of the way says the most. */
+@Composable
+fun PlaceOf(
+    path: String,
+    style: TextStyle = MaterialTheme.typography.bodySmall,
+) = Text(
+    path,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    overflow = TextOverflow.StartEllipsis,
+    maxLines = 1,
+    style = style,
+)

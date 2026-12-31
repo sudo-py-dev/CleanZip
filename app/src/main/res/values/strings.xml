@@ -39,6 +39,19 @@
         <item quantity="other">%1$d files</item>
     </plurals>
 
+    <!-- Search -->
+    <string name="search">Search</string>
+    <string name="part_of_name">Part of the name</string>
+    <string name="everywhere">Whole phone</string>
+    <string name="search_about">Write a part of the name of a file, folder or archive</string>
+    <string name="searching">Searching</string>
+    <string name="nothing_found">Nothing has this name</string>
+    <string name="too_many">There are more. Write a longer part of the name.</string>
+    <string name="clear">Clear</string>
+
+    <!-- More -->
+    <string name="more">More</string>
+
     <!-- An archive -->
     <string name="is_open">Open</string>
     <string name="is_closed">Closed</string>

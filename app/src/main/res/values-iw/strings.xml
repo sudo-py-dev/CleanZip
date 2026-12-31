@@ -39,6 +39,19 @@
         <item quantity="other">%1$d קבצים</item>
     </plurals>
 
+    <!-- Search -->
+    <string name="search">חיפוש</string>
+    <string name="part_of_name">חלק מהשם</string>
+    <string name="everywhere">כל הטלפון</string>
+    <string name="search_about">אפשר לכתוב חלק מהשם של קובץ, תיקייה או ארכיון</string>
+    <string name="searching">מחפש</string>
+    <string name="nothing_found">אין שום דבר עם השם הזה</string>
+    <string name="too_many">יש עוד. כדאי לכתוב חלק ארוך יותר מהשם.</string>
+    <string name="clear">ניקוי</string>
+
+    <!-- More -->
+    <string name="more">עוד</string>
+
     <!-- An archive -->
     <string name="is_open">פתוח</string>
     <string name="is_closed">סגור</string>

@@ -9,11 +9,13 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
@@ -195,7 +197,7 @@ class AppTest {
     fun `an archive from another app is shown opened, and its files come out in Download`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
-        touch("Settings")
+        settings()
         shows("Settings")
         visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
         shows("From another app")
@@ -227,13 +229,48 @@ class AppTest {
         assertNull(of(Intent.ACTION_MAIN, "content://chat.app/1"))
     }
 
+    private fun settings() {
+        touch("More")
+        press("Settings")
+    }
+
+    @Test
+    fun `a search finds an archive in a deep folder and opens it there`() {
+        begin {
+            it.resolve("a.txt").writeText("x")
+            it.resolve("b/c").apply { mkdirs() }.zip("Holiday Trip.zip", "x.txt" to ByteArray(9))
+        }
+        shows("a.txt")
+        touch("Search")
+        compose.onNode(hasSetTextAction()).performTextInput("trip hol")
+        press("Holiday Trip.zip")
+        shows("Phone \u203A Download \u203A b \u203A c")
+        shows("x.txt")
+        assertFalse(download.resolve("b/c/Holiday Trip").exists())
+    }
+
+    @Test
+    fun `a search in an archive finds files in all its folders, and Back leaves only the search`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7), "b/d/cc.txt" to ByteArray(7)) }
+        press("Trip.zip")
+        press("b")
+        shows("c.txt")
+        touch("Search")
+        compose.onNode(hasSetTextAction()).performTextInput("A.")
+        press("a.txt")
+        shows("Extract 1 file")
+        back()
+        shows("c.txt")
+        shows("Extract 1 file")
+    }
+
     private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()
 
     @Test
     fun `the gear leads to the settings, and Back out of each screen again`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
-        touch("Settings")
+        settings()
         press("About")
         press("Licenses")
         press("unRAR")
@@ -248,7 +285,7 @@ class AppTest {
     fun `the language changes at once, and the settings stay open`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
-        touch("Settings")
+        settings()
         press("Language")
         press("עברית")
         shows("הגדרות")
@@ -261,7 +298,7 @@ class AppTest {
     fun `a new archive has the kind that was chosen, and the theme is kept`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
-        touch("Settings")
+        settings()
         press("Compress as")
         press("7z")
         press("Theme")

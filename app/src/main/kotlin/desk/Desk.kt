@@ -42,6 +42,8 @@ class Desk(
     private val extracting = Extracting(now, jobs, Extractor(archives, halves), ::ended)
     val compressing = Compressing(now, jobs, Compressor(archives, halves), ::ended)
 
+    val finding = Finding(folders, scope, io)
+
     init {
         scope.launch { jobs.all.collect { all -> now.update { it.with(all) } } }
         scope.launch {

@@ -40,7 +40,8 @@ class FoldersActions(
     val onPickAll: () -> Unit = {},
     val onCompress: () -> Unit = {},
     val onJobs: () -> Unit = {},
-    val onSettings: () -> Unit = {},
+    val onSearch: () -> Unit = {},
+    val onMore: () -> Unit = {},
     val onStopJob: (Job) -> Unit = {},
     /** Null at the top, where nothing is above. */
     val onUp: (() -> Unit)? = null,
@@ -74,10 +75,10 @@ fun FoldersScreen(
     }
 }
 
-/** With big text two icons leave no place for the title. Then the jobs are one line lower. */
-private val jobsAreLower @Composable get() = LocalDensity.current.fontScale >= BIG_TEXT
+/** With big text two icons leave no place for the title. Then the search is one line lower. */
+private val searchIsLower @Composable get() = LocalDensity.current.fontScale >= BIG_TEXT
 
-/** The way out of choosing. Otherwise to the settings, and to the jobs when there are some. */
+/** The way out of choosing. Otherwise the search, and everything that is needed less often. */
 @Composable
 private fun TopEnd(
     state: DeskState,
@@ -88,8 +89,8 @@ private fun TopEnd(
         IconAction(R.drawable.ic_close, stringResource(R.string.leave_choosing), last, actions.onPicking)
         return
     }
-    if (state.jobs.isNotEmpty() && !jobsAreLower) JobsIcon(actions.onJobs)
-    IconAction(R.drawable.ic_settings, stringResource(R.string.settings), last, actions.onSettings)
+    if (!searchIsLower) SearchIcon(actions.onSearch)
+    IconAction(R.drawable.ic_more, stringResource(R.string.more), last, actions.onMore)
 }
 
 @Composable
@@ -108,16 +109,16 @@ private fun PathLine(
     )
     if (state.picked != null) {
         QuietButton(stringResource(R.string.choose_all), actions.onPickAll, icon = R.drawable.ic_checklist)
-    } else if (state.jobs.isNotEmpty() && jobsAreLower) {
-        JobsIcon(actions.onJobs, Modifier.atEdge(end = true))
+    } else if (searchIsLower) {
+        SearchIcon(actions.onSearch, Modifier.atEdge(end = true))
     }
 }
 
 @Composable
-private fun JobsIcon(
+internal fun SearchIcon(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-) = IconAction(R.drawable.ic_checklist, stringResource(R.string.jobs), modifier, onClick)
+) = IconAction(R.drawable.ic_search, stringResource(R.string.search), modifier, onClick)
 
 /** What was just made stands right above its archive, where the eye still is. */
 internal fun inOrder(

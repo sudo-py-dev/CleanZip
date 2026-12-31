@@ -3,6 +3,7 @@ package com.cleanzip.app.inside
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Opened
 import com.cleanzip.app.folders.DoneMark
+import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.sizeText
@@ -38,6 +40,8 @@ fun NodeRow(
     onChoose: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Where it is, when the other lines are from other folders. */
+    place: String? = null,
 ) {
     val isChosen = remember(node, opened.chosen) { chosenState(node, opened.chosen) }
     val isAtWork = opened.work != null
@@ -58,7 +62,8 @@ fun NodeRow(
             sizeText(node.size)
         }
     val shape = RoundedCornerShape(Corner.card)
-    ThingRow(node.kind.icon, node.name, fact, modifier.clip(shape).filling(node, opened).then(touch)) {
+    val under: @Composable ColumnScope.() -> Unit = { if (!place.isNullOrEmpty()) PlaceOf(place) }
+    ThingRow(node.kind.icon, node.name, fact, modifier.clip(shape).filling(node, opened).then(touch), under = under) {
         Mark(node, isChosen, opened, onChoose)
     }
 }

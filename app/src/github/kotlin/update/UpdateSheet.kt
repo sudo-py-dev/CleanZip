@@ -1,7 +1,6 @@
 package com.cleanzip.app.update
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,18 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +24,7 @@ import com.cleanzip.app.BuildConfig
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.EnglishText
 import com.cleanzip.app.ui.Logo
-import com.cleanzip.app.ui.theme.Corner
+import com.cleanzip.app.ui.Sheet
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -47,33 +39,13 @@ class UpdateActions(
 )
 
 /** The whole way of an update, in one place. Closing it is "Later". A download is only ended with its button. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateSheet(
     release: Release,
     getting: Getting?,
     actions: UpdateActions,
-) = ModalBottomSheet(
-    onDismissRequest = actions.onLater,
-    sheetState =
-        rememberBottomSheetState(
-            SheetValue.Hidden,
-            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-        ),
-    sheetGesturesEnabled = getting == null,
-    shape = RoundedCornerShape(topStart = Corner.sheet, topEnd = Corner.sheet),
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    dragHandle = { Box(Modifier.size(Size.touchMin), Alignment.Center) { BottomSheetDefaults.DragHandle() } },
-    properties =
-        ModalBottomSheetProperties(
-            shouldDismissOnBackPress = getting == null,
-            shouldDismissOnClickOutside = getting == null,
-        ),
-) {
-    Column(
-        Modifier.padding(horizontal = Space.xl).padding(bottom = Space.l),
-        Arrangement.spacedBy(Space.xl),
-    ) {
+) = Sheet(actions.onLater, canClose = getting == null) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.xl)) {
         Title(release)
         // The buttons stay, also when the news are long
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {

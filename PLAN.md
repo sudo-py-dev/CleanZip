@@ -27,6 +27,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | An archive is opened from another app, or shared to CleanZip | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
 | The other app only lends it (a chat, a mail) | It is copied to a private place first, with a bar and Stop. It comes out in Download, and then its files are shown | yes |
 | The lent archive is closed, or the app starts again | The copy is removed, but never while a job reads it | yes |
+| Something is searched | By any part of the name, below this folder or on the whole phone, the nearest first. At most 500, and it says when there are more. A folder or archive is shown in its place | yes |
+| Something is searched in an open archive | In all its folders. What is chosen stays chosen | yes |
 | A new version is there (GitHub only) | Once a day a sheet from below, with Update, Ignore (until the next one) and Later (a day). It never comes on the first day | yes |
 | Android does not allow it to install yet | The sheet says why and opens the switch. Back from it, it goes on by itself | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |

@@ -4,6 +4,7 @@ import com.cleanzip.app.engine.Contents
 import com.cleanzip.app.engine.Entry
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.files.Natural
+import com.cleanzip.app.files.Wanted
 
 /** A file or folder inside an archive. [files] are the numbers of all files in it, from low to high. */
 class Node(
@@ -75,6 +76,15 @@ object Tree {
     /** Most archives hold one folder and nothing beside it. What is in there is what a person looks for. */
     fun startOf(root: Node): Node =
         root.children.singleOrNull()?.takeIf { it.isFolder && it.children.isNotEmpty() } ?: root
+
+    /** Every file and folder below [node] with such a name. */
+    fun search(
+        node: Node,
+        wanted: Wanted,
+    ): Sequence<Node> =
+        node.children.asSequence().flatMap { child ->
+            sequenceOf(child).filter { wanted.fits(it.name) } + search(child, wanted)
+        }
 
     fun find(
         root: Node,
