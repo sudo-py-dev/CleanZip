@@ -10,6 +10,7 @@ import java.nio.charset.CodingErrorAction
 /** What Android calls an archive. We open it ourselves. */
 internal const val ARCHIVE = "application/zip"
 internal const val TEXT = "text/plain"
+internal const val PDF = "application/pdf"
 
 /** pdf. Null when there is none, or when it is only a part of a name with a dot. */
 fun endingOf(name: String): String? =
@@ -49,7 +50,7 @@ private class Sign(
 
 private val signs =
     listOf(
-        Sign("application/pdf", "%PDF-"),
+        Sign(PDF, "%PDF-"),
         Sign("image/png", "\u0089PNG"),
         Sign("image/jpeg", "\u00FF\u00D8\u00FF"),
         Sign("image/gif", "GIF8"),

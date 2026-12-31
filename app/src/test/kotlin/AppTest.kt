@@ -45,6 +45,9 @@ import com.cleanzip.app.files.linkIn
 import com.cleanzip.app.hidden.readOnePhotoFirst
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
+import com.cleanzip.app.pdf.FakePdf
+import com.cleanzip.app.pdf.Pdf
+import com.cleanzip.app.pdf.PhonePdf
 import com.cleanzip.app.settings.ExtractTo
 import com.cleanzip.app.settings.SettingsStore
 import com.cleanzip.app.ui.theme.Appearance
@@ -61,7 +64,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
 import java.io.File
+import java.io.IOException
 import java.util.zip.ZipFile
 
 /** The whole app on an older Android, where the access can be given to a test. */
@@ -216,8 +222,8 @@ class AppTest {
     @Test
     fun `an ordinary file opens in another app, which may only read it`() {
         reader("Reader")
-        begin { it.resolve("a.pdf").writeText("x") }
-        press("a.pdf")
+        begin { it.resolve("a.mp3").writeText("x") }
+        press("a.mp3")
         waitForAnotherApp()
         assertNull(
             (app as CleanFolderApp)
@@ -232,7 +238,7 @@ class AppTest {
         assertTrue(sent.data.toString().startsWith("content://"))
     }
 
-    /** An app that shows texts and PDF. */
+    /** An app that shows texts and plays sounds. */
     private fun reader(name: String) {
         val place = ComponentName("com.example.${name.lowercase()}", "Show")
         val phone = shadowOf(app.packageManager)
@@ -245,9 +251,57 @@ class AppTest {
             IntentFilter(Intent.ACTION_VIEW).apply {
                 addCategory(Intent.CATEGORY_DEFAULT)
                 addDataType("text/plain")
+                addDataType("audio/mpeg")
                 addDataType("application/pdf")
             },
         )
+    }
+
+    @Test
+    @Config(shadows = [SomePdf::class])
+    fun `a PDF that is broken goes to another app, and nothing falls`() {
+        reader("Reader")
+        begin { it.resolve("a.pdf").writeText("broken") }
+        press("a.pdf")
+        press("Reader")
+        waitForAnotherApp()
+        assertEquals("application/pdf", shadowOf(app).nextStartedActivity.type)
+    }
+
+    @Test
+    @Config(shadows = [SomePdf::class])
+    fun `a PDF opens here, also from inside an archive, and Back leads to its folder`() {
+        begin {
+            it.resolve("a.pdf").writeText("one\ntwo")
+            it.zip("Trip.zip", "b.pdf" to "one\ntwo\nthree".toByteArray())
+        }
+        press("a.pdf")
+        showsPage("Page 1 of 2")
+        compose.activityRule.scenario.recreate()
+        showsPage("Page 1 of 2")
+        back()
+        shows("/Phone/Download")
+        press("Trip.zip")
+        press("b.pdf")
+        showsPage("Page 1 of 3")
+        back()
+        shows("b.pdf")
+        assertEquals(setOf("a.pdf", "Trip.zip"), download.list()?.toSet())
+    }
+
+    private fun showsPage(name: String) =
+        compose.waitUntil("$name is shown", 10_000) {
+            compose.onAllNodes(hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty()
+        }
+
+    /** Robolectric cannot read a real one. */
+    @Implements(PhonePdf::class)
+    class SomePdf {
+        @Implementation
+        fun open(
+            file: File,
+            @Suppress("UNUSED_PARAMETER") password: String?,
+        ): Pdf = FakePdf(file.readLines().also { if (it.first() == "broken") throw IOException() })
     }
 
     private fun waitForAnotherApp() =
@@ -264,10 +318,10 @@ class AppTest {
     @Test
     fun `a touch on a file in an archive opens it, and nothing comes into the folder`() {
         reader("Reader")
-        begin { it.zip("Trip.zip", "b/a.pdf" to "hello".toByteArray(), "c.txt" to ByteArray(3)) }
+        begin { it.zip("Trip.zip", "b/a.mp3" to "hello".toByteArray(), "c.txt" to ByteArray(3)) }
         press("Trip.zip")
         press("b")
-        press("a.pdf")
+        press("a.mp3")
         val sent = opened()
         assertEquals("com.example.reader", sent.component?.packageName)
         val seen = sent.data?.let { app.contentResolver.openInputStream(it) }?.use { it.reader().readText() }

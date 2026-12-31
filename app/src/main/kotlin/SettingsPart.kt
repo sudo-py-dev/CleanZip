@@ -161,9 +161,9 @@ private fun TheExtracting(onBack: () -> Unit) {
         rememberFolderPicker({ isWrong = true }) { change(extracting.copy(to = ExtractTo.SAME, folder = it.path)) }
     val keep = { isOn: Boolean ->
         app.settings.change { it.copy(listing = it.listing.copy(hasHistory = isOn)) }
-        if (!isOn) app.history.clear()
+        if (!isOn) app.forgetHistory()
     }
-    val actions = ExtractingActions(change, pick, keep, app.history::clear.takeIf { places.isNotEmpty() }, onBack)
+    val actions = ExtractingActions(change, pick, keep, app::forgetHistory.takeIf { places.isNotEmpty() }, onBack)
     val folder =
         extracting.folder
             .ifEmpty { null }

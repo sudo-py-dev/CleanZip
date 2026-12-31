@@ -579,6 +579,7 @@
     <string name="comparing">Files of the same size are compared, byte by byte.</string>
     <string name="move_to_bin">Move to the bin</string>
     <string name="delete_for_good">Delete for good</string>
+    <string name="saved_as_file">Saved as %1$s</string>
     <string name="saved_as">Saved in %1$s</string>
     <string name="restored">What you did not save last time is here again.</string>
     <string name="too_much">This is too much to copy at once. Choose a smaller part.</string>
@@ -589,6 +590,15 @@
     <string name="write">Write</string>
     <string name="read">Read</string>
     <string name="save">Save</string>
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="page_broken">This page cannot be shown.</string>
+    <string name="dark_paper">Dark paper</string>
+    <string name="light_paper">Light paper</string>
+    <string name="print">Print</string>
+    <string name="save_page">Save this page as a picture</string>
+    <string name="send_page">Send this page as a picture</string>
+    <string name="is_searching">Searching…</string>
+    <string name="locked_pdf">This PDF has a password. Android opens such files from version 12 on, with the newest updates. Another app may do it here.</string>
     <string name="save_copy">Save a copy</string>
     <string name="long_lines">Do not wrap lines</string>
     <string name="wrap_lines">Wrap lines</string>

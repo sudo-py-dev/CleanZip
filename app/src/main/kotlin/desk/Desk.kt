@@ -7,6 +7,7 @@ import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
+import com.cleanzip.app.engine.PagePictures
 import com.cleanzip.app.engine.Texts
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
@@ -15,6 +16,8 @@ import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.files.NothingInstalled
 import com.cleanzip.app.inside.Node
+import com.cleanzip.app.pdf.Pdf
+import com.cleanzip.app.pdf.PhonePdf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +48,8 @@ class Desk(
     lastSpeed: LastSpeed = Forgotten,
     keptTray: KeptTray = NoTray,
     installed: Installed = NothingInstalled,
+    pdfs: (File, String?) -> Pdf = PhonePdf::open,
+    marks: Marks = NoMarks,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
@@ -60,6 +65,7 @@ class Desk(
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
     val writing = Writing(now, changing, Texts(halves), viewed, folders, drafts, scope, io, shelf::again)
+    val reading = Reading(now, pdfs, marks, PagePictures(halves), viewed, folders, scope, io, shelf::again)
     private val bin = Bin(folders.storages)
     val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)

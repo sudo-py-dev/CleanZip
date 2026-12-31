@@ -8,6 +8,7 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Fresh
 import com.cleanzip.app.desk.Inside
 import com.cleanzip.app.desk.Opened
+import com.cleanzip.app.desk.Read
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.folders.FoldersActions
@@ -16,8 +17,13 @@ import com.cleanzip.app.folders.Way
 import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
+import com.cleanzip.app.pdf.FakePdf
+import com.cleanzip.app.pdf.Leaves
+import com.cleanzip.app.pdf.PdfActions
+import com.cleanzip.app.pdf.PdfScreen
 import com.cleanzip.app.ui.theme.AppTheme
 import com.cleanzip.app.ui.theme.Appearance
+import kotlinx.coroutines.Dispatchers
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,4 +72,13 @@ class SwipeTest {
                 InsideScreen(inside.start, start.copy(opened = opened), Way("a", "a"), FoldersActions()) {}
             }
         }
+
+    @Test
+    fun `the pages of a PDF, with a broken one`() {
+        val pages = List(30) { if (it % 7 == 3) "bad" else "Trip to the sea" }
+        val read = Read(File("a.pdf"), Leaves(FakePdf(pages), Dispatchers.Unconfined), 3, isLocked = false)
+        compose.swipeAtRandom(seeds = 1..30) {
+            AppTheme(Appearance.LIGHT) { PdfScreen(read, isDark = false, null, PdfActions()) }
+        }
+    }
 }

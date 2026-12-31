@@ -30,7 +30,7 @@ class OpenerTest {
             }
     }
 
-    private val text by lazy { folder.newFile("a.abc").apply { writeText("%PDF-1") } }
+    private val text by lazy { folder.newFile("a.abc").apply { writeText("OggS\u0000") } }
 
     private fun step(
         apps: Apps,
@@ -39,7 +39,7 @@ class OpenerTest {
         type: String? = null,
     ) = Opener(apps) { chosen }.stepFor(text, asks, type)
 
-    private val two = mapOf(PDF to listOf("a", "b"))
+    private val two = mapOf(SOUND to listOf("a", "b"))
 
     @Test
     fun `the app of the person goes before the one of Android`() {
@@ -58,13 +58,22 @@ class OpenerTest {
     }
 
     @Test
+    fun `a PDF opens here, whatever its name says`() {
+        text.writeText("%PDF-1.7")
+        val apps = Fake(mapOf(PDF to listOf("a", "b")), "a")
+        assertEquals(Step.Pdf, step(apps))
+        assertEquals("b", (step(apps, mapOf("abc" to "b")) as Step.Start).app)
+        assertTrue(step(apps, asks = true) is Step.Ask)
+    }
+
+    @Test
     fun `an app that is gone is forgotten`() =
         assertEquals("a", (step(Fake(two, "a"), mapOf("abc" to "gone")) as Step.Start).app)
 
     @Test
     fun `without a default the person chooses, but one app is no question`() {
         assertEquals(2, (step(Fake(two)) as Step.Ask).apps.size)
-        assertEquals("a", (step(Fake(mapOf(PDF to listOf("a")))) as Step.Start).app)
+        assertEquals("a", (step(Fake(mapOf(SOUND to listOf("a")))) as Step.Start).app)
     }
 
     @Test
@@ -86,4 +95,4 @@ class OpenerTest {
     }
 }
 
-private const val PDF = "application/pdf"
+private const val SOUND = "audio/ogg"

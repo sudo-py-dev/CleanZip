@@ -37,6 +37,7 @@ private const val COMING = "coming"
 private const val SEARCH = "search"
 private const val VIEW = "view"
 private const val WRITE = "write"
+private const val READ = "read"
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -56,6 +57,7 @@ internal fun Screens(desk: Desk) {
         desk.finding.leave()
         desk.showing.leave()
         desk.writing.leave()
+        desk.reading.leave()
         desk.filling.leave()
         app.jump.value = null
     }
@@ -64,6 +66,7 @@ internal fun Screens(desk: Desk) {
     TakeLink(desk) {
         desk.showing.leave()
         desk.writing.leave()
+        desk.reading.leave()
         desk.filling.leave()
         toFolders()
     }
@@ -76,11 +79,13 @@ internal fun Screens(desk: Desk) {
     val found by desk.finding.state.collectAsStateWithLifecycle()
     val shown by desk.showing.state.collectAsStateWithLifecycle()
     val written by desk.writing.state.collectAsStateWithLifecycle()
+    val read by desk.reading.state.collectAsStateWithLifecycle()
     val stage =
         when {
             coming != null -> COMING
             shown != null -> VIEW
             written != null -> WRITE
+            read != null -> READ
             screen == Screen.FOLDERS && found != null -> SEARCH
             else -> screen.name
         }
@@ -93,6 +98,7 @@ internal fun Screens(desk: Desk) {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
             shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
             written != null -> written?.let { WritePart(desk, it, state.notice) }
+            read != null -> read?.let { PdfPart(desk, it, state.notice) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
                 BackHandler(onBack = toFolders)
@@ -145,6 +151,7 @@ internal fun Screens(desk: Desk) {
         }
     }
     OpenPart(desk, state)
+    LockedPdf(desk)
     state.question?.let {
         QuestionDialog(it, questionActions(desk, state.opened?.item))
     }

@@ -11,6 +11,9 @@ import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.pdf.FakePdf
+import com.cleanzip.app.pdf.Pdf
+import com.cleanzip.app.pdf.PdfLocked
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -22,6 +25,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
 
 /** The real engine and real files, from a tap to the end. */
 @RunWith(RobolectricTestRunner::class)
@@ -35,6 +39,29 @@ abstract class OnDesk {
     protected val mover by lazy { Mover(Halves(folder.root.resolve("carried"))) }
 
     protected val installed = SomeApps()
+
+    /** "locked" in a file means that it has the password "open". Each line is a page. */
+    private fun pdfOf(
+        file: File,
+        password: String?,
+    ): Pdf {
+        val lines = file.readLines()
+        if (lines.first() == "locked" && password != "open") throw PdfLocked()
+        if (lines.first() == "broken") throw IOException()
+        return FakePdf(lines)
+    }
+
+    protected val marks =
+        object : Marks {
+            val all = HashMap<File, Int>()
+
+            override fun find(file: File) = all[file] ?: 0
+
+            override fun keep(
+                file: File,
+                page: Int,
+            ) = all.set(file, page)
+        }
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
@@ -52,6 +79,8 @@ abstract class OnDesk {
             Dispatchers.IO,
             { archive, password -> kept += archive.name to password },
             installed = installed,
+            pdfs = { file, password -> pdfOf(file, password) },
+            marks = marks,
         ).apply { refresh() }
     }
 

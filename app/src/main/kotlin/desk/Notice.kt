@@ -73,6 +73,14 @@ sealed interface Notice {
         val name: String,
     ) : Notice
 
+    /** A new file, beside the one that is open. */
+    data class SavedAs(
+        val name: String,
+    ) : Notice
+
+    /** Its password could not be asked for on this Android. */
+    data object LockedPdf : Notice
+
     /** What was written before the app ended is on the page again. */
     data object Restored : Notice
 

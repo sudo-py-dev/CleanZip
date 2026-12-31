@@ -88,6 +88,14 @@ fun Page(
 @Composable
 private fun BackArrow(onBack: () -> Unit) = LineIcon(Lines.BACK, stringResource(R.string.back), onBack)
 
+/** The usual bar for a page that lies below it. */
+@Composable
+internal fun PageBar(
+    title: String,
+    onBack: () -> Unit,
+    end: @Composable RowScope.() -> Unit,
+) = Bar(title, { BackArrow(onBack) }, end)
+
 /** With big text the title has its own line under the icons, or no word of it could be read. */
 @Composable
 private fun Bar(

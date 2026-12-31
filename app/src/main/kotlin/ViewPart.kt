@@ -23,9 +23,9 @@ import com.cleanzip.app.view.ViewActions
 import com.cleanzip.app.view.ViewScreen
 import java.io.File
 
-/** Photos, videos and texts open here, unless the person chose an app for them. */
+/** Photos, videos, texts and PDF files open here, unless the person chose an app for them. */
 internal fun CleanFolderApp.isOurs(file: File) =
-    (Kind.of(file.name).canBeShown || TextKind.of(file.name) != null) &&
+    (Kind.of(file.name).let { it.canBeShown || it == Kind.PDF } || TextKind.of(file.name) != null) &&
         endingOf(file.name) !in settings.state.value.openers
 
 internal fun CleanFolderApp.open(
@@ -36,6 +36,7 @@ internal fun CleanFolderApp.open(
 ) = when {
     !isOurs(item.file) -> openings.open(context, item.file)
     item.kind.canBeShown -> desk.showing.open(item.file, among, canChange)
+    item.kind == Kind.PDF -> openings.read(context, item.file)
     else -> openings.write(context, item.file)
 }
 

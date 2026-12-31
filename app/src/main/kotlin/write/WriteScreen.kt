@@ -107,7 +107,7 @@ fun WriteScreen(
             // why: what was searched last stays while the bar goes
             val last = remember { arrayOf("") }.also { all -> word?.let { all[0] = it } }
             AnimatedVisibility(word != null) {
-                FindBar(last[0], found, { word = it }, { at = it }, closeSearch)
+                FindBar(last[0], found.places.size, found.now, { word = it }, { at = it }, closeSearch)
             }
             Crossfade(written.isReading, Modifier.weight(1f), Motion.calm(), "page") { isReading ->
                 val whole = Modifier.fillMaxSize()

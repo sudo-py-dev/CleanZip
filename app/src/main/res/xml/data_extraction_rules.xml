@@ -20,6 +20,9 @@
         <exclude
             domain="sharedpref"
             path="tray.xml" />
+        <exclude
+            domain="sharedpref"
+            path="marks.xml" />
         <!-- Another phone has another speed -->
         <exclude
             domain="sharedpref"

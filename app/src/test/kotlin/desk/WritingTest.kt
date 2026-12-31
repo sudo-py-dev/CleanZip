@@ -214,7 +214,7 @@ class WritingTest : OnDesk() {
         writing.go()
         wait { it?.goal is Goal.OnPhone && !it.isSaving }
         assertEquals("one!", download.resolve("a.txt").readText())
-        until { (it.notice as? Notice.Saved)?.name == "a.txt" }
+        until { (it.notice as? Notice.SavedAs)?.name == "a.txt" }
     }
 
     @Test

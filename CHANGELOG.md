@@ -12,6 +12,8 @@
 - Files such as Notes.skill open as an archive too: the first bytes of a file decide, not only its name. Also new: DEB, RPM, CPIO, CB7, CBT, GEM and CRATE.
 - What fills the phone now says how much you can free, with a button for each thing: the cache of all apps, the bin, double files, installers of apps that you have already, and leftovers such as empty folders and broken downloads. Old downloads and old big files are there too, and you decide one by one.
 - If you want, you also see how big each app and its cache is. Android asks you to allow that first.
+- PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.
+- In a PDF: come closer with two fingers, dark paper, print, links, passwords, and one page as a picture. Search and copy text on Android 15, and on Android 12 to 14 with the newest updates. It goes on where you stopped.
 - An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.
 
 ## 0.7.0

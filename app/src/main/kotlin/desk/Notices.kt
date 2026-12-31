@@ -30,6 +30,7 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.Unfinished ||
             notice is Notice.Changed ||
             notice is Notice.Saved ||
+            notice is Notice.SavedAs ||
             notice is Notice.Restored ||
             notice is Notice.Freed ||
             (notice is Notice.Carried && notice.left == 0) ||
@@ -101,6 +102,7 @@ internal fun textOf(notice: Notice): String =
         is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
         Notice.TickFirst -> stringResource(R.string.tick_first)
+        is Notice.SavedAs -> stringResource(R.string.saved_as_file, short(notice.name))
         is Notice.Saved -> stringResource(R.string.saved_as, short(notice.name))
         Notice.Restored -> stringResource(R.string.restored)
         is Notice.Freed ->
@@ -109,6 +111,7 @@ internal fun textOf(notice: Notice): String =
             } else {
                 stringResource(R.string.cache_freed, sizeText(notice.bytes))
             }
+        Notice.LockedPdf -> stringResource(R.string.locked_pdf)
         Notice.TooMuch -> stringResource(R.string.too_much)
         Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)

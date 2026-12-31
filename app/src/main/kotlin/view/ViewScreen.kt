@@ -27,9 +27,9 @@ import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.Shown
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.ui.popsIn
-import com.cleanzip.app.ui.theme.DarkRoom
 import com.cleanzip.app.ui.theme.KindColors
 import com.cleanzip.app.ui.theme.Motion
+import com.cleanzip.app.ui.theme.QuietRoom
 import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.launch
 
@@ -61,7 +61,7 @@ fun ViewScreen(
     val at = pager.currentPage.coerceIn(items.indices)
     val item = items[at]
     val film = rememberFilm(item.file).takeIf { item.kind == Kind.MOVIE }
-    DarkRoom(showsTools)
+    QuietRoom(showsTools)
     CompositionLocalProvider(LocalContentColor provides KindColors.onShade) {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             HorizontalPager(

@@ -616,6 +616,7 @@
     <string name="comparing">קבצים באותו גודל מושווים, בית אחר בית.</string>
     <string name="move_to_bin">העברה לפח</string>
     <string name="delete_for_good">מחיקה לצמיתות</string>
+    <string name="saved_as_file">נשמר בשם %1$s</string>
     <string name="saved_as">נשמר ב-%1$s</string>
     <string name="restored">מה שלא נשמר בפעם הקודמת שוב כאן.</string>
     <string name="too_much">זה יותר מדי להעתקה בבת אחת. בחרו חלק קטן יותר.</string>
@@ -626,6 +627,15 @@
     <string name="write">כתיבה</string>
     <string name="read">קריאה</string>
     <string name="save">שמירה</string>
+    <string name="page_of">עמוד %1$d מתוך %2$d</string>
+    <string name="page_broken">אי אפשר להציג את העמוד הזה.</string>
+    <string name="dark_paper">דף כהה</string>
+    <string name="light_paper">דף בהיר</string>
+    <string name="print">הדפסה</string>
+    <string name="save_page">שמירת העמוד כתמונה</string>
+    <string name="send_page">שליחת העמוד כתמונה</string>
+    <string name="is_searching">מתבצע חיפוש…</string>
+    <string name="locked_pdf">קובץ ה-PDF נעול בסיסמה. Android פותח קבצים כאלה מגרסה 12, עם העדכונים האחרונים. אולי אפליקציה אחרת תוכל לפתוח אותו כאן.</string>
     <string name="save_copy">שמירת עותק</string>
     <string name="long_lines">בלי שבירת שורות</string>
     <string name="wrap_lines">שבירת שורות</string>

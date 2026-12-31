@@ -16,7 +16,6 @@ import com.cleanzip.app.ui.wayText
 import com.cleanzip.app.write.DoubtActions
 import com.cleanzip.app.write.DoubtDialog
 import com.cleanzip.app.write.FindBar
-import com.cleanzip.app.write.Found
 import com.cleanzip.app.write.LinkDialog
 import com.cleanzip.app.write.Script
 import com.cleanzip.app.write.Sign
@@ -139,7 +138,7 @@ class WritePicturesTest(
             Show(written(text, "server.log", isReading = true))
         }
 
-    @Test fun find() = draw("write-find") { FindBar("trip", Found(listOf(1, 2, 3), 4, 1), {}, {}, {}) }
+    @Test fun find() = draw("write-find") { FindBar("trip", 3, 1, {}, {}, {}) }
 
     private fun ask(doubt: Doubt) =
         draw("write-ask-${doubt.name.lowercase()}") {

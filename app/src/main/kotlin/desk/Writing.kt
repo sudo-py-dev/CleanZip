@@ -120,7 +120,7 @@ class Writing internal constructor(
     ) = work { written, text -> saver.save(written, text, isForced, isWide) }
 
     /** Beside the file, or beside the archive. */
-    fun copy() = work { written, text -> saver.copy(written, text).also { say(Notice.Saved(it.goal.name)) } }
+    fun copy() = work { written, text -> saver.copy(written, text).also { say(Notice.SavedAs(it.goal.name)) } }
 
     /** One at a time. Whatever goes wrong, what was written stays on the page. */
     private fun work(how: suspend (Written, String) -> Written?) {

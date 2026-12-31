@@ -18,7 +18,7 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanFolderApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, FillPart,
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, PdfPart, FillPart,
                             SearchPart, OpenPart, OpenersPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives and Writer writes them (a TAR.GZ in two steps), Originals deletes what was compressed, Halves removes what was not finished, Changer adds and deletes, Remover deletes
@@ -27,13 +27,13 @@ app/src/main/kotlin/
                             Mover copies and moves (Haul is one trip, Carbon writes and compares one file),
                             Bin keeps deleted files for 7 days,
                             NewNames gives many files one name with a number,
-                            Texts reads and writes one text, Letters knows its kind of letters, Drafts keeps what is not saved,
+                            Texts reads and writes one text, Letters knows its kind of letters, Drafts keeps what is not saved, PagePictures writes a page of a PDF as a picture,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
                             Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts, Heads knows them by their first bytes,
                             OldLetters reads Hebrew names from before Unicode
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file, TextKind is the kind of a text, Fill counts a storage (Stuffing: its kinds, SpareFinder: what can go), Twins finds double files, Installed knows the apps
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
-                            Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, After shows how it ended.
+                            Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, Reading the open PDF, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
   folders/                  the list of files. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
   bin/                      the page of the bin
@@ -42,6 +42,8 @@ app/src/main/kotlin/
   view/                     photos and videos on the whole screen: Zoom, Film plays a video, Shots are the small pictures below
   write/                    the text editor. Script is the text with undo, Signs the buttons above the keyboard, Tint and MarkdownTint the colors,
                             Pen the page to write, ReadPage and WebPage the pages to read, LongPage what is too long to change
+  pdf/                      the PDF page. PhonePdf is the reader of Android, in its three ages (WordsPdf: the two newer ones, which know words). Leaves lets one ask after the other and keeps the drawn pages,
+                            Paper is the list, Nearness how close it is, Leaf one page (LeafShape: where it is, LeafTouch: the fingers, LeafInk: the colors), Hunt the search, Choice the words, PageHandle the number, Printing the printer
   opening/                  which app opens a file. FileType knows what it is, Apps asks Android, Opener decides, OpenSheet asks.
                             Faces has the preview or the icon of each file
   live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work

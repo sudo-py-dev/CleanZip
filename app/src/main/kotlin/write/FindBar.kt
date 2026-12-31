@@ -43,25 +43,29 @@ internal fun rememberFound(
 @Composable
 internal fun FindBar(
     word: String,
-    found: Found,
+    /** How many there are, and which one is shown. */
+    count: Int,
+    now: Int,
     onWord: (String) -> Unit,
     onNow: (Int) -> Unit,
     onClose: () -> Unit,
+    /** Otherwise more can come. */
+    isDone: Boolean = true,
 ) = Column(Modifier.fillMaxWidth().lineBelow().padding(Space.xs, Space.s)) {
     Box(Modifier.padding(horizontal = Space.m)) {
         SearchField(word, stringResource(R.string.search_word), onType = onWord)
     }
-    val count = found.places.size
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (count > 0) {
-            IconAction(R.drawable.ic_up, stringResource(R.string.last_one)) { onNow((found.now + count - 1) % count) }
-            IconAction(R.drawable.ic_down, stringResource(R.string.next_one)) { onNow((found.now + 1) % count) }
+            IconAction(R.drawable.ic_fold, stringResource(R.string.last_one)) { onNow((now + count - 1) % count) }
+            IconAction(R.drawable.ic_down, stringResource(R.string.next_one)) { onNow((now + 1) % count) }
         }
         val about =
             when {
                 word.isEmpty() -> ""
+                count == 0 && !isDone -> stringResource(R.string.is_searching)
                 count == 0 -> stringResource(R.string.nothing_found)
-                else -> stringResource(R.string.place_of, found.now + 1, count)
+                else -> stringResource(R.string.place_of, now + 1, count)
             }
         Text(about, Modifier.weight(1f).padding(horizontal = Space.m), style = MaterialTheme.typography.bodyMedium)
         IconAction(R.drawable.ic_close, stringResource(R.string.close_search), onClick = onClose)

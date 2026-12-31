@@ -22,6 +22,7 @@ import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.FirstFolder
 import com.cleanzip.app.settings.History
+import com.cleanzip.app.settings.SavedMarks
 import com.cleanzip.app.settings.SavedSpeed
 import com.cleanzip.app.settings.SavedTray
 import com.cleanzip.app.settings.SettingsStore
@@ -70,6 +71,12 @@ class CleanFolderApp : Application() {
 
     val history by lazy { History(getSharedPreferences("history", MODE_PRIVATE)) }
 
+    private val marks by lazy {
+        SavedMarks(getSharedPreferences("marks", MODE_PRIVATE)) { settings.state.value.listing.hasHistory }
+    }
+
+    fun forgetHistory() = history.clear().also { marks.clear() }
+
     private val lastSpeed by lazy { SavedSpeed(getSharedPreferences("benchmark", MODE_PRIVATE)) }
 
     private fun firstFolder(): File? =
@@ -100,6 +107,7 @@ class CleanFolderApp : Application() {
             lastSpeed,
             SavedTray(getSharedPreferences("tray", MODE_PRIVATE)),
             PhoneInstalled(this),
+            marks = marks,
         )
     }
 

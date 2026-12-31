@@ -71,6 +71,7 @@ class Openings(
                 is Step.Ask -> now.value = Asked(file.name, file, step.type, step.apps, chosen = chosenFor(file.name))
                 is Step.Unknown -> now.value = Asked(file.name, file, hasNoApp = step.hasNoApp)
                 Step.Text -> write(context, file, way, type)
+                Step.Pdf -> read(context, file, type)
                 Step.Archive -> desk().showFound(file)
             }
         }
@@ -83,6 +84,13 @@ class Openings(
         way: String? = null,
         type: String? = null,
     ) = desk().writing.open(file, way) { open(context, file, asks = true, type) }
+
+    /** Here, and with another app only when this phone cannot show it. */
+    fun read(
+        context: Context,
+        file: File,
+        type: String? = null,
+    ) = desk().reading.open(file) { open(context, file, asks = true, type) }
 
     /** In Settings, for all files with this [ending]. */
     fun change(ending: String) {
@@ -140,6 +148,7 @@ internal fun OpenPart(
         val isOurs = !view.asks && app.isOurs(view.file)
         when {
             isOurs && Kind.of(view.file.name).canBeShown -> desk.showing.openAlone(view.file)
+            isOurs && Kind.of(view.file.name) == Kind.PDF -> openings.read(context, view.file)
             isOurs -> openings.write(context, view.file, view.way)
             else -> openings.open(context, view.file, view.asks, way = view.way)
         }

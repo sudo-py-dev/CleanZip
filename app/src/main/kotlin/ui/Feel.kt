@@ -16,6 +16,9 @@ class Feel(
     fun turned(isOn: Boolean) =
         phone.performHapticFeedback(if (isOn) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
 
+    /** One of many went by under the finger. */
+    fun passed() = phone.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+
     /** Only after it really happened, not when the button is pressed. */
     fun ended(isGood: Boolean) =
         phone.performHapticFeedback(if (isGood) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)

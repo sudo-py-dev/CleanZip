@@ -45,6 +45,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Has a bin.** Deleted files wait 7 days, on their own storage, and go back to where they were.
 - **Renames many files at once,** with a number or the date, and shows all new names before.
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
+- **Reads PDF:** all pages below each other, with zoom, search, links, passwords, dark paper, copying text, printing, and a page as a picture. It goes on where you stopped. The PDF reader is the one of Android itself.
 - **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
 - **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
 - **Makes room:** the cache of all apps, the bin, installers you do not need any more, empty folders, broken downloads and old files.

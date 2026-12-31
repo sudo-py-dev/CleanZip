@@ -22,13 +22,16 @@ internal fun ClockFor(dark: Boolean) {
     }
 }
 
-/** On a black page all signs of Android are white. Without [showsBars] nothing but the picture is there. */
+/** Without [showsBars] nothing but the page is there. On a black one all signs of Android are white. */
 @Composable
-internal fun DarkRoom(showsBars: Boolean) {
+internal fun QuietRoom(
+    showsBars: Boolean,
+    isBlack: Boolean = true,
+) {
     val activity = LocalActivity.current ?: return
     DisposableEffect(activity) {
         val before = activity.bars.isAppearanceLightNavigationBars
-        activity.bars.isAppearanceLightNavigationBars = false
+        if (isBlack) activity.bars.isAppearanceLightNavigationBars = false
         activity.bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         onDispose {
             activity.bars.isAppearanceLightNavigationBars = before

@@ -22,6 +22,9 @@ sealed interface Step {
     /** It can be read and written here. */
     data object Text : Step
 
+    /** It can be read here. */
+    data object Pdf : Step
+
     /** An archive under a name that does not say so. */
     data object Archive : Step
 }
@@ -47,6 +50,7 @@ class Opener(
         if (!asks) {
             types.forEach { each ->
                 if (each == TEXT) return Step.Text
+                if (each == PDF) return Step.Pdf
                 if (each == ARCHIVE) return Step.Archive
                 apps.usual(each)?.let { return Step.Start(each, it) }
             }

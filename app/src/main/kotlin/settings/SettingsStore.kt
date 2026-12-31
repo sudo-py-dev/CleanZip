@@ -39,11 +39,13 @@ data class Listing(
     val hasHistory: Boolean = true,
 )
 
-/** The page to write. */
+/** The pages to write and to read. */
 data class TextLook(
     val letters: Int = 15,
     /** A long line goes on below. Otherwise the page moves to the side. */
     val wraps: Boolean = true,
+    /** A PDF has dark pages and light letters. */
+    val hasDarkPaper: Boolean = false,
 ) {
     fun bigger() = copy(letters = (letters + STEP).coerceAtMost(BIGGEST))
 
@@ -90,6 +92,7 @@ class SettingsStore(
             putString(OPENERS, next.openers.entries.joinToString(BETWEEN) { "${it.key}$IS${it.value}" })
             putInt(LETTERS, next.text.letters)
             putBoolean(WRAPS, next.text.wraps)
+            putBoolean(DARK_PAPER, next.text.hasDarkPaper)
             next.extracting.run {
                 putString(EXTRACT_TO, to.name)
                 putString(FOLDER, folder)
@@ -122,7 +125,11 @@ class SettingsStore(
             saved.getString(FAVORITES, null)?.split(BETWEEN)?.filter { it.isNotEmpty() } ?: first.favorites,
             readListing(first.listing),
             readOpeners(),
-            TextLook(saved.getInt(LETTERS, first.text.letters), saved.getBoolean(WRAPS, first.text.wraps)),
+            TextLook(
+                saved.getInt(LETTERS, first.text.letters),
+                saved.getBoolean(WRAPS, first.text.wraps),
+                saved.getBoolean(DARK_PAPER, first.text.hasDarkPaper),
+            ),
         )
     }
 
@@ -169,6 +176,7 @@ class SettingsStore(
         const val OPENERS = "openers"
         const val LETTERS = "letters"
         const val WRAPS = "wrapsLines"
+        const val DARK_PAPER = "darkPaper"
         const val EXTRACT_TO = "extractTo"
         const val FOLDER = "extractFolder"
         const val OWN_FOLDER = "ownFolder"

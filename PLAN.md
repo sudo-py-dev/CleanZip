@@ -66,6 +66,14 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | A file is an archive, but its name does not say so, as Notes.skill (0.8.0) | Its first bytes decide. It has the icon of an archive, a touch opens it, and Extract and all tools work. When the first bytes say something else, it is not treated as one | `HeadsTest`, `FoldersTest`, `AppTest` |
 | A DEB, RPM, CPIO, CB7, CBT, GEM or CRATE (0.8.0) | It opens as any other archive | `ArchivesTest` |
 | A text file is touched (0.8.0, down to "Its line is too long") | It opens inside the app: text, code, JSON, XML, CSV and logs to write, Markdown, HTML and SVG to read first. An app that the person chose for always still opens it, and "Open with" is in the three dots | `OpenerTest`, `AppTest` |
+| A PDF is touched (0.8.0, down to "Page as a picture") | It opens inside the app, also from inside an archive, at the page where the person stopped. "Open with" and the app that the person chose for always work as with a text. With a broken one it says so, and offers other apps | `OpenerTest`, `ReadingTest`, `AppTest` |
+| It has a password | It asks, and asks again after a wrong one. The password is never kept. Android 11 and older cannot do it: it says so, and offers another app | `ReadingTest` |
+| Two fingers, two touches, one touch | Closer up to 8 times, and what is under the fingers stays there. Then the seen part is drawn once more, sharp. One touch leaves only the pages on the screen | `LeavesTest`, `PdfPicturesTest` |
+| One page is broken, or is huge | The others are shown. No page takes more memory than there may be | `LeavesTest`, `PdfPicturesTest` |
+| Search, choose words, links in a PDF (Android 15, or 12 and newer with its updates) | Search begins at the page that is seen, and shows what it has while it goes on. A long press takes a word, a pull takes more, on one page. A web link asks before it opens. An older Android has no Search there, because it cannot | `PdfPicturesTest` |
+| Dark paper | Dark pages and light letters, every color stays the color that it is. It is kept for all PDF files, and off at first | `PdfPicturesTest` |
+| Print | The print page of Android, with the file as it is. Not shown for one with a password | |
+| Page as a picture | A PNG with 216 dots in an inch beside the PDF, or beside its archive, with a number when the name is taken. Or it is sent, and then nothing comes into the folder | `ReadingTest` |
 | The eye or the pencil is pressed | The page turns: all signs with line numbers, or clean to read. The place stays about the same, and nothing that was written is lost | `WritingTest`, `WritePicturesTest` |
 | Save is pressed | The new text is written beside the old file, read back, and only then takes its place. The kind of letters and line ends stay as they were | `TextsTest` |
 | Another app changed the file meanwhile | Nothing is overwritten. It asks: save anyway, or save a copy | `TextsTest`, `WritingTest` |
@@ -131,6 +139,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
 | Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
+| PDF (0.8.0) | All pages below each other, as wide as the screen. At the side the number of the page, as a handle to pull. In the bar search and the three dots: dark paper, send, print, open with, and this page as a picture | Read |
 | What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files. From 0.8.0 on "You can free" is the first line, with a button for each thing | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
@@ -148,6 +157,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
 | What was written and not saved | In the private files, not in backups | It is saved or given up, or after 30 days | No |
+| Last page of a PDF (0.8.0) | The paths and pages of the newest 100, not in backups. Not for files from inside an archive | The history is cleared or turned off | No |
 | A lent archive | A copy in the private cache | It is closed, or the next start | No |
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
 | Tray (0.7.0) | The paths of its files | Moved, copied, or the cross | No |
@@ -162,6 +172,7 @@ Its own thing: the bar at the top that opens, swallows the files and becomes the
 An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and the bar of the extracted size grows out of the size now. What is chosen changes it. Before that the archive opened inside the list
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
+PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
 "You can free" in what fills the phone: "A. One line that opens", chosen 2026-12-31 (`docs/design/free.png`)
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
