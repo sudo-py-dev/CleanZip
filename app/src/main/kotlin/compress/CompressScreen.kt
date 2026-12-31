@@ -10,6 +10,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -103,7 +107,10 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
             },
         ),
     )
-    AnimatedVisibility(draft.format.levels.isNotEmpty()) {
+    val offers = draft.format.levels
+    var last by remember { mutableStateOf(offers) } // why: these choices stay while they slide away for a TAR
+    if (offers.isNotEmpty()) last = offers
+    AnimatedVisibility(offers.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
             Title(stringResource(R.string.strength))
             val levels =
@@ -113,7 +120,7 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
                     Level.NORMAL to R.string.level_normal,
                     Level.SMALLEST to R.string.level_smallest,
                 )
-            val offered = levels.filter { (level, _) -> level in draft.format.levels }
+            val offered = levels.filter { (level, _) -> level in last }
             Chips(offered.map { (level, text) -> level to stringResource(text) }, draft.strength, { draft.level = it })
         }
     }
