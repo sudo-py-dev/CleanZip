@@ -72,6 +72,26 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Something else is touched while the ring runs, or Hide | The bar closes, and the work goes on in one line at the bottom | yes |
 | The phone lies sideways | The bar stays a bar, because the list needs the room. Work is shown at the bottom | yes |
 | Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
+| Move or Copy is pressed (0.7.0, down to "What fills the phone") | The ticked files lie in a tray at the bottom, and it comes along into every folder. Nothing is moved until "Move here" or "Copy here" is pressed | not yet |
+| Android closes the app while the tray is full | The tray is there again. A file that is gone by then is named, the others go | not yet |
+| Moved on the same storage | It is there at once, whole or not at all | not yet |
+| Moved to a card or a USB stick | Copied, read back and compared, and only then the first one is deleted, file by file | not yet |
+| The phone turns off, the card is pulled out, or Stop, in the middle | Each file is whole in at least one of the two places. The half one is removed | not yet |
+| A file or folder with this name is there | Replace, Skip or Keep both, as when extracting. Two folders become one, and nothing in them is lost | not yet |
+| A folder is moved into itself, or where it already is | It says so, and nothing happens | not yet |
+| Too little space, or a file too big for the card (4 GB on FAT32) | It says so before it starts | not yet |
+| Undo after a move | All goes back. What was changed or taken since then stays, and it says so | not yet |
+| New folder | Asks for the name, makes it, and shows it. A name that is taken or not allowed is said at once | not yet |
+| Files of the phone are deleted | Asks as before. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | not yet |
+| Put back from the bin | To where it was, also when that folder is gone. A taken name keeps both | not yet |
+| The 7 days are over | Gone at the next start of the app. The bin says how many days are left | not yet |
+| Deleted in the bin, or the bin is emptied | Asks first. No undo | not yet |
+| The clock of the phone is wrong | A date in the future counts from now, so nothing goes too early | not yet |
+| Many files get a new name | All new names are shown before. The endings stay. When one name is taken, nothing starts. When one fails, all get their old names back | not yet |
+| A photo or video is touched | It opens big, inside the app, with a swipe to the next one in the folder. "Open with" stays | not yet |
+| It is deleted in the big view | It goes into the bin, and the next one is shown | not yet |
+| What fills the phone | Counts while it already shows. "Apps and Android" is what is left, because Android does not show it to apps | not yet |
+| Double files | Only files with the same content, byte by byte. One of each always stays | not yet |
 
 ## Screens
 | Screen | What is on it | Main button |
@@ -82,6 +102,11 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Inside a big archive | The full list, folders, search, choosing | Extract |
 | Compress | Name, ZIP / 7z / TAR / TAR.GZ / TAR.XZ, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
+| Tray (0.7.0) | At the bottom of Folders: the files, how many and how big, the cross | Move here or Copy here, then Stop, then Undo |
+| Bin (0.7.0) | From the side menu: each file, where it was, the days left, a box | Put back, and Delete beside it |
+| New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
+| Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
+| What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files and double files | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
 | Settings | Theme, language, order and look of the file list, first folder, apps that open files, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
@@ -99,6 +124,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
 | A lent archive | A copy in the private cache | It is closed, or the next start | No |
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
+| Tray (0.7.0) | The paths of its files | Moved, copied, or the cross | No |
+| Bin (0.7.0) | The deleted files, in a hidden folder on their own storage, with where they were and when | 7 days | No |
 | Crash report | The last one: error text without file names | Deleted, or the next one | Only with one tap |
 | Updates | The number and news of the newest version, and when it asked | The next answer | It asks GitHub for that number, and nothing else. Not in the Play version |
 
@@ -110,6 +137,8 @@ Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Tw
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them
+Copy and move: "A. The tray", chosen 2026-12-31 (`docs/design/tray.png`). One number leads it: how far the tray is up. The files fly from their lines into it, and from it into the new folder
+Bin, new names, big view, side menu, and "C. Lines that open" for what fills the phone: chosen 2026-12-31 (`docs/design/explorer.png`)
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
 | Color | Light | Dark |
 |---|---|---|
@@ -143,6 +172,8 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
 - A TAR.GZ or TAR.XZ needs room for the TAR too, until it is done. Files cannot be added or deleted in it: that makes a ZIP copy.
 - The size "after" compressing is a guess until the work is done.
+- `Android/data` and `Android/obb` stay closed: Android shows them to no app.
+- The bin is in the storage itself. If the app is removed, its hidden folder `.CleanFolder` stays, so that no file is lost.
 
 ## Versions
 | Version | What | Done when |
@@ -159,5 +190,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
-| 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Pictures to choose from come first | Not planned in detail yet |
+| 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
 | 1.0.0 | Google Play too | Approved and published |
