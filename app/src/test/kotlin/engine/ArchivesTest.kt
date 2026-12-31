@@ -89,6 +89,38 @@ class ArchivesTest {
         }
     }
 
+    /** The packages of Linux, written here by hand as their makers describe them. */
+    @Test
+    fun `opens a DEB, a CPIO and an RPM`() {
+        fun part(
+            name: String,
+            size: Int,
+        ) = listOf(name to 16, "0" to 12, "0" to 6, "0" to 6, "100644" to 8, "$size" to 10)
+            .joinToString("", postfix = "`\n") { (word, wide) -> word.padEnd(wide) }
+        val deb = root.resolve("a.deb")
+        deb.writeText("!<arch>\n${part("debian-binary", 4)}2.0\n${part("data.tar", 6)}123456")
+        assertEquals(listOf("data.tar"), namesIn(archives.open(deb)))
+
+        fun piece(
+            name: String,
+            data: String,
+        ): String {
+            val numbers = listOf(1, 0x81A4, 0, 0, 1, 0, data.length, 0, 0, 0, 0, name.length + 1, 0)
+            val head = "070701" + numbers.joinToString("") { "%08X".format(it) } + name + "\u0000"
+            return head.padEnd((head.length + 3) / 4 * 4, '\u0000') + data.padEnd((data.length + 3) / 4 * 4, '\u0000')
+        }
+        val cpio = root.resolve("a.cpio")
+        cpio.writeText(piece("hello.txt", "hello") + piece("TRAILER!!!", ""))
+        assertEquals(listOf("hello.txt"), namesIn(archives.open(cpio)))
+
+        val lead = byteArrayOf(0xED.toByte(), 0xAB.toByte(), 0xEE.toByte(), 0xDB.toByte(), 3, 0) + ByteArray(90)
+        lead[79] = 5
+        val head = byteArrayOf(0x8E.toByte(), 0xAD.toByte(), 0xE8.toByte(), 1) + ByteArray(12)
+        val rpm = root.resolve("a.rpm")
+        rpm.writeBytes(lead + head + head + cpio.readBytes())
+        assertEquals(1, archives.open(rpm).files.size)
+    }
+
     @Test
     fun `a TAR inside a GZIP shows its files, not the TAR`() {
         val file = root.gzip(root.archive("Trip.tar", ArchiveFormat.TAR, "a.txt" to hello, "b/c.txt" to hello))

@@ -1,5 +1,6 @@
 package com.cleanzip.app.files
 
+import com.cleanzip.app.engine.zip
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -34,6 +35,16 @@ class FoldersTest {
         assertEquals(listOf("Work", "a9.jpg", "a10.jpg", "b.zip"), items.map { it.file.name })
         assertEquals(listOf(Kind.FOLDER, Kind.PICTURE, Kind.PICTURE, Kind.ARCHIVE), items.map { it.kind })
         assertEquals(listOf(1L, 4L, 4L, 4L), items.map { it.amount })
+    }
+
+    @Test
+    fun `an archive under a strange name is one in the list`() {
+        val zip = phone.zip("a.zip", "SKILL.md" to ByteArray(3))
+        zip.copyTo(phone.resolve("b.skill"))
+        zip.copyTo(phone.resolve("c.q1"))
+        val first = checkNotNull(folders.list(phone))
+        assertEquals(listOf(Kind.ARCHIVE, Kind.ARCHIVE, Kind.OTHER), first.map { it.kind })
+        assertEquals(List(3) { Kind.ARCHIVE }, folders.counted(first).map { it.kind })
     }
 
     @Test

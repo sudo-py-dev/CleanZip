@@ -6,8 +6,16 @@ import java.io.File
 object Names {
     private const val TAR = ".tar"
     private val single = setOf("gz", "xz", "bz2", "lzma", "z", "zst")
-    private val shortTars = setOf("tgz", "txz", "tbz", "tbz2", "tlz", "taz", "tzst")
-    private val many = setOf("rar", "zip", "7z", "tar", "iso", "cab", "arj", "lzh", "lha", "wim", "jar", "cbr", "cbz")
+    private val shortTars = setOf("tgz", "txz", "tbz", "tbz2", "tlz", "taz", "tzst", "crate")
+    private val many =
+        "rar zip 7z tar iso cab arj lzh lha wim jar cbr cbz cb7 cbt deb rpm cpio gem ova".split(' ').toSet()
+
+    /** Archives under the name of what they are for. Another file can have it too, so its first bytes decide. */
+    private val packages =
+        (
+            "skill mcpb dxt vsix xpi whl egg nupkg war ear aar ipa kmz oxt love pk3 osz sb3 3mf usdz " +
+                "mcpack mcworld mcaddon mctemplate appx msix appxbundle msixbundle xap"
+        ).split(' ').toSet()
 
     private val partOfRar = Regex("(.+)\\.part0*(\\d+)\\.rar", RegexOption.IGNORE_CASE)
     private val oldPart = Regex("(.+)\\.([rz])(\\d{2,})", RegexOption.IGNORE_CASE)
@@ -22,6 +30,8 @@ object Names {
             oldPart.matches(name) ||
             (whole != null && isArchive(whole))
     }
+
+    fun isPackage(name: String) = name.substringAfterLast('.', "").lowercase() in packages
 
     /** Trip.tar.gz.001 is a part of Trip.tar.gz. */
     fun whole(name: String) = numbered.matchEntire(name)?.groupValues?.get(1) ?: name
@@ -77,7 +87,7 @@ object Names {
     fun folderFor(name: String): String {
         val whole = whole(name)
         val rar = partOfRar.matchEntire(whole)?.groupValues?.get(1)
-        val bare = rar ?: if (isArchive(whole)) whole.substringBeforeLast('.') else whole
+        val bare = rar ?: if (isArchive(whole) || isPackage(whole)) whole.substringBeforeLast('.') else whole
         val clean = SafeName.of(if (holdsTar(whole)) bare.removeSuffix(TAR) else bare)
         return if (clean == name) "$clean files" else clean
     }

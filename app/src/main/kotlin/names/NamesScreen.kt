@@ -106,7 +106,7 @@ private fun NameRow(
     modifier: Modifier,
 ) {
     val file = name.from
-    val kind = if (file.isDirectory) Kind.FOLDER else Kind.of(file.name)
+    val kind = if (file.isDirectory) Kind.FOLDER else Kind.of(file)
     val face = if (kind == Kind.FOLDER || kind == Kind.ARCHIVE) null else faceOf(file.name, file)
     val problem = name.problem
     val error = MaterialTheme.colorScheme.error

@@ -28,7 +28,7 @@ internal fun Pile(files: List<File>) =
         files.take(MOST).asReversed().forEachIndexed { n, file ->
             val back = files.size.coerceAtMost(MOST) - 1 - n
             Box(Modifier.offset(Space.s * back, Space.xs * back).comesFrom(file.path)) {
-                val kind = if (file.isDirectory) Kind.FOLDER else Kind.of(file.name)
+                val kind = if (file.isDirectory) Kind.FOLDER else Kind.of(file)
                 FaceIcon(kind, if (kind == Kind.FOLDER || kind == Kind.ARCHIVE) null else faceOf(file.name, file))
             }
         }

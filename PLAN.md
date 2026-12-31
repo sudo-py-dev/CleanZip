@@ -63,6 +63,8 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | No app can open it | It says so, and offers to open it as another kind | yes |
 | The chosen app is not on the phone any more | The one of Android opens the file. Settings says that it is gone | yes |
 | A photo or film cannot be read | It keeps an icon, and the list goes on | yes |
+| A file is an archive, but its name does not say so, as Notes.skill (0.8.0) | Its first bytes decide. It has the icon of an archive, a touch opens it, and Extract and all tools work. When the first bytes say something else, it is not treated as one | `HeadsTest`, `FoldersTest`, `AppTest` |
+| A DEB, RPM, CPIO, CB7, CBT, GEM or CRATE (0.8.0) | It opens as any other archive | `ArchivesTest` |
 | A text file is touched (0.8.0, down to "Its line is too long") | It opens inside the app: text, code, JSON, XML, CSV and logs to write, Markdown, HTML and SVG to read first. An app that the person chose for always still opens it, and "Open with" is in the three dots | `OpenerTest`, `AppTest` |
 | The eye or the pencil is pressed | The page turns: all signs with line numbers, or clean to read. The place stays about the same, and nothing that was written is lost | `WritingTest`, `WritePicturesTest` |
 | Save is pressed | The new text is written beside the old file, read back, and only then takes its place. The kind of letters and line ends stay as they were | `TextsTest` |

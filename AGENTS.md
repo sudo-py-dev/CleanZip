@@ -29,7 +29,7 @@ app/src/main/kotlin/
                             NewNames gives many files one name with a number,
                             Texts reads and writes one text, Letters knows its kind of letters, Drafts keeps what is not saved,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
-                            Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts,
+                            Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts, Heads knows them by their first bytes,
                             OldLetters reads Hebrew names from before Unicode
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file, TextKind is the kind of a text, Fill counts a storage, Twins finds double files
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and

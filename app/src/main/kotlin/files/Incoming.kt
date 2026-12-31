@@ -8,7 +8,6 @@ import android.system.ErrnoException
 import android.system.Os
 import androidx.core.content.IntentCompat
 import com.cleanzip.app.engine.Lent
-import com.cleanzip.app.engine.Names
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -40,7 +39,7 @@ fun Context.incoming(link: Uri): Incoming {
         Lent(name ?: "archive", size) {
             contentResolver.openInputStream(link) ?: throw FileNotFoundException()
         }
-    return Incoming(fileOf(link)?.takeIf { Names.isArchive(it.name) }, lent)
+    return Incoming(fileOf(link)?.takeIf { Kind.within(it) == Kind.ARCHIVE }, lent)
 }
 
 private fun Context.nameAndSize(link: Uri): Pair<String?, Long?> =

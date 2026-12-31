@@ -68,7 +68,7 @@ class Viewing internal constructor(
                 if (problem != null) opening.failed(opened.item, problem as? Problem ?: Problem.CannotRead(node.name))
                 val file = result.getOrNull() ?: return@launch
                 opening.fits(opened.item)
-                if (Kind.of(file.name) == Kind.ARCHIVE && !asks) return@launch onArchive(file)
+                if (Kind.within(file) == Kind.ARCHIVE && !asks) return@launch onArchive(file)
                 now.update { it.copy(view = View(file, asks, entry.way)) }
             }
     }

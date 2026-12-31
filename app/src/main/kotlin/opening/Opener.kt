@@ -47,6 +47,7 @@ class Opener(
         if (!asks) {
             types.forEach { each ->
                 if (each == TEXT) return Step.Text
+                if (each == ARCHIVE) return Step.Archive
                 apps.usual(each)?.let { return Step.Start(each, it) }
             }
         }

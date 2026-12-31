@@ -9,6 +9,7 @@
 - What you did not save is still there after a crash.
 - A text inside a ZIP or 7z can be changed right there.
 - Hebrew texts from before Unicode are read right, and stay as they were when you save.
+- Files such as Notes.skill open as an archive too: the first bytes of a file decide, not only its name. Also new: DEB, RPM, CPIO, CB7, CBT, GEM and CRATE.
 - An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.
 
 ## 0.7.0

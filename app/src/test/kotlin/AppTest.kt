@@ -129,6 +129,15 @@ class AppTest {
     }
 
     @Test
+    fun `a skill opens like a folder and can be extracted`() {
+        begin { it.zip("a.zip", "a.txt" to ByteArray(9)).renameTo(it.resolve("Notes.skill")) }
+        press("Notes.skill")
+        extract()
+        shows("/Phone/Download/Notes")
+        assertEquals(9L, download.resolve("Notes/a.txt").length())
+    }
+
+    @Test
     fun `an open archive and a choice in it outlive a turn of the phone`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")

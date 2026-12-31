@@ -67,7 +67,7 @@ class Folders(
                 if (file.isDirectory) {
                     Item(file, Kind.FOLDER, null, time)
                 } else {
-                    Item(file, Kind.of(file.name), file.length(), time)
+                    Item(file, Kind.of(file), file.length(), time)
                 }
             }.sortedWith(shown.order)
     }
@@ -75,6 +75,7 @@ class Folders(
     /** Takes a moment in a big folder, so the list is shown without it first. */
     fun counted(items: List<Item>) =
         items.map { item ->
+            if (item.kind == Kind.OTHER) return@map item.copy(kind = Kind.within(item.file))
             if (item.kind != Kind.FOLDER) return@map item
             item.copy(
                 amount =

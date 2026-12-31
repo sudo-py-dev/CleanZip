@@ -1,8 +1,8 @@
 package com.cleanzip.app.opening
 
 import android.webkit.MimeTypeMap
+import com.cleanzip.app.engine.Heads
 import java.io.File
-import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
@@ -25,18 +25,15 @@ fun typeByName(name: String): String? =
         ?.takeUnless { it == "application/octet-stream" }
 
 /** What the first bytes of the file say. Null when nobody knows them. */
-fun typeByContent(file: File): String? =
-    try {
-        val head = ByteArray(HEAD)
-        val count = file.inputStream().use { it.read(head) }.coerceAtLeast(0)
-        typeByContent(head.copyOf(count))
-    } catch (_: IOException) {
-        null
-    }
+fun typeByContent(file: File): String? = Heads.of(file)?.let(::typeByContent)
 
 internal fun typeByContent(head: ByteArray): String? {
     val known = signs.firstOrNull { sign -> sign.fits(head) }?.type
-    return known ?: if (isText(head)) TEXT else null
+    return when {
+        known != null -> known
+        Heads.isArchive(head) -> ARCHIVE
+        else -> TEXT.takeIf { isText(head) }
+    }
 }
 
 /** These letters stand at this place in each file of this type. */
@@ -72,9 +69,6 @@ private val signs =
         Sign("text/rtf", "{\\rtf"),
         Sign("text/html", "<!DOCTYPE html"),
         Sign("text/html", "<html"),
-        Sign(ARCHIVE, "PK\u0003\u0004"),
-        Sign(ARCHIVE, "Rar!\u001A\u0007"),
-        Sign(ARCHIVE, "7z\u00BC\u00AF\u0027\u001C"),
     )
 
 /** All of it can be read, and nothing in it only a machine understands. An empty file is a text too. */
@@ -91,5 +85,4 @@ private fun isText(head: ByteArray): Boolean {
     return text.none { it < ' ' && it !in "\n\r\t\u000C\u001B" }
 }
 
-private const val HEAD = 4_096
 private const val LONGEST = 10

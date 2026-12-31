@@ -1,6 +1,7 @@
 package com.cleanzip.app.files
 
 import com.cleanzip.app.engine.Bin
+import com.cleanzip.app.engine.Names
 import java.io.File
 import java.io.IOException
 import java.nio.file.FileVisitResult
@@ -22,23 +23,19 @@ enum class Stuffing {
 
     companion object {
         private val documents =
-            setOf(
-                "pdf",
-                "doc",
-                "docx",
-                "xls",
-                "xlsx",
-                "ppt",
-                "pptx",
-                "odt",
-                "ods",
-                "odp",
-                "txt",
-                "rtf",
-                "csv",
-                "epub",
-                "md",
-            )
+            (
+                "pdf doc docx docm dot dotx xls xlsx xlsm xltx ppt pptx pptm ppsx odt ods odp odg ott rtf txt md csv " +
+                    "epub mobi azw3 fb2 djvu pages numbers key"
+            ).split(' ').toSet()
+
+        /** They cannot be shown in the app, but they are what they are. */
+        private val movies = "mpg mpeg wmv flv f4v vob ogv 3g2 mts m2ts rmvb asf".split(' ').toSet()
+        private val pictures = "avif tif tiff dng cr2 cr3 nef arw raf orf rw2 psd ico".split(' ').toSet()
+
+        /** Some of them are a ZIP inside, but nobody wants to see that. */
+        fun isDocument(name: String) = endingOf(name) in documents
+
+        private fun endingOf(name: String) = name.substringAfterLast('.', "").lowercase()
 
         fun of(name: String) =
             when (Kind.of(name)) {
@@ -46,7 +43,16 @@ enum class Stuffing {
                 Kind.PICTURE -> PICTURES
                 Kind.MUSIC -> MUSIC
                 Kind.ARCHIVE -> ARCHIVES
-                else -> if (name.substringAfterLast('.', "").lowercase() in documents) DOCUMENTS else OTHERS
+                else -> byEnding(name)
+            }
+
+        private fun byEnding(name: String) =
+            when {
+                isDocument(name) -> DOCUMENTS
+                endingOf(name) in movies -> MOVIES
+                endingOf(name) in pictures -> PICTURES
+                Names.isPackage(name) -> ARCHIVES
+                else -> OTHERS
             }
     }
 }
@@ -136,7 +142,7 @@ private class Counter(
         val best = biggest[kind.ordinal]
         val isBig = best.size < Fill.MOST || size > (best.peek()?.amount ?: 0)
         if (isBig || size >= Fill.WORTH) {
-            val item = Item(path.toFile(), Kind.of(name), size, facts.lastModifiedTime().toMillis())
+            val item = Item(path.toFile(), Kind.of(path.toFile()), size, facts.lastModifiedTime().toMillis())
             if (isBig) best += item
             if (best.size > Fill.MOST) best.poll()
             if (size >= Fill.HUGE) huge += item

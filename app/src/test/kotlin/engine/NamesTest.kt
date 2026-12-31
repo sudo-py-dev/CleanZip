@@ -24,6 +24,9 @@ class NamesTest {
             "a.r00",
             "a.z01",
             "a.iso",
+            "a.cb7",
+            "a.deb",
+            "a.crate",
         ).forEach { assertTrue(it, Names.isArchive(it)) }
         listOf("a.txt", "rar", "a.001", "a.r", "photo.jpg", "a.zipper").forEach { assertFalse(it, Names.isArchive(it)) }
     }
@@ -40,6 +43,7 @@ class NamesTest {
             "Trip.tar.gz.001" to "Trip",
             "Notes.txt.gz" to "Notes.txt",
             "v1.2.zip" to "v1.2",
+            "Notes.skill" to "Notes",
         ).forEach { (name, wanted) -> assertEquals(wanted, Names.folderFor(name)) }
     }
 
