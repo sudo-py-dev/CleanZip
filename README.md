@@ -21,7 +21,17 @@
 
 <p align="center"><sub>The real screens with made-up files, drawn by a test and not on a phone.</sub></p>
 
-**CleanZip is being built.** There is no version to download yet. What comes when is in [PLAN.md](PLAN.md).
+## Download
+
+**[Download CleanZip.apk](https://github.com/sudo-py-dev/CleanZip/releases/latest/download/CleanZip.apk)** (4 MB), or see it on [the website](https://sudopydev.vercel.app/tool/cleanzip). Open the file on your phone, and Android asks if it may install it. Later versions come inside the app.
+
+Every version is signed with the same key. The SHA-256 of its certificate:
+
+```
+c17be58243234e05bd92a640e121523a148e337e50c40822c962929e5944afb0
+```
+
+What comes next is in [PLAN.md](PLAN.md).
 
 ## What it does now
 
