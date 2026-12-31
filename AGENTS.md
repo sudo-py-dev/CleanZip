@@ -18,24 +18,27 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanZipApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. SettingsPart, SearchPart, ToolsPart and
-                            PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart,
+                            SearchPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
-                            archives, Halves removes what was not finished, Changer adds and deletes, Converter,
+                            archives, Halves removes what was not finished, Changer adds and deletes, Remover deletes
+                            files of the phone, Converter,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and SpeedTest are the tools.
                             Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
-                            Compressing begin the work, Tools and Changing the rare work, After shows how it ended.
+                            Compressing begin the work, Tools, Changing and Picking the rare work, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
-  folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos
+  folders/                  the list, and the archive that opens in it: ArchiveRow, OpenedBody, Photos. SideMenu, and MoreMenu for the three dots
+  live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work
+  extract/                  the page before files come out
   inside/                   Tree sorts an archive into folders. The full list, and NodeRow, one line of it
   compress/                 what the chosen files become. Draft is what was chosen until now
-  tools/                    the sheets and screens of the three dots: info, rename, favorites, speed
+  tools/                    the sheets and screens of the three dots: info, rename, speed
   passwords/                the saved ones. Vault closes them, Unlock asks for the finger
   jobs/                     the list of jobs, the strip above the button, and the notification with its service
   quick/                    the long press on the icon, and the live notification
-  settings/                 what a person chose (SettingsStore), Settings, About, and what can be read there: news, privacy, licenses
+  settings/                 what a person chose (SettingsStore), Settings, About, History, and what can be read there: news, privacy, licenses
   access/                   the access to the files
   crash/                    the screen after a crash, in a process of its own. Crashes keeps the last report for About
   ui/                       parts used by two screens or more, and theme/

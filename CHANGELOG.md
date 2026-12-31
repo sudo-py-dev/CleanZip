@@ -1,5 +1,16 @@
 # Changes
 
+## 0.3.0
+
+- A new look, close to WinRAR: a bar with Add, Extract and Delete, a box on every line, the path at the bottom, and a menu on the side.
+- The bar is alive. Tick a file and it opens: the file flies up into it, and the tools swing down. While files come out, the tool becomes a ring that shows how far the work is.
+- A page before extracting: where to, what to do with a file that is already there, keep broken files, without folders. You can save your way, or turn the page off.
+- Extracts several archives at once, each into a folder of its own.
+- Deletes files of the phone, after a question. Renames files and folders too.
+- Sort by name, date, size or kind, see hidden files, and choose the first folder.
+- The side menu has your storages, favorites, and the last folders and archives.
+- Help, in Settings and in the side menu.
+
 ## 0.2.0
 
 - Search: in a folder, on the whole phone, and inside an open archive.

@@ -13,7 +13,8 @@
 
 <p align="center">
   <img src="docs/screenshots/opened.png" width="240" alt="An archive that opens inside the list of files">
-  <img src="docs/screenshots/working.png" width="240" alt="Files get a check mark as they come out">
+  <img src="docs/screenshots/working.png" width="240" alt="The ring that shows how far the work is">
+  <img src="docs/screenshots/chosen.png" width="240" alt="Two files are ticked, and the bar is open with its tools">
   <img src="docs/screenshots/compress.png" width="240" alt="Making an archive: its name, kind, strength and password">
   <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in a big archive, in dark mode">
 </p>
@@ -25,11 +26,12 @@
 ## What it does now
 
 - **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2 and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
-- **Extracts** everything, or only the files you choose, into a new folder beside the archive. Hold the button to choose another place.
-- **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all.
+- **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
+- **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all. You can also decide it before.
 - **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
-- **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, favorite folders and a speed test.
+- **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a speed test.
+- **Shows what it does.** Tick a file and the bar opens. It becomes a ring that fills while your files come out.
 - **Opens from other apps,** such as a chat or a mail.
 - **Remembers passwords,** if you want: encrypted on the phone, opened with your finger, your face or the PIN of the phone.
 - **Works in the background.** Jobs run one after the other, and a notification shows how far it is.
