@@ -253,7 +253,11 @@ class AppTest {
         assertEquals("com.example.writer", opened().component?.packageName)
         settings()
         press("Apps that open files")
-        compose.onNode(hasContentDescription("Remove", substring = true), useUnmergedTree = true).performClick()
+        val remove = hasContentDescription("Remove", substring = true)
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(remove, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNode(remove, useUnmergedTree = true).performClick()
         shows("No app is chosen yet. Hold a file, tick Always, and choose an app.")
     }
 

@@ -150,7 +150,7 @@ class Desk(
         now.ask(null)
         val opened = now.value.opened ?: return
         if (keeps) opening.keep(opened.item, typed)
-        if (opened.inside == null) opening.look(opened.item) else opening.again()
+        opening.goOn(opened)
     }
 
     /** No password, no huge archive: back to the list. */
@@ -169,25 +169,24 @@ class Desk(
         now.change(opened.item) { it.copy(chosen = chosen) }
     }
 
-    fun chooseNone() {
-        now.value.opened?.let { opened -> now.change(opened.item) { it.copy(chosen = emptySet()) } }
-    }
+    fun chooseNone() = now.value.opened?.let { opened -> now.change(opened.item) { it.copy(chosen = emptySet()) } }
 
     /** What is chosen in the open archive, or the archives that are chosen in the list. */
     fun extract(course: Course = Course()) {
         if (now.value.opened == null) return extracting.beginAll(now.value.pickedArchives, course)
         extracting.course = course
-        begin(isHugeFine = false)
+        begin()
     }
 
-    fun extractHuge() {
+    /** The person knows that it becomes huge. */
+    fun allowHuge() {
         now.ask(null)
-        begin(isHugeFine = true)
+        opening.allow()
     }
 
-    private fun begin(isHugeFine: Boolean) {
-        opening.again = { begin(isHugeFine = true) }
-        if (extracting.begin(opening.password, isHugeFine)) opening.rest()
+    private fun begin() {
+        opening.again = ::begin
+        if (extracting.begin(opening.password)) opening.rest()
     }
 
     /** Stop, pressed in the question of a job. */

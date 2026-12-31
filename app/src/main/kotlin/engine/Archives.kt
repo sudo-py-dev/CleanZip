@@ -9,6 +9,7 @@ import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import java.util.Date
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Reads archives with 7-Zip. Each call opens the file and closes it again, so nothing stays open when a person walks on.
@@ -16,7 +17,22 @@ import java.util.Date
  */
 class Archives(
     private val innerFolder: File,
+    private val freely: Long = Limit.FREELY,
 ) {
+    /** The person knows that these become huge, and wants it. */
+    private val allowed = ConcurrentHashMap.newKeySet<String>()
+
+    fun allow(file: File) {
+        allowed += file.path
+    }
+
+    /** For all that comes out of [file], which has so many bytes as [weight], into [folder]. */
+    internal fun limit(
+        file: File,
+        weight: Long,
+        folder: File,
+    ) = Limit(if (file.path in allowed) Long.MAX_VALUE else maxOf(freely, weight * Limit.MOST_TIMES), folder)
+
     /** Throws a [Problem]. */
     fun open(
         file: File,
@@ -57,6 +73,7 @@ class Archives(
 
     /** What was unpacked only to read [file]. */
     fun forget(file: File) {
+        allowed -= file.path
         innerOf(file).delete()
     }
 
@@ -95,11 +112,18 @@ class Archives(
         innerFolder.mkdirs()
         val half = File.createTempFile("half", null, innerFolder)
         val parts = Parts(file, null)
+        val limit = limit(file, file.length(), innerFolder)
+        var reason: Problem? = null // why: the engine turns every error into its own
         try {
-            parts.use { half.outputStream().use { out -> unpackOne(it, out) } }
+            parts.use {
+                half.outputStream().use { out ->
+                    unpackOne(it, out) { count -> limit.after(count).also { reason = it } }
+                }
+            }
         } catch (_: SevenZipException) {
             half.delete()
-            throw if (innerFolder.usableSpace < NEARLY_FULL) Problem.NoSpace(NEARLY_FULL) else Problem.Unreadable()
+            throw reason
+                ?: if (innerFolder.usableSpace < NEARLY_FULL) Problem.NoSpace(NEARLY_FULL) else Problem.Unreadable()
         }
         half.renameTo(tar)
         return tar
@@ -108,10 +132,12 @@ class Archives(
     private fun unpackOne(
         parts: Parts,
         out: OutputStream,
+        problemAfter: (Int) -> Problem?,
     ) = SevenZip.openInArchive(null, parts.start(), parts).use { archive ->
         archive.extractSlow(0) { data ->
             try {
                 out.write(data)
+                if (problemAfter(data.size) != null) throw Enough()
                 data.size
             } catch (e: IOException) {
                 throw SevenZipException(e)
@@ -119,15 +145,21 @@ class Archives(
         }
     }
 
-    private fun IInArchive.entries(fallback: String) =
-        List(numberOfItems) { at ->
+    private fun IInArchive.entries(fallback: String): List<Entry> {
+        if (numberOfItems > MOST_FILES) throw Problem.TooMany()
+        return List(numberOfItems) { at ->
             Entry(
                 at,
                 (getProperty(at, PropID.PATH) as? String).orEmpty().ifEmpty { fallback },
                 getProperty(at, PropID.IS_FOLDER) == true,
-                (getProperty(at, PropID.SIZE) as? Number)?.toLong(),
+                (getProperty(at, PropID.SIZE) as? Number)?.toLong()?.let(::sane),
                 (getProperty(at, PropID.LAST_MODIFICATION_TIME) as? Date)?.time,
                 getProperty(at, PropID.ENCRYPTED) == true,
             )
         }
+    }
+
+    private companion object {
+        const val MOST_FILES = 500_000 // why: a tiny archive can name millions, and a phone cannot hold them
+    }
 }

@@ -23,6 +23,7 @@ internal class Unpacker(
     private val base: File,
     /** Where a file is until it is whole. */
     private val half: File,
+    private val limit: Limit,
     private val watcher: Watcher,
 ) : IArchiveExtractCallback,
     ICryptoGetTextPassword,
@@ -30,6 +31,7 @@ internal class Unpacker(
     private val entries = order.chosen.associateBy { it.index }
     private val written = HashSet<String>() // in small letters, as the storage of a phone sees them
     private val newFolders = ArrayList<File>()
+    private val newFiles = ArrayList<File>()
     private val broken = ArrayList<String>()
     private val refused = ArrayList<String>()
     private val seen = HashSet<Int>()
@@ -105,6 +107,7 @@ internal class Unpacker(
             } catch (_: IOException) {
                 stopFor(writeProblem(half, entry.size ?: data.size.toLong(), half.length()))
             }
+            limit.after(data.size)?.let(::stopFor)
             data.size
         }
     }
@@ -160,10 +163,12 @@ internal class Unpacker(
     }
 
     private fun finish(done: Half) {
+        val isNew = !done.target.exists()
         if (!half.renameTo(done.target)) {
             half.delete()
             stopFor(Problem.CannotWrite())
         }
+        if (isNew) newFiles += done.target
         done.entry.time?.let(done.target::setLastModified)
         written += done.target.path.lowercase()
         bytes += done.target.length()
@@ -181,6 +186,9 @@ internal class Unpacker(
         }
         now = null
     }
+
+    /** Not those that took the place of an old one. */
+    fun removeNew() = newFiles.forEach { it.delete() }
 
     /** Only the ones it made. A folder with a file in it cannot be deleted this way. */
     fun removeEmptyFolders() = newFolders.asReversed().forEach { it.delete() }

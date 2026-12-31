@@ -45,7 +45,7 @@ It opens RAR archives but never makes them, because their license does not allow
 ## How it keeps you safe
 
 - An archive cannot write outside its folder. Files that try are refused, and you are told.
-- A small archive that would fill the phone shows its real size first.
+- A small archive that becomes huge asks first. One that lies about its size is stopped on the way, and 100 MB always stay free.
 - Originals are deleted only if you ask for it, and only after the new archive was read again and every byte is the same.
 - It knows before it starts if there is too little space.
 

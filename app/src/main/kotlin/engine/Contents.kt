@@ -75,6 +75,9 @@ sealed class Problem : Exception() {
         val size: Long,
     ) : Problem()
 
+    /** So many files that no phone can show them. */
+    class TooMany : Problem()
+
     /** A ZIP does not take the letters of this password. */
     class ZipPassword : Problem()
 

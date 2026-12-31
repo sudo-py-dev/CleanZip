@@ -49,6 +49,15 @@ class ViewingTest : OnDesk() {
     }
 
     @Test
+    fun `a small file that becomes huge asks before it opens`() {
+        open(download.zip("big.zip", "a.txt" to ByteArray(12_000_000)))
+        desk.viewing.open(file("a.txt"))
+        assertTrue(until { it.question != null }.question is Question.Huge)
+        desk.allowHuge()
+        assertEquals(12_000_000L, until { it.view != null }.view?.file?.length())
+    }
+
+    @Test
     fun `an archive in an archive opens too, and Back leads out to the first one`() {
         val inner = folder.root.zip("inner.zip", "deep.txt" to ByteArray(5))
         val outer = download.zip("Outer.zip", "inner.zip" to inner.readBytes())

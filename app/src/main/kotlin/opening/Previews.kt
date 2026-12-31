@@ -8,6 +8,7 @@ import android.media.MediaMetadataRetriever
 import android.os.Build
 import androidx.core.graphics.scale
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.stepFor
 import java.io.File
 import java.io.IOException
 
@@ -42,28 +43,22 @@ internal fun Context.previewOf(
 private fun photo(file: File): Bitmap =
     ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-        decoder.setTargetSampleSize(stepFor(info.size.width, info.size.height))
+        decoder.setTargetSampleSize(stepFor(info.size.width, info.size.height, SIDE))
     }
 
 private fun oldPhoto(file: File): Bitmap? {
     val look = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(file.path, look)
-    val options = BitmapFactory.Options().apply { inSampleSize = stepFor(look.outWidth, look.outHeight) }
+    val options = BitmapFactory.Options().apply { inSampleSize = stepFor(look.outWidth, look.outHeight, SIDE) }
     return BitmapFactory.decodeFile(file.path, options)
 }
-
-/** Only each second, fourth or eighth dot is read, so a big photo takes neither long nor much memory. */
-internal fun stepFor(
-    width: Int,
-    height: Int,
-) = (minOf(width, height) / SIDE).takeHighestOneBit().coerceAtLeast(1)
 
 private fun frame(file: File): Bitmap? {
     val reader = MediaMetadataRetriever()
     return try {
         reader.setDataSource(file.path)
         val frame = reader.frameAtTime ?: return null
-        val step = stepFor(frame.width, frame.height)
+        val step = stepFor(frame.width, frame.height, SIDE)
         frame.scale(frame.width / step, frame.height / step)
     } finally {
         reader.release()

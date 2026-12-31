@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.1
+
+- Safer: an archive that is made to fill the phone is stopped, also when it lies about its size. The app asks before anything becomes huge, and 100 MB always stay free.
+- A made-up picture or an archive with millions of names no longer ends the app.
+- A name cannot hide its real ending any more.
+
 ## 0.4.0
 
 - Photos and videos are small previews in the list, and every other file has the icon of the app that opens it.

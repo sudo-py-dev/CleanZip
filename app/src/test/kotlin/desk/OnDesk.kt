@@ -30,7 +30,7 @@ abstract class OnDesk {
     protected val kept = ArrayList<Pair<String, String>>()
     protected val desk by lazy {
         download
-        val archives = Archives(folder.root.resolve("inner"))
+        val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
         val scope = CoroutineScope(Dispatchers.Unconfined)
         val halves = Halves(folder.root.resolve("halves"))
         Desk(

@@ -32,7 +32,7 @@ internal fun questionActions(
         desk::unlock,
         if (archive != null && passwords.has(archive)) useSaved else null,
         context.hasLock,
-        desk::extractHuge,
+        desk::allowHuge,
         desk::stopAsking,
         desk::leaveQuestion,
     )

@@ -83,6 +83,7 @@ internal fun textOf(problem: Problem): String =
     when (problem) {
         is Problem.NeedsPassword -> stringResource(R.string.open_locked)
         is Problem.TooHuge -> stringResource(R.string.open_huge, sizeText(problem.size))
+        is Problem.TooMany -> stringResource(R.string.too_many_files)
         is Problem.WrongPassword -> stringResource(R.string.wrong_password)
         is Problem.Unreadable -> stringResource(R.string.unreadable)
         is Problem.MissingPart -> stringResource(R.string.missing_part, short(problem.name))

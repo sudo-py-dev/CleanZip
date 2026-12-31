@@ -71,6 +71,8 @@ internal class Opening(
                     throw e
                 } catch (_: Exception) {
                     failed(file, Problem.Unreadable()) // whatever a strange file does, the app goes on
+                } catch (_: OutOfMemoryError) {
+                    failed(file, Problem.TooMany()) // why: this phone has less memory than others
                 }
             }
     }
@@ -81,6 +83,16 @@ internal class Opening(
         return Inside(contents, root, Tree.startOf(root))
     }
 
+    /** The question is answered. An archive that is not open yet opens, and any other work begins again. */
+    fun goOn(opened: Opened) = if (opened.inside == null) look(opened.item) else again()
+
+    /** It may become as big as it wants. */
+    fun allow() {
+        val opened = now.value.opened ?: return
+        archives.allow(Names.firstPart(opened.item))
+        goOn(opened)
+    }
+
     fun failed(
         file: File,
         problem: Problem,
@@ -89,6 +101,7 @@ internal class Opening(
         keeping = null
         when (problem) {
             is Problem.NeedsPassword -> now.ask(Question.Password(wasWrong = false))
+            is Problem.TooHuge -> now.ask(Question.Huge(problem.size))
             is Problem.WrongPassword -> now.ask(Question.Password(wasWrong = true))
             else -> {
                 if (now.value.opened?.inside == null) close()

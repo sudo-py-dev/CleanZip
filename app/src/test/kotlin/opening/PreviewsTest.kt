@@ -3,6 +3,7 @@ package com.cleanzip.app.opening
 import android.content.Context
 import android.graphics.Bitmap
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.stepFor
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -45,9 +46,10 @@ class PreviewsTest {
 
     @Test
     fun `how much smaller`() {
-        assertEquals(8, stepFor(1_600, 1_200))
-        assertEquals(1, stepFor(100, 4_000))
-        assertEquals(1, stepFor(-1, -1))
+        assertEquals(8, stepFor(1_600, 1_200, 144))
+        assertEquals(1, stepFor(100, 4_000, 144))
+        assertEquals("As long as a street", 16, stepFor(1_000, 1_000_000, 1_000))
+        assertEquals(1, stepFor(-1, -1, 144))
     }
 
     @Test

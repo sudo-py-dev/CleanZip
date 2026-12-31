@@ -2,6 +2,7 @@ package com.cleanzip.app.engine
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import com.cleanzip.app.files.stepFor
 import net.sf.sevenzipjbinding.ExtractAskMode
 import net.sf.sevenzipjbinding.ExtractOperationResult
 import net.sf.sevenzipjbinding.IArchiveExtractCallback
@@ -67,13 +68,13 @@ internal class PictureCatcher(
         private fun small(data: ByteArray): Bitmap? {
             val look = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeByteArray(data, 0, data.size, look)
-            val short = minOf(look.outWidth, look.outHeight)
-            val options =
-                BitmapFactory.Options().apply {
-                    inSampleSize =
-                        (short / SIDE).takeHighestOneBit().coerceAtLeast(1)
-                }
-            return BitmapFactory.decodeByteArray(data, 0, data.size, options)
+            val step = stepFor(look.outWidth, look.outHeight, SIDE)
+            val options = BitmapFactory.Options().apply { inSampleSize = step }
+            return try {
+                BitmapFactory.decodeByteArray(data, 0, data.size, options)
+            } catch (_: OutOfMemoryError) {
+                null // why: a strange picture is no reason to end the app
+            }
         }
     }
 }

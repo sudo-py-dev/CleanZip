@@ -23,7 +23,10 @@ fun Resources.sizeText(bytes: Long): String {
 }
 
 /** A number, a name or a way through folders inside a sentence. Without it, it jumps to the wrong side in Hebrew. */
-fun together(text: String) = "\u2068$text\u2069"
+fun together(text: String) = "\u2068${text.filterNot { it in turning }}\u2069"
+
+/** Signs that turn the letters behind them around. With them "photo gpj.apk" looks like "photo kpa.jpg". */
+private val turning = ('\u202A'..'\u202E') + ('\u2066'..'\u2069')
 
 /** 12/29/26 5:56 PM, in the way that the person chose in Android. Empty when nobody knows it. */
 @Composable

@@ -38,7 +38,12 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Too little space | Says how much is missing, before it starts | yes |
 | A part of a split archive is missing | Names the missing part | yes |
 | A file inside wants to be written outside the folder (`../`) | It is refused, and the message says so | yes |
-| A tiny archive that would grow huge | Warns with the real size before it starts | yes |
+| A tiny archive that would grow huge (more than 1 GB, and 100 times its size) | Asks first with the size, also when it is only opened, converted, or one file in it is touched | yes |
+| It lies about its size, or does not know it | The bytes that really come out are counted. It stops, removes what it made, and asks | yes |
+| It would fill the phone | 100 MB always stay free, also when another app sends without an end | yes |
+| It names more than 500,000 files | A message, and the app goes on | yes |
+| Its bytes are damaged anywhere | A message, no crash, nothing outside the folder | yes |
+| A name has signs that turn its letters around, to hide ".apk" | The real name is shown | yes |
 | No access to all files | "Open one archive" goes through Android's own file picker, and the files come out in Download. Android 11 and newer. Older ones ask for the access in one dialog | yes |
 | An archive is opened from another app, or shared to CleanZip | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
 | The other app only lends it (a chat, a mail) | It is copied to a private place first, with a bar and Stop. It comes out in Download, and then its files are shown | yes |
@@ -129,6 +134,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 ## Known limits
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
 - The engine takes about 2 MB for each type of phone, and unpacked the app has all four. The file on GitHub has only the two that real phones use, and packs them: about 4 MB. Its licenses (LGPL, unRAR) are shown in About.
+- An archive can ask for more memory than a small phone has. Then Android can close the app. Half files are removed at the next start.
 - Names in an old ZIP that is not in Unicode can look wrong. A choice of the letters is not there yet.
 - ZST cannot be opened: the engine for Android does not know it yet.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
@@ -144,4 +150,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.3.0 | The whole app in the look and order of WinRAR: bar, boxes, side menu, options of extracting, the bar that opens, several archives at once, deleting files of the phone, sorting, history, help | The same |
 | 0.3.1 | Benchmark in the place of the speed test | The same |
 | 0.4.0 | Previews and app icons in the list, opening files from an archive, Open with, updates at a known hour, a smaller app | The same |
+| 0.4.1 | Safe from archives that are made to do harm | The same |
 | 1.0.0 | Google Play and GitHub | Approved and published |

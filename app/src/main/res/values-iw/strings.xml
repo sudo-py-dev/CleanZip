@@ -149,7 +149,9 @@
     <string name="replace">החלפה</string>
     <string name="skip">דילוג</string>
     <string name="huge">זה יהיה גדול מאוד</string>
-    <string name="huge_about">הארכיון הקטן הזה יהפוך ל-%1$s. יש ארכיונים שנועדו למלא את הטלפון. כדאי לחלץ רק אם ברור מאיפה הוא הגיע.</string>
+    <string name="huge_about">הארכיון הקטן הזה יהפוך ל-%1$s, ואולי אפילו ליותר. יש ארכיונים שנועדו למלא את הטלפון. כדאי להמשיך רק אם ברור מאיפה הוא הגיע.</string>
+    <string name="go_on">להמשיך</string>
+    <string name="too_many_files">בארכיון הזה יש יותר קבצים ממה שטלפון יכול להציג.</string>
 
     <!-- What happened -->
     <string name="unreadable">הארכיון פגום, או שזה סוג אחר של קובץ</string>

@@ -15,6 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.io.InputStream
+import java.util.zip.GZIPOutputStream
 import kotlin.random.Random
 
 class DeskTest : OnDesk() {
@@ -351,20 +352,20 @@ class DeskTest : OnDesk() {
     }
 
     @Test
-    fun `a small archive that becomes huge asks first`() {
-        val inside =
-            com.cleanzip.app.inside
-                .contents("a.bin", size = 5_000_000_000)
-        assertTrue(Plan(inside, emptySet(), phone, null).isHuge)
-        assertFalse(
-            Plan(
-                com.cleanzip.app.inside
-                    .contents("a.bin", size = 9_000),
-                emptySet(),
-                phone,
-                null,
-            ).isHuge,
-        )
+    fun `a small archive that becomes huge asks first, when it opens and when it is extracted`() {
+        val bomb = download.resolve("bomb.tar.gz")
+        GZIPOutputStream(bomb.outputStream()).use { out -> repeat(3) { out.write(ByteArray(4_000_000)) } }
+        tap(bomb)
+        assertTrue(until { it.question != null }.question is Question.Huge)
+        desk.leaveQuestion()
+        assertNull(desk.state.value.opened)
+        val file = download.zip("big.zip", "a.bin" to ByteArray(12_000_000))
+        open(file)
+        assertEquals(12_000_000L, (work().question as Question.Huge).size)
+        assertFalse(download.resolve("big").exists())
+        desk.allowHuge()
+        until { it.fresh != null || it.opened == null }
+        assertEquals(12_000_000L, download.resolve("big/a.bin").length())
     }
 
     @Test

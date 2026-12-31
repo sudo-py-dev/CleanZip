@@ -30,12 +30,14 @@ class Borrowed(
         onPart: (Float) -> Unit,
     ): File? {
         val folder = room()
-        val missing = (lent.size ?: 0) - folder.usableSpace
+        val limit = Limit(Long.MAX_VALUE, folder)
         val copy = folder.resolve(SafeName.of(lent.name))
         val isWhole =
             try {
-                if (missing > 0) throw Problem.NoSpace(missing)
-                input(lent).use { from -> FileOutputStream(copy).use { copy(lent, from, it, copy, isStopped, onPart) } }
+                limit.problemWith(sane(lent.size ?: 0))?.let { throw it }
+                input(lent).use { from ->
+                    FileOutputStream(copy).use { copy(lent, from, it, copy, limit, isStopped, onPart) }
+                }
             } catch (problem: Problem) {
                 folder.deleteRecursively()
                 throw problem
@@ -70,6 +72,7 @@ class Borrowed(
         from: InputStream,
         to: FileOutputStream,
         copy: File,
+        limit: Limit,
         isStopped: () -> Boolean,
         onPart: (Float) -> Unit,
     ): Boolean {
@@ -83,6 +86,8 @@ class Borrowed(
             } catch (_: IOException) {
                 throw writeProblem(copy, size?.minus(before) ?: count.toLong(), before)
             }
+            // The other app can send without an end
+            limit.after(count)?.let { throw it }
             if (size != null) onPart(((before + count).toFloat() / size).coerceAtMost(1f))
         }
         return true

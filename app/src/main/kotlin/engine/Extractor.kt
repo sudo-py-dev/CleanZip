@@ -53,10 +53,13 @@ class Extractor(
         order: Order,
         watcher: Watcher,
     ): Outcome {
-        check(order)
+        if (order.password == null && order.chosen.any { it.isLocked }) throw Problem.NeedsPassword()
+        val contents = order.contents
+        val limit = archives.limit(contents.file, contents.weight, order.target)
+        limit.problemWith(order.chosen.sumOf { it.size ?: 0 })?.let { throw it }
         val roots = folderFor(order)
         val half = halves.begin(roots, order.contents.file.name)
-        val unpacker = Unpacker(order, roots, half, watcher)
+        val unpacker = Unpacker(order, roots, half, limit, watcher)
         val problem =
             try {
                 archives.extract(order.contents, order.password, order.chosen, unpacker)
@@ -77,17 +80,11 @@ class Extractor(
                 .takeIf { isBroken }
                 ?.let(Problem::MissingPart)
         val reason = unpacker.problem ?: missing ?: problem
+        // It begins again when the person allows it, and then its own files must not be in the way
+        if (reason is Problem.TooHuge) unpacker.removeNew()
         if (watcher.isStopped || reason != null) unpacker.removeEmptyFolders()
         if (reason != null && !watcher.isStopped) throw reason
         return unpacker.outcome()
-    }
-
-    private fun check(order: Order) {
-        if (order.password == null && order.chosen.any { it.isLocked }) throw Problem.NeedsPassword()
-        val free =
-            generateSequence(order.target) { it.parentFile }.firstOrNull { it.isDirectory }?.usableSpace ?: return
-        val needed = order.chosen.sumOf { it.size ?: 0 }
-        if (needed > free) throw Problem.NoSpace(needed - free)
     }
 
     /** Trip.rar often holds one folder Trip. Then its files go into Trip, and not into Trip/Trip. */

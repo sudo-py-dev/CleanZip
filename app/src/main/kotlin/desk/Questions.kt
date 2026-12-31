@@ -57,7 +57,7 @@ fun QuestionDialog(
             onDismissRequest = actions.onLeave,
             title = { Text(stringResource(R.string.huge)) },
             text = { Text(stringResource(R.string.huge_about, sizeText(question.size))) },
-            confirmButton = { QuietButton(stringResource(R.string.extract), actions.onHuge) },
+            confirmButton = { QuietButton(stringResource(R.string.go_on), actions.onHuge) },
             dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
             shape = RoundedCornerShape(Corner.sheet),
         )

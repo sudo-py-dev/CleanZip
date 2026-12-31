@@ -5,6 +5,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ShortNamesTest {
+    @Test
+    fun `a name cannot hide its real ending`() {
+        assertEquals("\u2068photogpj.apk\u2069", short("photo\u202Egpj.apk"))
+    }
+
     private fun seen(text: String) = text.filterNot { it == '\u2068' || it == '\u2069' }
 
     @Test

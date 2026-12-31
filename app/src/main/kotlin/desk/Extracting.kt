@@ -5,7 +5,6 @@ import com.cleanzip.app.engine.Manner
 import com.cleanzip.app.engine.Names
 import com.cleanzip.app.engine.Order
 import com.cleanzip.app.engine.Outcome
-import com.cleanzip.app.engine.Problem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File
@@ -45,16 +44,13 @@ internal class Extracting(
     var course = Course() // why: each archive has another one
 
     /** False when nothing began. */
-    fun begin(
-        password: String?,
-        isHugeFine: Boolean,
-    ): Boolean {
+    fun begin(password: String?): Boolean {
         val opened = now.value.opened ?: return false
         val inside = opened.inside ?: return false
         val folder = course.folderFor(opened.item, besides) ?: return false
         if (jobs.all.value.any { it.isFor(opened.item) }) return false
         val plan = Plan(inside.contents, opened.chosen, folder, password)
-        if (plan.isHuge && !isHugeFine) {
+        if (plan.isHugeFor(engines.archives)) {
             now.ask(Question.Huge(plan.size))
             return false
         }
@@ -73,9 +69,7 @@ internal class Extracting(
         archives.forEach { archive ->
             val folder = each.folderFor(archive, besides) ?: return@forEach
             add(Job(0, JobKind.EXTRACT, archive, Work(archive.length())), each) {
-                val contents = engines.archives.open(Names.firstPart(archive))
-                // Nobody has seen how big it becomes
-                Plan(contents, emptySet(), folder, null).also { if (it.isHuge) throw Problem.TooHuge(it.size) }
+                Plan(engines.archives.open(Names.firstPart(archive)), emptySet(), folder, null)
             }
         }
     }
