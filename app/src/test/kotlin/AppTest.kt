@@ -476,6 +476,24 @@ class AppTest {
     }
 
     @Test
+    fun `the three dots show only what can be done now`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
+        shows("Trip.zip")
+        touch("More")
+        shows("Search")
+        listOf("Test", "Repair", "Convert", "Rename", "Open with", "Send", "Info").forEach {
+            compose.onNodeWithText(it).assertDoesNotExist()
+        }
+        press("Jobs")
+        touch("Back")
+        press("Trip.zip")
+        shows("a.txt")
+        touch("More")
+        listOf("Test", "Repair", "Convert", "Rename", "Send", "Info", "Search").forEach { shows(it) }
+        compose.onNodeWithText("Open with").assertDoesNotExist()
+    }
+
+    @Test
     fun `a favorite folder is found again from another one`() {
         begin { it.resolve("Work/Deep").mkdirs() }
         press("Work")

@@ -38,7 +38,7 @@ class MoreActions(
     val onSettings: () -> Unit = {},
 )
 
-/** What can be done with the open archive, or with what is chosen. The rest is grey. */
+/** What can be done with the open archive, or with what is chosen. The rest is not in the menu. */
 class Usable(
     /** An archive is open, and its files are known. */
     val hasArchive: Boolean = false,
@@ -47,7 +47,9 @@ class Usable(
     val canSend: Boolean = false,
     /** One file is chosen, on the phone or in the archive. */
     val canOpenWith: Boolean = false,
-)
+) {
+    val hasAny get() = hasArchive || canRepair || canRename || canSend || canOpenWith
+}
 
 /** The three dots, and what comes down from them. */
 @Composable
@@ -82,15 +84,14 @@ internal fun MoreLines(
             act()
         }
     }
-    val isReady = usable.hasArchive
-    Line(R.drawable.ic_verified, R.string.test, then(actions.onTest), isReady)
-    Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair), usable.canRepair)
-    Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert), isReady)
-    Line(R.drawable.ic_edit, R.string.rename, then(actions.onRename), usable.canRename)
-    Line(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith), usable.canOpenWith)
-    Line(R.drawable.ic_share, R.string.send, then(actions.onSend), usable.canSend)
-    Line(R.drawable.ic_info, R.string.info, then(actions.onInfo), isReady)
-    HorizontalDivider()
+    if (usable.hasArchive) Line(R.drawable.ic_verified, R.string.test, then(actions.onTest))
+    if (usable.canRepair) Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
+    if (usable.hasArchive) Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))
+    if (usable.canRename) Line(R.drawable.ic_edit, R.string.rename, then(actions.onRename))
+    if (usable.canOpenWith) Line(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+    if (usable.canSend) Line(R.drawable.ic_share, R.string.send, then(actions.onSend))
+    if (usable.hasArchive) Line(R.drawable.ic_info, R.string.info, then(actions.onInfo))
+    if (usable.hasAny) HorizontalDivider()
     Line(R.drawable.ic_search, R.string.search, then(onSearch))
     Line(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
     Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
@@ -102,11 +103,9 @@ private fun Line(
     @DrawableRes icon: Int,
     text: Int,
     onClick: () -> Unit,
-    isOn: Boolean = true,
 ) = DropdownMenuItem(
     text = { Text(stringResource(text), style = MaterialTheme.typography.bodyLarge) },
     onClick = onClick,
     leadingIcon = { Icon(painterResource(icon), null) },
-    enabled = isOn,
     colors = MenuDefaults.itemColors(leadingIconColor = MaterialTheme.colorScheme.secondary),
 )

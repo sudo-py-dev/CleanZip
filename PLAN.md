@@ -76,7 +76,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Bar with Add, Extract, Delete and the three dots; "Up one level" with the space of the phone; a box on every line; the path at the bottom; an archive opens in the list | Extract |
+| Folders | Bar with Add, Extract, Delete and the three dots, which show only what can be done now; "Up one level" with the space of the phone; a box on every line; the path at the bottom; an archive opens in the list | Extract |
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside a big archive | The full list, folders, search, choosing | Extract |
