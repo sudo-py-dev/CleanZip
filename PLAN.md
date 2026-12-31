@@ -64,7 +64,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Inside a big archive | The full list, folders, search, choosing | Extract |
 | Compress | Name, ZIP / 7z / TAR, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
-| Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, speed test | One each |
+| Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
+| Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
 | Settings | Theme, language, order and look of the file list, first folder, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
 | About | Version, source code, privacy, licenses, the last crash report | none |
 
@@ -73,6 +74,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 |---|---|---|---|
 | Settings, favorites | Choices and folder paths | Removed by the person | No |
 | History | The paths of the last 20 folders and archives, not in backups | Cleared, or turned off | No |
+| Benchmark | The two speeds of the last run, not in backups | The next run | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
 | A lent archive | A copy in the private cache | It is closed, or the next start | No |
@@ -85,6 +87,7 @@ From: "A with 1", chosen 2026-12-31 (`docs/design/winrar-list.png`, `winrar-menu
 Style: flat, lines from edge to edge, a cobalt bar with small icons, square corners; light and dark
 Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
+Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
 | Color | Light | Dark |
 |---|---|---|
@@ -126,4 +129,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.1.1 | Settings, About, what is new, updates inside the app | The same |
 | 0.2.0 | Search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
 | 0.3.0 | The whole app in the look and order of WinRAR: bar, boxes, side menu, options of extracting, the bar that opens, several archives at once, deleting files of the phone, sorting, history, help | The same |
+| 0.3.1 | Benchmark in the place of the speed test | The same |
 | 1.0.0 | Google Play and GitHub | Approved and published |

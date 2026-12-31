@@ -23,7 +23,7 @@ app/src/main/kotlin/
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives, Halves removes what was not finished, Changer adds and deletes, Remover deletes
                             files of the phone, Converter,
-                            Tester, Mender (repairs a ZIP with ZipScan and ZipList) and SpeedTest are the tools.
+                            Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
                             Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
@@ -34,7 +34,7 @@ app/src/main/kotlin/
   extract/                  the page before files come out
   inside/                   Tree sorts an archive into folders. The full list, and NodeRow, one line of it
   compress/                 what the chosen files become. Draft is what was chosen until now
-  tools/                    the sheets and screens of the three dots: info, rename, speed
+  tools/                    the sheets and screens of the three dots: info, rename, and the benchmark: Dial flies, Print has the rays, Told the result
   passwords/                the saved ones. Vault closes them, Unlock asks for the finger
   jobs/                     the list of jobs, the strip above the button, and the notification with its service
   quick/                    the long press on the icon, and the live notification

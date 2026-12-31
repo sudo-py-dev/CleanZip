@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.1
+
+- Benchmark, in the place of the speed test. Start flies up and becomes a dial, and every moment that is measured leaves a ray: the print of your phone.
+- It ends with points to compare, how long 1 GB takes, and whether the phone is faster than the last time.
+
 ## 0.3.0
 
 - A new look, close to WinRAR: a bar with Add, Extract and Delete, a box on every line, the path at the bottom, and a menu on the side.

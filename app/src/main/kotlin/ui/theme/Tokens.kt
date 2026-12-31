@@ -39,6 +39,10 @@ object Size {
 
     /** Below this width the title does not fit beside the tools. */
     val narrow = 360.dp
+
+    /** A page between its bar and its button that is lower has no room for a picture above its text. */
+    val roomyMiddle = 320.dp
+    val printMax = 480.dp
     val row = 64.dp
     val rowSmall = 56.dp
     val line = 1.dp

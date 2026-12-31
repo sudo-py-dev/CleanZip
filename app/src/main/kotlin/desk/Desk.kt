@@ -33,6 +33,7 @@ class Desk(
     /** This password opened this archive, and the person wants it to be kept. */
     onFits: (File, String) -> Unit = { _, _ -> },
     private val traces: Traces = Traces(),
+    lastSpeed: LastSpeed = Forgotten,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
@@ -47,7 +48,7 @@ class Desk(
     val tools = Tools(now, jobs, opening, engines, after::ended)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
     val picking = Picking(now, jobs, after::ended, ::refresh)
-    val speed = Speeding(scope, io)
+    val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
 
     init {

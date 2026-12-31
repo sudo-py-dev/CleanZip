@@ -36,5 +36,19 @@ fun dateText(time: Long): String {
     }
 }
 
+/** 18.4, and from 100 on 212. In the way of the language. */
+@Composable
+fun numberText(
+    number: Float,
+    isWhole: Boolean,
+): String {
+    val language = LocalResources.current.configuration.locales[0]
+    val format = remember(language) { NumberFormat.getInstance(language) }
+    val digits = if (isWhole || number >= 100) 0 else 1
+    format.maximumFractionDigits = digits
+    format.minimumFractionDigits = digits
+    return format.format(number)
+}
+
 @Composable
 fun sizeText(bytes: Long): String = LocalResources.current.sizeText(bytes)

@@ -21,9 +21,9 @@ import com.cleanzip.app.engine.Names
 import com.cleanzip.app.engine.isOneFile
 import com.cleanzip.app.folders.MoreActions
 import com.cleanzip.app.folders.Usable
+import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
 import com.cleanzip.app.tools.RenameDialog
-import com.cleanzip.app.tools.SpeedScreen
 
 /** What lies over the folders. */
 internal enum class Over { INFO, RENAME }
@@ -76,7 +76,7 @@ internal fun moreActions(
         onInfo = { onOver(Over.INFO) },
         onSearch = { desk.finding.begin(state.folder) },
         onJobs = { onScreen(Screen.JOBS) },
-        onSpeed = { onScreen(Screen.SPEED) },
+        onBenchmark = { onScreen(Screen.BENCHMARK) },
         onSettings = { onScreen(Screen.SETTINGS) },
     )
 }
@@ -121,16 +121,17 @@ internal fun ConvertPart(
 }
 
 @Composable
-internal fun SpeedPart(
+internal fun BenchmarkPart(
     desk: Desk,
     onBack: () -> Unit,
 ) {
-    val measured by desk.speed.state.collectAsStateWithLifecycle()
+    val measured by desk.benchmark.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { desk.benchmark.open() }
     val leave = {
-        desk.speed.stop()
+        desk.benchmark.stop()
         onBack()
     }
-    SideEffect { Place.screen = "speed" }
+    SideEffect { Place.screen = "benchmark" }
     BackHandler(onBack = leave)
-    SpeedScreen(measured, desk.speed::start, desk.speed::stop, leave)
+    BenchmarkScreen(measured, desk.benchmark::start, desk.benchmark::stop, leave)
 }

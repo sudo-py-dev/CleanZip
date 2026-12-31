@@ -29,7 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, SPEED, SETTINGS, HELP }
+internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP }
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -85,7 +85,7 @@ internal fun Screens(desk: Desk) {
         }
         screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
         screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-        screen == Screen.SPEED -> SpeedPart(desk, toFolders)
+        screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
         screen == Screen.SETTINGS || screen == Screen.HELP -> {
             // Another order, or hidden files: the list is read again
             val leave = { toFolders().also { desk.refresh() } }

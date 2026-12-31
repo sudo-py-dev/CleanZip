@@ -453,4 +453,17 @@ class AppTest {
         shows("/Phone/Download/Work")
         shows("a.txt")
     }
+
+    @Test
+    fun `the benchmark goes on when the phone turns, and Stop brings the button home`() {
+        begin { }
+        touch("More")
+        press("Benchmark")
+        press("Start")
+        shows("Compressing")
+        compose.activityRule.scenario.recreate()
+        shows("Compressing")
+        press("Stop")
+        shows("Start")
+    }
 }

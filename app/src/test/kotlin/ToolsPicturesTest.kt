@@ -11,6 +11,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.Scene.actions
@@ -46,9 +50,9 @@ import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Usable
 import com.cleanzip.app.folders.Way
 import com.cleanzip.app.folders.WithSide
+import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
 import com.cleanzip.app.tools.RenameDialog
-import com.cleanzip.app.tools.SpeedScreen
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
 import com.cleanzip.app.ui.together
@@ -134,14 +138,43 @@ class ToolsPicturesTest(
             isSaved = false,
         )
 
-    @Test fun speed() = draw("speed") { SpeedScreen(Measured(), {}, {}, {}) }
+    private val rays =
+        List(96) { (if (it < 48) 18_400_000 else 212_000_000) * (100 + it * 37 % 41 - 20L) / 100 }
+    private val fast = Speed(18_400_000, 212_000_000)
 
-    @Test fun speedRuns() = draw("speed-runs") { SpeedScreen(Measured(0.4f), {}, {}, {}) }
+    private fun benchmark(
+        name: String,
+        measured: Measured,
+    ) = draw(name) { BenchmarkScreen(measured, {}, {}, {}) }
 
-    @Test fun speedDone() =
-        draw(
-            "speed-done",
-        ) { SpeedScreen(Measured(speed = Speed(18_400_000, 212_000_000)), {}, {}, {}) }
+    @Test fun benchmark() = benchmark("benchmark", Measured(last = Speed(17_000_000, 206_000_000)))
+
+    @Test fun benchmarkRuns() = benchmark("benchmark-runs", Measured(true, rays.take(61)))
+
+    @Test fun benchmarkDone() =
+        benchmark("benchmark-done", Measured(rays = rays, speed = fast, last = Speed(17_000_000, 206_000_000)))
+
+    @Test
+    fun benchmarkMoves() {
+        var now by mutableStateOf(Measured()) // why: the test goes on to the next moment
+        draw("benchmark-moves-0") { BenchmarkScreen(now, {}, {}, {}) }
+
+        fun next(
+            name: String,
+            measured: Measured,
+        ) {
+            compose.runOnUiThread {
+                now = measured
+                Snapshot.sendApplyNotifications()
+            }
+            moments("benchmark-moves-$name")
+        }
+        next("1", Measured(isRunning = true))
+        next("2", Measured(true, rays.take(30)))
+        next("3", Measured(rays = rays, speed = fast, last = Speed(17_000_000, 206_000_000)))
+        next("4", Measured(true))
+        next("5", Measured())
+    }
 
     @Test fun convert() =
         draw("convert") {

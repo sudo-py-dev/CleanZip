@@ -307,12 +307,35 @@
     <string name="rename">שינוי שם</string>
     <string name="favorites">מועדפים</string>
     <string name="no_favorites">תיקיות שנמצאות בשימוש תכוף. נגיעה אחת פותחת אותן.</string>
-    <string name="speed_test">בדיקת מהירות</string>
-    <string name="speed_about">יוצר ארכיון בזיכרון ומפרק אותו שוב. שום קובץ לא נכתב.</string>
-    <string name="speed_failed">זה לא הצליח הפעם. כדאי לסגור אפליקציות אחרות ולנסות שוב.</string>
+    <string name="benchmark">מבחן ביצועים</string>
+    <string name="benchmark_about">יוצר ארכיון בזיכרון ומפרק אותו, שוב ושוב במשך כמה שניות. שום קובץ לא נכתב.</string>
+    <string name="benchmark_failed">זה לא הצליח הפעם. כדאי לסגור אפליקציות אחרות ולנסות שוב.</string>
     <string name="start">התחלה</string>
     <string name="measure_again">מדידה חוזרת</string>
     <string name="in_a_second">%1$s לשנייה</string>
+    <string name="mega_a_second">MB\u00A0לשנייה</string>
+    <string name="points">נקודות</string>
+    <string name="work_compressing">כיווץ קבצים</string>
+    <string name="your_print">טביעת האצבע של הטלפון</string>
+    <plurals name="big_in_seconds">
+        <item quantity="one">‏1 GB בערך בשנייה אחת</item>
+        <item quantity="two">‏1 GB בערך בשתי שניות</item>
+        <item quantity="other">‏1 GB בערך ב־%1$d שניות</item>
+    </plurals>
+    <plurals name="big_in_minutes">
+        <item quantity="one">‏1 GB בערך בדקה אחת</item>
+        <item quantity="two">‏1 GB בערך בשתי דקות</item>
+        <item quantity="other">‏1 GB בערך ב־%1$d דקות</item>
+    </plurals>
+    <string name="last_time">בפעם הקודמת</string>
+    <plurals name="points_then">
+        <item quantity="one">נקודה אחת</item>
+        <item quantity="two">שתי נקודות</item>
+        <item quantity="other">%1$s נקודות</item>
+    </plurals>
+    <string name="faster_now">עכשיו מהיר ב־%1$s</string>
+    <string name="slower_now">עכשיו איטי ב־%1$s</string>
+    <string name="as_fast_now">עכשיו אותו דבר</string>
 
     <!-- Saved passwords -->
     <string name="remember_password">לזכור אותה</string>

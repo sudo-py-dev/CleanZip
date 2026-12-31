@@ -8,97 +8,137 @@ import net.sf.sevenzipjbinding.SevenZipException
 import net.sf.sevenzipjbinding.impl.OutItemFactory
 import net.sf.sevenzipjbinding.util.ByteArrayStream
 import java.io.ByteArrayOutputStream
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 /** Bytes in one second. */
-class Speed(
+data class Speed(
     val compress: Long,
     val extract: Long,
-)
+) {
+    /** One number for both. Twice as fast in both is twice as many. */
+    val points get() = (sqrt(compress / MEGA * (extract / MEGA)) * 20).roundToInt()
+
+    private companion object {
+        const val MEGA = 1_000_000.0
+    }
+}
+
+/** Looks at a [Benchmark] while it runs. */
+interface Eyes {
+    val isStopped: Boolean
+
+    /** One moment was measured, in bytes a second. There are [Benchmark.RAYS] of them, half for each way. */
+    fun onRay(speed: Long)
+}
 
 /** Makes a 7z in the memory and takes it apart, again and again for a few seconds. No file is written. */
-class SpeedTest(
+class Benchmark(
     private val nanos: () -> Long = System::nanoTime,
     private val cores: Int = Runtime.getRuntime().availableProcessors(),
     private val sample: ByteArray = sample(),
 ) {
     /** Null when it was stopped. */
-    fun run(progress: Progress): Speed? {
+    fun run(eyes: Eyes): Speed? {
         val out = ByteArrayStream(sample.size * 2)
-        val compress = speed(Stretch(progress, 0f, 0.5f)) { make(out.apply { setSize(0) }, it) } ?: return null
+        val compress = speed(eyes) { onBytes -> make(out.apply { setSize(0) }, eyes, onBytes) } ?: return null
         val archive = out.bytes
-        val extract = speed(Stretch(progress, 0.5f, 1f)) { read(archive, it) } ?: return null
+        val extract = speed(eyes) { onBytes -> read(archive, eyes, onBytes) } ?: return null
         return Speed(compress, extract)
     }
 
     /** The first round is not counted, because the phone wakes up during it. */
     private fun speed(
-        progress: Progress,
-        round: (Progress) -> Unit,
+        eyes: Eyes,
+        round: ((Long) -> Unit) -> Unit,
     ): Long? {
-        round(Still(progress))
+        round {}
         val start = nanos()
+        val rays = Rays(start, eyes)
         val rounds =
-            generateSequence(1) { it + 1 }
-                .takeWhile { !progress.isStopped }
-                .onEach {
-                    round(Still(progress))
-                    progress.onProgress(((nanos() - start).toFloat() / LASTS).coerceAtMost(1f), 0)
-                }.firstOrNull { nanos() - start >= LASTS } ?: return null
-        return (rounds.toDouble() * sample.size * NANOS / (nanos() - start)).toLong()
+            generateSequence(0L) { it + 1 }
+                .takeWhile { !eyes.isStopped }
+                .onEach { before -> round { rays.reached(before * sample.size + it, nanos()) } }
+                .map { it + 1 }
+                .firstOrNull { nanos() - start >= LASTS } ?: return null
+        val end = nanos()
+        rays.reached(rounds * sample.size, end)
+        return (rounds.toDouble() * sample.size * NANOS / (end - start)).toLong()
     }
 
-    /** Can be stopped, but one round is too short to tell. */
-    private class Still(
-        private val whole: Progress,
-    ) : Progress {
-        override val isStopped get() = whole.isStopped
+    /** Cuts the time into even pieces, and tells how fast each of them was. */
+    private class Rays(
+        private val start: Long,
+        private val eyes: Eyes,
+    ) {
+        private var told = 0 // why: the three grow with the time
+        private var bytes = 0L
+        private var time = start
 
-        override fun onProgress(
-            part: Float,
-            reached: Int,
-        ) = Unit
+        fun reached(
+            all: Long,
+            now: Long,
+        ) {
+            val due = ((now - start) / PIECE).coerceAtMost(RAYS / 2L).toInt()
+            if (due <= told || all <= bytes) return
+            val speed = ((all - bytes) * NANOS / (now - time)).toLong()
+            repeat(due - told) { eyes.onRay(speed) }
+            told = due
+            bytes = all
+            time = now
+        }
     }
 
     private fun make(
         out: ByteArrayStream,
-        progress: Progress,
-    ) = unlessStopped(progress) {
+        eyes: Eyes,
+        onBytes: (Long) -> Unit,
+    ) = unlessStopped(eyes) {
         SevenZip.openOutArchive(Format.SEVEN_ZIP.engine).use { archive ->
             archive.set(Format.SEVEN_ZIP, Level.NORMAL, isLocked = false, hidesNames = false, cores)
-            archive.createArchive(out, 1, One(sample, progress))
+            archive.createArchive(out, 1, One(sample, eyes, onBytes))
         }
     }
 
     private fun read(
         archive: ByteArray,
-        progress: Progress,
-    ) = unlessStopped(progress) {
+        eyes: Eyes,
+        onBytes: (Long) -> Unit,
+    ) = unlessStopped(eyes) {
         SevenZip.openInArchive(null, ByteArrayStream(archive, false)).use { open ->
-            open.extractSlow(0) { data -> if (progress.isStopped) throw Enough() else data.size }
+            var done = 0L // why: it comes in pieces
+            open.extractSlow(0) { data ->
+                if (eyes.isStopped) throw Enough()
+                done += data.size
+                onBytes(done)
+                data.size
+            }
         }
     }
 
     private fun unlessStopped(
-        progress: Progress,
+        eyes: Eyes,
         work: () -> Unit,
     ) {
-        if (progress.isStopped) return
+        if (eyes.isStopped) return
         try {
             work()
         } catch (_: SevenZipException) {
-            if (!progress.isStopped) throw Problem.NotMade()
+            if (!eyes.isStopped) throw Problem.NotMade()
         }
     }
 
     private class One(
         private val data: ByteArray,
-        private val progress: Progress,
+        private val eyes: Eyes,
+        private val onBytes: (Long) -> Unit,
     ) : IOutCreateCallback<IOutItemAllFormats> {
         override fun setTotal(total: Long) = Unit
 
         override fun setCompleted(done: Long) {
-            if (progress.isStopped) throw Enough()
+            if (eyes.isStopped) throw Enough()
+            onBytes(done)
         }
 
         override fun setOperationResult(isGood: Boolean) = Unit
@@ -112,7 +152,11 @@ class SpeedTest(
     }
 
     companion object {
+        /** How many moments are told in one run. */
+        const val RAYS = 96
+
         private const val LASTS = 3_000_000_000L
+        private const val PIECE = LASTS / (RAYS / 2)
         private const val NANOS = 1_000_000_000.0
         private const val SIZE = 8_000_000
 

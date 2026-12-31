@@ -17,5 +17,9 @@
         <exclude
             domain="sharedpref"
             path="history.xml" />
+        <!-- Another phone has another speed -->
+        <exclude
+            domain="sharedpref"
+            path="benchmark.xml" />
     </device-transfer>
 </data-extraction-rules>

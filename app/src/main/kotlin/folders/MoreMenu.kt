@@ -33,7 +33,7 @@ class MoreActions(
     val onInfo: () -> Unit = {},
     val onSearch: () -> Unit = {},
     val onJobs: () -> Unit = {},
-    val onSpeed: () -> Unit = {},
+    val onBenchmark: () -> Unit = {},
     val onSettings: () -> Unit = {},
 )
 
@@ -89,7 +89,7 @@ internal fun MoreLines(
     HorizontalDivider()
     Line(R.drawable.ic_search, R.string.search, then(onSearch))
     Line(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
-    Line(R.drawable.ic_speed, R.string.speed_test, then(actions.onSpeed))
+    Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
     Line(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
 }
 

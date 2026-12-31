@@ -17,6 +17,7 @@ import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.FirstFolder
 import com.cleanzip.app.settings.History
+import com.cleanzip.app.settings.SavedSpeed
 import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -46,6 +47,8 @@ class CleanZipApp : Application() {
 
     val history by lazy { History(getSharedPreferences("history", MODE_PRIVATE)) }
 
+    private val lastSpeed by lazy { SavedSpeed(getSharedPreferences("benchmark", MODE_PRIVATE)) }
+
     private fun firstFolder(): File? =
         when (settings.state.value.listing.first) {
             FirstFolder.PHONE -> storages().firstOrNull()
@@ -59,7 +62,7 @@ class CleanZipApp : Application() {
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
         keepAlive(jobs, scope)
-        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep, traces)
+        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep, traces, lastSpeed)
     }
 
     override fun onCreate() {

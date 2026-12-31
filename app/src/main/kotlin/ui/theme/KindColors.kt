@@ -9,5 +9,8 @@ object KindColors {
     val music = Color(0xFFD07A1F)
     val pdf = Color(0xFFD6484F)
     val app = Color(0xFF4F9A3C)
+
+    /** On the cobalt bar, in both themes. */
+    val onBar = Color(0xFF7BDCB0)
     val other = Color(0xFF7584AC)
 }

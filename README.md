@@ -30,7 +30,7 @@
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all. You can also decide it before.
 - **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
-- **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a speed test.
+- **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
 - **Shows what it does.** Tick a file and the bar opens. It becomes a ring that fills while your files come out.
 - **Opens from other apps,** such as a chat or a mail.
 - **Remembers passwords,** if you want: encrypted on the phone, opened with your finger, your face or the PIN of the phone.
