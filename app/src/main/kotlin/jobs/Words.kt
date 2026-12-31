@@ -10,8 +10,8 @@ import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.JobKind
 import com.cleanzip.app.desk.Work
 import com.cleanzip.app.ui.gliding
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.together
 
 /** The number runs together with the bar. */
 @Composable
@@ -66,4 +66,4 @@ internal val JobKind.icon get() =
     }
 
 @Composable
-internal fun titleOf(job: Job) = stringResource(job.kind.title, together(job.file.name))
+internal fun titleOf(job: Job) = stringResource(job.kind.title, short(job.file.name))

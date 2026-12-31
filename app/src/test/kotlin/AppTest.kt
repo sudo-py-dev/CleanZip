@@ -140,7 +140,7 @@ class AppTest {
         touch("Compress")
         shows("7z")
         press("Compress")
-        press("Share a.zip")
+        press("Share the archive")
         assertTrue(download.resolve("a.zip").length() > 0)
         val sent = compose.runOnIdle { shadowOf(app).nextStartedActivity }
         assertEquals(Intent.ACTION_CHOOSER, sent.action)
@@ -393,7 +393,7 @@ class AppTest {
         more("Convert")
         press("7z")
         press("Convert")
-        shows("Share Trip.7z")
+        shows("Share the archive")
         assertTrue(download.resolve("Trip.zip").exists() && download.resolve("Trip.7z").exists())
     }
 

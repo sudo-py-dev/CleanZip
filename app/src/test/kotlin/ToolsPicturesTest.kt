@@ -27,6 +27,7 @@ import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.desk.Adding
 import com.cleanzip.app.desk.Course
+import com.cleanzip.app.desk.Fresh
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.JobKind
 import com.cleanzip.app.desk.Measured
@@ -100,7 +101,7 @@ class ToolsPicturesTest(
         vararg folders: String,
     ) = draw(name) {
         val space = Space(422_000_000_000, 478_000_000_000)
-        val places = folders.map { download.resolve(it) to Way(it, together("/Phone/Download/$it")) }
+        val places = folders.map { download.resolve(it) to Way(it, "", above = way.path) }
         val storages =
             listOf(
                 Storage(download, stringResource(R.string.phone), false, space),
@@ -110,7 +111,13 @@ class ToolsPicturesTest(
         WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions()) { FoldersScreen(way, state, actions) }
     }
 
-    @Test fun side() = side("side", "Work", "Photos of the summer holiday", "Trip.rar")
+    @Test fun side() = side("side", "Work", LONG, "Trip.rar")
+
+    @Test fun longNames() =
+        draw("long-names") {
+            val item = Scene.item(LONG, 1)
+            FoldersScreen(way, state.copy(items = listOf(item), fresh = Fresh(listOf(item.file), trip)), actions)
+        }
 
     @Test fun sideEmpty() = side("side-empty")
 
@@ -199,3 +206,5 @@ class ToolsPicturesTest(
             FoldersScreen(way, state.copy(opened = opened, notice = Notice.Tested("Trip.rar", 12, 0)), actions)
         }
 }
+
+private const val LONG = "80c90346fbc9a377e111b38f608328acdaca8cc8291f7a2c134c9c-2025-10-25-08-49-41-bd86b.zip"

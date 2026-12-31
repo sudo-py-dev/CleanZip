@@ -64,7 +64,7 @@
     </plurals>
     <string name="choose_name">בחירה של %1$s</string>
     <string name="extract">חילוץ</string>
-    <string name="open_folder">פתיחת %1$s</string>
+    <string name="open_folder">פתיחת התיקייה</string>
     <string name="done_of">%1$s מתוך %2$s</string>
     <plurals name="seconds_left">
         <item quantity="one">נותרה שנייה אחת</item>
@@ -104,7 +104,7 @@
     <string name="part_size">גודל של חלק, ב-MB</string>
     <string name="delete_originals">מחיקת המקור</string>
     <string name="delete_originals_about">רק אחרי שהארכיון החדש הושווה אליהם. אי אפשר לבטל.</string>
-    <string name="share_archive">שיתוף %1$s</string>
+    <string name="share_archive">שיתוף הארכיון</string>
 
     <!-- Jobs -->
     <string name="jobs">עבודות</string>

@@ -56,13 +56,7 @@ fun ThingRow(
 ) {
     Box(Modifier.size(Size.badge), Alignment.Center) { icon() }
     Column(Modifier.weight(1f)) {
-        Text(
-            together(name),
-            color = ink.text,
-            overflow = TextOverflow.MiddleEllipsis,
-            maxLines = 1,
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        NameLine(name, ink.text)
         if (!fact.isNullOrEmpty()) {
             Text(fact, color = ink.quiet, maxLines = 2, style = MaterialTheme.typography.bodyMedium)
         }
@@ -71,16 +65,30 @@ fun ThingRow(
     end?.invoke(this)
 }
 
+/** The name of a file on one line. What does not fit is left out in the middle, so its kind stays. */
+@Composable
+fun NameLine(
+    name: String,
+    color: Color = Color.Unspecified,
+) = Text(
+    together(name),
+    color = color,
+    overflow = TextOverflow.MiddleEllipsis,
+    maxLines = 1,
+    style = MaterialTheme.typography.bodyLarge,
+)
+
 /** Where something is, when its name alone does not tell. The end of the way says the most. */
 @Composable
 fun PlaceOf(
     path: String,
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.bodyMedium,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) = Text(
     path,
     modifier,
-    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    color = color,
     overflow = TextOverflow.StartEllipsis,
     maxLines = 1,
     style = style,

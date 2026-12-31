@@ -29,9 +29,9 @@ import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.TickRow
 import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 
 /** What the chosen files become, or an archive of another kind. The top says it, and everything below changes it. */
 @Composable
@@ -70,7 +70,7 @@ private fun Result(
         stuff.size?.let { sizeText(it) },
         Modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow(),
         under = {
-            Quiet(stringResource(R.string.from_folder, count, together(stuff.from)))
+            Quiet(stringResource(R.string.from_folder, count, short(stuff.from)))
             if (target.name != draft.fullName()) Quiet(stringResource(R.string.name_exists))
         },
     )

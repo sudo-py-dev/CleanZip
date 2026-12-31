@@ -12,8 +12,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.together
 
 @Composable
 internal fun NoticeLine(notice: Notice) {
@@ -36,7 +36,7 @@ internal fun textOf(notice: Notice): String =
     when (notice) {
         is Notice.Failed -> {
             val text = textOf(notice.problem)
-            if (notice.name == null) text else stringResource(R.string.named, together(notice.name), text)
+            if (notice.name == null) text else stringResource(R.string.named, short(notice.name), text)
         }
         is Notice.Stopped ->
             if (notice.files == 0) {
@@ -51,7 +51,7 @@ internal fun textOf(notice: Notice): String =
                 },
                 notice.refused.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.refused_files, it, it) },
             ).joinToString(" ")
-        is Notice.Tested -> stringResource(R.string.named, together(notice.name), testedText(notice))
+        is Notice.Tested -> stringResource(R.string.named, short(notice.name), testedText(notice))
         is Notice.Mended -> pluralStringResource(R.plurals.lost_files, notice.lost, notice.lost)
         is Notice.Changed ->
             if (notice.added > 0) {
@@ -64,7 +64,7 @@ internal fun textOf(notice: Notice): String =
                 pluralStringResource(R.plurals.deleted_files, notice.files, notice.files),
                 notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_deleted, it, it) },
             ).joinToString(" ")
-        is Notice.Unfinished -> stringResource(R.string.unfinished, together(notice.name))
+        is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
         Notice.TickFirst -> stringResource(R.string.tick_first)
         Notice.TickArchive -> stringResource(R.string.tick_archive)
@@ -85,11 +85,11 @@ internal fun textOf(problem: Problem): String =
         is Problem.TooHuge -> stringResource(R.string.open_huge, sizeText(problem.size))
         is Problem.WrongPassword -> stringResource(R.string.wrong_password)
         is Problem.Unreadable -> stringResource(R.string.unreadable)
-        is Problem.MissingPart -> stringResource(R.string.missing_part, together(problem.name))
+        is Problem.MissingPart -> stringResource(R.string.missing_part, short(problem.name))
         is Problem.NoSpace -> stringResource(R.string.no_space, sizeText(problem.missing))
         is Problem.CannotWrite -> stringResource(R.string.cannot_write)
         is Problem.TooBig -> stringResource(R.string.too_big)
-        is Problem.CannotRead -> stringResource(R.string.cannot_read, together(problem.name))
+        is Problem.CannotRead -> stringResource(R.string.cannot_read, short(problem.name))
         is Problem.HasBroken -> pluralStringResource(R.plurals.has_broken, problem.count, problem.count)
         is Problem.ZipPassword -> stringResource(R.string.zip_password)
         is Problem.Changed -> stringResource(R.string.changed_meanwhile)

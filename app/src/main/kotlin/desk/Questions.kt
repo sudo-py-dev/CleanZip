@@ -26,10 +26,10 @@ import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.ui.PasswordField
 import com.cleanzip.app.ui.QuietButton
 import com.cleanzip.app.ui.TickRow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 
 class QuestionActions(
     /** What was typed, and if it is to be kept. */
@@ -89,7 +89,7 @@ private fun ChangeDialog(
                         isDeleting -> R.string.copy_without
                         else -> R.string.copy_with
                     },
-                    together(question.name),
+                    short(question.name),
                 ),
             )
         },
@@ -146,7 +146,7 @@ private fun SameNameDialog(
         title = { Text(stringResource(R.string.same_name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.same_name_about, together(question.name)))
+                Text(stringResource(R.string.same_name_about, short(question.name)))
                 TickRow(stringResource(R.string.same_for_all), isForAll, inset = Space.none) { isForAll = it }
             }
         },
@@ -175,7 +175,7 @@ private fun DeleteDialog(
     val count = question.count
     val title =
         if (count == 1) {
-            stringResource(R.string.delete_one, together(question.name))
+            stringResource(R.string.delete_one, short(question.name))
         } else {
             pluralStringResource(R.plurals.delete_items, count, count)
         }

@@ -32,6 +32,7 @@ import com.cleanzip.app.ui.Group
 import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.MainButton
 import com.cleanzip.app.ui.Page
+import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.RadioRow
 import com.cleanzip.app.ui.SideButton
@@ -134,7 +135,9 @@ private fun Where(
     val colors = MaterialTheme.colorScheme
     PlainIcon(R.drawable.ic_folder_open, colors.secondary)
     Column(Modifier.weight(1f)) {
-        Text(goal.path ?: stringResource(R.string.ask_place), style = MaterialTheme.typography.bodyLarge)
+        val style = MaterialTheme.typography.bodyLarge
+        if (goal.path == null) Text(stringResource(R.string.ask_place), style = style)
+        if (goal.path != null) PlaceOf(goal.path, style = style, color = colors.onSurface)
         val about =
             when {
                 goal.path == null -> null

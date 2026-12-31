@@ -73,6 +73,38 @@ fun PressRow(
     @DrawableRes end: Int = R.drawable.ic_chevron_right,
     control: (@Composable () -> Unit)? = null,
     onClick: () -> Unit,
+) = Pressed(icon, end, control, modifier, onClick) {
+    Text(title, style = MaterialTheme.typography.bodyLarge)
+    if (value != null) About(value)
+}
+
+/** A row for a file or folder that the person named. Its [name] and its [place] take one line each, however long. */
+@Composable
+fun NameRow(
+    @DrawableRes icon: Int,
+    name: String,
+    control: @Composable () -> Unit,
+    place: String? = null,
+    value: String? = null,
+    onClick: () -> Unit,
+) = Pressed(icon, R.drawable.ic_chevron_right, control, Modifier, onClick) {
+    NameLine(name)
+    if (place != null) PlaceOf(place)
+    if (value != null) About(value)
+}
+
+@Composable
+private fun About(text: String) =
+    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+
+@Composable
+private fun Pressed(
+    @DrawableRes icon: Int,
+    @DrawableRes end: Int,
+    control: (@Composable () -> Unit)?,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    texts: @Composable ColumnScope.() -> Unit,
 ) = Surface(onClick, modifier.fillMaxWidth(), color = Color.Transparent) {
     Row(
         Modifier.heightIn(min = Size.rowSmall).padding(horizontal = Space.l, vertical = Space.s),
@@ -81,10 +113,7 @@ fun PressRow(
     ) {
         val quiet = MaterialTheme.colorScheme.onSurfaceVariant
         Icon(painterResource(icon), null, Modifier.size(Size.icon), MaterialTheme.colorScheme.secondary)
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (value != null) Text(value, color = quiet, style = MaterialTheme.typography.bodyMedium)
-        }
+        Column(Modifier.weight(1f), content = texts)
         if (control != null) control() else Icon(painterResource(end), null, Modifier.size(Size.iconSmall), quiet)
     }
 }

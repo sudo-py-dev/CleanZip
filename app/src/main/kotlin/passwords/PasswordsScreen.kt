@@ -12,8 +12,8 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Message
+import com.cleanzip.app.ui.NameRow
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.RowsCard
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
@@ -45,7 +45,7 @@ fun PasswordsScreen(
                         stringResource(R.string.touch_to_show)
                     }
                 val end = @Composable { IconAction(R.drawable.ic_delete, remove) { onRemove(name) } }
-                PressRow(R.drawable.ic_archive, together(name), value = value, control = end) { onShow(name) }
+                NameRow(R.drawable.ic_archive, name, control = end, value = value) { onShow(name) }
             }
         }
         Text(

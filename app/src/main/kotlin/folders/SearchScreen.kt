@@ -25,8 +25,8 @@ import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.SearchField
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 
 class SearchActions(
     val onType: (String) -> Unit = {},
@@ -54,7 +54,7 @@ fun SearchScreen(
         Column(top, Arrangement.spacedBy(Space.s)) {
             SearchField(found.text, actions.onType)
             if (found.folder != null) {
-                val choices = listOf(false to together(place), true to stringResource(R.string.everywhere))
+                val choices = listOf(false to short(place), true to stringResource(R.string.everywhere))
                 Chips(choices, found.isEverywhere, actions.onEverywhere)
             }
         }

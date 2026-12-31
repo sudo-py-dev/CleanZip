@@ -112,5 +112,5 @@ internal fun Dial(
 }
 
 /** The dial does not grow with big text, so what is in it finds its own size. */
-private const val SMALLEST = 10
+private const val SMALLEST = 8
 private const val MEGA = 1_000_000f

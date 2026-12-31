@@ -17,9 +17,9 @@ import com.cleanzip.app.inside.NodeRow
 import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 
 /** What comes out from under the cover: photos, the first lines, and how much it is. */
 @Composable
@@ -67,7 +67,7 @@ private fun AllRow(
 @Composable
 private fun Missing(part: String) =
     Text(
-        stringResource(R.string.missing_part, together(part)),
+        stringResource(R.string.missing_part, short(part)),
         Modifier.fillMaxWidth().lineBelow().padding(Space.l),
         MaterialTheme.colorScheme.error,
         style = MaterialTheme.typography.bodyMedium,

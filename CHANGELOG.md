@@ -4,6 +4,7 @@
 
 - Benchmark, in the place of the speed test. Start flies up and becomes a dial, and every moment that is measured leaves a ray: the print of your phone.
 - It ends with points to compare, how long 1 GB takes, and whether the phone is faster than the last time.
+- Long names take one line and keep their beginning and their end. The history shows the folder under the name, and not the name twice.
 
 ## 0.3.0
 

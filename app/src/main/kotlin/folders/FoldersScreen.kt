@@ -19,7 +19,7 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.LateLoading
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.together
+import com.cleanzip.app.ui.short
 
 /** What a person can press here. */
 class FoldersActions(
@@ -44,11 +44,12 @@ class FoldersActions(
     val onUp: (() -> Unit)? = null,
 )
 
-/** The way to the open folder, as people call it. [name] is its last part. */
+/** The way to the open folder, as people call it. [name] is its last part, and [above] is the way without it. */
 class Way(
     val name: String,
     val path: String,
     val storage: String? = null,
+    val above: String? = null,
 )
 
 @Composable
@@ -93,7 +94,7 @@ private fun titleOf(state: DeskState): String {
     return when {
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         state.isChoosing -> stringResource(R.string.choose_files)
-        else -> state.opened?.let { together(it.item.name) } ?: stringResource(R.string.app_name)
+        else -> state.opened?.let { short(it.item.name) } ?: stringResource(R.string.app_name)
     }
 }
 

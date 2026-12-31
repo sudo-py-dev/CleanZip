@@ -18,14 +18,14 @@ import com.cleanzip.app.files.Space
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.Way
 import com.cleanzip.app.inside.Tree
-import com.cleanzip.app.ui.together
+import com.cleanzip.app.ui.wayText
 import java.io.File
 
 /** A folder with made-up files, and an archive in it, for all pictures. */
 internal object Scene {
     val download = File("/phone/Download")
     val trip = download.resolve("Trip.rar")
-    val way = Way("Download", together("/Phone/Download"), "Phone")
+    val way = Way("Download", wayText(listOf("Phone", "Download")), "Phone", wayText(listOf("Phone")))
     val actions = FoldersActions(onUp = {})
 
     fun item(

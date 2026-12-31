@@ -63,7 +63,7 @@
     </plurals>
     <string name="choose_name">Choose %1$s</string>
     <string name="extract">Extract</string>
-    <string name="open_folder">Open %1$s</string>
+    <string name="open_folder">Open the folder</string>
     <string name="done_of">%1$s of %2$s</string>
     <plurals name="seconds_left">
         <item quantity="one">%1$d second left</item>
@@ -101,7 +101,7 @@
     <string name="part_size">Size of a part, in MB</string>
     <string name="delete_originals">Delete the originals</string>
     <string name="delete_originals_about">Only after the new archive is compared with them. There is no undo.</string>
-    <string name="share_archive">Share %1$s</string>
+    <string name="share_archive">Share the archive</string>
 
     <!-- Jobs -->
     <string name="jobs">Jobs</string>

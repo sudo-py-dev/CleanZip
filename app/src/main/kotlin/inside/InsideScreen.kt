@@ -32,8 +32,9 @@ import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.SearchField
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanzip.app.ui.wayText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -92,7 +93,7 @@ private fun titleOf(
     return when {
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         isSearching -> stringResource(R.string.search)
-        else -> together(node.name.ifEmpty { opened.item.name })
+        else -> short(node.name.ifEmpty { opened.item.name })
     }
 }
 
@@ -101,8 +102,8 @@ private fun placeOf(
     opened: Opened,
     node: Node,
 ): String {
-    val steps = listOf(way.path.filterNot { it == '\u2068' || it == '\u2069' }, opened.item.name, node.path)
-    return together(steps.filter { it.isNotEmpty() }.joinToString("/"))
+    val steps = listOf(opened.item.name) + node.path.split('/').filter { it.isNotEmpty() }
+    return way.path + wayText(steps)
 }
 
 @Composable

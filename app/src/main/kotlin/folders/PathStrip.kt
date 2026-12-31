@@ -23,9 +23,9 @@ import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 
 /** Below the list: what happened, what runs, what comes next, and where the person is. */
 @Composable
@@ -64,19 +64,19 @@ private fun nextFor(
         adding != null && count == 0 ->
             ButtonJob(stringResource(R.string.choose_files), R.drawable.ic_add, isOn = false) {}
         adding != null -> {
-            val text = pluralStringResource(R.plurals.add_items, count, count, together(adding.archive.name))
+            val text = pluralStringResource(R.plurals.add_items, count, count, short(adding.archive.name))
             ButtonJob(text, R.drawable.ic_add, onPress = actions.onPut)
         }
         fresh?.isFolder == true ->
             ButtonJob(
-                stringResource(R.string.open_folder, together(fresh.first.name)),
+                stringResource(R.string.open_folder),
                 R.drawable.ic_folder,
                 onPress = actions.onFresh,
             )
         // A thing that only has another name stands beside itself
         fresh != null && fresh.first != fresh.beside ->
             ButtonJob(
-                stringResource(R.string.share_archive, together(fresh.first.name)),
+                stringResource(R.string.share_archive),
                 R.drawable.ic_share,
                 onPress = actions.onFresh,
             )

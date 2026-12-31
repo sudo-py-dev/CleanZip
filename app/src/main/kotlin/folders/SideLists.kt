@@ -13,9 +13,10 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.Group
 import com.cleanzip.app.ui.IconAction
+import com.cleanzip.app.ui.NameRow
 import com.cleanzip.app.ui.PressRow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
 import java.io.File
 
 /** The folders that a person keeps, in the menu on the side. */
@@ -34,10 +35,10 @@ internal fun Favorites(
     }
     Group(stringResource(R.string.favorites), if (hasSome) end else null) {
         side.favorites.forEach { (folder, way) ->
-            val remove = stringResource(R.string.remove, together(way.name))
+            val remove = stringResource(R.string.remove, short(way.name))
             val control =
                 @Composable { if (isChanging) IconAction(R.drawable.ic_close, remove) { actions.onRemove(folder) } }
-            PressRow(R.drawable.ic_star, together(way.name), value = way.path, control = control, onClick = go(folder))
+            NameRow(R.drawable.ic_star, way.name, control = control, place = way.above, onClick = go(folder))
         }
         if (!hasSome) Quiet(stringResource(R.string.no_favorites))
         if (side.here != null) {
@@ -62,7 +63,7 @@ internal fun Recent(
         if (places.isEmpty()) Quiet(stringResource(R.string.no_history))
         if (!isOpen) return@Group
         places.forEach { (place, way) ->
-            PressRow(R.drawable.ic_history, together(way.name), value = way.path, control = {}, onClick = go(place))
+            NameRow(R.drawable.ic_history, way.name, control = {}, place = way.above, onClick = go(place))
         }
     }
 }

@@ -5,7 +5,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.CleanZipApp
 import com.cleanzip.app.R
-import com.cleanzip.app.ui.together
+import com.cleanzip.app.ui.wayText
 import java.io.File
 
 /** /Phone/Download/Trip, and not /storage/emulated/0/Download/Trip. */
@@ -24,5 +24,6 @@ fun wayTo(folder: File?): Way {
             .removePrefix(storage.path)
             .split('/')
             .filter { it.isNotEmpty() }
-    return Way(steps.lastOrNull() ?: first, together("/" + (listOf(first) + steps).joinToString("/")), first)
+    val all = listOf(first) + steps
+    return Way(all.last(), wayText(all), first, wayText(all.dropLast(1)).ifEmpty { null })
 }
