@@ -46,7 +46,7 @@ class Halves(
     /** With its parts, when it is split. Never anything else, whatever is in the list. */
     private fun remove(half: File) {
         if (!half.name.startsWith(START) || !half.name.endsWith(END)) return
-        half.delete()
+        half.deleteRecursively()
         generateSequence(1) { it + 1 }.map { partOf(half, it) }.takeWhile { it.exists() }.forEach { it.delete() }
     }
 

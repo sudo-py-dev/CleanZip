@@ -171,6 +171,12 @@
     <string name="too_big">הכרטיס הזה לא מקבל קובץ גדול מ-4 GB. אפשר לפצל את הארכיון או לבחור מקום אחר.</string>
     <string name="cannot_read">אי אפשר היה לקרוא את %1$s, או שהוא השתנה בינתיים. שום דבר לא השתנה.</string>
     <string name="not_made">הארכיון החדש לא היה תקין ולכן הוסר. הקבצים שלך נשארו כמו שהיו.</string>
+    <plurals name="has_broken">
+        <item quantity="one">קובץ אחד פגום, ולכן לא נוצר דבר.</item>
+        <item quantity="two">שני קבצים פגומים, ולכן לא נוצר דבר.</item>
+        <item quantity="other">%1$d קבצים פגומים, ולכן לא נוצר דבר.</item>
+    </plurals>
+    <string name="changed_meanwhile">הארכיון השתנה בינתיים. צריך לסגור ולפתוח אותו שוב.</string>
     <string name="stopped">נעצר. שום דבר לא השתנה.</string>
     <plurals name="stopped_with">
         <item quantity="one">נעצר. קובץ אחד שהושלם נשאר.</item>

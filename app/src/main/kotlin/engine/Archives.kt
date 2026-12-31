@@ -23,7 +23,16 @@ class Archives(
         password: String? = null,
     ): Contents =
         reading(file, password) { archive, parts ->
-            Contents(file, archive.entries(Names.folderFor(file.name)), parts.weight, parts.missing)
+            val format = Format.entries.find { it.engine == archive.archiveFormat }
+            // Neither the parts of a split archive nor the TAR in a .tar.gz can be changed in their place
+            val isAlone = parts.count == 1 && !Names.holdsTar(file.name) && Names.firstPart(file) == file
+            Contents(
+                file,
+                archive.entries(Names.folderFor(file.name)),
+                parts.weight,
+                parts.missing,
+                format.takeIf { isAlone && !Names.isPart(file.name) },
+            )
         }
 
     /** Gives the chosen files one after the other to [receiver]. */
@@ -32,8 +41,18 @@ class Archives(
         password: String?,
         chosen: List<Entry>,
         receiver: IArchiveExtractCallback,
-    ) = reading(contents.file, password) { archive, _ ->
+    ) = with(contents, password) { archive ->
         archive.extract(chosen.map { it.index }.sorted().toIntArray(), false, receiver)
+    }
+
+    /** The files are known only by their numbers. In an archive that changed meanwhile these are other files. */
+    internal fun <T> with(
+        contents: Contents,
+        password: String?,
+        use: (IInArchive) -> T,
+    ): T {
+        if (contents.isOld()) throw Problem.Changed()
+        return reading(contents.file, password) { archive, _ -> use(archive) }
     }
 
     /** What was unpacked only to read [file]. */

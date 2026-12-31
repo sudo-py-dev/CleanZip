@@ -23,9 +23,20 @@ internal class Thing(
          * All of [sources] with what is in them, also what is hidden. Throws when one cannot be read: an archive that
          * lacks a file, and nobody knows it, is worse than none.
          */
-        fun all(sources: List<File>): List<Thing> {
+        fun all(
+            sources: List<File>,
+            into: String = "",
+        ): List<Thing> {
             val found = ArrayList<Thing>()
-            val open = ArrayDeque(sources.asReversed().map { Thing(it, it.name) })
+            val open =
+                ArrayDeque(
+                    sources.asReversed().map {
+                        Thing(
+                            it,
+                            into.ifEmpty { null }?.let { way -> "$way/" }.orEmpty() + it.name,
+                        )
+                    },
+                )
             while (open.isNotEmpty()) {
                 val thing = open.removeLast()
                 if (!thing.file.canRead()) throw Problem.CannotRead(thing.file.name)
@@ -38,6 +49,15 @@ internal class Thing(
                     .forEach { open += Thing(it, "${thing.path}/${it.name}") }
             }
             return found
+        }
+
+        /** What is new takes the place of an old file with the same way. */
+        fun join(
+            old: List<Thing>,
+            new: List<Thing>,
+        ): List<Thing> {
+            val ways = new.map { it.path }.toSet()
+            return old.filter { it.path !in ways } + new
         }
     }
 }

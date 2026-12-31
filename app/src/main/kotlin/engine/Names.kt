@@ -28,6 +28,9 @@ object Names {
         return ending in shortTars || (ending in single && name.substringBeforeLast('.').endsWith(".tar", true))
     }
 
+    /** Only one of several files, by its name. The first part of an old split ZIP looks like a whole one. */
+    fun isPart(name: String) = listOf(partOfRar, oldPart, numbered).any { it.matches(name) }
+
     /** The part to open, when a person taps another one of the same archive. */
     fun firstPart(file: File): File {
         val name = file.name

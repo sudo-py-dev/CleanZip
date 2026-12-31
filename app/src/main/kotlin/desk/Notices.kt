@@ -59,5 +59,7 @@ internal fun textOf(problem: Problem): String =
         is Problem.CannotWrite -> stringResource(R.string.cannot_write)
         is Problem.TooBig -> stringResource(R.string.too_big)
         is Problem.CannotRead -> stringResource(R.string.cannot_read, together(problem.name))
+        is Problem.HasBroken -> pluralStringResource(R.plurals.has_broken, problem.count, problem.count)
+        is Problem.Changed -> stringResource(R.string.changed_meanwhile)
         is Problem.NotMade -> stringResource(R.string.not_made)
     }

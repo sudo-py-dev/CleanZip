@@ -16,6 +16,8 @@ import java.util.Date
 internal open class Feeder(
     private val things: List<Thing>,
     private val progress: Progress,
+    /** The numbers of the files that stay, when an archive is changed. They come first. */
+    private val old: List<Int> = emptyList(),
 ) : IOutCreateCallback<IOutItemAllFormats>,
     Closeable {
     private val open = Collections.synchronizedSet(HashSet<FileInputStream>())
@@ -46,9 +48,10 @@ internal open class Feeder(
     override fun getItemInformation(
         index: Int,
         factory: OutItemFactory<IOutItemAllFormats>,
-    ): IOutItemAllFormats =
-        factory.createOutItem().apply {
-            val thing = things[index]
+    ): IOutItemAllFormats {
+        if (index < old.size) return factory.createOutItem(old[index])
+        return factory.createOutItem().apply {
+            val thing = things[index - old.size]
             propertyPath = thing.path
             propertyIsDir = thing.isFolder
             // Or nobody may open the file on a computer with Linux or a Mac
@@ -57,11 +60,12 @@ internal open class Feeder(
             propertyLastModificationTime = Date(thing.time)
             dataSize = thing.size
         }
+    }
 
     override fun getStream(index: Int): ISequentialInStream? {
         goOn()
         reached = index
-        val thing = things[index]
+        val thing = things.getOrNull(index - old.size) ?: return null
         if (thing.isFolder) return null
         return try {
             Reading(thing, FileInputStream(thing.file).also { open += it })
@@ -122,7 +126,8 @@ internal class LockingFeeder(
     things: List<Thing>,
     progress: Progress,
     private val password: String,
-) : Feeder(things, progress),
+    old: List<Int> = emptyList(),
+) : Feeder(things, progress, old),
     ICryptoGetTextPassword {
     override fun cryptoGetTextPassword() = password
 }

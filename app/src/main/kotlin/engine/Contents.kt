@@ -11,7 +11,10 @@ class Entry(
     val size: Long?,
     val time: Long?,
     val isLocked: Boolean,
-)
+) {
+    /** Some archives write their folders with the other line. */
+    val way get() = path.replace('\\', '/').trim('/')
+}
 
 /** What is in an archive. [file] is the first part, [weight] the bytes of all parts, [missing] a part that is not there. */
 class Contents(
@@ -19,7 +22,14 @@ class Contents(
     val entries: List<Entry>,
     val weight: Long,
     val missing: String?,
+    /** Files can be added and deleted. Otherwise a ZIP copy can be made that has the change. */
+    val format: Format? = null,
 ) {
+    private val stamp = file.length() to file.lastModified()
+
+    /** Something else is there now under this name. */
+    fun isOld() = stamp != file.length() to file.lastModified()
+
     val files = entries.filter { !it.isFolder }
     val size = files.sumOf { it.size ?: 0 }
     val isLocked = files.any { it.isLocked }
@@ -54,6 +64,14 @@ sealed class Problem : Exception() {
 
     /** The new archive is not right, so it was removed. */
     class NotMade : Problem()
+
+    /** Some files in the archive are broken, and the work needs all of them. */
+    class HasBroken(
+        val count: Int,
+    ) : Problem()
+
+    /** The archive is another one than the person saw. */
+    class Changed : Problem()
 }
 
 /** Why [file], which has [length] bytes now, cannot grow. [needed] is what was still to come. */

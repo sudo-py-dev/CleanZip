@@ -1,9 +1,6 @@
 package com.cleanzip.app.engine
 
 import net.sf.sevenzipjbinding.ArchiveFormat
-import net.sf.sevenzipjbinding.IOutCreateArchive
-import net.sf.sevenzipjbinding.IOutFeatureSetEncryptHeader
-import net.sf.sevenzipjbinding.IOutItemAllFormats
 import net.sf.sevenzipjbinding.SevenZip
 import net.sf.sevenzipjbinding.SevenZipException
 import java.io.File
@@ -68,8 +65,13 @@ class Compressor(
     fun compress(
         recipe: Recipe,
         progress: Progress,
+    ): Made? = compress(recipe, Thing.all(recipe.sources), progress)
+
+    internal fun compress(
+        recipe: Recipe,
+        things: List<Thing>,
+        progress: Progress,
     ): Made? {
-        val things = Thing.all(recipe.sources)
         val folder = recipe.target.absoluteFile.parentFile ?: throw Problem.CannotWrite()
         check(recipe, things, folder)
         val half = halves.begin(folder, recipe.target.name)
@@ -114,7 +116,7 @@ class Compressor(
             feeder.use {
                 out.use {
                     SevenZip.openOutArchive(recipe.format.engine).use { archive ->
-                        archive.set(recipe, isLocked = password != null)
+                        archive.set(recipe.format, recipe.level, password != null, recipe.hidesNames, cores)
                         archive.createArchive(out, things.size, feeder)
                     }
                 }
@@ -125,26 +127,6 @@ class Compressor(
             throw writeProblem(half, size, 0)
         }
         return out.files
-    }
-
-    /** Best is limited: with the dictionary of a computer a phone has no memory left, and ends the app. */
-    private fun IOutCreateArchive<IOutItemAllFormats>.set(
-        recipe: Recipe,
-        isLocked: Boolean,
-    ) {
-        if (recipe.format == Format.TAR) return
-        val strength = mapOf(Level.NONE to 0, Level.FAST to 1, Level.NORMAL to 5, Level.SMALLEST to 7)
-        setProperty("x", strength.getValue(recipe.level).toString())
-        val isSmallest = recipe.level == Level.SMALLEST
-        if (recipe.format == Format.ZIP) {
-            setProperty("cu", "on") // names in every language
-            if (isLocked) setProperty("em", "AES256")
-            setProperty("mt", cores.toString())
-        } else {
-            if (recipe.level != Level.NONE) setProperty("d", if (isSmallest) "32m" else "8m")
-            setProperty("mt", (if (isSmallest) 2 else cores.coerceAtMost(4)).toString())
-            if (isLocked && this is IOutFeatureSetEncryptHeader) setHeaderEncryption(recipe.hidesNames)
-        }
     }
 
     /** Its real name, and never the one of a file that exists. */

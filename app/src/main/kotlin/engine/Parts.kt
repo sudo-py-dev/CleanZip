@@ -28,6 +28,7 @@ internal class Parts(
     var wasAsked = false // why: the engine tells only by asking that the archive is locked
         private set
 
+    val count get() = open.size
     val weight get() = open.values.sumOf { it.length() }
 
     fun start(): IInStream {

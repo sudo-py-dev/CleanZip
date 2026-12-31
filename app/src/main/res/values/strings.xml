@@ -165,6 +165,11 @@
     <string name="too_big">This card takes no file of more than 4 GB. Split the archive, or choose another place.</string>
     <string name="cannot_read">%1$s could not be read, or it changed meanwhile. Nothing was changed.</string>
     <string name="not_made">The new archive was not right, so it was removed. Your files are as before.</string>
+    <plurals name="has_broken">
+        <item quantity="one">%1$d file is broken, so nothing was made.</item>
+        <item quantity="other">%1$d files are broken, so nothing was made.</item>
+    </plurals>
+    <string name="changed_meanwhile">The archive changed meanwhile. Close it and open it again.</string>
     <string name="stopped">Stopped. Nothing was changed.</string>
     <plurals name="stopped_with">
         <item quantity="one">Stopped. %1$d finished file stays.</item>
