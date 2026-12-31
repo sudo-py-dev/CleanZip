@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.1
+
+- Opens ZST and TAR.ZST files too.
+
 ## 0.5.0
 
 The first version for everybody.

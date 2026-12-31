@@ -12,8 +12,19 @@ class NamesTest {
 
     @Test
     fun `knows archives by their name`() {
-        listOf("a.rar", "A.ZIP", "a.tar.gz", "a.tgz", "a.7z.001", "a.part2.rar", "a.r00", "a.z01", "a.iso")
-            .forEach { assertTrue(it, Names.isArchive(it)) }
+        listOf(
+            "a.rar",
+            "A.ZIP",
+            "a.tar.gz",
+            "a.tgz",
+            "a.tar.zst",
+            "a.tzst",
+            "a.7z.001",
+            "a.part2.rar",
+            "a.r00",
+            "a.z01",
+            "a.iso",
+        ).forEach { assertTrue(it, Names.isArchive(it)) }
         listOf("a.txt", "rar", "a.001", "a.r", "photo.jpg", "a.zipper").forEach { assertFalse(it, Names.isArchive(it)) }
     }
 
@@ -24,6 +35,7 @@ class NamesTest {
             "Trip.part01.rar" to "Trip",
             "Trip.tar.gz" to "Trip",
             "Trip.tgz" to "Trip",
+            "Trip.tar.zst" to "Trip",
             "Trip.7z.001" to "Trip",
             "Notes.txt.gz" to "Notes.txt",
             "v1.2.zip" to "v1.2",

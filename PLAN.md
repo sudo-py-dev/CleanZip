@@ -127,7 +127,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 
 ## Decided for you
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
-- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
+- Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
 - Two builds, `github` and `play`. Only `github` has the internet and the permission to install updates.
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
 - Engine: 7-Zip 26.07 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
@@ -137,7 +137,6 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - The engine takes about 2 MB for each type of phone, and unpacked the app has all four. The file on GitHub has only the two that real phones use, and packs them: about 4 MB. Its licenses (LGPL, unRAR) are shown in About.
 - An archive can ask for more memory than a small phone has. Then Android can close the app. Half files are removed at the next start.
 - Names in an old archive that is not in Unicode are read when they are Hebrew. In other languages they can look wrong.
-- ZST cannot be opened: the engine for Android does not know it yet.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
 - The size "after" compressing is a guess until the work is done.
 
@@ -154,4 +153,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.4.1 | Safe from archives that are made to do harm | The same |
 | 0.4.2 | Hebrew names in old archives | The same |
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
+| 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 1.0.0 | Google Play too | Approved and published |

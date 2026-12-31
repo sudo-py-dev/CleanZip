@@ -8,6 +8,7 @@
 |---|---|
 | The binding | `borisbrodski/sevenzipjbinding`, commit `0036c451ceea507c12636df561156155de26fe3a`, with 7-Zip 26.06 inside |
 | Newer 7-Zip | All changes from 26.06 to 26.07 of the official [ip7z/7zip](https://github.com/ip7z/7zip), commit `c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b`. One of them was in the binding already |
+| Added to the binding | `.zst` files: `ZstdHandler.cpp` of 7-Zip in its `CMakeLists.txt`, and a line in `ArchiveFormat.java` |
 | Built with | Android NDK r29 |
 | License | LGPL 2.1 or newer, with the unRAR restriction: it must not be used to make a program that creates RAR files |
 

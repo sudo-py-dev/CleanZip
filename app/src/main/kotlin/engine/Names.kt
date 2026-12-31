@@ -4,8 +4,8 @@ import java.io.File
 
 /** What the name of a file says about an archive. */
 object Names {
-    private val single = setOf("gz", "xz", "bz2", "lzma", "z")
-    private val shortTars = setOf("tgz", "txz", "tbz", "tbz2", "tlz", "taz")
+    private val single = setOf("gz", "xz", "bz2", "lzma", "z", "zst")
+    private val shortTars = setOf("tgz", "txz", "tbz", "tbz2", "tlz", "taz", "tzst")
     private val many = setOf("rar", "zip", "7z", "tar", "iso", "cab", "arj", "lzh", "lha", "wim", "jar", "cbr", "cbz")
 
     private val partOfRar = Regex("(.+)\\.part0*(\\d+)\\.rar", RegexOption.IGNORE_CASE)

@@ -33,6 +33,12 @@ git -C "$work/source" apply --directory=7zip --ignore-whitespace --whitespace=no
 sed -i "s/26\.06-2\.4)/$version)/" "$work/source/CMakeLists.txt"
 sed -i "s/VERSION = \"26\.06-2\.4\"/VERSION = \"$version\"/" "$work/source/jbinding-java/src/net/sf/sevenzipjbinding/SevenZip.java"
 
+# The binding leaves out the part that opens .zst files, but it has all that this part needs
+sed -i 's|^\( *\)\(.*/Archive/\)XzHandler.cpp$|&\n\1\2ZstdHandler.cpp|' "$work/source/jbinding-cpp/CMakeLists.txt"
+sed -i 's|^    Z("Z", false),$|&\n\n    ZSTD("zstd", false),|' "$work/source/jbinding-java/src/net/sf/sevenzipjbinding/ArchiveFormat.java"
+grep -q "ZstdHandler.cpp" "$work/source/jbinding-cpp/CMakeLists.txt"
+grep -q 'ZSTD("zstd"' "$work/source/jbinding-java/src/net/sf/sevenzipjbinding/ArchiveFormat.java"
+
 # Java prints these into the engine's own list of facts, and then it cannot be built
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 "$work/source/android/build-aar.sh" "$work/build"

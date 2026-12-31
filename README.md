@@ -35,7 +35,7 @@ What comes next is in [PLAN.md](PLAN.md).
 
 ## What it does now
 
-- **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2 and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
+- **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
 - **Shows your files.** Photos and videos as small previews, other files with the icon of the app that opens them.
 - **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
