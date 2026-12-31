@@ -15,6 +15,7 @@ internal class After(
         val archive = job.archive
         val isInFront = archive != null && now.value.opened?.item == archive
         val ending = job.ending
+        if (ending is Ending.Done && archive != null) opening.fits(archive)
         when {
             // It is told right here, and the next try is a job of its own. The archive stays open for it
             ending is Ending.Failed && isInFront -> {

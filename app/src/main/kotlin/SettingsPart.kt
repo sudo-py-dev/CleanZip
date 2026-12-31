@@ -40,6 +40,7 @@ private enum class Room(
     val before: Room?,
 ) {
     SETTINGS(null),
+    PASSWORDS(SETTINGS),
     NEWS(SETTINGS),
     ABOUT(SETTINGS),
     PRIVACY(ABOUT),
@@ -66,6 +67,7 @@ internal fun SettingsPart(onLeave: () -> Unit) {
     rememberSaveableStateHolder().SaveableStateProvider(room) {
         when (room) {
             Room.SETTINGS -> TheSettings(hasNoBrowser, onLink, { room = it }, onBack)
+            Room.PASSWORDS -> PasswordsPart(onBack)
             Room.NEWS -> NewsScreen(onBack)
             Room.ABOUT -> {
                 val actions =
@@ -113,13 +115,15 @@ private fun TheSettings(
             onLanguage = { activity?.chooseLanguage(it, store) },
             onExtractTo = { chosen -> store.change { it.copy(extractTo = chosen) } },
             onFormat = { chosen -> store.change { it.copy(format = chosen) } },
+            onPasswords = { onRoom(Room.PASSWORDS) },
             onNews = { onRoom(Room.NEWS) },
             onFeedback = { onLink("$REPOSITORY/issues/new/choose") },
             onAbout = { onRoom(Room.ABOUT) },
             onBack = onBack,
         )
     val language = context.chosenLanguage(settings.language)
-    SettingsScreen(settings.copy(language = language), actions, hasNoBrowser) { UpdateSettings(onLink) }
+    val names by (context.applicationContext as CleanZipApp).passwords.names.collectAsStateWithLifecycle()
+    SettingsScreen(settings.copy(language = language), actions, hasNoBrowser, names.size) { UpdateSettings(onLink) }
 }
 
 /** The empty window that Android shows first has the chosen theme too. Before Android 12 it has the one of the phone. */

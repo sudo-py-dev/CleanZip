@@ -19,7 +19,6 @@ import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.QuestionActions
 import com.cleanzip.app.desk.QuestionDialog
 import com.cleanzip.app.engine.Amount
 import com.cleanzip.app.engine.sizeOf
@@ -94,7 +93,7 @@ internal fun Screens(desk: Desk) {
         }
     }
     state.question?.let {
-        QuestionDialog(it, QuestionActions(desk::unlock, desk::extractHuge, desk::stopAsking, desk::leaveQuestion))
+        QuestionDialog(it, questionActions(desk, state.opened?.item))
     }
 }
 

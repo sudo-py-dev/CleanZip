@@ -280,4 +280,24 @@ class ToolsTest : OnDesk() {
         assertTrue(ended().notice is Notice.Stopped)
         assertEquals(before, zip.readBytes().toList())
     }
+
+    @Test
+    fun `a password is kept only when that was ticked, and only once it is known to be right`() {
+        tap(download.sample("rar5-hidden.rar"))
+        until { it.question != null }
+        desk.unlock("wrong", keeps = true)
+        until { (it.question as? Question.Password)?.wasWrong == true }
+        desk.unlock(PASSWORD)
+        until { it.opened?.inside != null }
+        assertEquals(emptyList<Pair<String, String>>(), kept)
+        open(download.sample("rar5-locked.rar"))
+        desk.tools.test()
+        until { it.question != null }
+        desk.unlock("wrong", keeps = true)
+        until { (it.question as? Question.Password)?.wasWrong == true }
+        assertEquals(emptyList<Pair<String, String>>(), kept)
+        desk.unlock(PASSWORD, keeps = true)
+        until { it.notice != null }
+        assertEquals(listOf("rar5-locked.rar" to PASSWORD), kept)
+    }
 }

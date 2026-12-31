@@ -1,5 +1,16 @@
 # Changes
 
+## 0.2.0
+
+- Search: in a folder, on the whole phone, and inside an open archive.
+- Opens archives from other apps, such as a chat or a mail. Without the access to all files it can still open one archive.
+- Three dots at the top for everything else. Settings and Jobs are there now too.
+- Add files to a ZIP, 7z or TAR, and delete files inside. The new archive is read again before it takes the place of the old one. From a RAR it makes a ZIP copy.
+- Test an archive, convert it to another kind, rename it, and see what it is made of.
+- Repair a broken ZIP: a new one with all that is still whole.
+- Saved passwords, encrypted, opened with your finger, your face or the PIN of the phone.
+- Favorite folders, and a test of how fast your phone is.
+
 ## 0.1.1
 
 - Settings: the theme, the language, where to extract, and the kind of a new archive.

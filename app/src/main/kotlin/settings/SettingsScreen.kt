@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.BuildConfig
 import com.cleanzip.app.R
@@ -27,6 +28,7 @@ class SettingsActions(
     val onLanguage: (String) -> Unit = {},
     val onExtractTo: (ExtractTo) -> Unit = {},
     val onFormat: (Format) -> Unit = {},
+    val onPasswords: () -> Unit = {},
     val onNews: () -> Unit = {},
     val onFeedback: () -> Unit = {},
     val onAbout: () -> Unit = {},
@@ -41,6 +43,8 @@ fun SettingsScreen(
     settings: Settings,
     actions: SettingsActions,
     hasNoBrowser: Boolean = false,
+    /** How many passwords are saved. */
+    passwords: Int = 0,
     updates: @Composable ColumnScope.() -> Unit = {},
 ) = Page(stringResource(R.string.settings), onBack = actions.onBack) { modifier ->
     var asked by rememberSaveable { mutableStateOf<Asked?>(null) } // why: Compose keeps the open question in here
@@ -62,6 +66,13 @@ fun SettingsScreen(
             }
             val kind = settings.format.title
             PressRow(R.drawable.ic_archive, stringResource(R.string.compress_as), value = kind) { asked = Asked.FORMAT }
+            val count =
+                when (passwords) {
+                    0 -> stringResource(R.string.none)
+                    else -> pluralStringResource(R.plurals.kept_passwords, passwords, passwords)
+                }
+            val title = stringResource(R.string.saved_passwords)
+            PressRow(R.drawable.ic_key, title, value = count, onClick = actions.onPasswords)
         }
         Group(stringResource(R.string.support)) {
             updates()

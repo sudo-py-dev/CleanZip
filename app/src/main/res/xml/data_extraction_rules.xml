@@ -8,4 +8,10 @@
         <exclude domain="sharedpref" />
         <exclude domain="external" />
     </cloud-backup>
+    <!-- Another phone could not open them, because the key stays here -->
+    <device-transfer>
+        <exclude
+            domain="sharedpref"
+            path="passwords.xml" />
+    </device-transfer>
 </data-extraction-rules>

@@ -16,7 +16,7 @@ class SettingsStoreTest {
 
     @Test
     fun `every choice is kept`() {
-        val chosen = Settings(Appearance.DARK, "iw", ExtractTo.ASK, Format.SEVEN_ZIP)
+        val chosen = Settings(Appearance.DARK, "iw", ExtractTo.ASK, Format.SEVEN_ZIP, listOf("/a/b, c", "/d"))
         SettingsStore(file).change { chosen }
         assertEquals(chosen, SettingsStore(file).state.value)
     }

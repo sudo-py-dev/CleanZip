@@ -26,6 +26,7 @@ abstract class OnDesk {
     protected val phone by lazy { folder.newFolder("0") }
     protected val download by lazy { phone.resolve("Download").apply { mkdir() } }
     protected val borrowed by lazy { Borrowed(folder.root.resolve("borrowed")) }
+    protected val kept = ArrayList<Pair<String, String>>()
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"))
@@ -39,6 +40,7 @@ abstract class OnDesk {
             Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
             scope,
             Dispatchers.IO,
+            { archive, password -> kept += archive.name to password },
         ).apply { refresh() }
     }
 

@@ -19,6 +19,11 @@ class QuestionPicturesTest(
 
     @Test fun password() = ask("password", Question.Password(wasWrong = false))
 
+    @Test fun passwordKept() =
+        draw("password-kept") {
+            QuestionDialog(Question.Password(wasWrong = false), QuestionActions(onSaved = {}, canKeep = true))
+        }
+
     @Test fun wrongPassword() = ask("password-wrong", Question.Password(wasWrong = true))
 
     @Test fun sameName() = ask("same-name", Question.SameName("IMG_101.jpg") {})

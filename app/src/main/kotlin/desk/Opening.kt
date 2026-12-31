@@ -24,11 +24,15 @@ internal class Opening(
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val onFailed: () -> Unit,
+    private val onFits: (File, String) -> Unit,
 ) {
     private var looking: Job? = null // why: another archive makes the last look useless
 
     /** It is asked once for as long as the archive is open. */
     var password: String? = null
+
+    /** The person wants to keep the password of this archive, once it is known to be right. */
+    private var keeping: Pair<File, String>? = null // why: the archive can be closed before that is known
 
     /** What to do once the password is typed. */
     var again: () -> Unit = {} // why: each work has another way to begin
@@ -50,18 +54,11 @@ internal class Opening(
             scope.launch {
                 try {
                     val inside = withContext(io) { inside(file) }
-                    now.change(file) {
-                        it.copy(
-                            inside = inside,
-                            chosen =
-                                if (it.work ==
-                                    null
-                                ) {
-                                    emptySet()
-                                } else {
-                                    it.chosen
-                                },
-                        )
+                    if (password != null) fits(file)
+                    now.change(file) { opened ->
+                        // What was chosen has other numbers after a change
+                        val chosen = opened.chosen.takeIf { opened.work != null }.orEmpty()
+                        opened.copy(inside = inside, chosen = chosen)
                     }
                     archives.pictures(inside, password, io) { shot ->
                         now.change(file) { it.copy(pictures = it.pictures + shot) }
@@ -87,6 +84,7 @@ internal class Opening(
         problem: Problem,
     ) {
         if (now.value.opened?.item != file) return
+        keeping = null
         when (problem) {
             is Problem.NeedsPassword -> now.ask(Question.Password(wasWrong = false))
             is Problem.WrongPassword -> now.ask(Question.Password(wasWrong = true))
@@ -96,6 +94,21 @@ internal class Opening(
                 onFailed()
             }
         }
+    }
+
+    fun keep(
+        archive: File,
+        password: String,
+    ) {
+        keeping = archive to password
+    }
+
+    /** Some work with this archive was done, so its password is right. */
+    fun fits(archive: File) {
+        val (file, right) = keeping ?: return
+        if (file != archive) return
+        keeping = null
+        onFits(file, right)
     }
 
     /** No more photos, because the files themselves come now. */

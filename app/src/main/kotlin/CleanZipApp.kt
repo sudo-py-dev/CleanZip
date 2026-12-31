@@ -12,6 +12,7 @@ import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
 import com.cleanzip.app.jobs.keepAlive
+import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,8 @@ class CleanZipApp : Application() {
 
     val settings by lazy { SettingsStore(this) }
 
+    val passwords by lazy { Passwords(getSharedPreferences("passwords", MODE_PRIVATE)) }
+
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
     private val borrowed by lazy { Borrowed(cacheDir.resolve("borrowed")) }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
@@ -41,7 +44,7 @@ class CleanZipApp : Application() {
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
         keepAlive(jobs, scope)
-        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO)
+        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep)
     }
 
     override fun onCreate() {

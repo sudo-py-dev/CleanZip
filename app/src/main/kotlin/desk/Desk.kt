@@ -32,13 +32,15 @@ class Desk(
     val jobs: Jobs,
     scope: CoroutineScope,
     io: CoroutineDispatcher,
+    /** This password opened this archive, and the person wants it to be kept. */
+    onFits: (File, String) -> Unit = { _, _ -> },
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::go)
     val visiting = Visiting(now, folders, borrowed, scope, io, { show(it) }, shelf::read)
-    private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave)
+    private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits)
     private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
     private val extracting = Extracting(now, jobs, Extractor(archives, halves), after::ended)
     val compressing = Compressing(now, jobs, Compressor(archives, halves), after::ended)
@@ -123,10 +125,14 @@ class Desk(
     fun say(notice: Notice) = now.update { it.copy(notice = notice) }
 
     /** The person typed it. It is tried at once. */
-    fun unlock(typed: String) {
+    fun unlock(
+        typed: String,
+        keeps: Boolean = false,
+    ) {
         opening.password = typed
         now.ask(null)
         val opened = now.value.opened ?: return
+        if (keeps) opening.keep(opened.item, typed)
         if (opened.inside == null) opening.look(opened.item) else opening.again()
     }
 

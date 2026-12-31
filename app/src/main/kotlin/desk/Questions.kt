@@ -42,7 +42,12 @@ import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
 
 class QuestionActions(
-    val onPassword: (String) -> Unit = {},
+    /** What was typed, and if it is to be kept. */
+    val onPassword: (String, Boolean) -> Unit = { _, _ -> },
+    /** Takes the password that was kept. Null: there is none. */
+    val onSaved: (() -> Unit)? = null,
+    /** Only a phone with a lock of its own keeps passwords. */
+    val canKeep: Boolean = false,
     val onHuge: () -> Unit = {},
     val onStop: () -> Unit = {},
     val onLeave: () -> Unit = {},
@@ -110,14 +115,22 @@ private fun PasswordDialog(
 ) {
     val typed = remember { TextFieldState() } // a password is never saved with the screen
     val focus = remember { FocusRequester() }
-    val send = { if (typed.text.isNotEmpty()) actions.onPassword(typed.text.toString()) }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    var keeps by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it in here
+    val send = { if (typed.text.isNotEmpty()) actions.onPassword(typed.text.toString(), keeps) }
+    val onSaved = actions.onSaved.takeIf { !wasWrong }
+    LaunchedEffect(Unit) { if (onSaved == null) focus.requestFocus() else onSaved() }
     AlertDialog(
         onDismissRequest = actions.onLeave,
         title = { Text(stringResource(R.string.is_locked)) },
         text = {
             val error = if (wasWrong) stringResource(R.string.wrong_password) else null
-            PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus))
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus))
+                if (actions.canKeep) Tick(stringResource(R.string.remember_password), keeps) { keeps = it }
+                if (onSaved != null) {
+                    QuietButton(stringResource(R.string.use_saved), onSaved, icon = R.drawable.ic_key)
+                }
+            }
         },
         confirmButton = { QuietButton(stringResource(R.string.unlock), send) },
         dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
@@ -138,7 +151,7 @@ private fun SameNameDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.same_name_about, together(question.name)))
-                ForAll(isForAll) { isForAll = it }
+                Tick(stringResource(R.string.same_for_all), isForAll) { isForAll = it }
             }
         },
         confirmButton = {
@@ -158,7 +171,8 @@ private fun SameNameDialog(
 }
 
 @Composable
-private fun ForAll(
+private fun Tick(
+    text: String,
     isOn: Boolean,
     onTurn: (Boolean) -> Unit,
 ) = Row(
@@ -171,5 +185,5 @@ private fun ForAll(
     Alignment.CenterVertically,
 ) {
     Checkbox(isOn, onCheckedChange = null, colors = CheckboxDefaults.colors(MaterialTheme.colorScheme.secondary))
-    Text(stringResource(R.string.same_for_all))
+    Text(text)
 }

@@ -337,4 +337,56 @@ class AppTest {
         assertNull(above("", long))
         assertNull(above("Trip", startOf("Trip/1", "Trip/2")))
     }
+
+    private fun more() = compose.onNodeWithContentDescription("More").performClick()
+
+    @Test
+    fun `the three dots delete a chosen file in a ZIP after a question, and rename it`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b.txt" to ByteArray(7)) }
+        press("Trip.zip")
+        press("a.txt")
+        shows("Extract 1 file")
+        more()
+        press("Delete 1 file inside")
+        shows("Delete 1 file?")
+        press("Delete")
+        shows("1 file was deleted.")
+        more()
+        press("Rename")
+        compose.onNode(hasSetTextAction()).performTextInput(" of us")
+        press("Rename")
+        shows("Trip of us.zip")
+        assertEquals(listOf("Trip of us.zip"), download.list()?.asList())
+    }
+
+    @Test
+    fun `a favorite folder is found again from another one`() {
+        begin { it.resolve("Work/Deep").mkdirs() }
+        press("Work")
+        press("Deep")
+        more()
+        press("Favorites")
+        press("Add Deep")
+        shows("Phone \u203A Download \u203A Work \u203A Deep")
+        compose.activityRule.scenario.onActivity { (app as CleanZipApp).desk.home() }
+        press("Deep")
+        compose.waitUntil(10_000) {
+            (app as CleanZipApp)
+                .desk.state.value.folder
+                ?.name == "Deep"
+        }
+    }
+
+    @Test
+    fun `an open archive is converted from the three dots`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
+        press("Trip.zip")
+        shows("Extract all")
+        more()
+        press("Convert")
+        press("7z")
+        press("Convert")
+        shows("Share Trip.7z")
+        assertTrue(download.resolve("Trip.zip").exists() && download.resolve("Trip.7z").exists())
+    }
 }

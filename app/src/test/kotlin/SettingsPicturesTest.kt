@@ -2,6 +2,8 @@ package com.cleanzip.app
 
 import com.cleanzip.app.crash.Crashes
 import com.cleanzip.app.crash.CrashesScreen
+import com.cleanzip.app.passwords.PasswordsScreen
+import com.cleanzip.app.passwords.Shown
 import com.cleanzip.app.settings.AboutActions
 import com.cleanzip.app.settings.AboutScreen
 import com.cleanzip.app.settings.LicenseScreen
@@ -21,10 +23,20 @@ import org.robolectric.RuntimeEnvironment
 class SettingsPicturesTest(
     look: Look,
 ) : Pictures(look) {
-    @Test fun settings() = draw("settings") { SettingsScreen(Settings(), SettingsActions()) { UpdateSettings {} } }
+    @Test fun settings() =
+        draw("settings") {
+            SettingsScreen(Settings(), SettingsActions(), passwords = 2) { UpdateSettings {} }
+        }
 
     @Test fun settingsNoBrowser() =
         draw("settings-no-browser") { SettingsScreen(Settings(), SettingsActions(), hasNoBrowser = true) }
+
+    @Test fun passwords() =
+        draw("passwords") {
+            PasswordsScreen(listOf("Trip.rar", "Work of last year.7z"), Shown("Trip.rar", "Sea-1234"), {}, {}, {})
+        }
+
+    @Test fun noPasswords() = draw("passwords-empty") { PasswordsScreen(emptyList(), null, {}, {}, {}) }
 
     @Test fun about() = draw("about") { AboutScreen(hasCrashed = false, AboutActions()) }
 

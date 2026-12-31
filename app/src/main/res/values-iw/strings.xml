@@ -235,7 +235,7 @@
     <string name="privacy_files_about">הכול נעשה בטלפון הזה. אף קובץ ואף שם של קובץ לא נשלחים לעולם.</string>
     <string name="privacy_internet">אינטרנט</string>
     <string name="privacy_passwords">סיסמאות</string>
-    <string name="privacy_passwords_about">משתמשים בהן פעם אחת והן אף פעם לא נשמרות.</string>
+    <string name="privacy_passwords_about">משמשות פעם אחת ונשכחות, אלא אם מסמנים \"לזכור אותה\". אז הן מוצפנות, נשארות בטלפון הזה ולא נמצאות בשום גיבוי.</string>
     <string name="privacy_crash">דוחות קריסה</string>
     <string name="privacy_crash_about">הם מחכים בטלפון. קודם רואים את כל הטקסט, ורק אתם יכולים לשלוח אותו.</string>
 
@@ -339,4 +339,19 @@
     <string name="start">התחלה</string>
     <string name="measure_again">מדידה חוזרת</string>
     <string name="in_a_second">%1$s לשנייה</string>
+
+    <!-- Saved passwords -->
+    <string name="remember_password">לזכור אותה</string>
+    <string name="use_saved">שימוש בסיסמה השמורה</string>
+    <string name="open_saved">פתיחת הסיסמה השמורה</string>
+    <string name="saved_passwords">סיסמאות שמורות</string>
+    <plurals name="kept_passwords">
+        <item quantity="one">אחת, נפתחת עם אצבע או פנים</item>
+        <item quantity="two">שתיים, נפתחות עם אצבע או פנים</item>
+        <item quantity="other">%1$d, נפתחות עם אצבע או פנים</item>
+    </plurals>
+    <string name="no_passwords">אין סיסמאות שמורות. מסמנים \"לזכור אותה\" כשארכיון מבקש סיסמה. בשביל זה צריך נעילה בטלפון עצמו.</string>
+    <string name="touch_to_show">נגיעה מציגה אותה</string>
+    <string name="cannot_open_password">הטלפון כבר לא יכול לפתוח אותה. כדאי להסיר אותה ולהקליד שוב בפעם הבאה.</string>
+    <string name="passwords_about">הן מוצפנות, נשארות בטלפון הזה ולא נמצאות בשום גיבוי. כל אחת נפתחת עם האצבע, הפנים או קוד הטלפון.</string>
 </resources>

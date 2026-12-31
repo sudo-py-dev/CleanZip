@@ -225,7 +225,7 @@
     <string name="privacy_files_about">Everything is done on this phone. No file, and no name of a file, is ever sent.</string>
     <string name="privacy_internet">Internet</string>
     <string name="privacy_passwords">Passwords</string>
-    <string name="privacy_passwords_about">They are used once and never saved.</string>
+    <string name="privacy_passwords_about">Used once and forgotten, unless you tick \"Remember it\". Then they are encrypted, stay on this phone and are in no backup.</string>
     <string name="privacy_crash">Crash reports</string>
     <string name="privacy_crash_about">They wait on the phone. You see the whole text first, and only you can send it.</string>
 
@@ -320,4 +320,18 @@
     <string name="start">Start</string>
     <string name="measure_again">Measure again</string>
     <string name="in_a_second">%1$s/s</string>
+
+    <!-- Saved passwords -->
+    <string name="remember_password">Remember it</string>
+    <string name="use_saved">Use the saved password</string>
+    <string name="open_saved">Open the saved password</string>
+    <string name="saved_passwords">Saved passwords</string>
+    <plurals name="kept_passwords">
+        <item quantity="one">%1$d, opened with finger or face</item>
+        <item quantity="other">%1$d, opened with finger or face</item>
+    </plurals>
+    <string name="no_passwords">No password is saved. Tick \"Remember it\" when an archive asks for one. The phone needs a lock of its own for that.</string>
+    <string name="touch_to_show">Touch to show</string>
+    <string name="cannot_open_password">This phone cannot open it any more. Remove it and type it again next time.</string>
+    <string name="passwords_about">They are encrypted, stay on this phone and are in no backup. Each one opens with your finger, your face or the PIN of the phone.</string>
 </resources>

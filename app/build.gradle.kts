@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleanzip.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.1.1"
+        versionCode = 4
+        versionName = "0.2.0"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {
@@ -123,6 +123,7 @@ configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configu
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
+    implementation(libs.biometric.compose)
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
     implementation(libs.coroutines)

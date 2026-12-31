@@ -100,6 +100,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
 - The engine takes about 2 MB for each type of phone, and the app with all four about 9 MB. Its licenses (LGPL, unRAR) are shown in About.
 - ZST cannot be opened: the engine for Android does not know it yet.
+- Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
 - The size "after" compressing is a guess until the work is done.
 
 ## Versions
