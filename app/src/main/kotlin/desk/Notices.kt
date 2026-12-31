@@ -30,6 +30,7 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.Unfinished ||
             notice is Notice.Changed ||
             (notice is Notice.Carried && notice.left == 0) ||
+            (notice is Notice.PutBack && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
     val colors = MaterialTheme.colorScheme
@@ -80,8 +81,17 @@ internal fun textOf(notice: Notice): String =
             }
         is Notice.Deleted ->
             listOfNotNull(
-                pluralStringResource(R.plurals.deleted_files, notice.files, notice.files),
+                pluralStringResource(
+                    if (notice.isInBin) R.plurals.now_in_bin else R.plurals.deleted_files,
+                    notice.files,
+                    notice.files,
+                ),
                 notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_deleted, it, it) },
+            ).joinToString(" ")
+        is Notice.PutBack ->
+            listOfNotNull(
+                pluralStringResource(R.plurals.put_back_items, notice.files, notice.files),
+                notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_put_back, it, it) },
             ).joinToString(" ")
         is Notice.Carried -> carriedText(notice)
         is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))

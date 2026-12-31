@@ -47,6 +47,8 @@ class Storage(
 /** What the menu on the side shows. */
 class Side(
     val storages: List<Storage>,
+    /** How much is in the bin, or null when it is empty. */
+    val bin: String? = null,
     val favorites: List<Pair<File, Way>> = emptyList(),
     /** The open folder, when it is no favorite yet. */
     val here: Way? = null,
@@ -61,6 +63,7 @@ class SideActions(
     val onUp: () -> Unit = {},
     val onTop: () -> Unit = {},
     val onHelp: () -> Unit = {},
+    val onBin: () -> Unit = {},
     val onAdd: () -> Unit = {},
     val onRemove: (File) -> Unit = {},
 )
@@ -119,6 +122,13 @@ private fun Menu(
                         onClick = go(it.folder),
                     )
                 }
+                PressRow(
+                    R.drawable.ic_delete,
+                    stringResource(R.string.bin),
+                    value = side.bin ?: stringResource(R.string.is_empty),
+                    control = {},
+                    onClick = then(actions.onBin),
+                )
             }
             Favorites(side, actions, go)
             if (side.history != null) Recent(side.history, go)

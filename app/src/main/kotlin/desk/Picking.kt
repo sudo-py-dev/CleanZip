@@ -1,7 +1,8 @@
 package com.cleanzip.app.desk
 
+import com.cleanzip.app.engine.Bin
 import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Remover
+import com.cleanzip.app.engine.Removed
 import com.cleanzip.app.engine.newFolder
 import com.cleanzip.app.engine.rename
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,11 +13,12 @@ import java.io.File
 class Picking internal constructor(
     private val now: MutableStateFlow<DeskState>,
     private val jobs: Jobs,
+    private val bin: Bin,
     private val onEnd: (Job) -> Unit,
     private val onRenamed: () -> Unit,
     private val go: (File) -> Unit,
 ) {
-    /** It asks first, because there is no way back. */
+    /** It asks first. Then they wait in the bin. */
     fun delete() {
         val state = now.value
         val chosen =
@@ -35,15 +37,7 @@ class Picking internal constructor(
     private fun run(files: List<File>) =
         jobs.add(
             Job(0, JobKind.DELETE, files.first(), Work(0)),
-            { watcher ->
-                val removed = Remover().remove(files, watcher)
-                if (removed.isStopped) {
-                    Ending.Stopped(removed.files, emptyList())
-                } else {
-                    val note = Notice.Deleted(removed.files, removed.left.size)
-                    Ending.Done(emptyList(), removed.files, 0, note)
-                }
-            },
+            { bin.put(files, it).toEnding(isInBin = true) },
             onEnd,
         )
 
@@ -76,3 +70,13 @@ class Picking internal constructor(
         onRenamed()
     }
 }
+
+internal fun Removed.toEnding(isInBin: Boolean) =
+    if (isStopped) {
+        Ending.Stopped(
+            files,
+            emptyList(),
+        )
+    } else {
+        Ending.Done(emptyList(), files, 0, Notice.Deleted(files, left.size, isInBin))
+    }

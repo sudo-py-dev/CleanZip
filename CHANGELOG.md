@@ -5,6 +5,7 @@
 - Copy and move files: they lie at the bottom and come along until you put them down. Undo brings them back.
 - A file that goes to a card is read back and compared before the first one is deleted.
 - New folder.
+- A bin: files that you delete wait there for 7 days, and go back to where they were with one touch.
 
 ## 0.6.0
 

@@ -1,6 +1,7 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Bin
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Halves
@@ -52,7 +53,9 @@ class Desk(
     val tools = Tools(now, jobs, opening, engines, after::ended)
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
-    val picking = Picking(now, jobs, after::ended, ::refresh, ::go)
+    private val bin = Bin(folders.storages)
+    val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go)
+    val binning = Binning(now, jobs, bin, scope, io, after::ended)
     val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
@@ -60,7 +63,7 @@ class Desk(
     init {
         scope.launch { jobs.all.collect { all -> now.update { it.with(all) } } }
         scope.launch {
-            val name = withContext(io) { halves.clean() }.lastOrNull()
+            val name = withContext(io) { halves.clean().also { bin.clean() } }.lastOrNull()
             if (name != null) say(Notice.Unfinished(name))
         }
     }
@@ -70,9 +73,7 @@ class Desk(
 
     fun go(folder: File?) {
         opening.close()
-        now.update {
-            it.rested().copy(folder, items = null, picked = it.adding?.let { emptySet() })
-        }
+        now.update { it.rested().copy(folder, items = null, picked = it.adding?.let { emptySet() }) }
         shelf.read(folder)
         if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
     }
@@ -164,8 +165,7 @@ class Desk(
 
     /** All files of [node] at once, or none of them. */
     fun choose(node: Node) {
-        val opened = now.value.opened ?: return
-        if (opened.work != null) return
+        val opened = now.value.opened?.takeIf { it.work == null } ?: return
         val files = node.files.toSet()
         val chosen = if (opened.chosen.containsAll(files)) opened.chosen - files else opened.chosen + files
         now.change(opened.item) { it.copy(chosen = chosen) }

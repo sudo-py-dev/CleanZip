@@ -44,6 +44,14 @@ sealed interface Notice {
     class Deleted(
         val files: Int,
         val left: Int,
+        /** They wait there. Otherwise there is no way back. */
+        val isInBin: Boolean,
+    ) : Notice
+
+    /** Out of the bin. [left] are still in it. */
+    class PutBack(
+        val files: Int,
+        val left: Int,
     ) : Notice
 
     /** Files were moved or copied. [left] could not be, or are still at their old place too. */

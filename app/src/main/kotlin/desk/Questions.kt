@@ -20,6 +20,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Answer
+import com.cleanzip.app.engine.Bin
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.ui.Ask
 import com.cleanzip.app.ui.PasswordField
@@ -146,7 +147,7 @@ private fun SameNameDialog(
     }
 }
 
-/** Files of the phone. Nothing brings them back, so it says how many. */
+/** Files of the phone. It says if anything can bring them back. */
 @Composable
 private fun DeleteDialog(
     question: Question.Delete,
@@ -159,13 +160,18 @@ private fun DeleteDialog(
         } else {
             pluralStringResource(R.plurals.delete_items, count, count)
         }
-    val about = if (question.hasFolders) R.string.delete_with_folders else R.string.delete_from_phone
+    val about =
+        when {
+            !question.isForGood -> pluralStringResource(R.plurals.into_bin, Bin.DAYS, Bin.DAYS)
+            question.hasFolders -> stringResource(R.string.delete_with_folders)
+            else -> stringResource(R.string.delete_from_phone)
+        }
     Ask(
         R.drawable.ic_delete,
         title,
         onLeave,
         { QuietButton(stringResource(R.string.delete), question.go) },
         { Cancel(onLeave) },
-        isGrave = true,
-    ) { Text(stringResource(about)) }
+        isGrave = question.isForGood,
+    ) { Text(about) }
 }

@@ -30,7 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP }
+internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN }
 
 private const val COMING = "coming"
 private const val SEARCH = "search"
@@ -96,6 +96,7 @@ internal fun Screens(desk: Desk) {
             }
             screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
             screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
+            screen == Screen.BIN -> BinPart(desk, state.notice, toFolders)
             screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
             screen == Screen.SETTINGS || screen == Screen.HELP -> {
                 // Another order, or hidden files: the list is read again

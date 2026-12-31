@@ -532,8 +532,15 @@ class AppTest {
         touch("Delete")
         shows("Delete a.txt?")
         press("Delete")
-        shows("1 file was deleted.")
+        shows("1 item is in the bin now.")
         assertEquals(listOf("b.txt"), download.list()?.asList())
+        touch("Menu")
+        press("Bin")
+        shows("7 days left")
+        press("a.txt")
+        press("Put back 1")
+        shows("1 item is back in its place.")
+        assertEquals(listOf("a.txt", "b.txt"), download.list()?.sorted())
     }
 
     @Test

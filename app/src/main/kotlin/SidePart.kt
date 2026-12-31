@@ -2,9 +2,11 @@ package com.cleanzip.app
 
 import androidx.compose.material3.DrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.desk.Desk
@@ -19,6 +21,7 @@ import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Way
 import com.cleanzip.app.folders.WithSide
 import com.cleanzip.app.folders.wayTo
+import com.cleanzip.app.ui.sizeText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -30,6 +33,7 @@ internal fun SidePart(
     desk: Desk,
     state: DeskState,
     onHelp: () -> Unit,
+    onBin: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val app = LocalContext.current.applicationContext as CleanFolderApp
@@ -42,6 +46,7 @@ internal fun SidePart(
     val side =
         Side(
             storagesOf(app, drawer.isOpen),
+            binText(desk, drawer.isOpen),
             settings.favorites.map { File(it) to wayTo(File(it)) },
             if (isNew) wayTo(here) else null,
             if (settings.listing.hasHistory) historyOf(app, drawer.isOpen) else null,
@@ -53,10 +58,24 @@ internal fun SidePart(
             onUp = { if (app.folders.canGoUp(here)) desk.up() },
             onTop = { desk.top() },
             onHelp = onHelp,
+            onBin = onBin,
             onAdd = { if (here != null) change { it + here.path } },
             onRemove = { gone -> change { it - gone.path } },
         )
     WithSide(drawer, side, actions, content)
+}
+
+/** Null when nothing is in it. */
+@Composable
+private fun binText(
+    desk: Desk,
+    isOpen: Boolean,
+): String? {
+    val bin by desk.binning.state.collectAsStateWithLifecycle()
+    LaunchedEffect(isOpen) { if (isOpen) desk.binning.read() }
+    val items = bin.items.orEmpty().ifEmpty { return null }
+    return pluralStringResource(R.plurals.items, items.size, items.size) + " \u00B7 " +
+        sizeText(items.sumOf { it.size })
 }
 
 /** It is counted anew each time the menu opens. */

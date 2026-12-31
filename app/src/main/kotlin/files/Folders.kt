@@ -21,7 +21,7 @@ class Folders(
     /** Where the app begins. Null, or a folder that is gone: at [start]. */
     private val first: () -> File? = { null },
     /** The inner storage first, then memory cards. */
-    private val storages: () -> List<File>,
+    val storages: () -> List<File>,
 ) {
     /** Null in front of all storages, when there is more than one. */
     fun parentOf(folder: File): File? =

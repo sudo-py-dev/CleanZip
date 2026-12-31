@@ -448,7 +448,7 @@
     <string name="help_open_about">נגיעה בו ברשימה. הקבצים שלו מופיעים מתחתיו. נגיעה נוספת סוגרת אותו.</string>
     <string name="help_extract_about">לארכיון הפתוח, או לארכיונים שסימנת. סימון קבצים בפנים מוציא רק אותם.</string>
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
-    <string name="help_delete_about">מוחק את מה שסימנת, בטלפון או בארכיון. קודם מופיעה שאלה.</string>
+    <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>
     <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם חיפוש, עבודות והגדרות.</string>
     <string name="help_menu_about">הטלפון וכרטיס הזיכרון, התיקיות המועדפות, והמקומות האחרונים.</string>
     <plurals name="are_chosen">
@@ -518,5 +518,46 @@
         <item quantity="one">פריט אחד נשאר במקומו הישן.</item>
         <item quantity="two">שני פריטים נשארו במקומם הישן.</item>
         <item quantity="other">%1$d פריטים נשארו במקומם הישן.</item>
+    </plurals>
+    <string name="bin">פח</string>
+    <string name="put_back">החזרת %1$d</string>
+    <string name="delete_count">מחיקת %1$d</string>
+    <string name="was_in">מתוך %1$s</string>
+    <string name="last_day">יום אחרון</string>
+    <string name="is_empty">ריק</string>
+    <plurals name="bin_empty">
+        <item quantity="one">אין כאן כלום. מה שמוחקים מחכה כאן יום אחד.</item>
+        <item quantity="two">אין כאן כלום. מה שמוחקים מחכה כאן יומיים.</item>
+        <item quantity="other">אין כאן כלום. מה שמוחקים מחכה כאן %1$d ימים.</item>
+    </plurals>
+    <plurals name="bin_waits">
+        <item quantity="one">מחכים כאן יום אחד</item>
+        <item quantity="two">מחכים כאן יומיים</item>
+        <item quantity="other">מחכים כאן %1$d ימים</item>
+    </plurals>
+    <plurals name="into_bin">
+        <item quantity="one">זה מחכה בפח יום אחד, ואפשר להחזיר.</item>
+        <item quantity="two">זה מחכה בפח יומיים, ואפשר להחזיר.</item>
+        <item quantity="other">זה מחכה בפח %1$d ימים, ואפשר להחזיר.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">נשאר יום אחד</item>
+        <item quantity="two">נשארו יומיים</item>
+        <item quantity="other">נשארו %1$d ימים</item>
+    </plurals>
+    <plurals name="now_in_bin">
+        <item quantity="one">פריט אחד נמצא עכשיו בפח.</item>
+        <item quantity="two">שני פריטים נמצאים עכשיו בפח.</item>
+        <item quantity="other">%1$d פריטים נמצאים עכשיו בפח.</item>
+    </plurals>
+    <plurals name="put_back_items">
+        <item quantity="one">פריט אחד חזר למקומו.</item>
+        <item quantity="two">שני פריטים חזרו למקומם.</item>
+        <item quantity="other">%1$d פריטים חזרו למקומם.</item>
+    </plurals>
+    <plurals name="not_put_back">
+        <item quantity="one">פריט אחד לא חזר.</item>
+        <item quantity="two">שני פריטים לא חזרו.</item>
+        <item quantity="other">%1$d פריטים לא חזרו.</item>
     </plurals>
 </resources>

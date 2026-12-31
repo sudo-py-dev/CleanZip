@@ -15,7 +15,6 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | "Replace it" or "Skip it" is chosen | No question comes | yes |
 | "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
 | "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
-| Files of the phone are deleted | Asks first and says how many. No undo. Stop keeps what is not deleted yet | yes |
 | Add, Extract or Delete without a tick | It says to tick something first, and nothing happens | yes |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
@@ -82,11 +81,11 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Too little space, or a file too big for the card (4 GB on FAT32) | It says so before it starts | `MoverTest` for the space. The 4 GB only on a real card |
 | Undo after a move | All goes back. What is gone by then, or whose old place is taken, stays, and it says so | `MoverTest`, `CarryingTest` |
 | New folder | Asks for the name, makes it, and shows it. A name that is taken or not allowed is said at once | `CarryingTest`, `AppTest` |
-| Files of the phone are deleted | Asks as before. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | not yet |
-| Put back from the bin | To where it was, also when that folder is gone. A taken name keeps both | not yet |
-| The 7 days are over | Gone at the next start of the app. The bin says how many days are left | not yet |
-| Deleted in the bin, or the bin is emptied | Asks first. No undo | not yet |
-| The clock of the phone is wrong | A date in the future counts from now, so nothing goes too early | not yet |
+| Files of the phone are deleted | Asks as before. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | `BinTest`, `BinningTest`, `AppTest` |
+| Put back from the bin | To where it was, also when that folder is gone. A taken name keeps both | `BinTest`, `BinningTest`, `AppTest` |
+| The 7 days are over | Gone at the next start of the app. The bin says how many days are left | `BinTest` |
+| Deleted in the bin, or the bin is emptied | Asks first. No undo | `BinTest`, `BinningTest` |
+| The clock of the phone is wrong | A date in the future counts from now, so nothing goes too early | `BinTest` |
 | Many files get a new name | All new names are shown before. The endings stay. When one name is taken, nothing starts. When one fails, all get their old names back | not yet |
 | A photo or video is touched | It opens big, inside the app, with a swipe to the next one in the folder. "Open with" stays | not yet |
 | It is deleted in the big view | It goes into the bin, and the next one is shown | not yet |

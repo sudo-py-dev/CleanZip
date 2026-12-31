@@ -1,5 +1,6 @@
 package com.cleanzip.app.files
 
+import com.cleanzip.app.engine.Bin
 import java.io.File
 
 /** Folders come first in each. */
@@ -22,7 +23,8 @@ data class Look(
             }.then(names)
         }
 
-    internal fun shows(name: String) = hasHidden || !name.startsWith(".")
+    /** The bin has a page of its own. */
+    internal fun shows(name: String) = name != Bin.FOLDER && (hasHidden || !name.startsWith("."))
 }
 
 /** How full a storage is, in bytes. */

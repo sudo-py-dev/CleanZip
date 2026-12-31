@@ -107,7 +107,7 @@ class ToolsPicturesTest(
                 Storage(download, stringResource(R.string.phone), false, space),
                 Storage(download, stringResource(R.string.memory_card), true, Space(9_000_000_000, 64_000_000_000)),
             )
-        val side = Side(storages, places.take(2), way, places)
+        val side = Side(storages, "3 items \u00B7 1.2 GB", places.take(2), way, places)
         WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions()) { FoldersScreen(way, state, actions) }
     }
 

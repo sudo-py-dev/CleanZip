@@ -126,6 +126,8 @@ sealed interface Question {
         val name: String,
         val count: Int,
         val hasFolders: Boolean,
+        /** Out of the bin. Otherwise into it. */
+        val isForGood: Boolean = false,
         val go: () -> Unit,
     ) : Question
 

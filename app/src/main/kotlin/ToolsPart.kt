@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.cleanzip.app.bin.BinActions
+import com.cleanzip.app.bin.BinScreen
 import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.rememberDraft
 import com.cleanzip.app.compress.stuffOf
@@ -157,4 +159,19 @@ internal fun BenchmarkPart(
     SideEffect { Place.screen = "benchmark" }
     BackHandler(onBack = leave)
     BenchmarkScreen(measured, desk.benchmark::start, desk.benchmark::stop, leave)
+}
+
+@Composable
+internal fun BinPart(
+    desk: Desk,
+    notice: Notice?,
+    onBack: () -> Unit,
+) {
+    val binning = desk.binning
+    val bin by binning.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { binning.open() }
+    SideEffect { Place.screen = "bin" }
+    BackHandler(onBack = onBack)
+    val actions = BinActions(binning::turn, binning::turnAll, binning::putBack, binning::delete, onBack)
+    BinScreen(bin, notice, actions)
 }

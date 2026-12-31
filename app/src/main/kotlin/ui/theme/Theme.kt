@@ -2,6 +2,7 @@ package com.cleanzip.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
@@ -9,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -173,3 +175,8 @@ fun AppTheme(
         Surface(Modifier.fillMaxSize(), content = content)
     }
 }
+
+/** Under red words, for what cannot be undone but is not the main thing here. */
+val ColorScheme.softError get() = error.copy(alpha = SOFT).compositeOver(background)
+
+private const val SOFT = 0.14f
