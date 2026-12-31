@@ -18,11 +18,15 @@
     <string name="access_title">Your archives, right where they are</string>
     <string name="access_about">To show your folders and to put files beside an archive, CleanZip needs access to all files. Everything stays on your phone.</string>
     <string name="allow_access">Allow access to files</string>
+    <string name="open_one">Open one archive only</string>
     <string name="access_no_page">This phone does not show the switch. Look for CleanZip in the settings of Android.</string>
 
     <!-- Folders -->
     <string name="phone">Phone</string>
     <string name="memory_card">Memory card</string>
+    <string name="from_other_app">From another app</string>
+    <string name="goes_to_download">Extracts to Download</string>
+    <string name="fetching">Getting the archive from the other app</string>
     <string name="storages">All storages</string>
     <string name="reading">Reading the folder</string>
     <string name="empty_folder">This folder is empty</string>

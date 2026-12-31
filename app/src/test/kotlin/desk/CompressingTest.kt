@@ -1,6 +1,7 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Recipe
@@ -38,7 +39,17 @@ class CompressingTest {
         val scope = CoroutineScope(Dispatchers.Unconfined)
         val archives = Archives(folder.root.resolve("inner"))
         val jobs = Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 }
-        Desk(Folders { listOf(phone) }, archives, halves, jobs, scope, Dispatchers.IO).apply { refresh() }
+        Desk(
+            Folders {
+                listOf(phone)
+            },
+            archives,
+            Borrowed(folder.root.resolve("borrowed")),
+            halves,
+            jobs,
+            scope,
+            Dispatchers.IO,
+        ).apply { refresh() }
     }
 
     private fun until(test: (DeskState) -> Boolean): DeskState =

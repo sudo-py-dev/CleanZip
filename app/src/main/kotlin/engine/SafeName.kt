@@ -6,7 +6,7 @@ import java.io.File
 object SafeName {
     private const val MOST_BYTES = 200 // why: a phone allows 255, and "Keep both" adds a number
     private const val MOST_IN_PATH = 3_800 // why: Android refuses more than 4096
-    private val forbidden = Regex("[\\x00-\\x1F\\x7F:*?\"<>|]")
+    private val forbidden = Regex("[\\x00-\\x1F\\x7F:*?\"<>|/\\\\]")
 
     /** The place of [path] below [folder], or null when it wants to go somewhere else. */
     fun placeIn(

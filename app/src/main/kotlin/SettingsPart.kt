@@ -3,7 +3,6 @@ package com.cleanzip.app
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -17,9 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.tryToOpen
+import com.cleanzip.app.access.browse
 import com.cleanzip.app.crash.Crashes
 import com.cleanzip.app.crash.CrashesScreen
 import com.cleanzip.app.crash.Place
@@ -61,7 +59,7 @@ internal fun SettingsPart(onLeave: () -> Unit) {
         hasNoBrowser = false
         room.before?.let { room = it } ?: onLeave()
     }
-    val onLink = { page: String -> hasNoBrowser = !context.tryToOpen(Intent(Intent.ACTION_VIEW, page.toUri())) }
+    val onLink = { page: String -> hasNoBrowser = !context.browse(page) }
     SideEffect { Place.screen = room.name }
     BackHandler(onBack = onBack)
     // Each one is as it was, also how far it was scrolled

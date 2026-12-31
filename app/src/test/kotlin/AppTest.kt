@@ -16,8 +16,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.zip
+import com.cleanzip.app.files.linkIn
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
 import com.cleanzip.app.settings.ExtractTo
@@ -177,6 +179,52 @@ class AppTest {
             sent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION.inv() and 3,
         )
         assertTrue(sent.data.toString().startsWith("content://"))
+    }
+
+    private fun visit(
+        file: File,
+        name: String,
+    ) {
+        val link = "content://chat.app/$name".toUri()
+        shadowOf(app.contentResolver).registerInputStreamSupplier(link) { file.inputStream() }
+        val intent = Intent(Intent.ACTION_VIEW).setDataAndType(link, "application/zip")
+        compose.runOnUiThread { getInstrumentation().callActivityOnNewIntent(compose.activity, intent) }
+    }
+
+    @Test
+    fun `an archive from another app is shown opened, and its files come out in Download`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        touch("Settings")
+        shows("Settings")
+        visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
+        shows("From another app")
+        assertEquals(listOf("a.txt"), download.list()?.asList())
+        press("Extract all")
+        shows("Phone \u203A Download \u203A archive files")
+        assertEquals(5, download.resolve("archive files/Trip/b.txt").length())
+    }
+
+    @Test
+    fun `something broken from another app says so`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        visit(app.cacheDir.resolve("bad").apply { writeText("no archive") }, "2")
+        shows("This archive is broken, or it is another kind of file")
+        shows("a.txt")
+    }
+
+    @Test
+    fun `only links of other apps are taken`() {
+        fun of(
+            action: String,
+            link: String,
+        ) = app.linkIn(Intent(action).setData(link.toUri()).putExtra(Intent.EXTRA_STREAM, link.toUri()))
+        assertEquals("content://chat.app/1".toUri(), of(Intent.ACTION_VIEW, "content://chat.app/1"))
+        assertEquals("content://chat.app/1".toUri(), of(Intent.ACTION_SEND, "content://chat.app/1"))
+        assertNull(of(Intent.ACTION_VIEW, "content://0@${app.packageName}.files/phone/a"))
+        assertNull(of(Intent.ACTION_VIEW, "file:///data/data/${app.packageName}/files/halves"))
+        assertNull(of(Intent.ACTION_MAIN, "content://chat.app/1"))
     }
 
     private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()

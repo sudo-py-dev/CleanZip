@@ -25,9 +25,16 @@ data class DeskState(
     val notice: Notice? = null,
     /** What was made last. It is shown until the next touch. */
     val fresh: Fresh? = null,
+    /** An archive is on its way from another app. */
+    val coming: Coming? = null,
+    /** Where an archive from another app lies, and then what came out of it. */
+    val guest: File? = null,
 ) {
     /** The own question goes before the one of a job. */
     val question get() = asked ?: jobs.firstNotNullOfOrNull { it.asks }
+
+    /** Can be shown without the access to all files. */
+    val isGuest get() = coming != null || (guest != null && folder?.startsWith(guest) == true)
 
     /** The job that runs or comes next, unless it is seen in the open archive already. */
     val otherJob get() = jobs.firstOrNull { it.isOpen && !(opened != null && it.isFor(opened.item)) }

@@ -2,8 +2,10 @@ package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Lent
 import com.cleanzip.app.engine.PASSWORD
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.sample
@@ -27,6 +29,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.InputStream
 import kotlin.random.Random
 
 /** The real engine and real files, from a tap to the end. */
@@ -36,14 +39,16 @@ class DeskTest {
     @get:Rule val folder = TemporaryFolder()
     private val phone by lazy { folder.newFolder("0") }
     private val download by lazy { phone.resolve("Download").apply { mkdir() } }
+    private val borrowed by lazy { Borrowed(folder.root.resolve("borrowed")) }
     private val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"))
         val scope = CoroutineScope(Dispatchers.Unconfined)
         val halves = Halves(folder.root.resolve("halves"))
         Desk(
-            Folders { listOf(phone) },
+            Folders(borrowed::isIn) { listOf(phone) },
             archives,
+            borrowed,
             halves,
             Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
             scope,
@@ -236,6 +241,83 @@ class DeskTest {
         assertNull(again.otherJob)
         desk.stop()
         assertTrue(until { it.notice != null }.notice is Notice.Stopped)
+    }
+
+    private fun lend(
+        name: String,
+        open: () -> InputStream,
+    ) = desk.visiting.bring(Lent(name, null, open))
+
+    private fun lentLeft() =
+        folder.root
+            .resolve("borrowed")
+            .list()
+            .orEmpty()
+            .size
+
+    @Test
+    fun `a lent archive is opened, comes out in Download, and its files are shown`() {
+        val archive = folder.root.zip("Trip.zip", "a.txt" to ByteArray(3))
+        desk.go(phone)
+        lend("Trip.zip", archive::inputStream)
+        val opened = until { it.opened?.inside != null }
+        assertTrue(opened.isGuest)
+        assertNull(opened.coming)
+        desk.extract()
+        val state = until { all -> all.items?.any { it.file.name == "a.txt" } == true }
+        assertEquals(download.resolve("Trip"), state.folder)
+        assertTrue(state.isGuest)
+        assertFalse(
+            desk
+                .apply { up() }
+                .state.value.isGuest,
+        )
+        gone()
+    }
+
+    /** The copy goes on another thread. */
+    private fun gone() {
+        val end = System.nanoTime() + 5_000_000_000
+        while (lentLeft() > 0 && System.nanoTime() < end) Thread.sleep(10)
+        assertEquals(0, lentLeft())
+    }
+
+    @Test
+    fun `a lent archive that is closed is removed, and Download is shown`() {
+        val archive = folder.root.zip("Trip.zip", "a.txt" to ByteArray(3))
+        lend("no ending", archive::inputStream)
+        until { it.opened?.inside != null }
+        assertTrue(desk.back())
+        assertEquals(download, desk.state.value.folder)
+        gone()
+    }
+
+    @Test
+    fun `a lent file that is no archive says so in Download`() {
+        lend("a.zip") { "no archive".byteInputStream() }
+        val state = until { it.notice != null && it.folder == download }
+        assertTrue((state.notice as Notice.Failed).problem is Problem.Unreadable)
+        gone()
+    }
+
+    @Test
+    fun `a newer lent archive wins, and Stop ends the coming`() {
+        val slow =
+            object : InputStream() {
+                override fun read(): Int = 0.also { Thread.sleep(5) }
+
+                override fun read(some: ByteArray): Int = 1.also { Thread.sleep(5) }
+            }
+        lend("old.zip") { slow }
+        until { it.coming != null }
+        val archive = folder.root.zip("New.zip", "a.txt" to ByteArray(3))
+        lend("New.zip", archive::inputStream)
+        assertEquals("New.zip", until { it.opened?.inside != null }.opened?.item?.name)
+        lend("old.zip") { slow }
+        desk.visiting.stop()
+        assertNull(desk.state.value.coming)
+        desk.back()
+        gone()
     }
 
     @Test

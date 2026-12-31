@@ -1,0 +1,82 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.Borrowed
+import com.cleanzip.app.engine.Lent
+import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.files.Folders
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import kotlinx.coroutines.Job as Coroutine
+
+/** An archive that is on its way from another app. [part] is null when nobody knows how big it is. */
+data class Coming(
+    val name: String,
+    val part: Float?,
+)
+
+/** Brings an archive from another app to the desk. */
+class Visiting internal constructor(
+    private val now: MutableStateFlow<DeskState>,
+    private val folders: Folders,
+    private val borrowed: Borrowed,
+    private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher,
+    private val onCame: (File) -> Unit,
+    private val onLeft: (File?) -> Unit,
+) {
+    private var bringing: Coroutine? = null // why: a newer archive makes the one before it useless
+
+    fun bring(lent: Lent) {
+        stop()
+        now.update { it.copy(coming = Coming(lent.name, lent.size?.let { 0f }), notice = null, picked = null) }
+        bringing =
+            scope.launch {
+                val work = this
+                val result =
+                    runCatching {
+                        withContext(io) {
+                            borrowed.take(lent, { !work.isActive }) { part ->
+                                if (work.isActive) now.update { it.copy(coming = it.coming?.copy(part = part)) }
+                            }
+                        }
+                    }
+                // Stopped, and perhaps the next one is on its way already
+                if (!isActive) return@launch
+                now.update { it.copy(coming = null) }
+                result.getOrNull()?.let { archive ->
+                    now.update { it.copy(guest = archive.parentFile) }
+                    onCame(archive)
+                }
+                val problem = result.exceptionOrNull() ?: return@launch
+                now.update { it.copy(notice = Notice.Failed(problem as? Problem ?: Problem.CannotRead(lent.name))) }
+            }
+    }
+
+    fun stop() {
+        bringing?.cancel()
+        now.update { it.copy(coming = null) }
+    }
+
+    /** The folder of a lent archive is of no use once the archive is closed. */
+    internal fun leave() {
+        val state = now.value
+        if (state.opened != null || !folders.isGuest(state.folder)) return
+        val start = folders.start()
+        now.update { it.copy(folder = start, items = null) }
+        onLeft(start)
+    }
+
+    /** True when files of a lent archive are out. From now on they are the guests. */
+    internal fun isOut(job: Job): Boolean {
+        val made = job.ending?.made?.firstOrNull() ?: return false
+        if (!folders.isGuest(job.file.parentFile)) return false
+        now.update { it.copy(guest = made) }
+        return true
+    }
+}

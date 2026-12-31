@@ -1,6 +1,7 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Names
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.inside.Tree
@@ -18,9 +19,11 @@ import java.io.File
 internal class Opening(
     private val now: MutableStateFlow<DeskState>,
     private val archives: Archives,
+    private val borrowed: Borrowed,
     private val jobs: Jobs,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
+    private val onFailed: () -> Unit,
 ) {
     private var looking: Job? = null // why: another archive makes the last look useless
 
@@ -69,6 +72,7 @@ internal class Opening(
             else -> {
                 if (now.value.opened?.inside == null) close()
                 now.update { it.copy(notice = Notice.Failed(problem)) }
+                onFailed()
             }
         }
     }
@@ -89,6 +93,10 @@ internal class Opening(
     /** What was unpacked only to read it, once neither a person nor a job needs it. */
     fun letGo(archive: File) {
         val isNeeded = now.value.opened?.item == archive || jobs.all.value.any { it.isFor(archive) }
-        if (!isNeeded) scope.launch(io) { archives.forget(Names.firstPart(archive)) }
+        if (isNeeded) return
+        scope.launch(io) {
+            archives.forget(Names.firstPart(archive))
+            borrowed.forget(archive)
+        }
     }
 }

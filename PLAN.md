@@ -23,8 +23,10 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | A part of a split archive is missing | Names the missing part | yes |
 | A file inside wants to be written outside the folder (`../`) | It is refused, and the message says so | yes |
 | A tiny archive that would grow huge | Warns with the real size before it starts | yes |
-| No access to all files | Opens and shares through Android's own file picker | yes |
-| An archive is opened from another app | CleanZip shows it opened, nothing is extracted yet | yes |
+| No access to all files | "Open one archive" goes through Android's own file picker, and the files come out in Download. Android 11 and newer. Older ones ask for the access in one dialog | yes |
+| An archive is opened from another app, or shared to CleanZip | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
+| The other app only lends it (a chat, a mail) | It is copied to a private place first, with a bar and Stop. It comes out in Download, and then its files are shown | yes |
+| The lent archive is closed, or the app starts again | The copy is removed, but never while a job reads it | yes |
 | A new version is there (GitHub only) | Once a day a sheet from below, with Update, Ignore (until the next one) and Later (a day). It never comes on the first day | yes |
 | Android does not allow it to install yet | The sheet says why and opens the switch. Back from it, it goes on by itself | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
@@ -48,6 +50,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Settings, favorites | Choices and folder paths | Removed by the person | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
+| A lent archive | A copy in the private cache | It is closed, or the next start | No |
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
 | Crash report | The last one: error text without file names | Deleted, or the next one | Only with one tap |
 | Updates | The number and news of the newest version, and when it asked | The next answer | It asks GitHub for that number, and nothing else. Not in the Play version |

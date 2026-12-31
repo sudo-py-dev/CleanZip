@@ -1,6 +1,7 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Extractor
 import com.cleanzip.app.engine.Halves
@@ -26,6 +27,7 @@ import java.io.File
 class Desk(
     private val folders: Folders,
     archives: Archives,
+    borrowed: Borrowed,
     halves: Halves,
     val jobs: Jobs,
     scope: CoroutineScope,
@@ -35,7 +37,8 @@ class Desk(
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::go)
-    private val opening = Opening(now, archives, jobs, scope, io)
+    val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::read)
+    private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave)
     private val extracting = Extracting(now, jobs, Extractor(archives, halves), ::ended)
     val compressing = Compressing(now, jobs, Compressor(archives, halves), ::ended)
 
@@ -67,6 +70,14 @@ class Desk(
         go(folders.start())
     }
 
+    /** An archive that lies in a folder of the phone. Another app only pointed at it. */
+    fun show(archive: File) {
+        visiting.stop()
+        compressing.leave()
+        go(archive.parentFile)
+        opening.open(archive)
+    }
+
     /** Where the job put it. */
     fun showMade(job: Job) {
         val made = job.ending?.made?.firstOrNull() ?: return
@@ -80,7 +91,7 @@ class Desk(
         val state = now.value
         when {
             state.picked != null -> compressing.leave()
-            state.opened != null -> opening.close()
+            state.opened != null -> opening.close().also { visiting.leave() }
             folders.canGoUp(state.folder) -> up()
             else -> return false
         }
@@ -93,7 +104,7 @@ class Desk(
         when {
             item.isFolder -> go(item.file)
             now.value.picked != null -> compressing.turn(item.file)
-            now.value.opened?.item == item.file -> opening.close()
+            now.value.opened?.item == item.file -> opening.close().also { visiting.leave() }
             item.kind != Kind.ARCHIVE -> return false
             else -> opening.open(item.file)
         }
@@ -114,6 +125,7 @@ class Desk(
     fun leaveQuestion() {
         now.ask(null)
         if (now.value.opened?.inside == null) opening.close()
+        visiting.leave()
     }
 
     /** All files of [node] at once, or none of them. */
@@ -128,7 +140,7 @@ class Desk(
     /** Into [place], or beside the archive. */
     fun extract(place: File? = null) {
         val item = now.value.opened?.item ?: return
-        extracting.into = (place ?: item.parentFile ?: return).resolve(Names.folderFor(item.name))
+        extracting.into = (place ?: folders.besides(item) ?: return).resolve(Names.folderFor(item.name))
         begin(isHugeFine = false)
     }
 
@@ -150,7 +162,12 @@ class Desk(
             opening.failed(job.file, ending.problem)
         } else {
             if (isInFront) opening.close()
-            now.tell(job)
+            if (isInFront && visiting.isOut(job)) {
+                showMade(job) // the files themselves, because the archive is not beside them
+            } else {
+                now.tell(job)
+                visiting.leave()
+            }
             opening.letGo(job.file)
         }
         shelf.read(now.value.folder)

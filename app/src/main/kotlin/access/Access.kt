@@ -36,6 +36,9 @@ fun Context.openAccessPage(): Boolean {
     return (pages + Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, own)).any(::tryToOpen)
 }
 
+/** Opens a page of the web. False when no app can. */
+fun Context.browse(page: String): Boolean = tryToOpen(Intent(Intent.ACTION_VIEW, page.toUri()))
+
 /** False when no app on this phone can do it. */
 fun Context.tryToOpen(intent: Intent): Boolean =
     try {

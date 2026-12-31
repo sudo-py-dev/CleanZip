@@ -13,6 +13,19 @@ class FoldersTest {
     private val folders by lazy { Folders { listOf(phone, card) } }
 
     @Test
+    fun `a folder with an archive from another app leads to the start`() {
+        val home = folder.root.resolve("lent")
+        val guest = home.resolve("1").apply { mkdirs() }
+        val archive = guest.resolve("strange name").apply { writeText("x") }
+        val phone = folder.root.resolve("phone").apply { resolve("Download").mkdirs() }
+        val folders = Folders({ it?.parentFile == home }) { listOf(phone) }
+        assertEquals(listOf(Item(archive, Kind.ARCHIVE, 1)), folders.list(guest))
+        assertEquals(phone.resolve("Download"), folders.parentOf(guest))
+        assertEquals(phone.resolve("Download"), folders.besides(archive))
+        assertEquals(phone, folders.besides(phone.resolve("a.zip")))
+    }
+
+    @Test
     fun `folders first, then files, without hidden ones`() {
         phone.resolve("Work").mkdir()
         phone.resolve("Work/a").mkdir()

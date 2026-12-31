@@ -16,11 +16,15 @@
     <string name="access_title">הארכיונים שלך, בדיוק במקום שלהם</string>
     <string name="access_about">כדי להציג את התיקיות ולשים קבצים ליד הארכיון, CleanZip צריכה גישה לכל הקבצים. הכול נשאר בטלפון.</string>
     <string name="allow_access">מתן גישה לקבצים</string>
+    <string name="open_one">פתיחת ארכיון אחד בלבד</string>
     <string name="access_no_page">הטלפון הזה לא מציג את המתג. אפשר לחפש את CleanZip בהגדרות של Android.</string>
 
     <!-- Folders -->
     <string name="phone">טלפון</string>
     <string name="memory_card">כרטיס זיכרון</string>
+    <string name="from_other_app">מאפליקציה אחרת</string>
+    <string name="goes_to_download">חילוץ אל Download</string>
+    <string name="fetching">הארכיון מגיע מהאפליקציה האחרת</string>
     <string name="storages">כל האחסונים</string>
     <string name="reading">קריאת התיקייה</string>
     <string name="empty_folder">התיקייה ריקה</string>

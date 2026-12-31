@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.cleanzip.app.files.linkIn
 import com.cleanzip.app.quick.jumpFrom
 import com.cleanzip.app.quick.showJumps
 import com.cleanzip.app.settings.inChosenLanguage
@@ -36,6 +37,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun jump(intent: Intent) {
+        linkIn(intent)?.let { app.link.value = it }
         Jumps.all.jumpFrom(intent)?.let {
             app.jump.value = it
             ShortcutManagerCompat.reportShortcutUsed(this, it.id) // the most used can stand first

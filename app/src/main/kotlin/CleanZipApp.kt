@@ -1,11 +1,13 @@
 package com.cleanzip.app
 
 import android.app.Application
+import android.net.Uri
 import android.os.SystemClock
 import com.cleanzip.app.crash.CrashActivity
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Jobs
 import com.cleanzip.app.engine.Archives
+import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
@@ -28,14 +30,18 @@ class CleanZipApp : Application() {
     val settings by lazy { SettingsStore(this) }
 
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
+    private val borrowed by lazy { Borrowed(cacheDir.resolve("borrowed")) }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
-    val folders by lazy { Folders(::storages) }
+    /** An archive from another app. Null: it was taken already. */
+    val link = MutableStateFlow<Uri?>(null)
+
+    val folders by lazy { Folders(borrowed::isIn, ::storages) }
 
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
         keepAlive(jobs, scope)
-        Desk(folders, archives, halves, jobs, scope, Dispatchers.IO)
+        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO)
     }
 
     override fun onCreate() {
@@ -43,6 +49,9 @@ class CleanZipApp : Application() {
         // The screen after a crash has a process of its own, and must not watch itself
         if (":crash" in File("/proc/self/cmdline").readText()) return
         CrashActivity.watch(this)
-        scope.launch(Dispatchers.IO) { archives.forgetAll() }
+        scope.launch(Dispatchers.IO) {
+            archives.forgetAll()
+            borrowed.clean()
+        }
     }
 }

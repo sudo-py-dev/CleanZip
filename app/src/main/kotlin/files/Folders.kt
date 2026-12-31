@@ -13,11 +13,22 @@ data class Item(
 
 /** The storages of this phone, and what is in their folders. */
 class Folders(
+    /** A folder that holds only an archive from another app. */
+    val isGuest: (File?) -> Boolean = { false },
     /** The inner storage first, then memory cards. */
     private val storages: () -> List<File>,
 ) {
     /** Null in front of all storages, when there is more than one. */
-    fun parentOf(folder: File): File? = if (folder in storages()) null else folder.parentFile
+    fun parentOf(folder: File): File? =
+        if (folder in
+            storages()
+        ) {
+            null
+        } else if (isGuest(folder)) {
+            start()
+        } else {
+            folder.parentFile
+        }
 
     /** From one storage to the list of all, too, when there are more. */
     fun canGoUp(folder: File?) = folder != null && (parentOf(folder) != null || storages().size > 1)
@@ -26,6 +37,9 @@ class Folders(
         val main = storages().firstOrNull() ?: return null
         return main.resolve("Download").takeIf { it.isDirectory } ?: main
     }
+
+    /** Where the files of [archive] go. One from another app has nothing beside it. */
+    fun besides(archive: File): File? = archive.parentFile?.let { if (isGuest(it)) start() else it }
 
     /** The inner storage has a number for a name, so a screen gives it another one. */
     fun storageOf(folder: File) = storages().firstOrNull { folder == it || folder.path.startsWith("${it.path}/") }
@@ -36,6 +50,7 @@ class Folders(
     fun list(folder: File?): List<Item>? {
         if (folder == null) return storages().map { Item(it, if (isMain(it)) Kind.PHONE else Kind.CARD, null) }
         val files = folder.listFiles() ?: return null
+        if (isGuest(folder)) return files.map { Item(it, Kind.ARCHIVE, it.length()) } // whatever its name says
         return files
             .filter { !it.name.startsWith(".") }
             .map { file ->

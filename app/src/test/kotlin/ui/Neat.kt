@@ -33,7 +33,9 @@ val PHONE_BARS: WindowInsetsCompat =
  */
 fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     val page = onAllNodes(isRoot()).fetchSemanticsNodes().first().boundsInRoot
-    val things = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }.filter { it.isWhole }
+    val all = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }
+    // What is in a line that is only half in sight is not judged either
+    val things = all.filter { one -> one.isWhole && all.none { !it.isWhole && it.holds(one) } }
     val texts = onAllNodes(HAS_TEXT, useUnmergedTree = true).fetchSemanticsNodes()
     val isPhonePage = onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() && page.width < 600 * density.density
     return texts.mapNotNull(::brokenText) +

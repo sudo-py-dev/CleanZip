@@ -1,6 +1,5 @@
 package com.cleanzip.app
 
-import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
@@ -14,9 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.tryToOpen
+import com.cleanzip.app.access.browse
 import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.rememberDraft
 import com.cleanzip.app.crash.Place
@@ -62,10 +60,13 @@ internal fun Screens(desk: Desk) {
         app.jump.value = null
     }
     val toFolders = { screen = Screen.FOLDERS }
+    TakeLink(desk, toFolders)
     val picked = state.picked.orEmpty()
     // After Android closed the app nothing is chosen any more
     LaunchedEffect(picked.isEmpty()) { if (picked.isEmpty() && screen == Screen.COMPRESS) toFolders() }
+    val coming = state.coming
     when {
+        coming != null -> ComingScreen(coming, desk.visiting::stop)
         screen == Screen.JOBS -> {
             SideEffect { Place.screen = "jobs" }
             BackHandler(onBack = toFolders)
@@ -93,17 +94,8 @@ internal fun Screens(desk: Desk) {
         screen == Screen.SETTINGS -> SettingsPart(toFolders)
         else -> {
             Files(desk, state, askForNotes) { screen = it }
-            if (state.question ==
-                null
-            ) {
-                UpdateNotice {
-                    if (!context.tryToOpen(
-                            Intent(Intent.ACTION_VIEW, it.toUri()),
-                        )
-                    ) {
-                        desk.say(Notice.NoApp)
-                    }
-                }
+            if (state.question == null) {
+                UpdateNotice { if (!context.browse(it)) desk.say(Notice.NoApp) }
             }
         }
     }

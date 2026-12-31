@@ -13,6 +13,9 @@ import java.io.File
 fun wayTo(folder: File?): Way {
     val folders = (LocalContext.current.applicationContext as CleanZipApp).folders
     val app = stringResource(R.string.app_name)
+    if (folders.isGuest(folder)) {
+        return Way(stringResource(R.string.from_other_app), stringResource(R.string.goes_to_download))
+    }
     val storage = folder?.let(folders::storageOf) ?: return Way(app, stringResource(R.string.storages))
     val first = stringResource(if (folders.isMain(storage)) R.string.phone else R.string.memory_card)
     val steps =
