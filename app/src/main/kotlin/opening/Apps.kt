@@ -66,6 +66,14 @@ class PhoneApps(
         Intent(Intent.ACTION_VIEW).setDataAndType("content://${context.packageName}/file".toUri(), type)
 }
 
+/** Null when the app was removed meanwhile. */
+internal fun Context.iconOf(id: String): Bitmap? =
+    try {
+        packageManager.getApplicationIcon(id).small()
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
+    }
+
 internal fun Drawable.small(): Bitmap = toBitmap(ICON, ICON)
 
 private const val ICON = 144

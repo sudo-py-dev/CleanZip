@@ -109,6 +109,11 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | A photo inside an archive is touched | The same view, for this one. It can be sent, but not changed | `ShowingTest`, `ViewPicturesTest` |
 | This phone cannot show a photo or play a video | It says so, and offers "Open with" | `ViewPicturesTest` |
 | What fills the phone | Counts while it already shows. "Apps and Android" is what is left, because Android does not show it to apps | `FillTest`, `FillingTest`, `AppTest`, `FillPicturesTest` |
+| Room is wanted (0.8.0) | The first line says how much can go, and opens: the cache of all apps, the bin, double files, installers of apps that are on the phone already, leftovers, and to decide one by one: old downloads (3 months) and old files (10 MB and more, 1 year). The last two are not in the sum | `SpareTest`, `FillingTest`, `FillPicturesTest` |
+| Leftovers (0.8.0) | Downloads that broke off and folders without any file, both from yesterday or older, and old previews. The usual folders of Android always stay. Right before deleting it is looked again: a folder that is not empty any more stays | `SpareTest`, `FillingTest` |
+| Clear, beside the cache (0.8.0, Android 11 and newer) | Android asks once more, clears the cache of all apps, and the page says how much it freed. No app loses anything but its cache | `FillingTest` |
+| How big is each app? (0.8.0) | "Apps and Android" opens. Only then it offers the access "Usage access". With it: each app, its size and its cache, and a touch leads to its page in Android. Without it all other things work | `FillingTest`, `FillPicturesTest` |
+| What fills the phone is opened again (0.8.0) | The last count is there at once, and it is counted again behind it | `FillingTest` |
 | Double files | Only files with the same content, byte by byte. One of each always stays, and right before deleting it is looked at again | `FillTest`, `FillingTest`, `FillPicturesTest` |
 | Something is deleted to get room | The question offers both: the bin, which takes room for 7 days, or for good, which frees it now | `FillingTest`, `AppTest` |
 
@@ -126,7 +131,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
 | Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
-| What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files and double files | Delete, with what it frees |
+| What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files. From 0.8.0 on "You can free" is the first line, with a button for each thing | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
 | Settings | Theme, language, order and look of the file list, first folder, apps that open files, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
@@ -157,6 +162,7 @@ Its own thing: the bar at the top that opens, swallows the files and becomes the
 An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and the bar of the extracted size grows out of the size now. What is chosen changes it. Before that the archive opened inside the list
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
+"You can free" in what fills the phone: "A. One line that opens", chosen 2026-12-31 (`docs/design/free.png`)
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
 Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them

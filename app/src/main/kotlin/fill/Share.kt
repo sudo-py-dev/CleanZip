@@ -33,12 +33,10 @@ internal class Share(
 internal fun sharesOf(filled: Filled): List<Share> {
     val fill = filled.fill
     val names = Stuffing.entries.associateWith { stringResource(it.text) }
-    val isPhone = fill.storage == filled.storages.firstOrNull()
-    val hidden = stringResource(if (isPhone) R.string.apps_and_android else R.string.not_shown)
+    val hidden = stringResource(if (filled.isPhone) R.string.apps_and_android else R.string.not_shown)
     val bin = stringResource(R.string.bin)
     val huge = stringResource(R.string.big_files)
-    val doubles = stringResource(R.string.double_files)
-    return remember(fill, filled.twins, names, hidden) {
+    return remember(fill, filled.apps, names, hidden) {
         val kinds =
             Stuffing.entries.mapNotNull {
                 val size = fill.sums[it] ?: 0
@@ -46,38 +44,34 @@ internal fun sharesOf(filled: Filled): List<Share> {
             }
         val rest =
             listOfNotNull(
-                Share(hidden, R.drawable.ic_apps, KindColors.apps, fill.hidden).takeIf { fill.hidden > 0 },
+                Share(
+                    hidden,
+                    R.drawable.ic_apps,
+                    KindColors.apps,
+                    fill.hidden,
+                    FillLine.Apps.takeIf { filled.isPhone },
+                ).takeIf {
+                    fill.hidden >
+                        0
+                },
                 Share(bin, R.drawable.ic_delete, KindColors.bin, fill.bin, isBin = true).takeIf { fill.bin > 0 },
             )
         val all = if (fill.isDone) (kinds + rest).sortedByDescending { it.size } else kinds
-        all + waste(filled, fill, huge, doubles)
+        all + listOfNotNull(big(fill, huge).takeIf { fill.huge.isNotEmpty() })
     }
 }
 
-private fun waste(
-    filled: Filled,
+private fun big(
     fill: Fill,
-    huge: String,
-    doubles: String,
-) = listOfNotNull(
-    Share(
-        huge,
-        R.drawable.ic_top,
-        Color.Unspecified,
-        fill.huge.sumOf { it.amount ?: 0 },
-        FillLine.Huge,
-        isAgain = true,
-        about = R.string.big_files_about,
-    ).takeIf { fill.huge.isNotEmpty() },
-    Share(
-        doubles,
-        R.drawable.ic_copy,
-        Color.Unspecified,
-        filled.twins?.sumOf { it.waste },
-        FillLine.Doubles,
-        isAgain = true,
-        about = R.string.double_files_about,
-    ).takeIf { fill.isDone },
+    name: String,
+) = Share(
+    name,
+    R.drawable.ic_top,
+    Color.Unspecified,
+    fill.huge.sumOf { it.amount ?: 0 },
+    FillLine.Huge,
+    isAgain = true,
+    about = R.string.big_files_about,
 )
 
 private val Stuffing.text get() =

@@ -18,13 +18,11 @@ import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.NoticeLine
 import com.cleanzip.app.files.Fill
 import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Twins
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.ComesUp
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.boxesOf
 import com.cleanzip.app.ui.sizeText
@@ -34,13 +32,20 @@ import java.io.File
 class FillActions(
     val onTurn: (FillLine) -> Unit = {},
     val onTick: (File) -> Unit = {},
-    val onTickDoubles: () -> Unit = {},
+    val onTickAll: () -> Unit = {},
     /** A touch on a file, to look at it before it goes. */
     val onLook: (Item) -> Unit = {},
     val onStorage: (File) -> Unit = {},
     val onBin: () -> Unit = {},
     val onDelete: () -> Unit = {},
     val onAgain: () -> Unit = {},
+    /** Null: this Android has no way to clear the cache of all apps. */
+    val onCache: (() -> Unit)? = null,
+    val onEmptyBin: () -> Unit = {},
+    /** To the page of Android where the person allows to see how big each app is. */
+    val onAllowApps: () -> Unit = {},
+    /** To the page of this app in Android. */
+    val onApp: (String) -> Unit = {},
     val onBack: () -> Unit = {},
 )
 
@@ -57,8 +62,13 @@ fun FillScreen(
     foot = {
         if (notice != null) Buttons { NoticeLine(notice) }
         ComesUp(filled.ticked.ifEmpty { null }) { ticked ->
-            val size = sizeText(ticked.sumOf { it.amount ?: 0 })
-            val text = stringResource(R.string.delete_size, ticked.size, size)
+            val size = ticked.sumOf { it.amount ?: 0 }
+            val text =
+                if (size > 0) {
+                    stringResource(R.string.delete_size, ticked.size, sizeText(size))
+                } else {
+                    stringResource(R.string.delete_count, ticked.size)
+                }
             Buttons { WorkButton(ButtonJob(text, R.drawable.ic_delete, onPress = actions.onDelete)) }
         }
     },
@@ -70,11 +80,13 @@ fun FillScreen(
     val list = rememberLazyListState()
     val boxes = boxesOf(filled.chosen.isNotEmpty())
     LaunchedEffect(filled.open) {
-        val at = shares.indexOfFirst { it.line != null && it.line == filled.open } + 1 // the head comes first
-        if (at > 0) list.showFrom(at)
+        val at = shares.indexOfFirst { it.line != null && it.line == filled.open }
+        // The head and the free part come first
+        if (at >= 0) list.showFrom(at + 1 + if (fill.isDone) 1 else 0)
     }
     LazyColumn(modifier, list) {
         item(HEAD) { FillHead(filled, shares, actions.onStorage) }
+        if (fill.isDone) freeing(filled, actions, boxes)
         shares.forEach { share ->
             val line = share.line
             val isOpen = line != null && line == filled.open
@@ -84,7 +96,7 @@ fun FillScreen(
             }
             when {
                 !isOpen -> Unit
-                line == FillLine.Doubles -> doubles(filled, actions, boxes)
+                line == FillLine.Apps -> apps(filled, actions)
                 else -> files(filled, actions, boxes)
             }
         }
@@ -99,7 +111,7 @@ private suspend fun LazyListState.showFrom(at: Int) {
     if (line == null || line.offset < 0 || line.offset > half) animateScrollToItem(at)
 }
 
-private fun LazyListScope.files(
+internal fun LazyListScope.files(
     filled: Filled,
     actions: FillActions,
     boxes: State<Float>,
@@ -112,54 +124,6 @@ private fun LazyListScope.files(
     }
 }
 
-private fun LazyListScope.doubles(
-    filled: Filled,
-    actions: FillActions,
-    boxes: State<Float>,
-) {
-    val twins = filled.twins
-    when {
-        twins == null -> item(COMPARING) { Comparing(filled.part ?: 0f) }
-        twins.isEmpty() -> item(COMPARING) { Quiet(stringResource(R.string.no_doubles)) }
-        else -> {
-            item(COMPARING) {
-                PressRow(
-                    R.drawable.ic_select_all,
-                    stringResource(R.string.tick_doubles),
-                    control = {},
-                    onClick = actions.onTickDoubles,
-                )
-            }
-            twins.forEach { same -> one(same, filled, actions, boxes) }
-        }
-    }
-}
-
-private fun LazyListScope.one(
-    same: Twins,
-    filled: Filled,
-    actions: FillActions,
-    boxes: State<Float>,
-) {
-    val size = same.items.first().amount ?: 0
-    item("twins ${same.items.first().file.path}") {
-        val count = same.items.size
-        Quiet(pluralStringResource(R.plurals.the_same, count, count, sizeText(size)))
-    }
-    items(same.items, key = { it.file.path }) {
-        FileRow(
-            it,
-            it.file in filled.chosen,
-            actions,
-            boxes,
-            filled.chosen.isNotEmpty(),
-            Modifier.animateItem(),
-            hasWay = true,
-        )
-    }
-}
-
 private const val HEAD = "head"
 private const val COUNTING = "counting"
-private const val COMPARING = "comparing"
 private const val MOST = "most"

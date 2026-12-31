@@ -1,7 +1,6 @@
 package com.cleanzip.app.files
 
 import com.cleanzip.app.engine.Bin
-import com.cleanzip.app.engine.Names
 import java.io.File
 import java.io.IOException
 import java.nio.file.FileVisitResult
@@ -10,52 +9,6 @@ import java.nio.file.Path
 import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 import java.util.PriorityQueue
-
-/** What a storage is full of. */
-enum class Stuffing {
-    MOVIES,
-    PICTURES,
-    MUSIC,
-    ARCHIVES,
-    DOCUMENTS,
-    OTHERS,
-    ;
-
-    companion object {
-        private val documents =
-            (
-                "pdf doc docx docm dot dotx xls xlsx xlsm xltx ppt pptx pptm ppsx odt ods odp odg ott rtf txt md csv " +
-                    "epub mobi azw3 fb2 djvu pages numbers key"
-            ).split(' ').toSet()
-
-        /** They cannot be shown in the app, but they are what they are. */
-        private val movies = "mpg mpeg wmv flv f4v vob ogv 3g2 mts m2ts rmvb asf".split(' ').toSet()
-        private val pictures = "avif tif tiff dng cr2 cr3 nef arw raf orf rw2 psd ico".split(' ').toSet()
-
-        /** Some of them are a ZIP inside, but nobody wants to see that. */
-        fun isDocument(name: String) = endingOf(name) in documents
-
-        private fun endingOf(name: String) = name.substringAfterLast('.', "").lowercase()
-
-        fun of(name: String) =
-            when (Kind.of(name)) {
-                Kind.MOVIE -> MOVIES
-                Kind.PICTURE -> PICTURES
-                Kind.MUSIC -> MUSIC
-                Kind.ARCHIVE -> ARCHIVES
-                else -> byEnding(name)
-            }
-
-        private fun byEnding(name: String) =
-            when {
-                isDocument(name) -> DOCUMENTS
-                endingOf(name) in movies -> MOVIES
-                endingOf(name) in pictures -> PICTURES
-                Names.isPackage(name) -> ARCHIVES
-                else -> OTHERS
-            }
-    }
-}
 
 /** The files of one storage, counted. */
 data class Fill(
@@ -72,6 +25,8 @@ data class Fill(
     val bin: Long = 0,
     /** Of the same size, so they can be the same. */
     val alike: List<List<Item>> = emptyList(),
+    /** What can go. Known at the end. */
+    val spare: Map<Spare, List<Item>> = emptyMap(),
     val isDone: Boolean = false,
 ) {
     /** What no app is shown: the apps, their data, and Android. Known at the end. */
@@ -82,6 +37,7 @@ data class Fill(
         copy(
             biggest = biggest.mapValues { (_, items) -> items.filter { it.file.exists() } },
             huge = huge.filter { it.file.exists() },
+            spare = spare.mapValues { (_, items) -> items.filter { it.file.exists() } },
         )
 
     companion object {
@@ -117,16 +73,25 @@ private class Counter(
     private val biggest = Stuffing.entries.map { PriorityQueue<Item>(compareBy { it.amount }) }
     private val huge = ArrayList<Item>()
     private val bySize = HashMap<Long, MutableList<Item>>()
+    private val spare = SpareFinder(storage, System.currentTimeMillis())
     private var files = 0 // why: it counts
     private var bin = 0L // why: the same
+
+    override fun preVisitDirectory(
+        path: Path,
+        facts: BasicFileAttributes,
+    ): FileVisitResult {
+        spare.enter(path, facts.lastModifiedTime().toMillis())
+        return FileVisitResult.CONTINUE
+    }
 
     override fun visitFile(
         path: Path,
         facts: BasicFileAttributes,
     ): FileVisitResult {
         if (isStopped()) return FileVisitResult.TERMINATE
-        if (!facts.isRegularFile) return FileVisitResult.CONTINUE
-        if (path.startsWith(inBin)) bin += facts.size() else count(path, facts)
+        if (facts.isRegularFile && !path.startsWith(inBin)) count(path, facts) else spare.touch()
+        if (facts.isRegularFile && path.startsWith(inBin)) bin += facts.size()
         return FileVisitResult.CONTINUE
     }
 
@@ -139,10 +104,12 @@ private class Counter(
         val size = facts.size()
         files++
         sums[kind.ordinal] += size
+        val file = path.toFile()
+        spare.file(Item(file, Kind.of(name), size, facts.lastModifiedTime().toMillis()))
         val best = biggest[kind.ordinal]
         val isBig = best.size < Fill.MOST || size > (best.peek()?.amount ?: 0)
         if (isBig || size >= Fill.WORTH) {
-            val item = Item(path.toFile(), Kind.of(path.toFile()), size, facts.lastModifiedTime().toMillis())
+            val item = Item(file, Kind.of(file), size, facts.lastModifiedTime().toMillis())
             if (isBig) best += item
             if (best.size > Fill.MOST) best.poll()
             if (size >= Fill.HUGE) huge += item
@@ -155,12 +122,16 @@ private class Counter(
     override fun visitFileFailed(
         path: Path,
         problem: IOException,
-    ) = FileVisitResult.CONTINUE
+    ) = FileVisitResult.CONTINUE.also { spare.touch() }
 
     override fun postVisitDirectory(
         path: Path,
         problem: IOException?,
-    ) = FileVisitResult.CONTINUE
+    ): FileVisitResult {
+        if (problem != null) spare.touch()
+        spare.leave()
+        return FileVisitResult.CONTINUE
+    }
 
     fun fill(isDone: Boolean): Fill {
         val order = compareByDescending<Item> { it.amount }
@@ -173,6 +144,7 @@ private class Counter(
             huge.sortedWith(order),
             bin,
             if (isDone) bySize.values.filter { it.size > 1 } else emptyList(),
+            if (isDone) spare.all() else emptyMap(),
             isDone,
         )
     }

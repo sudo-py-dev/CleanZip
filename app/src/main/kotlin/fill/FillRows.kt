@@ -116,6 +116,8 @@ internal fun FileRow(
     val more = if (hasWay) dateText(item.time) else short(way.name)
     val choose = stringResource(R.string.choose_name, name)
     val tick = { actions.onTick(item.file) }
+    val isEmpty = item.isFolder && item.amount == 0L
+    val size = if (isEmpty) stringResource(R.string.empty_one) else sizeText(item.amount ?: 0)
     val touch =
         if (isChoosing) {
             Modifier.toggleable(isTicked, role = Role.Checkbox) { tick() }
@@ -125,7 +127,7 @@ internal fun FileRow(
     ThingRow(
         { FaceIcon(item.kind, if (item.kind == Kind.ARCHIVE) null else faceOf(name, item.file)) },
         name,
-        "${sizeText(item.amount ?: 0)} \u00B7 $more",
+        "$size \u00B7 $more",
         modifier
             .background(if (isTicked) colors.secondaryContainer else colors.surfaceContainer)
             .lineBelow()
@@ -153,5 +155,5 @@ internal fun Quiet(text: String) =
         style = MaterialTheme.typography.bodyMedium,
     )
 
-private const val HALF_TURN = 180f
+internal const val HALF_TURN = 180f
 private const val SOFT = 0.18f

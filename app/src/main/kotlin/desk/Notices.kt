@@ -31,6 +31,7 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.Changed ||
             notice is Notice.Saved ||
             notice is Notice.Restored ||
+            notice is Notice.Freed ||
             (notice is Notice.Carried && notice.left == 0) ||
             (notice is Notice.PutBack && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
@@ -101,6 +102,12 @@ internal fun textOf(notice: Notice): String =
         Notice.TickFirst -> stringResource(R.string.tick_first)
         is Notice.Saved -> stringResource(R.string.saved_as, short(notice.name))
         Notice.Restored -> stringResource(R.string.restored)
+        is Notice.Freed ->
+            if (notice.bytes < WORTH_TELLING) {
+                stringResource(R.string.cache_cleared)
+            } else {
+                stringResource(R.string.cache_freed, sizeText(notice.bytes))
+            }
         Notice.TooMuch -> stringResource(R.string.too_much)
         Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)
@@ -151,3 +158,6 @@ internal fun textOf(problem: Problem): String =
         is Problem.OtherLetters -> stringResource(R.string.other_letters)
         is Problem.NotMade -> stringResource(R.string.not_made)
     }
+
+/** Other apps write all the time, so less than this says nothing. */
+private const val WORTH_TELLING = 1_000_000L

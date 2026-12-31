@@ -2,62 +2,31 @@ package com.cleanzip.app.desk
 
 import com.cleanzip.app.files.Fill
 import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Stuffing
+import com.cleanzip.app.files.Installed
+import com.cleanzip.app.files.Spare
 import com.cleanzip.app.files.Twins
 import com.cleanzip.app.files.fillOf
+import com.cleanzip.app.files.spaceOf
 import com.cleanzip.app.files.twinsOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import kotlinx.coroutines.Job as Coroutine
-
-/** A line that opens: one kind of file, or one of the two searches for waste. */
-sealed interface FillLine {
-    data class Of(
-        val kind: Stuffing,
-    ) : FillLine
-
-    data object Huge : FillLine
-
-    data object Doubles : FillLine
-}
-
-/** What the page shows of one storage. */
-data class Filled(
-    val fill: Fill,
-    /** All that there are, to change between them. */
-    val storages: List<File>,
-    val open: FillLine? = null,
-    val chosen: Set<File> = emptySet(),
-    /** Null: nobody looked for them yet. */
-    val twins: List<Twins>? = null,
-    /** How far the look for them is. */
-    val part: Float? = null,
-) {
-    /** What the open line holds. */
-    val items: List<Item>
-        get() =
-            when (open) {
-                null -> emptyList()
-                is FillLine.Of -> fill.biggest[open.kind].orEmpty()
-                FillLine.Huge -> fill.huge
-                FillLine.Doubles -> twins.orEmpty().flatMap { it.items }
-            }
-    val ticked get() = items.filter { it.file in chosen }
-}
 
 /** Shows what a storage is full of, and makes room on it. */
 class Filling internal constructor(
     private val now: MutableStateFlow<DeskState>,
     private val picking: Picking,
     private val folders: Folders,
+    private val installed: Installed,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
 ) {
@@ -65,10 +34,13 @@ class Filling internal constructor(
     val state: StateFlow<Filled?> = shown.asStateFlow()
     private var counting: Coroutine? = null // why: a newer count makes the one before useless
     private var comparing: Coroutine? = null // why: the same
+    private var last: Filled? = null // why: the page is full at once when it is opened again
+    private var freeBefore = 0L // why: Android does not say how much it cleared
 
     /** Who comes back sees the last count at once, and it is counted again behind it. */
     fun open() {
         now.update { it.rested() }
+        if (shown.value == null) shown.value = last?.takeIf { it.storages == folders.storages() }
         if (shown.value != null) again() else folders.storages().firstOrNull()?.let(::show)
     }
 
@@ -79,7 +51,8 @@ class Filling internal constructor(
         count(storage) { fill -> shown.update { it?.copy(fill = fill) } }
     }
 
-    private fun again() {
+    /** Something is different now: files were deleted, or the person allowed to see the apps. */
+    fun again() {
         val storage = shown.value?.fill?.storage ?: return
         scope.launch(io) { shown.update { it?.present() } }
         count(storage) {}
@@ -102,22 +75,45 @@ class Filling internal constructor(
         counting =
             scope.launch(io) {
                 val fill = fillOf(storage, { !isActive }) { if (isActive) onStep(it) } ?: return@launch
-                shown.update { if (isActive && it?.fill?.storage == storage) it.copy(fill = fill) else it }
+                val apps = if (storage == folders.storages().firstOrNull()) installed.sizes() else null
+                val sure = fill.withoutNeeded()
+                shown.update { if (isActive && it?.fill?.storage == storage) it.copy(fill = sure, apps = apps) else it }
+                if (isActive) shown.value?.let(::compareIfOpen)
             }
+    }
+
+    /** An installer stays when its app is not on the phone, or is older there. The others are in no second list. */
+    private fun Fill.withoutNeeded(): Fill {
+        val apks = spare[Spare.INSTALLERS].orEmpty().filter { installed.has(it.file) }
+        val rest = spare.mapValues { (_, items) -> items - apks.toSet() }
+        return copy(spare = rest + (Spare.INSTALLERS to apks))
     }
 
     fun leave() {
         counting?.cancel()
         comparing?.cancel()
+        last = shown.value?.takeIf { it.fill.isDone }?.copy(open = null, chosen = emptySet(), part = null)
         shown.value = null
     }
 
     /** One is open at a time. What was ticked in another one is forgotten, so nothing unseen is deleted. */
     fun turn(line: FillLine) {
         now.update { it.rested() }
-        shown.update { it?.copy(open = line.takeIf { new -> new != it.open }, chosen = emptySet()) }
-        val filled = shown.value ?: return
-        if (filled.open == FillLine.Doubles && filled.twins == null && filled.part == null) compare(filled.fill)
+        shown.update { it?.copy(open = it.next(line), chosen = emptySet()) }
+        shown.value?.let(::compareIfOpen)
+    }
+
+    /** A line in the free part closes to that part, and that part closes with all in it. */
+    private fun Filled.next(line: FillLine) =
+        when {
+            line == FillLine.Free && isFreeing -> null
+            line != open -> line
+            line is FillLine.InFree -> FillLine.Free
+            else -> null
+        }
+
+    private fun compareIfOpen(filled: Filled) {
+        if (filled.isFreeing && filled.fill.isDone && filled.twins == null && filled.part == null) compare(filled.fill)
     }
 
     private fun compare(fill: Fill) {
@@ -147,31 +143,48 @@ class Filling internal constructor(
         }
     }
 
-    /** All but the oldest of each. */
-    fun tickDoubles() =
+    /** All that can go of the open line. A second touch takes the ticks away. */
+    fun tickAll() =
         shown.update { filled ->
-            val rest =
-                filled
-                    ?.twins
-                    .orEmpty()
-                    .flatMap { it.items.drop(1) }
-                    .mapTo(HashSet()) { it.file }
-            filled?.copy(chosen = if (filled.chosen == rest) emptySet() else rest)
+            val all = filled?.spare.orEmpty().mapTo(HashSet()) { it.file }
+            filled?.copy(chosen = if (filled.chosen == all) emptySet() else all)
         }
 
     /** It asks if they go into the bin, or for good. */
     fun delete() {
         val filled = shown.value ?: return
-        val items = filled.ticked.filter { filled.open != FillLine.Doubles || filled.isStillDouble(it) }
+        val items = filled.ticked.filter { filled.canGo(it) }
         if (items.isEmpty()) return again()
-        picking.delete(items, canBeForGood = true, onEnd = ::again) { shown.update { it?.copy(chosen = emptySet()) } }
+        // The question can stand there for long, so it is looked at once more when the person says yes
+        picking.delete(items, canBeForGood = true, isSure = { filled.canGo(it) }, onEnd = ::again) {
+            shown.update { it?.copy(chosen = emptySet()) }
+        }
     }
 
-    /** It could have been changed since it was compared, or the one that stays could be gone. */
-    private fun Filled.isStillDouble(item: Item): Boolean {
-        val twins = twins.orEmpty().find { item in it.items } ?: return false
-        return item.isAsCounted && twins.items.any { it.file !in chosen && it.isAsCounted }
+    /** Android is asked to clear the cache of all apps. */
+    fun clearing() {
+        now.update { it.rested() }
+        freeBefore = freeNow()
     }
 
-    private val Item.isAsCounted get() = file.length() == amount && file.lastModified() == time
+    /** It answered. The room is there a moment later. */
+    fun cleared() {
+        scope.launch {
+            delay(MOMENT)
+            val freed = withContext(io) { freeNow() } - freeBefore
+            now.update { it.copy(notice = Notice.Freed(freed.coerceAtLeast(0))) }
+            again()
+        }
+    }
+
+    private fun freeNow() =
+        folders
+            .storages()
+            .firstOrNull()
+            ?.let(::spaceOf)
+            ?.run { all - used } ?: 0
+
+    private companion object {
+        const val MOMENT = 1_000L
+    }
 }

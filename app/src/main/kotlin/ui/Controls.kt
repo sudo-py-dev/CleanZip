@@ -99,6 +99,23 @@ fun SideButton(
     }
 }
 
+/** Small, at the end of a line. */
+@Composable
+fun SoftButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val touch = remember { MutableInteractionSource() }
+    FilledTonalButton(
+        onClick,
+        modifier.givesWay(touch),
+        shape = ControlShape,
+        contentPadding = PaddingValues(horizontal = Space.m, vertical = Space.xs),
+        interactionSource = touch,
+    ) { Text(text, maxLines = 1, style = MaterialTheme.typography.labelLarge) }
+}
+
 @Composable
 private fun quietColors() = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)
 

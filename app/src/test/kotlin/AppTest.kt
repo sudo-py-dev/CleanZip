@@ -756,6 +756,21 @@ class AppTest {
     }
 
     @Test
+    fun `an empty folder is a leftover, and goes for good`() {
+        val old = arrayOfNulls<File>(1)
+        begin { old[0] = it.resolve("Old app").apply { mkdir() }.apply { setLastModified(1_000_000) } }
+        touch("Menu")
+        press("What fills the phone")
+        press("Free up space")
+        press("Leftovers")
+        press("Tick all")
+        press("Delete 1")
+        press("Delete for good")
+        shows("1 file was deleted.")
+        assertEquals(false, checkNotNull(old[0]).exists())
+    }
+
+    @Test
     fun `the boxes are only there while a person chooses`() {
         begin { all -> listOf("a.txt", "b.txt").forEach { all.resolve(it).writeText("x") } }
         shows("b.txt")

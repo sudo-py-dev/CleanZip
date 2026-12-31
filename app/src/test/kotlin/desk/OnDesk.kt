@@ -6,7 +6,9 @@ import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.Viewed
+import com.cleanzip.app.files.AppUse
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import kotlinx.coroutines.CoroutineScope
@@ -31,6 +33,8 @@ abstract class OnDesk {
     protected val borrowed by lazy { Borrowed(folder.root.resolve("borrowed")) }
     protected val kept = ArrayList<Pair<String, String>>()
     protected val mover by lazy { Mover(Halves(folder.root.resolve("carried"))) }
+
+    protected val installed = SomeApps()
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
@@ -47,6 +51,7 @@ abstract class OnDesk {
             scope,
             Dispatchers.IO,
             { archive, password -> kept += archive.name to password },
+            installed = installed,
         ).apply { refresh() }
     }
 
@@ -71,4 +76,14 @@ abstract class OnDesk {
         desk.extract()
         return until { it.fresh != null || it.notice != null || it.question != null }
     }
+}
+
+/** The apps on the phone, and if the person allowed to see their size. */
+class SomeApps : Installed {
+    var uses: List<AppUse>? = null // why: a test allows it later
+    val apks = HashSet<String>()
+
+    override fun has(apk: File) = apk.name in apks
+
+    override fun sizes() = uses
 }

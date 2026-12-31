@@ -31,13 +31,13 @@ app/src/main/kotlin/
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
                             Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts, Heads knows them by their first bytes,
                             OldLetters reads Hebrew names from before Unicode
-  files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file, TextKind is the kind of a text, Fill counts a storage, Twins finds double files
+  files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file, TextKind is the kind of a text, Fill counts a storage (Stuffing: its kinds, SpareFinder: what can go), Twins finds double files, Installed knows the apps
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
                             Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
   folders/                  the list of files. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
   bin/                      the page of the bin
-  fill/                     the page of what fills the phone: a Share is one line, which opens with its files
+  fill/                     the page of what fills the phone: a Share is one line, which opens with its files. FreeRows is what can go (Can: one line of it), AppRows the size of the apps
   names/                    the page with one name for many files
   view/                     photos and videos on the whole screen: Zoom, Film plays a video, Shots are the small pictures below
   write/                    the text editor. Script is the text with undo, Signs the buttons above the keyboard, Tint and MarkdownTint the colors,

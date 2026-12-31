@@ -79,6 +79,11 @@ sealed interface Notice {
     /** So many letters that no other app could take them. */
     data object TooMuch : Notice
 
+    /** Android cleared the cache of all apps. */
+    class Freed(
+        val bytes: Long,
+    ) : Notice
+
     data object NoApp : Notice
 
     /** The button needs something that is chosen. */

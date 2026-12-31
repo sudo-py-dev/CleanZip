@@ -13,6 +13,7 @@ import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.PhoneInstalled
 import com.cleanzip.app.files.storages
 import com.cleanzip.app.jobs.keepAlive
 import com.cleanzip.app.opening.PhoneApps
@@ -98,6 +99,7 @@ class CleanFolderApp : Application() {
             traces,
             lastSpeed,
             SavedTray(getSharedPreferences("tray", MODE_PRIVATE)),
+            PhoneInstalled(this),
         )
     }
 

@@ -1,5 +1,7 @@
 package com.cleanzip.app.desk
 
+import com.cleanzip.app.files.AppUse
+import com.cleanzip.app.files.Spare
 import com.cleanzip.app.files.Stuffing
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -114,9 +116,9 @@ class FillingTest : OnDesk() {
         file("new.jpg", 9_000_000)
         val old = file("old.jpg", 1_000_000)
         openDoubles()
-        desk.filling.tickDoubles()
+        desk.filling.tickAll()
         assertEquals(listOf("new.jpg"), wait { true }.ticked.map { it.file.name })
-        desk.filling.tickDoubles()
+        desk.filling.tickAll()
         assertEquals(emptySet<File>(), wait { true }.chosen)
         assertTrue(old.exists())
     }
@@ -126,7 +128,7 @@ class FillingTest : OnDesk() {
         val old = file("old.jpg", 1_000_000)
         val new = file("new.jpg", 9_000_000)
         openDoubles()
-        desk.filling.tickDoubles()
+        desk.filling.tickAll()
         old.writeText("changed since then")
         desk.filling.delete()
         assertNull(desk.state.value.question)
@@ -141,5 +143,103 @@ class FillingTest : OnDesk() {
         assertNull(desk.filling.state.value)
         open()
         assertNotNull(desk.filling.state.value)
+    }
+
+    @Test
+    fun `the free part closes with what is in it, and a line in it closes to the part`() {
+        file("a.mp4")
+        open()
+        desk.filling.turn(FillLine.Free)
+        desk.filling.turn(FillLine.Doubles)
+        assertTrue(wait { it.open == FillLine.Doubles }.isFreeing)
+        desk.filling.turn(FillLine.Doubles)
+        assertEquals(FillLine.Free, wait { true }.open)
+        desk.filling.turn(FillLine.Doubles)
+        desk.filling.turn(FillLine.Free)
+        assertNull(wait { true }.open)
+    }
+
+    @Test
+    fun `an installer can go only when its app is on the phone, and is counted once`() {
+        val old = 1_000_000L
+        file("mine.apk", old)
+        file("mine (1).apk", old + 1)
+        file("other.apk", old, fill = 2)
+        installed.apks += listOf("mine.apk", "mine (1).apk")
+        open()
+        desk.filling.turn(FillLine.Free)
+        val filled = wait { it.twins != null }
+        val installers = filled.fill.spare.getValue(Spare.INSTALLERS)
+        assertEquals(setOf("mine.apk", "mine (1).apk"), installers.map { it.file.name }.toSet())
+        val downloads = filled.fill.spare.getValue(Spare.DOWNLOADS)
+        assertEquals(listOf("other.apk"), downloads.map { it.file.name })
+        assertEquals(400_000L, filled.free) // the double one is an installer too
+    }
+
+    @Test
+    fun `a folder that got a file while the question stood there is not deleted`() {
+        val folder = phone.resolve("Old app").apply { mkdirs() }
+        folder.setLastModified(1_000_000)
+        open()
+        desk.filling.turn(FillLine.Can(Spare.LEFTOVERS))
+        desk.filling.tick(folder)
+        desk.filling.delete()
+        val question = question()
+        folder.resolve("new.txt").writeText("x")
+        checkNotNull(question.goForGood)()
+        wait {
+            it.fill.spare[Spare.LEFTOVERS]
+                .orEmpty()
+                .isEmpty()
+        }
+        assertTrue(folder.resolve("new.txt").exists())
+    }
+
+    @Test
+    fun `the size of the apps comes when the person allows it`() {
+        file("a.mp4")
+        open()
+        assertNull(wait { true }.cache)
+        installed.uses = listOf(AppUse("a", "A", 900, 300), AppUse("b", "B", 500, 100))
+        desk.filling.again()
+        assertEquals(400L, wait { it.apps != null }.cache)
+        assertEquals(400L, wait { true }.free)
+    }
+
+    @Test
+    fun `after the cache is cleared it says how much came free`() {
+        open()
+        desk.filling.clearing()
+        desk.filling.cleared()
+        assertNotNull(until { it.notice is Notice.Freed }.notice)
+    }
+
+    @Test
+    fun `the bin is emptied after a question, and the count is right again`() {
+        val movie = file("a.mp4")
+        open()
+        desk.filling.turn(FillLine.Of(Stuffing.MOVIES))
+        desk.filling.tick(movie)
+        desk.filling.delete()
+        question().go()
+        wait { it.fill.bin == 200_000L }
+        desk.binning.empty(phone, desk.filling::again)
+        val question = question()
+        assertTrue(question.isForGood)
+        question.go()
+        wait { it.fill.bin == 0L && it.fill.isDone }
+        assertFalse(phone.walk().any { it.name == "a.mp4" })
+    }
+
+    @Test
+    fun `opened again, the last count is there at once`() {
+        file("a.mp4")
+        open()
+        desk.filling.turn(FillLine.Free)
+        desk.filling.leave()
+        desk.filling.open()
+        val first = checkNotNull(desk.filling.state.value)
+        assertTrue(first.fill.isDone)
+        assertNull(first.open)
     }
 }

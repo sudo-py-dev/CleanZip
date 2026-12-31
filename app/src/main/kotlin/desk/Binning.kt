@@ -91,11 +91,28 @@ class Binning internal constructor(
 
     /** It asks first, because there is no way back. */
     fun delete() {
-        val files = shown.value.ticked.ifEmpty { return }
+        ask(shown.value.ticked)
+    }
+
+    /** All that waits in the bin of this [storage]. */
+    fun empty(
+        storage: File,
+        then: () -> Unit,
+    ) {
+        scope.launch {
+            ask(withContext(io) { bin.all() }.filter { it.file.startsWith(storage) }, then)
+        }
+    }
+
+    private fun ask(
+        files: List<Binned>,
+        then: () -> Unit = {},
+    ) {
+        if (files.isEmpty()) return then()
         now.ask(
             Question.Delete(files.first().home.name, files.size, files.any { it.isFolder }, isForGood = true) {
                 now.ask(null)
-                run(files, JobKind.DELETE) { bin.remove(files, it).toEnding(isInBin = false) }
+                run(files, JobKind.DELETE, then) { bin.remove(files, it).toEnding(isInBin = false) }
             },
         )
     }
@@ -103,9 +120,11 @@ class Binning internal constructor(
     private fun run(
         files: List<Binned>,
         kind: JobKind,
+        then: () -> Unit = {},
         work: (Watcher) -> Ending,
     ) = jobs.add(Job(0, kind, files.first().home, Work(0)), work, { job ->
         onEnd(job)
         read()
+        then()
     })
 }

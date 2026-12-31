@@ -21,8 +21,19 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
+    <!-- How much room each app and its cache take. Off until the person turns it on in Android, and all else works
+         without it -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
     <!-- To show the icon of the app that opens a file, and to let the person choose one. It is no permission -->
     <queries>
+        <!-- Which apps are on the phone, to find their old installers and to show their size -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data

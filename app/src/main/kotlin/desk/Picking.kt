@@ -43,13 +43,16 @@ class Picking internal constructor(
     internal fun delete(
         items: List<Item>,
         canBeForGood: Boolean = false,
+        /** Asked for each once more, when the person has said yes. */
+        isSure: (Item) -> Boolean = { true },
         onEnd: () -> Unit = {},
         onYes: () -> Unit = {},
     ) {
         val go = { isForGood: Boolean ->
             now.update { it.copy(asked = null, picked = null, notice = null) }
             onYes()
-            run(items.map { it.file }, isForGood, onEnd)
+            val files = items.filter(isSure).map { it.file }
+            if (files.isEmpty()) onEnd() else run(files, isForGood, onEnd)
         }
         val forGood = { go(true) }.takeIf { canBeForGood }
         val hasFolders = items.any { it.isFolder }

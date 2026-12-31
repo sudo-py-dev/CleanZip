@@ -12,6 +12,8 @@ object KindColors {
     val app = Color(0xFF4F9A3C)
     val archive = Color(0xFF3F5FEA)
 
+    val cache = Color(0xFF1E93A6)
+
     /** What fills the phone and is no file to look at. */
     val apps = Color(0xFF6F7FA8)
     val rest = Color(0xFFB08968)

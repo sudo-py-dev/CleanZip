@@ -47,6 +47,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
 - **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
 - **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
+- **Makes room:** the cache of all apps, the bin, installers you do not need any more, empty folders, broken downloads and old files.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
 - **Shows what it does.** Hold a file and the bar opens. It becomes a ring that fills while your files come out.
@@ -77,6 +78,7 @@ Your files never leave your phone. CleanFolder uses the internet for one thing: 
 | Finger or face | To open a saved password. Android does the check, the app never sees your finger or face |
 | Internet, install updates | To look for a new version on GitHub and give it to Android, which asks you. Not in the version for Google Play |
 | See if there is internet | Android wants it for the daily look. Not in the version for Google Play |
+| See how big apps are (usage access) | Only if you want to see the size of each app and its cache. It is off until you turn it on in the settings of Android |
 | Work in the background, keep awake | So long work does not break off when the screen goes dark |
 
 ## For developers

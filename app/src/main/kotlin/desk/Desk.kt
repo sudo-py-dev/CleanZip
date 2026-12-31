@@ -10,8 +10,10 @@ import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.Texts
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.NothingInstalled
 import com.cleanzip.app.inside.Node
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -42,6 +44,7 @@ class Desk(
     private val traces: Traces = Traces(),
     lastSpeed: LastSpeed = Forgotten,
     keptTray: KeptTray = NoTray,
+    installed: Installed = NothingInstalled,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
@@ -61,7 +64,7 @@ class Desk(
     val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
     val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
-    val filling = Filling(now, picking, folders, scope, io)
+    val filling = Filling(now, picking, folders, installed, scope, io)
     val showing = Showing(now, picking, carrying)
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
