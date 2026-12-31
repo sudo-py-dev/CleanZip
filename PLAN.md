@@ -153,4 +153,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.4.0 | Previews and app icons in the list, opening files from an archive, Open with, updates at a known hour, a smaller app | The same |
 | 0.4.1 | Safe from archives that are made to do harm | The same |
 | 0.4.2 | Hebrew names in old archives | The same |
-| 1.0.0 | Google Play and GitHub | Approved and published |
+| 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
+| 1.0.0 | Google Play too | Approved and published |

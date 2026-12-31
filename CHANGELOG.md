@@ -1,5 +1,15 @@
 # Changes
 
+## 0.5.0
+
+The first version for everybody.
+
+- Opens RAR, ZIP, 7z, TAR and more, right inside your list of files.
+- Makes ZIP, 7z and TAR, with a password and in parts.
+- Opens, adds and deletes files inside an archive, without unpacking the rest.
+- Tests, converts and repairs archives, and keeps passwords safe behind your finger or face.
+- Free, no ads, and your files never leave your phone.
+
 ## 0.4.2
 
 - Hebrew names in old ZIP files are shown right, and the files get the right names.
