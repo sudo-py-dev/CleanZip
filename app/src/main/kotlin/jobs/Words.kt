@@ -40,6 +40,8 @@ internal val JobKind.title get() =
         JobKind.REPAIR -> R.string.repairing
         JobKind.CHANGE -> R.string.changing
         JobKind.DELETE -> R.string.deleting
+        JobKind.MOVE -> R.string.moving
+        JobKind.COPY -> R.string.copying
     }
 
 /** Without it, for a locked phone. */
@@ -51,6 +53,8 @@ internal val JobKind.shortTitle get() =
         JobKind.REPAIR -> R.string.work_repair
         JobKind.CHANGE -> R.string.work_change
         JobKind.DELETE -> R.string.work_delete
+        JobKind.MOVE -> R.string.work_move
+        JobKind.COPY -> R.string.work_copy
     }
 
 @get:DrawableRes
@@ -63,6 +67,8 @@ internal val JobKind.icon get() =
         JobKind.REPAIR -> R.drawable.ic_heal
         JobKind.CHANGE -> R.drawable.ic_edit
         JobKind.DELETE -> R.drawable.ic_delete
+        JobKind.MOVE -> R.drawable.ic_move
+        JobKind.COPY -> R.drawable.ic_copy
     }
 
 @Composable

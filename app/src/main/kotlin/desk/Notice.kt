@@ -46,6 +46,15 @@ sealed interface Notice {
         val left: Int,
     ) : Notice
 
+    /** Files were moved or copied. [left] could not be, or are still at their old place too. */
+    class Carried(
+        val files: Int,
+        val left: Int,
+        val isMove: Boolean,
+        /** Undo. */
+        val isBack: Boolean = false,
+    ) : Notice
+
     /** The phone or the app ended while it worked. */
     class Unfinished(
         val name: String,
@@ -55,9 +64,6 @@ sealed interface Notice {
 
     /** The button needs something that is chosen. */
     data object TickFirst : Notice
-
-    /** Only archives can be extracted. */
-    data object TickArchive : Notice
 
     /** It is lent, or still read. */
     data object CannotChange : Notice

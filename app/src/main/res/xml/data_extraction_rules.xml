@@ -17,6 +17,9 @@
         <exclude
             domain="sharedpref"
             path="history.xml" />
+        <exclude
+            domain="sharedpref"
+            path="tray.xml" />
         <!-- Another phone has another speed -->
         <exclude
             domain="sharedpref"

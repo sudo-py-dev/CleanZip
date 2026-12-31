@@ -23,6 +23,7 @@ import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.LocalListing
 import com.cleanzip.app.folders.MOST_LINES
+import com.cleanzip.app.folders.TrayActions
 import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.inside.Node
@@ -75,6 +76,16 @@ internal fun Files(
             },
             onExtract = rememberExtract(desk, state, askForNotes) { onScreen(Screen.EXTRACT) },
             onDelete = { desk.delete(state) },
+            onTake = { isMove ->
+                live.takeOff()
+                desk.carrying.take(isMove)
+            },
+            tray =
+                TrayActions(
+                    { desk.carrying.put().also { askForNotes() } },
+                    desk.carrying::undo,
+                    desk.carrying::leave,
+                ),
             onFresh = {
                 val fresh = state.fresh
                 if (fresh?.isFolder == true) desk.go(fresh.first)
@@ -165,7 +176,6 @@ private fun rememberExtract(
         when {
             opened?.work != null || (opened != null && opened.inside == null) -> Unit
             opened == null && state.picked.isNullOrEmpty() -> desk.say(Notice.TickFirst)
-            opened == null && state.pickedArchives.isEmpty() -> desk.say(Notice.TickArchive)
             extracting().asks -> onPage()
             extracting().to == ExtractTo.ASK -> ask()
             else -> desk.extract(extracting().course()).also { onStarted() }

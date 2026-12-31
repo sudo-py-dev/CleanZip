@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Job
+import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.inside.Node
 import com.cleanzip.app.live.Live
@@ -34,6 +35,9 @@ class FoldersActions(
     val onAdd: () -> Unit = {},
     val onExtract: () -> Unit = {},
     val onDelete: () -> Unit = {},
+    /** Into the tray. True: they leave their old place. */
+    val onTake: (Boolean) -> Unit = {},
+    val tray: TrayActions = TrayActions(),
     val onFresh: () -> Unit = {},
     val onPick: (Item) -> Unit = {},
     val onPickAll: () -> Unit = {},
@@ -96,6 +100,7 @@ fun FoldersScreen(
 private fun titleOf(state: DeskState): String {
     val count = state.ticked
     return when {
+        state.isCarrying && state.opened == null -> stringResource(R.string.where_to)
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         state.isChoosing -> stringResource(R.string.choose_files)
         else -> state.opened?.let { short(it.item.name) } ?: stringResource(R.string.app_name)

@@ -4,6 +4,7 @@ import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
@@ -36,6 +37,7 @@ class Desk(
     onFits: (File, String) -> Unit = { _, _ -> },
     private val traces: Traces = Traces(),
     lastSpeed: LastSpeed = Forgotten,
+    keptTray: KeptTray = NoTray,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
@@ -50,7 +52,8 @@ class Desk(
     val tools = Tools(now, jobs, opening, engines, after::ended)
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
-    val picking = Picking(now, jobs, after::ended, ::refresh)
+    val picking = Picking(now, jobs, after::ended, ::refresh, ::go)
+    val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
 
@@ -68,8 +71,7 @@ class Desk(
     fun go(folder: File?) {
         opening.close()
         now.update {
-            // Only for an archive files are looked for in many folders
-            it.copy(folder, items = null, notice = null, fresh = null, picked = it.adding?.let { emptySet() })
+            it.rested().copy(folder, items = null, picked = it.adding?.let { emptySet() })
         }
         shelf.read(folder)
         if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
@@ -128,7 +130,7 @@ class Desk(
 
     /** False when it is a file for another app. */
     fun tap(item: Item): Boolean {
-        now.update { it.copy(notice = null, fresh = null) }
+        now.update { it.rested() }
         when {
             item.isFolder -> go(item.file)
             now.value.picked != null -> compressing.turn(item.file)

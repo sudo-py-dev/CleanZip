@@ -2,9 +2,14 @@ package com.cleanzip.app.folders
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.jobs.howFar
 import com.cleanzip.app.jobs.titleOf
 import com.cleanzip.app.live.BarActions
@@ -67,21 +72,29 @@ private fun toolsFor(
     usable: Usable,
 ): List<Tool> {
     val isInside = state.opened != null
+    if (state.isCarrying && !isInside) {
+        val make =
+            Tool(stringResource(R.string.new_folder), actions.more.onNewFolder) { PlainTool(R.drawable.ic_folder_new) }
+        return if (usable.canMakeFolder) listOf(make) else emptyList()
+    }
     val picked = state.picked.orEmpty()
-    // Only archives are chosen: they want to be opened. Anything else wants to become one
-    val isExtracting = isInside || picked.isEmpty() || state.pickedArchives.size == picked.size
+    // Only archives want to be opened. It stays as it was while the bar closes
+    var isExtracting by remember { mutableStateOf(true) } // why: Compose keeps it in here
+    if (isInside || picked.isNotEmpty()) isExtracting = isInside || state.pickedArchives.size == picked.size
     val primary = MaterialTheme.colorScheme.primary
     val add = stringResource(if (isInside) R.string.add else R.string.compress)
-    val send =
-        Tool(stringResource(R.string.send), actions.more.onSend, isOn = usable.canSend, isExtra = true) {
-            PlainTool(R.drawable.ic_share)
-        }
+    val take = { icon: Int, isMove: Boolean, name: String ->
+        Tool(name, { actions.onTake(isMove) }, isMain = isMove && !isExtracting, isExtra = true) { PlainTool(icon) }
+    }
+    val copy = take(R.drawable.ic_copy, false, stringResource(R.string.copy))
+    val move = take(R.drawable.ic_move, true, stringResource(R.string.move))
     return listOfNotNull(
-        Tool(add, actions.onAdd, isMain = !isExtracting) { ParcelTool(primary) },
-        Tool(stringResource(R.string.extract), actions.onExtract, isMain = isExtracting) {
+        Tool(add, actions.onAdd) { ParcelTool(primary) },
+        Tool(stringResource(R.string.extract), actions.onExtract, isMain = isExtracting, isShy = !isExtracting) {
             PlainTool(R.drawable.ic_extract)
         },
-        send.takeUnless { isInside },
+        copy.takeUnless { isInside },
+        move.takeUnless { isInside },
         Tool(stringResource(R.string.delete), actions.onDelete) { PlainTool(R.drawable.ic_delete) },
     )
 }

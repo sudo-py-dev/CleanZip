@@ -25,10 +25,11 @@ import com.cleanzip.app.inside.Node
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
+import com.cleanzip.app.tools.FolderDialog
 import com.cleanzip.app.tools.RenameDialog
 
 /** What lies over the folders. */
-internal enum class Over { INFO, RENAME }
+internal enum class Over { INFO, RENAME, FOLDER }
 
 /** The open archive, or the one thing that is chosen. */
 private fun DeskState.named() = opened?.item ?: picked?.singleOrNull()
@@ -40,6 +41,10 @@ internal fun ToolsOver(
     state: DeskState,
     onClose: () -> Unit,
 ) {
+    if (over == Over.FOLDER) {
+        val folder = state.folder ?: return LaunchedEffect(Unit) { onClose() }
+        return FolderDialog(folder, desk.picking::newFolder, onClose)
+    }
     val file = state.named() ?: return LaunchedEffect(Unit) { onClose() }
     when (over) {
         Over.INFO -> {
@@ -48,7 +53,7 @@ internal fun ToolsOver(
             }
             facts?.let { FactsSheet(file.name, it, onClose) }
         }
-        Over.RENAME -> {
+        else -> {
             val rename = { name: String ->
                 if (state.opened != null) desk.changing.rename(name) else desk.picking.rename(file, name)
             }
@@ -68,6 +73,7 @@ internal fun moreActions(
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     return MoreActions(
+        onNewFolder = { onOver(Over.FOLDER) },
         onTest = desk.tools::test,
         onRepair = { state.opened?.let { desk.tools.mend(it.item) } },
         onConvert = { onScreen(Screen.CONVERT) },
@@ -105,6 +111,7 @@ internal fun usable(state: DeskState): Usable {
             .orEmpty()
             .filter { it.file in state.picked.orEmpty() }
     return Usable(
+        canMakeFolder = state.folder != null && !state.isGuest && state.opened == null && state.picked == null,
         hasArchive = contents != null,
         canRepair = !state.isGuest && contents?.format == Format.ZIP,
         canRename = !state.isGuest && file != null && isWhole && state.jobs.none { it.needs(file) },

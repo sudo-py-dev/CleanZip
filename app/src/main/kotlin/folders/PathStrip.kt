@@ -37,11 +37,12 @@ internal fun ColumnScope.Foot(
 ) {
     state.notice?.let { Said(it) }
     // Only what the bar does not show
-    state.nextJob?.takeIf { live.stage(state) != Stage.WORKING }?.let { job ->
+    state.nextJob?.takeIf { live.stage(state) != Stage.WORKING && it.id != state.tray?.job }?.let { job ->
         val waiting = state.jobs.count { it.isOpen } - 1
         JobStrip(job, waiting, actions.more.onJobs) { actions.onStopJob(job) }
     }
-    nextFor(state, actions)?.let { Buttons { WorkButton(it) } }
+    TrayPart(state, actions.tray, actions.onStopJob)
+    if (state.tray == null) nextFor(state, actions)?.let { Buttons { WorkButton(it) } }
     Box(Modifier.fillMaxWidth().heightIn(min = Size.choice).padding(horizontal = Space.l), Alignment.CenterStart) {
         PlaceOf(path)
     }

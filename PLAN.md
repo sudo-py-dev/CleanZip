@@ -72,16 +72,16 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Something else is touched while the ring runs, or Hide | The bar closes, and the work goes on in one line at the bottom | yes |
 | The phone lies sideways | The bar stays a bar, because the list needs the room. Work is shown at the bottom | yes |
 | Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
-| Move or Copy is pressed (0.7.0, down to "What fills the phone") | The ticked files lie in a tray at the bottom, and it comes along into every folder. Nothing is moved until "Move here" or "Copy here" is pressed | not yet |
-| Android closes the app while the tray is full | The tray is there again. A file that is gone by then is named, the others go | not yet |
-| Moved on the same storage | It is there at once, whole or not at all | not yet |
-| Moved to a card or a USB stick | Copied, read back and compared, and only then the first one is deleted, file by file | not yet |
-| The phone turns off, the card is pulled out, or Stop, in the middle | Each file is whole in at least one of the two places. The half one is removed | not yet |
-| A file or folder with this name is there | Replace, Skip or Keep both, as when extracting. Two folders become one, and nothing in them is lost | not yet |
-| A folder is moved into itself, or where it already is | It says so, and nothing happens | not yet |
-| Too little space, or a file too big for the card (4 GB on FAT32) | It says so before it starts | not yet |
-| Undo after a move | All goes back. What was changed or taken since then stays, and it says so | not yet |
-| New folder | Asks for the name, makes it, and shows it. A name that is taken or not allowed is said at once | not yet |
+| Move or Copy is pressed (0.7.0, down to "What fills the phone") | The ticked files lie in a tray at the bottom, and it comes along into every folder. Nothing is moved until "Move here" or "Copy here" is pressed | `CarryingTest`, `AppTest`, `TrayPicturesTest` |
+| Android closes the app while the tray is full | The tray is there again. A file that is gone by then is named, the others go | `CarryingTest`, `MoverTest` |
+| Moved on the same storage | It is there at once, whole or not at all | `MoverTest` |
+| Moved to a card or a USB stick | Copied, read back and compared, and only then the first one is deleted, file by file | `MoverTest`, with a real second storage |
+| The phone turns off, the card is pulled out, or Stop, in the middle | Each file is whole in at least one of the two places. The half one is removed | `MoverTest` for Stop, `CompressorTest` for what is left |
+| A file or folder with this name is there | Replace, Skip or Keep both, as when extracting. Two folders become one, and nothing in them is lost | `MoverTest`, `CarryingTest` |
+| A folder is moved into itself, or where it already is | The button waits gray there, and nothing happens | `MoverTest`, `CarryingTest` |
+| Too little space, or a file too big for the card (4 GB on FAT32) | It says so before it starts | `MoverTest` for the space. The 4 GB only on a real card |
+| Undo after a move | All goes back. What is gone by then, or whose old place is taken, stays, and it says so | `MoverTest`, `CarryingTest` |
+| New folder | Asks for the name, makes it, and shows it. A name that is taken or not allowed is said at once | `CarryingTest`, `AppTest` |
 | Files of the phone are deleted | Asks as before. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | not yet |
 | Put back from the bin | To where it was, also when that folder is gone. A taken name keeps both | not yet |
 | The 7 days are over | Gone at the next start of the app. The bin says how many days are left | not yet |

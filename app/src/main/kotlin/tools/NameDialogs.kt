@@ -1,5 +1,6 @@
 package com.cleanzip.app.tools
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -13,7 +14,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
+import com.cleanzip.app.desk.textOf
+import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.ending
+import com.cleanzip.app.engine.problemWith
 import com.cleanzip.app.ui.Ask
 import com.cleanzip.app.ui.ControlShape
 import com.cleanzip.app.ui.QuietButton
@@ -27,21 +31,46 @@ fun RenameDialog(
     file: File,
     onRename: (String) -> Unit,
     onClose: () -> Unit,
+) = NameDialog(R.drawable.ic_edit, R.string.rename, onRename, onClose, file.name.removeSuffix(file.ending), file.ending)
+
+/** A name that cannot be is said while it is written. */
+@Composable
+fun FolderDialog(
+    into: File,
+    onMake: (String) -> Unit,
+    onClose: () -> Unit,
+) = NameDialog(R.drawable.ic_folder_new, R.string.new_folder, onMake, onClose, button = R.string.make) {
+    problemWith(it, into)
+}
+
+@Composable
+private fun NameDialog(
+    @DrawableRes icon: Int,
+    title: Int,
+    onName: (String) -> Unit,
+    onClose: () -> Unit,
+    start: String = "",
+    ending: String = "",
+    button: Int = title,
+    problemOf: (String) -> Problem? = { null },
 ) {
-    val name = rememberTextFieldState(file.name.removeSuffix(file.ending))
+    val name = rememberTextFieldState(start)
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
+    val now = name.text.toString()
+    val problem = remember(now) { if (now.isBlank()) null else problemOf(now) }
     val send = {
-        if (name.text.isNotBlank()) {
+        if (now.isNotBlank() && problem == null) {
             onClose()
-            onRename(name.text.toString())
+            onName(now)
         }
     }
+    val below = problem?.let { textOf(it) } ?: ending.takeIf { it.isNotEmpty() }?.let(::together)
     Ask(
-        R.drawable.ic_edit,
-        stringResource(R.string.rename),
+        icon,
+        stringResource(title),
         onClose,
-        { QuietButton(stringResource(R.string.rename), send) },
+        { QuietButton(stringResource(button), send) },
         { QuietButton(stringResource(R.string.cancel), onClose) },
     ) {
         // The other kind of field, with a value, never comes to rest in a dialog and would empty the battery
@@ -49,7 +78,8 @@ fun RenameDialog(
             name,
             Modifier.fillMaxWidth().focusRequester(focus),
             label = { Text(stringResource(R.string.name)) },
-            supportingText = file.ending.takeIf { it.isNotEmpty() }?.let { { Text(together(it)) } },
+            supportingText = below?.let { { Text(it) } },
+            isError = problem != null,
             lineLimits = TextFieldLineLimits.SingleLine,
             shape = ControlShape,
             colors = fieldColors(),

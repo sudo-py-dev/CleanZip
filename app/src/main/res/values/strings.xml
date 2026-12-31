@@ -373,7 +373,6 @@
     <string name="history">History</string>
     <string name="no_history">Folders and archives that you open are shown here.</string>
     <string name="tick_first">Tick files first</string>
-    <string name="tick_archive">Tick an archive, or open one</string>
     <string name="cannot_change">This archive cannot be changed here. Extract it first.</string>
     <string name="open_locked">This one has a password. Open it by itself.</string>
     <string name="open_huge">This one becomes very big. Open it by itself.</string>
@@ -451,5 +450,43 @@
     <plurals name="not_deleted">
         <item quantity="one">%1$d could not be deleted.</item>
         <item quantity="other">%1$d could not be deleted.</item>
+    </plurals>
+    <string name="move">Move</string>
+    <string name="move_here">Move here</string>
+    <string name="copy_here">Copy here</string>
+    <string name="where_to">Where to?</string>
+    <string name="open_their_folder">Open a folder first</string>
+    <string name="undo">Undo</string>
+    <string name="new_folder">New folder</string>
+    <string name="make">Make</string>
+    <string name="moving">Moving %1$s</string>
+    <string name="copying">Copying %1$s</string>
+    <string name="work_move">Moving files</string>
+    <string name="work_copy">Copying files</string>
+    <string name="same_place">They are in this folder already</string>
+    <string name="into_itself">A folder cannot go into itself</string>
+    <string name="name_taken">This name is taken</string>
+    <string name="bad_name">A name cannot have : * ? \" &lt; &gt; | / \\, or be so long</string>
+    <string name="help_move">Copy and move</string>
+    <string name="help_move_about">Tick files, then touch Copy or Move. They lie at the bottom and come along. Open the folder where they go, and touch the button.</string>
+    <plurals name="are_in">
+        <item quantity="one">%1$d item is in %2$s</item>
+        <item quantity="other">%1$d items are in %2$s</item>
+    </plurals>
+    <plurals name="moved_files">
+        <item quantity="one">%1$d file was moved.</item>
+        <item quantity="other">%1$d files were moved.</item>
+    </plurals>
+    <plurals name="copied_files">
+        <item quantity="one">%1$d file was copied.</item>
+        <item quantity="other">%1$d files were copied.</item>
+    </plurals>
+    <plurals name="moved_back">
+        <item quantity="one">%1$d file is back in its place.</item>
+        <item quantity="other">%1$d files are back in their places.</item>
+    </plurals>
+    <plurals name="left_behind">
+        <item quantity="one">%1$d stayed at its old place.</item>
+        <item quantity="other">%1$d stayed at their old place.</item>
     </plurals>
 </resources>

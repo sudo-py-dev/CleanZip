@@ -1,9 +1,10 @@
 package com.cleanzip.app.desk
 
+import com.cleanzip.app.engine.Arrived
 import com.cleanzip.app.engine.Problem
 import java.io.File
 
-enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE }
+enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE, MOVE, COPY }
 
 /** Work with one archive. [file] is the archive that is read or made. */
 data class Job(
@@ -24,10 +25,12 @@ data class Job(
 ) {
     val isOpen get() = ending == null
 
+    val isCarrying get() = kind == JobKind.MOVE || kind == JobKind.COPY
+
     /** The archive that it reads. Null when it makes one out of files. */
     val archive: File? get() =
         when (kind) {
-            JobKind.COMPRESS, JobKind.DELETE -> null
+            JobKind.COMPRESS, JobKind.DELETE, JobKind.MOVE, JobKind.COPY -> null
             JobKind.CONVERT, JobKind.REPAIR -> beside
             JobKind.EXTRACT, JobKind.TEST, JobKind.CHANGE -> file
         }
@@ -56,6 +59,8 @@ sealed interface Ending {
         val bytes: Long,
         /** What else there is to say, such as files that are broken. */
         val note: Notice? = null,
+        /** Files were moved or copied. */
+        val arrived: Arrived? = null,
     ) : Ending
 
     /** So many finished files are there. */

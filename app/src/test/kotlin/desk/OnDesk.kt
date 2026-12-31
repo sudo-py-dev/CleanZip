@@ -3,6 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
@@ -28,6 +29,7 @@ abstract class OnDesk {
     protected val download by lazy { phone.resolve("Download").apply { mkdir() } }
     protected val borrowed by lazy { Borrowed(folder.root.resolve("borrowed")) }
     protected val kept = ArrayList<Pair<String, String>>()
+    protected val mover by lazy { Mover(Halves(folder.root.resolve("carried"))) }
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)

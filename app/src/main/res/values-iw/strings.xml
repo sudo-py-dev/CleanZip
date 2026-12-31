@@ -393,7 +393,6 @@
     <string name="history">היסטוריה</string>
     <string name="no_history">כאן מופיעות התיקיות והארכיונים שפתחת.</string>
     <string name="tick_first">קודם צריך לסמן קבצים</string>
-    <string name="tick_archive">צריך לסמן ארכיון, או לפתוח אחד</string>
     <string name="cannot_change">אי אפשר לשנות כאן את הארכיון הזה. קודם צריך לחלץ אותו.</string>
     <string name="open_locked">לארכיון הזה יש סיסמה. צריך לפתוח אותו לבד.</string>
     <string name="open_huge">הארכיון הזה הופך לגדול מאוד. צריך לפתוח אותו לבד.</string>
@@ -476,5 +475,48 @@
         <item quantity="one">פריט אחד לא נמחק.</item>
         <item quantity="two">שני פריטים לא נמחקו.</item>
         <item quantity="other">%1$d פריטים לא נמחקו.</item>
+    </plurals>
+    <string name="move">העברה</string>
+    <string name="move_here">העברה לכאן</string>
+    <string name="copy_here">העתקה לכאן</string>
+    <string name="where_to">לאן?</string>
+    <string name="open_their_folder">קודם פותחים תיקייה</string>
+    <string name="undo">ביטול ההעברה</string>
+    <string name="new_folder">תיקייה חדשה</string>
+    <string name="make">יצירה</string>
+    <string name="moving">העברת %1$s</string>
+    <string name="copying">העתקת %1$s</string>
+    <string name="work_move">העברת קבצים</string>
+    <string name="work_copy">העתקת קבצים</string>
+    <string name="same_place">הם כבר בתיקייה הזאת</string>
+    <string name="into_itself">אי אפשר להעביר תיקייה לתוך עצמה</string>
+    <string name="name_taken">השם הזה תפוס</string>
+    <string name="bad_name">בשם אי אפשר : * ? \" &lt; &gt; | / \\, והוא לא יכול להיות ארוך כל כך</string>
+    <string name="help_move">העתקה והעברה</string>
+    <string name="help_move_about">מסמנים קבצים ונוגעים בהעתקה או בהעברה. הם מחכים למטה ובאים יחד. פותחים את התיקייה שאליה הם הולכים ונוגעים בכפתור.</string>
+    <plurals name="are_in">
+        <item quantity="one">פריט אחד נמצא ב-%2$s</item>
+        <item quantity="two">שני פריטים נמצאים ב-%2$s</item>
+        <item quantity="other">%1$d פריטים נמצאים ב-%2$s</item>
+    </plurals>
+    <plurals name="moved_files">
+        <item quantity="one">קובץ אחד הועבר.</item>
+        <item quantity="two">שני קבצים הועברו.</item>
+        <item quantity="other">%1$d קבצים הועברו.</item>
+    </plurals>
+    <plurals name="copied_files">
+        <item quantity="one">קובץ אחד הועתק.</item>
+        <item quantity="two">שני קבצים הועתקו.</item>
+        <item quantity="other">%1$d קבצים הועתקו.</item>
+    </plurals>
+    <plurals name="moved_back">
+        <item quantity="one">קובץ אחד חזר למקומו.</item>
+        <item quantity="two">שני קבצים חזרו למקומם.</item>
+        <item quantity="other">%1$d קבצים חזרו למקומם.</item>
+    </plurals>
+    <plurals name="left_behind">
+        <item quantity="one">פריט אחד נשאר במקומו הישן.</item>
+        <item quantity="two">שני פריטים נשארו במקומם הישן.</item>
+        <item quantity="other">%1$d פריטים נשארו במקומם הישן.</item>
     </plurals>
 </resources>

@@ -27,7 +27,7 @@ class JobsTest {
     private fun add(
         name: String,
         run: (Watcher) -> Ending,
-    ) = jobs.add(Job(0, JobKind.COMPRESS, File(name), Work(100)), run) {}
+    ) = jobs.add(Job(0, JobKind.COMPRESS, File(name), Work(100)), run, {})
 
     @Test
     fun `five jobs run one after the other, in order`() {

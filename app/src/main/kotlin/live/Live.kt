@@ -61,6 +61,11 @@ class Live {
 
     /** Where the bar is on the screen. */
     var origin = Offset.Zero // why: like the place of a line, it is only read when something is drawn
+
+    /** Where the files lay that come along now. They fly from there into the tray. */
+    var starts = emptyMap<String, Offset>()
+        private set // why: it is only read when the tray comes
+
     private val spots = mutableMapOf<String, Spot>()
 
     /** The job that the person put away, or that was shown to its end. */
@@ -85,7 +90,7 @@ class Live {
         return when {
             state.adding != null -> Stage.SHUT
             state.ticked > 0 -> Stage.CHOOSING
-            job != null -> if (job.id == hidden) Stage.SHUT else Stage.WORKING
+            job != null -> if (job.id == hidden || job.id == state.tray?.job) Stage.SHUT else Stage.WORKING
             shown != hidden && state.jobs.any { it.id == shown && it.ending is Ending.Done } -> Stage.DONE
             else -> Stage.SHUT
         }
@@ -118,6 +123,16 @@ class Live {
             flights += Flight(key, spot.kind, where.positionInRoot(), spot.face)
         }
         flights.forEach { scope.launch { if (spots[it.key]?.isChosen != false) it.part.animateTo(1f, Motion.scene()) } }
+    }
+
+    /** The chosen ones leave their lines, and not for the bar. */
+    fun takeOff() {
+        starts =
+            spots
+                .filter { it.value.isChosen }
+                .mapNotNull { (key, spot) -> spot.where?.takeIf { it.isAttached }?.let { key to it.positionInRoot() } }
+                .toMap()
+        flights.clear()
     }
 
     @Composable

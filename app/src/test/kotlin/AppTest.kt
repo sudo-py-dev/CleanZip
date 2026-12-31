@@ -537,14 +537,31 @@ class AppTest {
     }
 
     @Test
+    fun `chosen files come along into a new folder, are put down there, and Undo brings them back`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        touch("Choose a.txt")
+        touch("Move")
+        shows("Where to?")
+        shows("Open a folder first")
+        touch("New folder")
+        compose.onNode(hasSetTextAction()).performTextInput("Work")
+        press("Make")
+        press("Move here")
+        shows("1 item is in Work")
+        assertEquals(listOf("a.txt"), download.resolve("Work").list()?.asList())
+        press("Undo")
+        shows("1 file is back in its place.")
+        assertTrue(download.resolve("a.txt").exists())
+    }
+
+    @Test
     fun `a tool with nothing chosen says what to do first`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
         touch("Extract")
         shows("Tick files first")
         touch("Choose a.txt")
-        touch("Extract")
-        shows("Tick an archive, or open one")
+        compose.onNodeWithContentDescription("Extract").assertDoesNotExist() // nothing there can be extracted
         touch("Stop choosing")
         shows("CleanFolder")
     }

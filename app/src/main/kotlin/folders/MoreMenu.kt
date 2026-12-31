@@ -25,6 +25,7 @@ import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 
 class MoreActions(
+    val onNewFolder: () -> Unit = {},
     val onTest: () -> Unit = {},
     val onRepair: () -> Unit = {},
     val onConvert: () -> Unit = {},
@@ -40,6 +41,8 @@ class MoreActions(
 
 /** What can be done with the open archive, or with what is chosen. The rest is not in the menu. */
 class Usable(
+    /** A folder of the phone is shown. */
+    val canMakeFolder: Boolean = false,
     /** An archive is open, and its files are known. */
     val hasArchive: Boolean = false,
     val canRepair: Boolean = false,
@@ -48,7 +51,7 @@ class Usable(
     /** One file is chosen, on the phone or in the archive. */
     val canOpenWith: Boolean = false,
 ) {
-    val hasAny get() = hasArchive || canRepair || canRename || canSend || canOpenWith
+    val hasAny get() = canMakeFolder || hasArchive || canRepair || canRename || canSend || canOpenWith
 }
 
 /** The three dots, and what comes down from them. */
@@ -90,6 +93,7 @@ internal fun MoreLines(
     Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
     Line(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
     if (usable.hasAny) HorizontalDivider()
+    if (usable.canMakeFolder) Line(R.drawable.ic_folder_new, R.string.new_folder, then(actions.onNewFolder))
     if (usable.hasArchive) Line(R.drawable.ic_verified, R.string.test, then(actions.onTest))
     if (usable.canRepair) Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
     if (usable.hasArchive) Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))

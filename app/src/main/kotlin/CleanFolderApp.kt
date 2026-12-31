@@ -21,6 +21,7 @@ import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.FirstFolder
 import com.cleanzip.app.settings.History
 import com.cleanzip.app.settings.SavedSpeed
+import com.cleanzip.app.settings.SavedTray
 import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -92,6 +93,7 @@ class CleanFolderApp : Application() {
             passwords::keep,
             traces,
             lastSpeed,
+            SavedTray(getSharedPreferences("tray", MODE_PRIVATE)),
         )
     }
 

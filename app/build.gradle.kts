@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleanzip.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 12
-        versionName = "0.6.0"
+        versionCode = 13
+        versionName = "0.7.0"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {

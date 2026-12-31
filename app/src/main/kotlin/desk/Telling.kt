@@ -18,6 +18,15 @@ internal fun MutableStateFlow<DeskState>.tell(job: Job) =
             }
         state.copy(
             notice = notice ?: state.notice,
-            fresh = if (isNew) Fresh(made, job.beside, job.kind == JobKind.EXTRACT) else state.fresh,
+            fresh =
+                if (isNew) {
+                    Fresh(
+                        made,
+                        if (job.isCarrying) made.first() else job.beside,
+                        job.kind == JobKind.EXTRACT,
+                    )
+                } else {
+                    state.fresh
+                },
         )
     }

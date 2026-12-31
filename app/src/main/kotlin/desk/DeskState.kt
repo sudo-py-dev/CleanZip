@@ -37,6 +37,8 @@ data class DeskState(
     val guest: File? = null,
     /** What is [picked] goes into this archive. Null: into a new one. */
     val adding: Adding? = null,
+    /** What is copied or moved. */
+    val tray: Tray? = null,
 ) {
     /** The own question goes before the one of a job. */
     val question get() = asked ?: jobs.firstNotNullOfOrNull { it.asks }
@@ -143,9 +145,10 @@ internal fun MutableStateFlow<DeskState>.change(
 
 internal fun MutableStateFlow<DeskState>.ask(question: Question?) = update { it.copy(asked = question) }
 
-/** The open archive shows the job that is about it. */
+/** The open archive and the tray show the job that is about them. A tray whose job was taken out goes, too. */
 internal fun DeskState.with(jobs: List<Job>): DeskState {
-    val opened = opened ?: return copy(jobs = jobs)
+    val tray = tray?.takeIf { it.job == null || jobs.any { job -> job.id == it.job } }
+    val opened = opened ?: return copy(jobs = jobs, tray = tray)
     val job = jobs.find { it.isFor(opened.item) }
-    return copy(jobs = jobs, opened = opened.copy(work = job?.work, chosen = job?.chosen ?: opened.chosen))
+    return copy(jobs = jobs, tray = tray, opened = opened.copy(work = job?.work, chosen = job?.chosen ?: opened.chosen))
 }

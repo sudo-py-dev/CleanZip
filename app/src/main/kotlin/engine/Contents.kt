@@ -90,6 +90,18 @@ sealed class Problem : Exception() {
 
     /** The archive is another one than the person saw. */
     class Changed : Problem()
+
+    /** All of it is in this folder already. */
+    class SamePlace : Problem()
+
+    /** Something else has this name. */
+    class NameTaken : Problem()
+
+    /** A memory card does not take it, or nobody could see the end of it. */
+    class BadName : Problem()
+
+    /** A folder cannot go into itself. */
+    class IntoItself : Problem()
 }
 
 /** Why [file], which has [length] bytes now, cannot grow. [needed] is what was still to come. */
@@ -109,4 +121,4 @@ internal fun writeProblem(
 
 /** Less free space than this, and an error while writing means that the phone is full. */
 internal const val NEARLY_FULL = 1_000_000L
-private const val MOST_ON_OLD_CARD = 4_294_967_295L
+internal const val MOST_ON_OLD_CARD = 4_294_967_295L

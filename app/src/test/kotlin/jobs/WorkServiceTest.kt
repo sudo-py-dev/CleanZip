@@ -59,7 +59,7 @@ class WorkServiceTest {
 
     @Test
     fun `work goes on with an even bar and Stop in the notification`() {
-        jobs.add(like, ::workHalf) {}
+        jobs.add(like, ::workHalf, {})
         main().idle()
         assertEquals(WorkService::class.java.name, shadowOf(app).nextStartedService.component?.className)
         assertTrue(told.await(10, TimeUnit.SECONDS))

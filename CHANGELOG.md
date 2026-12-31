@@ -1,5 +1,11 @@
 # Changes
 
+## 0.7.0
+
+- Copy and move files: they lie at the bottom and come along until you put them down. Undo brings them back.
+- A file that goes to a card is read back and compared before the first one is deleted.
+- New folder.
+
 ## 0.6.0
 
 - A new name: CleanZip is CleanFolder now.

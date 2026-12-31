@@ -29,6 +29,7 @@ internal fun NoticeLine(notice: Notice) {
         notice is Notice.Stopped ||
             notice is Notice.Unfinished ||
             notice is Notice.Changed ||
+            (notice is Notice.Carried && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
     val colors = MaterialTheme.colorScheme
@@ -82,13 +83,27 @@ internal fun textOf(notice: Notice): String =
                 pluralStringResource(R.plurals.deleted_files, notice.files, notice.files),
                 notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_deleted, it, it) },
             ).joinToString(" ")
+        is Notice.Carried -> carriedText(notice)
         is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
         Notice.TickFirst -> stringResource(R.string.tick_first)
-        Notice.TickArchive -> stringResource(R.string.tick_archive)
         Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)
     }
+
+@Composable
+private fun carriedText(carried: Notice.Carried): String {
+    val went =
+        when {
+            carried.isBack -> R.plurals.moved_back
+            carried.isMove -> R.plurals.moved_files
+            else -> R.plurals.copied_files
+        }
+    return listOfNotNull(
+        pluralStringResource(went, carried.files, carried.files),
+        carried.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.left_behind, it, it) },
+    ).joinToString(" ")
+}
 
 @Composable
 private fun testedText(tested: Notice.Tested): String {
@@ -112,5 +127,9 @@ internal fun textOf(problem: Problem): String =
         is Problem.HasBroken -> pluralStringResource(R.plurals.has_broken, problem.count, problem.count)
         is Problem.ZipPassword -> stringResource(R.string.zip_password)
         is Problem.Changed -> stringResource(R.string.changed_meanwhile)
+        is Problem.SamePlace -> stringResource(R.string.same_place)
+        is Problem.IntoItself -> stringResource(R.string.into_itself)
+        is Problem.NameTaken -> stringResource(R.string.name_taken)
+        is Problem.BadName -> stringResource(R.string.bad_name)
         is Problem.NotMade -> stringResource(R.string.not_made)
     }

@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.live.rises
@@ -87,7 +88,7 @@ internal val Item.hasFace get() = !isFolder && kind != Kind.ARCHIVE
 internal fun canPick(
     item: Item,
     state: DeskState,
-) = item.kind != Kind.PHONE && item.kind != Kind.CARD && !state.isGuest
+) = !state.isCarrying && item.kind != Kind.PHONE && item.kind != Kind.CARD && !state.isGuest
 
 /** The size and the day. A folder without a day says how much is in it. */
 @Composable

@@ -34,6 +34,7 @@ internal fun Tools(
     if (isGone) return
     val wide = with(LocalDensity.current) { places.wordWide.toDp() }
     tools.forEachIndexed { n, tool ->
+        if (tool.isShy && isOpen) return@forEachIndexed
         if (isOpen) {
             Box(
                 Modifier.requiredWidthIn(max = wide).middleAt({ places.word(n) }) {
@@ -42,7 +43,11 @@ internal fun Tools(
             ) { Word(tool.word) }
         }
         if (!tool.isExtra || isOpen) {
-            val look = Modifier.middleAt({ places.tool(n) }) { if (tool.isExtra) alpha = places.open.coerceIn(0f, 1f) }
+            val look =
+                Modifier.middleAt({ places.tool(n) }) {
+                    if (tool.isExtra) alpha = places.open.coerceIn(0f, 1f)
+                    if (tool.isShy) alpha = (1 - places.open * 2).coerceIn(0f, 1f)
+                }
             Box(look.graphicsLayer { alpha = (1 - places.ring * 1.3f).coerceIn(0f, 1f) }) {
                 RoundTool(tool, stage == Stage.CHOOSING) { live.open.value }
             }

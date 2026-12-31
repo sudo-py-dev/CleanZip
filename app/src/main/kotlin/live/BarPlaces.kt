@@ -69,6 +69,7 @@ internal class BarPlaces(
     private val isTurned: Boolean,
     private val tools: List<Tool>,
 ) {
+    private val shown = tools.filterNot { it.isShy }
     private val touch = with(density) { Size.touchMin.toPx() }
     private val badge = with(density) { Size.badge.toPx() }
     private val edge = with(density) { Space.xs.toPx() }
@@ -77,7 +78,7 @@ internal class BarPlaces(
     val ring get() = live.ring.value
 
     /** For one word, so that it does not touch the next one. */
-    val wordWide = (hand / maxOf(tools.size, FEWEST) - edge).toInt()
+    val wordWide = (hand / maxOf(shown.size, FEWEST) - edge).toInt()
     private val middle = Offset(left + wide / 2, heights.ring)
 
     private fun at(
@@ -89,17 +90,21 @@ internal class BarPlaces(
     private fun inBar(n: Int) = at(wide - edge - touch * (n + 0.5f), heights.top + heights.bar / 2)
 
     private fun onCurve(
-        n: Int,
+        tool: Int,
         y: Float,
     ): Offset {
-        val half = (tools.size - 1) / 2f
+        val n = shown.indexOf(tools[tool]).toFloat()
+        val half = (shown.size - 1) / 2f
         val far = if (half == 0f) 0f else (n - half) / half
-        return at((wide - hand) / 2 + hand * (n + 0.5f) / tools.size, y + heights.curve * (1f - far * far))
+        return at((wide - hand) / 2 + hand * (n + 0.5f) / shown.size, y + heights.curve * (1f - far * far))
     }
 
     private fun closed(n: Int) = inBar(if (tools[n].isExtra) 0 else tools.drop(n).count { !it.isExtra })
 
-    fun tool(n: Int) = lerp(lerp(closed(n), onCurve(n, heights.tools), open), middle, ring)
+    fun tool(n: Int): Offset {
+        val inOpen = if (tools[n].isShy) closed(n) else onCurve(n, heights.tools)
+        return lerp(lerp(closed(n), inOpen, open), middle, ring)
+    }
 
     fun word(n: Int) = lerp(onCurve(n, heights.words), middle, ring)
 

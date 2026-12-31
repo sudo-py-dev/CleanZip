@@ -47,6 +47,8 @@ class Tool(
     val isOn: Boolean = true,
     /** Has no place in the closed bar. */
     val isExtra: Boolean = false,
+    /** Has no place in the open bar, because there is nothing to do for it. */
+    val isShy: Boolean = false,
     val icon: @Composable () -> Unit,
 )
 

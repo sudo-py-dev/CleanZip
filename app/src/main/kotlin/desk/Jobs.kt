@@ -37,15 +37,17 @@ class Jobs(
     private val running = ConcurrentHashMap<Long, Running>()
     private val numbers = AtomicLong()
 
-    /** [run] works on another thread. It throws a [Problem], or gives how it ended. Then [onEnd] is told. */
+    /** [onAdded] gets its number. [run] works on another thread. It throws a [Problem], or gives how it ended. Then [onEnd] is told. */
     fun add(
         like: Job,
         run: (Watcher) -> Ending,
         onEnd: (Job) -> Unit,
+        onAdded: (Long) -> Unit = {},
     ) {
         val id = numbers.incrementAndGet()
         val isWaiting = now.value.any { it.isOpen }
         now.update { it.withoutOld() + like.copy(id = id, work = like.work.copy(isWaiting = isWaiting)) }
+        onAdded(id)
         scope.launch {
             line.withLock {
                 val job = now.value.find { it.id == id } ?: return@launch // taken out while it waited
