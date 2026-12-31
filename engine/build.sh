@@ -30,6 +30,9 @@ git -C "$work/source" apply --directory=7zip --ignore-whitespace --whitespace=no
 sed -i "s/26\.06-2\.4)/$version)/" "$work/source/CMakeLists.txt"
 sed -i "s/VERSION = \"26\.06-2\.4\"/VERSION = \"$version\"/" "$work/source/jbinding-java/src/net/sf/sevenzipjbinding/SevenZip.java"
 
+# The binding is written for an old CMake, and CMake 4 wants to be told that this is fine
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+
 # Java prints these into the engine's own list of facts, and then it cannot be built
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 "$work/source/android/build-aar.sh" "$work/build"
