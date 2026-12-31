@@ -32,7 +32,7 @@ internal fun SidePart(
     onHelp: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    val app = LocalContext.current.applicationContext as CleanZipApp
+    val app = LocalContext.current.applicationContext as CleanFolderApp
     val settings by app.settings.state.collectAsStateWithLifecycle()
     val here = state.folder
     val change = { how: (List<String>) -> List<String> ->
@@ -62,7 +62,7 @@ internal fun SidePart(
 /** It is counted anew each time the menu opens. */
 @Composable
 private fun storagesOf(
-    app: CleanZipApp,
+    app: CleanFolderApp,
     isOpen: Boolean,
 ): List<Storage> {
     val phone = stringResource(R.string.phone)
@@ -85,7 +85,7 @@ private fun storagesOf(
 /** What was deleted meanwhile leads nowhere, so it is not shown. */
 @Composable
 private fun historyOf(
-    app: CleanZipApp,
+    app: CleanFolderApp,
     isOpen: Boolean,
 ): List<Pair<File, Way>> {
     val kept by app.history.places.collectAsStateWithLifecycle()

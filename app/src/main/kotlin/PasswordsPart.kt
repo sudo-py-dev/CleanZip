@@ -26,7 +26,7 @@ internal fun questionActions(
     archive: File?,
 ): QuestionActions {
     val context = LocalContext.current
-    val passwords = (context.applicationContext as CleanZipApp).passwords
+    val passwords = (context.applicationContext as CleanFolderApp).passwords
     val useSaved = rememberUnlock { archive?.let { passwords.open(it.name) }?.let { desk.unlock(it) } }
     return QuestionActions(
         desk::unlock,
@@ -41,7 +41,7 @@ internal fun questionActions(
 /** A password that is shown is gone as soon as the person leaves, and nobody can take a picture of it. */
 @Composable
 internal fun PasswordsPart(onBack: () -> Unit) {
-    val passwords = (LocalContext.current.applicationContext as CleanZipApp).passwords
+    val passwords = (LocalContext.current.applicationContext as CleanFolderApp).passwords
     val names by passwords.names.collectAsStateWithLifecycle()
     // why: Compose keeps both in here, and never saves them
     var asked by remember { mutableStateOf<String?>(null) }

@@ -66,7 +66,7 @@ internal fun moreActions(
     onScreen: (Screen) -> Unit,
 ): MoreActions {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     return MoreActions(
         onTest = desk.tools::test,
         onRepair = { state.opened?.let { desk.tools.mend(it.item) } },
@@ -121,7 +121,7 @@ internal fun ConvertPart(
     onBack: () -> Unit,
     onStarted: () -> Unit,
 ) {
-    val app = LocalContext.current.applicationContext as CleanZipApp
+    val app = LocalContext.current.applicationContext as CleanFolderApp
     val opened = state.opened
     val contents = opened?.inside?.contents
     val folder = opened?.let { app.folders.besides(it.item) }

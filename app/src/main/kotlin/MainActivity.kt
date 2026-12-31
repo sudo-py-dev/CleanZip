@@ -16,7 +16,7 @@ import com.cleanzip.app.settings.inChosenLanguage
 import com.cleanzip.app.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
-    private val app get() = application as CleanZipApp
+    private val app get() = application as CleanFolderApp
 
     override fun attachBaseContext(base: Context) = super.attachBaseContext(base.inChosenLanguage())
 

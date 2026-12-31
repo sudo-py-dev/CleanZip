@@ -1,10 +1,10 @@
-# CleanZip plan
+# CleanFolder plan
 A free archive app for Android that opens, extracts and makes archives with WinRAR's tools, in a clear, moving interface.
 **Must work perfectly:** opening and extracting, without ever losing or damaging a file.
 **Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
 
 ## One use, from start to end
-You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tick two files: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
+You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.rar. The row turns cobalt and opens in its place: the list parts, and its photos and files slide out. You tick two files: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
 
 ## When this happens, the app does that
 | When | Then | Test |
@@ -48,7 +48,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | An old ZIP has Hebrew names from before Unicode | They are found by themselves and shown right, and the files get these names | yes |
 | A name has signs that turn its letters around, to hide ".apk" | The real name is shown | yes |
 | No access to all files | "Open one archive" goes through Android's own file picker, and the files come out in Download. Android 11 and newer. Older ones ask for the access in one dialog | yes |
-| An archive is opened from another app, or shared to CleanZip | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
+| An archive is opened from another app, or shared to CleanFolder | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
 | The other app only lends it (a chat, a mail) | It is copied to a private place first, with a bar and Stop. It comes out in Download, and then its files are shown | yes |
 | The lent archive is closed, or the app starts again | The copy is removed, but never while a job reads it | yes |
 | A name is very long | One line everywhere. The middle is left out, so its beginning and its kind stay. A way loses its beginning. The whole name is in Info | yes |
@@ -125,7 +125,7 @@ Privacy: Balanced. Finished: Strict. How much: Everything, tidy. Look and motion
 Not as usual: not asked
 
 ## Decided
-App id `com.cleanzip.app`, for ever. Public repository, straight to `main`. Folders first. GitHub and Google Play. Updates inside the app only in the GitHub version, as a sheet from below (A). Name CleanZip.
+App id `com.cleanzip.app`, for ever. The app was called CleanZip until 0.5.1. The page on GitHub and the file `CleanZip.apk` keep that name, because older versions look for the update there. Public repository, straight to `main`. Folders first. GitHub and Google Play. Updates inside the app only in the GitHub version, as a sheet from below (A). Name CleanFolder.
 Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Settings, About and the dark look as in `docs/design/`. Quick things: long press on the icon (Open an archive, Compress files, Jobs) and a live notification with Stop.
 
 ## Decided for you
@@ -158,5 +158,6 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.4.2 | Hebrew names in old archives | The same |
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
-| 0.6.0 | Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
+| 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
+| 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Pictures to choose from come first | Not planned in detail yet |
 | 1.0.0 | Google Play too | Approved and published |

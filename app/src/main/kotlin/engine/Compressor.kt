@@ -3,7 +3,7 @@ package com.cleanzip.app.engine
 import net.sf.sevenzipjbinding.ArchiveFormat
 import java.io.File
 
-/** What CleanZip makes. Never RAR: its license forbids it. */
+/** What CleanFolder makes. Never RAR: its license forbids it. */
 enum class Format(
     val ending: String,
     internal val engine: ArchiveFormat,

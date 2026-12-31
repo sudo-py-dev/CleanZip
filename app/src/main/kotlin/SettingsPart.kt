@@ -122,7 +122,7 @@ private fun TheSettings(
 ) {
     val context = LocalContext.current
     val activity: Activity? = LocalActivity.current
-    val store = (context.applicationContext as CleanZipApp).settings
+    val store = (context.applicationContext as CleanFolderApp).settings
     val settings by store.state.collectAsStateWithLifecycle()
     val actions =
         SettingsActions(
@@ -142,13 +142,13 @@ private fun TheSettings(
             onBack = onBack,
         )
     val language = context.chosenLanguage(settings.language)
-    val names by (context.applicationContext as CleanZipApp).passwords.names.collectAsStateWithLifecycle()
+    val names by (context.applicationContext as CleanFolderApp).passwords.names.collectAsStateWithLifecycle()
     SettingsScreen(settings.copy(language = language), actions, hasNoBrowser, names.size) { UpdateSettings(onLink) }
 }
 
 @Composable
 private fun TheExtracting(onBack: () -> Unit) {
-    val app = LocalContext.current.applicationContext as CleanZipApp
+    val app = LocalContext.current.applicationContext as CleanFolderApp
     val settings by app.settings.state.collectAsStateWithLifecycle()
     val places by app.history.places.collectAsStateWithLifecycle()
     var isWrong by rememberSaveable { mutableStateOf(false) } // why: Compose keeps the answer of Android in here

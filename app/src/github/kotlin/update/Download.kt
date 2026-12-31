@@ -53,7 +53,7 @@ internal fun openDownload(release: Release): Download {
     return try {
         connection.connectTimeout = WAIT_MS
         connection.readTimeout = WAIT_MS
-        connection.setRequestProperty("User-Agent", "CleanZip") // or Android sends the name of the phone
+        connection.setRequestProperty("User-Agent", "CleanFolder") // or Android sends the name of the phone
         val code = connection.responseCode
         val size = connection.contentLengthLong
         if (code != HttpURLConnection.HTTP_OK || size !in 1..MOST_BYTES) throw IOException("GitHub said $code, $size")

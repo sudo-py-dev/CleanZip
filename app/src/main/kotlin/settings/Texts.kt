@@ -45,7 +45,7 @@ class Part(
 
 val parts =
     listOf(
-        Part("CleanZip", "MIT", "LICENSE"),
+        Part("CleanFolder", "MIT", "LICENSE"),
         Part("7-Zip", "LGPL 2.1", "7-Zip.txt"),
         Part("unRAR", "unRAR license", "unRAR.txt"),
         Part("7-Zip-JBinding", "LGPL 2.1", "LGPL-2.1.txt"),

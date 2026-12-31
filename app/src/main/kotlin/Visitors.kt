@@ -31,7 +31,7 @@ internal fun TakeLink(
     onCome: () -> Unit,
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     val link by app.link.collectAsStateWithLifecycle()
     LaunchedEffect(link) {
         val uri = link ?: return@LaunchedEffect

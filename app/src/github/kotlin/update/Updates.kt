@@ -172,7 +172,7 @@ private fun latest(): String? {
         connection.connectTimeout = WAIT_MS
         connection.readTimeout = WAIT_MS
         connection.setRequestProperty("Accept", "application/vnd.github+json")
-        connection.setRequestProperty("User-Agent", "CleanZip") // or Android sends the name of the phone
+        connection.setRequestProperty("User-Agent", "CleanFolder") // or Android sends the name of the phone
         when (connection.responseCode) {
             HttpURLConnection.HTTP_OK -> connection.inputStream.reader().use { it.readAtMost(MOST_LETTERS) }
             HttpURLConnection.HTTP_NOT_FOUND -> null

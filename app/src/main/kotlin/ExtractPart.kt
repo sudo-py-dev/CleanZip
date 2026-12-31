@@ -72,7 +72,7 @@ internal fun ExtractPart(
     onBack: () -> Unit,
     onStarted: () -> Unit,
 ) {
-    val app = LocalContext.current.applicationContext as CleanZipApp
+    val app = LocalContext.current.applicationContext as CleanFolderApp
     val store = app.settings
     val settings by store.state.collectAsStateWithLifecycle()
     val usual = settings.extracting
@@ -116,7 +116,7 @@ internal fun ExtractPart(
 @Composable
 private fun goalOf(
     target: File?,
-    app: CleanZipApp,
+    app: CleanFolderApp,
 ): Goal {
     if (target == null) return Goal(null)
     val path = wayTo(target).path

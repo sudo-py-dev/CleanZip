@@ -119,7 +119,7 @@ internal fun OpenPart(
     state: DeskState,
 ) {
     val context = LocalContext.current
-    val openings = (context.applicationContext as CleanZipApp).openings
+    val openings = (context.applicationContext as CleanFolderApp).openings
     val asked by openings.asked.collectAsStateWithLifecycle()
     LaunchedEffect(state.view) {
         val view = state.view ?: return@LaunchedEffect
@@ -172,7 +172,7 @@ internal fun Taking(
 @Composable
 internal fun OpenersPart(onBack: () -> Unit) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     val openings = app.openings
     val settings by app.settings.state.collectAsStateWithLifecycle()
     val asked by openings.asked.collectAsStateWithLifecycle()

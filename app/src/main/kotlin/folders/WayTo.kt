@@ -3,7 +3,7 @@ package com.cleanzip.app.folders
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.CleanZipApp
+import com.cleanzip.app.CleanFolderApp
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.wayText
 import java.io.File
@@ -11,7 +11,7 @@ import java.io.File
 /** /Phone/Download/Trip, and not /storage/emulated/0/Download/Trip. */
 @Composable
 fun wayTo(folder: File?): Way {
-    val folders = (LocalContext.current.applicationContext as CleanZipApp).folders
+    val folders = (LocalContext.current.applicationContext as CleanFolderApp).folders
     val app = stringResource(R.string.app_name)
     if (folders.isGuest(folder)) {
         val from = stringResource(R.string.from_other_app)

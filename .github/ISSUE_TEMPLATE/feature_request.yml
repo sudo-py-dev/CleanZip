@@ -13,4 +13,4 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could CleanZip help?
+      label: How could CleanFolder help?

@@ -2,6 +2,7 @@
 
 ## 0.6.0
 
+- A new name: CleanZip is CleanFolder now.
 - Makes TAR.GZ and TAR.XZ, for Linux and Mac.
 - Opens a TAR.GZ that was cut into parts.
 - A new name for a TAR.GZ keeps its whole ending.

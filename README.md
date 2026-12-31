@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/design/icon.svg" width="88" alt="CleanZip icon"></p>
+<p align="center"><img src="docs/design/icon.svg" width="88" alt="CleanFolder icon"></p>
 
-<h1 align="center">CleanZip for Android</h1>
+<h1 align="center">CleanFolder for Android</h1>
 
 <p align="center"><b>Opens your archives right where they are.</b></p>
 
@@ -23,7 +23,7 @@
 
 ## Download
 
-**[Download CleanZip.apk](https://github.com/sudo-py-dev/CleanZip/releases/latest/download/CleanZip.apk)** (4 MB), or see it on [the website](https://sudopydev.vercel.app/tool/cleanzip). Open the file on your phone, and Android asks if it may install it. Later versions come inside the app.
+**[Download CleanFolder](https://github.com/sudo-py-dev/CleanZip/releases/latest/download/CleanZip.apk)** (4 MB), or see it on [the website](https://sudopydev.vercel.app/tool/cleanzip). Open the file on your phone, and Android asks if it may install it. Later versions come inside the app. It was called CleanZip before, and the file still has that name.
 
 Every version is signed with the same key. The SHA-256 of its certificate:
 
@@ -61,7 +61,7 @@ It opens RAR archives but never makes them, because their license does not allow
 
 ## Privacy
 
-Your files never leave your phone. CleanZip uses the internet for one thing: each day at about 10:00 it asks GitHub for the number of the newest version, and it sends nothing about you. You can turn that off in Settings. The version for Google Play has no access to the internet at all. After a crash you see a report without names of files, and nothing is sent until you send it.
+Your files never leave your phone. CleanFolder uses the internet for one thing: each day at about 10:00 it asks GitHub for the number of the newest version, and it sends nothing about you. You can turn that off in Settings. The version for Google Play has no access to the internet at all. After a crash you see a report without names of files, and nothing is sent until you send it.
 
 | Permission | Why |
 |---|---|
@@ -78,4 +78,4 @@ Java 21, the Android SDK, its NDK r29 and CMake 3, and a C++ compiler. Run `scri
 
 ## License
 
-[MIT](LICENSE), and [what CleanZip is made with](NOTICE.md).
+[MIT](LICENSE), and [what CleanFolder is made with](NOTICE.md).

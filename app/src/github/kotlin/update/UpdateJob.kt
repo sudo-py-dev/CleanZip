@@ -20,7 +20,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
-/** Looks for a new version at its time of the day, also when CleanZip is closed, and tells it once. */
+/** Looks for a new version at its time of the day, also when CleanFolder is closed, and tells it once. */
 class UpdateJob : JobService() {
     private val scope = MainScope()
     private var work: Job? = null // why: Android can end it, as when the internet is gone

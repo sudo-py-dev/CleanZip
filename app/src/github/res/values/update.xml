@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="update_title">CleanZip %1$s is ready</string>
+    <string name="update_title">CleanFolder %1$s is ready</string>
     <string name="update_no_news">Small repairs.</string>
     <string name="later">Later</string>
     <string name="ignore">Ignore</string>
     <string name="update_now">Update</string>
-    <string name="update_allow">Android asks once if CleanZip may install its updates. Turn the switch on, and the update starts by itself.</string>
+    <string name="update_allow">Android asks once if CleanFolder may install its updates. Turn the switch on, and the update starts by itself.</string>
     <string name="update_open_switch">Open the switch</string>
     <string name="update_loading">Downloading</string>
     <string name="percent">%1$d%%</string>
-    <string name="update_app">Update CleanZip</string>
+    <string name="update_app">Update CleanFolder</string>
     <string name="update_from_to">%1$s → %2$s</string>
     <string name="update_news">What is new</string>
-    <string name="update_asking">Android asks you now if it may update CleanZip.</string>
+    <string name="update_asking">Android asks you now if it may update CleanFolder.</string>
     <string name="update_show_again">Show again</string>
     <string name="update_did_not_work">The update did not work. Check the internet and the free space, then try again.</string>
     <string name="update_browser">Open in the browser</string>
@@ -26,5 +26,5 @@
     <string name="update_newest">You have the newest version.</string>
     <string name="update_failed">No answer. Check the internet, then try again.</string>
     <string name="try_again">Try again</string>
-    <string name="privacy_internet_about">Each day at about 10:00 CleanZip asks GitHub for the number of the newest version. GitHub sees the internet address of the phone, as every website does, and nothing else about you. You can turn it off in Settings.</string>
+    <string name="privacy_internet_about">Each day at about 10:00 CleanFolder asks GitHub for the number of the newest version. GitHub sees the internet address of the phone, as every website does, and nothing else about you. You can turn it off in Settings.</string>
 </resources>

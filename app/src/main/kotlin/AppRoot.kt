@@ -30,7 +30,7 @@ import com.cleanzip.app.opening.LocalFaces
 @Composable
 fun AppRoot(desk: Desk) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     var isAllowed by remember { mutableStateOf(context.canUseFiles()) } // why: Android does not tell when it changes
     LifecycleResumeEffect(Unit) {
         isAllowed = context.canUseFiles()

@@ -39,7 +39,7 @@ private const val SEARCH = "search"
 @Composable
 internal fun Screens(desk: Desk) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     val state by desk.state.collectAsStateWithLifecycle()
     var screen by rememberSaveable { mutableStateOf(Screen.FOLDERS) } // why: Compose keeps it over a turn
     val askForNotes = rememberNoteQuestion()

@@ -42,7 +42,7 @@ internal fun Files(
     onScreen: (Screen) -> Unit,
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     var inside by rememberSaveable { mutableStateOf<String?>(null) } // why: Compose keeps it over a turn of the phone
     var over by rememberSaveable { mutableStateOf<Over?>(null) } // why: the same
     val opened = state.opened
@@ -153,7 +153,7 @@ private fun rememberExtract(
     onStarted: () -> Unit,
     onPage: () -> Unit,
 ): () -> Unit {
-    val app = LocalContext.current.applicationContext as CleanZipApp
+    val app = LocalContext.current.applicationContext as CleanFolderApp
     val extracting = { app.settings.state.value.extracting }
     val ask =
         rememberFolderPicker({ desk.say(Notice.WrongPlace) }) {

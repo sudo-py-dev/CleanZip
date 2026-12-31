@@ -14,10 +14,10 @@
 
     <!-- The access to files -->
     <string name="access_title">הארכיונים שלך, בדיוק במקום שלהם</string>
-    <string name="access_about">כדי להציג את התיקיות ולשים קבצים ליד הארכיון, CleanZip צריכה גישה לכל הקבצים. הכול נשאר בטלפון.</string>
+    <string name="access_about">כדי להציג את התיקיות ולשים קבצים ליד הארכיון, CleanFolder צריכה גישה לכל הקבצים. הכול נשאר בטלפון.</string>
     <string name="allow_access">מתן גישה לקבצים</string>
     <string name="open_one">פתיחת ארכיון אחד בלבד</string>
-    <string name="access_no_page">הטלפון הזה לא מציג את המתג. אפשר לחפש את CleanZip בהגדרות של Android.</string>
+    <string name="access_no_page">הטלפון הזה לא מציג את המתג. אפשר לחפש את CleanFolder בהגדרות של Android.</string>
 
     <!-- Folders -->
     <string name="phone">טלפון</string>
@@ -86,7 +86,7 @@
     <string name="name">שם</string>
     <string name="name_exists">השם הזה כבר קיים, לכן נוסף מספר.</string>
     <string name="zip_about">נפתח בכל טלפון ומחשב.</string>
-    <string name="seven_about">הקטן ביותר. נפתח עם 7-Zip, WinRAR ו-CleanZip.</string>
+    <string name="seven_about">הקטן ביותר. נפתח עם 7-Zip, WinRAR ו-CleanFolder.</string>
     <string name="tar_about">מאחד הכול לקובץ אחד בלי להקטין. בשביל Linux.</string>
     <string name="tar_gz_about">קטן מ-TAR, ומהיר. נפתח בכל Linux ו-Mac.</string>
     <string name="tar_xz_about">קטן מ-TAR.GZ, אבל איטי יותר. בשביל Linux.</string>
@@ -191,7 +191,7 @@
     <string name="opens_now">פותחת אותם עכשיו</string>
     <string name="other_kind">פתיחה בתור סוג אחר</string>
     <string name="what_is_it">מה הקובץ הזה?</string>
-    <string name="what_about">CleanZip לא הצליח לזהות אותו. לפתוח אותו בתור:</string>
+    <string name="what_about">CleanFolder לא הצליחה לזהות אותו. לפתוח אותו בתור:</string>
     <string name="no_app_about">אין בטלפון אפליקציה שפותחת קבצים כאלה. אפשר לנסות בתור:</string>
     <string name="as_text">טקסט</string>
     <string name="as_picture">תמונה</string>
@@ -237,7 +237,7 @@
     <string name="crash_reports">דוחות קריסה</string>
     <string name="none">אין</string>
     <string name="one_report">אחד, לא נשלח מעצמו</string>
-    <string name="no_crash">אין דוחות קריסה. אם CleanZip תיסגר פעם מעצמה, הדוח יחכה כאן.</string>
+    <string name="no_crash">אין דוחות קריסה. אם CleanFolder תיסגר פעם מעצמה, הדוח יחכה כאן.</string>
     <string name="crash_later">זה הדוח האחרון. אין בו שמות של קבצים, והוא נשאר בטלפון עד שתשלחו אותו.</string>
     <string name="delete">מחיקה</string>
     <string name="privacy_files">הקבצים שלך</string>
@@ -249,7 +249,7 @@
     <string name="privacy_crash_about">הם מחכים בטלפון. קודם רואים את כל הטקסט, ורק אתם יכולים לשלוח אותו.</string>
 
     <!-- After a crash -->
-    <string name="crash_title">CleanZip נסגרה מעצמה</string>
+    <string name="crash_title">CleanFolder נסגרה מעצמה</string>
     <string name="crash_about">הארכיונים בטוחים. בדוח הזה אין שמות של קבצים. אם תשלחו אותו, אפשר יהיה לתקן.</string>
     <string name="crash_report">דוח קריסה</string>
     <string name="crash_no_browser">לא נמצא דפדפן. אפשר להעתיק את הדוח.</string>

@@ -14,7 +14,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
-/** Always a file of our own page. */
+/** Always a file of our own page. The page and the file keep the first name of the app, or older versions find no update. */
 val Release.download get() = "$REPOSITORY/releases/download/v$version/CleanZip.apk"
 
 /** The first rows of "Support" in Settings. */

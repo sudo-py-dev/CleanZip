@@ -8,7 +8,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.PowerManager
 import androidx.core.app.ServiceCompat
-import com.cleanzip.app.CleanZipApp
+import com.cleanzip.app.CleanFolderApp
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.Jobs
 import com.cleanzip.app.settings.inChosenLanguage
@@ -25,7 +25,7 @@ import kotlinx.coroutines.Job as Following
 
 /** Tells Android that a person waits for the work, so it goes on in the background. The work itself is not here. */
 class WorkService : Service() {
-    private val app get() = application as CleanZipApp
+    private val app get() = application as CleanFolderApp
     private val jobs get() = app.desk.jobs
     private val notes by lazy { WorkNotes(inChosenLanguage()) }
     private var follow: Following? = null // why: a second start must not follow twice
@@ -34,7 +34,7 @@ class WorkService : Service() {
         val lock =
             getSystemService(
                 PowerManager::class.java,
-            ).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CleanZip:work")
+            ).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CleanFolder:work")
         lock.apply { setReferenceCounted(false) } // several jobs need one release
     }
 

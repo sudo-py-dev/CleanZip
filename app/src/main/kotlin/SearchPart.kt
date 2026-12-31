@@ -25,7 +25,7 @@ internal fun SearchPart(
     notice: Notice?,
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as CleanZipApp
+    val app = context.applicationContext as CleanFolderApp
     val finding = desk.finding
     SideEffect { Place.screen = "search" }
     BackHandler(onBack = finding::leave)

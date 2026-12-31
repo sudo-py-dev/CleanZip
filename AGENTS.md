@@ -1,4 +1,4 @@
-# CleanZip for Android
+# CleanFolder for Android
 
 An archive app that opens and extracts, and never loses or damages a file. What it does, and what comes in which version, is in `PLAN.md`. Change the plan first, then the code.
 
@@ -17,7 +17,7 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 
 ```
 app/src/main/kotlin/
-  CleanZipApp               what lives as long as the app
+  CleanFolderApp               what lives as long as the app
   AppRoot, Screens          the access first, then the screens with the desk and Android. Files, SidePart, ExtractPart, SettingsPart,
                             SearchPart, OpenPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes

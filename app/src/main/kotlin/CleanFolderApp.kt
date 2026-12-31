@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 /** What lives as long as the app. */
-class CleanZipApp : Application() {
+class CleanFolderApp : Application() {
     val scope = MainScope()
 
     /** Where a long press on the icon or a notification leads. Null: it was followed already. */

@@ -27,7 +27,7 @@ import java.io.IOException
 
 /** Where an update is, after the person pressed "Update". */
 sealed interface Getting {
-    /** Android wants to know first if CleanZip may install its updates. */
+    /** Android wants to know first if CleanFolder may install its updates. */
     data object NotAllowed : Getting
 
     /** In percent. */
@@ -56,7 +56,7 @@ class UpdateInstaller(
     private val _state = MutableStateFlow<Getting?>(null)
     val state = _state.asStateFlow()
     private val installer = context.packageManager.packageInstaller
-    private var question: Intent? = null // why: Android may hide it when CleanZip is not on the screen
+    private var question: Intent? = null // why: Android may hide it when CleanFolder is not on the screen
     private var work: Job? = null // why: Stop ends it, and a new try replaces it
 
     init {
@@ -120,7 +120,7 @@ class UpdateInstaller(
             val id = installer.createSession(params)
             try {
                 installer.openSession(id).use { session ->
-                    session.openWrite("CleanZip.apk", 0, download.size).use { to ->
+                    session.openWrite("CleanFolder.apk", 0, download.size).use { to ->
                         download.copyTo(to) { goOn(Getting.Loading(it)) }
                         session.fsync(to)
                     }

@@ -1,5 +1,5 @@
 name: Crash report
-description: CleanZip closed by itself. "Report on GitHub" on the crash screen fills this in.
+description: CleanFolder closed by itself. "Report on GitHub" on the crash screen fills this in.
 title: "Crash: "
 labels: ["bug", "crash"]
 body:

@@ -151,7 +151,7 @@ class AppTest {
         shows("a.txt")
         back()
         compose.waitUntil(10_000) {
-            (app as CleanZipApp)
+            (app as CleanFolderApp)
                 .desk.state.value.opened == null
         }
         shows("Trip.zip")
@@ -198,7 +198,7 @@ class AppTest {
         press("a.txt")
         waitForAnotherApp()
         assertNull(
-            (app as CleanZipApp)
+            (app as CleanFolderApp)
                 .desk.state.value.notice,
         )
         val sent = compose.runOnIdle { shadowOf(app).nextStartedActivity }
@@ -423,7 +423,7 @@ class AppTest {
 
     @Test
     fun `with Ask each time, Extract asks for the place first`() {
-        (app as CleanZipApp).settings.change { it.copy(extracting = it.extracting.copy(to = ExtractTo.ASK)) }
+        (app as CleanFolderApp).settings.change { it.copy(extracting = it.extracting.copy(to = ExtractTo.ASK)) }
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
         press("Trip.zip")
         extract()
@@ -501,10 +501,10 @@ class AppTest {
         shows("/Phone/Download/Work/Deep")
         touch("Menu")
         press("Add this folder") // the menu stays, and shows it
-        compose.activityRule.scenario.onActivity { (app as CleanZipApp).desk.home() }
+        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
         compose.onNode(has("Deep")).performScrollTo().performClick()
         compose.waitUntil(10_000) {
-            (app as CleanZipApp)
+            (app as CleanFolderApp)
                 .desk.state.value.folder
                 ?.name == "Deep"
         }
@@ -546,7 +546,7 @@ class AppTest {
         touch("Extract")
         shows("Tick an archive, or open one")
         touch("Stop choosing")
-        shows("CleanZip")
+        shows("CleanFolder")
     }
 
     @Test
@@ -571,7 +571,7 @@ class AppTest {
         press("Work")
         press("Trip.zip")
         shows("a.txt")
-        compose.activityRule.scenario.onActivity { (app as CleanZipApp).desk.home() }
+        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
         shows("/Phone/Download")
         touch("Menu")
         press("Trip.zip")

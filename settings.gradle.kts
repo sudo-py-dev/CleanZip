@@ -17,5 +17,5 @@ dependencyResolutionManagement {
 if (fileTree("engine/com") { include("**/*.aar", "**/*.jar") }.files.size < 2) {
     throw GradleException("7-Zip is not built yet. Run engine/build.sh once.")
 }
-rootProject.name = "CleanZip"
+rootProject.name = "CleanFolder"
 include(":app")

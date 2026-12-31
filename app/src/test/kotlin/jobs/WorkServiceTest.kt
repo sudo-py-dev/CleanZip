@@ -4,7 +4,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
 import android.os.Looper
-import com.cleanzip.app.CleanZipApp
+import com.cleanzip.app.CleanFolderApp
 import com.cleanzip.app.desk.Ending
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.JobKind
@@ -31,7 +31,7 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class WorkServiceTest {
-    private val app = RuntimeEnvironment.getApplication() as CleanZipApp
+    private val app = RuntimeEnvironment.getApplication() as CleanFolderApp
     private val jobs = app.desk.jobs
     private val notes = shadowOf(app.getSystemService(NotificationManager::class.java))
     private val like = Job(0, JobKind.COMPRESS, File("Trip.zip"), Work(1_000))

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">CleanZip</string>
+    <string name="app_name" translatable="false">CleanFolder</string>
 
     <!-- Everywhere -->
     <string name="back">Back</string>
@@ -16,10 +16,10 @@
 
     <!-- The access to files -->
     <string name="access_title">Your archives, right where they are</string>
-    <string name="access_about">To show your folders and to put files beside an archive, CleanZip needs access to all files. Everything stays on your phone.</string>
+    <string name="access_about">To show your folders and to put files beside an archive, CleanFolder needs access to all files. Everything stays on your phone.</string>
     <string name="allow_access">Allow access to files</string>
     <string name="open_one">Open one archive only</string>
-    <string name="access_no_page">This phone does not show the switch. Look for CleanZip in the settings of Android.</string>
+    <string name="access_no_page">This phone does not show the switch. Look for CleanFolder in the settings of Android.</string>
 
     <!-- Folders -->
     <string name="phone">Phone</string>
@@ -83,7 +83,7 @@
     <string name="name">Name</string>
     <string name="name_exists">This name exists, so a number is added.</string>
     <string name="zip_about">Opens on every phone and computer.</string>
-    <string name="seven_about">The smallest. Opens with 7-Zip, WinRAR and CleanZip.</string>
+    <string name="seven_about">The smallest. Opens with 7-Zip, WinRAR and CleanFolder.</string>
     <string name="tar_about">Puts all in one file and makes nothing smaller. For Linux.</string>
     <string name="tar_gz_about">Smaller than TAR, and quick. Opens on every Linux and Mac.</string>
     <string name="tar_xz_about">Smaller than TAR.GZ, but slower. For Linux.</string>
@@ -183,7 +183,7 @@
     <string name="opens_now">Opens them now</string>
     <string name="other_kind">Open it as another kind</string>
     <string name="what_is_it">What is this file?</string>
-    <string name="what_about">CleanZip could not find out. Open it as:</string>
+    <string name="what_about">CleanFolder could not find out. Open it as:</string>
     <string name="no_app_about">No app on this phone opens such files. Try it as:</string>
     <string name="as_text">Text</string>
     <string name="as_picture">Picture</string>
@@ -229,7 +229,7 @@
     <string name="crash_reports">Crash reports</string>
     <string name="none">None</string>
     <string name="one_report">One, not sent by itself</string>
-    <string name="no_crash">No crash reports. If CleanZip ever closes by itself, the report waits here.</string>
+    <string name="no_crash">No crash reports. If CleanFolder ever closes by itself, the report waits here.</string>
     <string name="crash_later">This is the last one. It has no names of files, and it stays on your phone until you send it.</string>
     <string name="delete">Delete</string>
     <string name="privacy_files">Your files</string>
@@ -241,7 +241,7 @@
     <string name="privacy_crash_about">They wait on the phone. You see the whole text first, and only you can send it.</string>
 
     <!-- After a crash -->
-    <string name="crash_title">CleanZip closed by itself</string>
+    <string name="crash_title">CleanFolder closed by itself</string>
     <string name="crash_about">Your archives are safe. This report has no names of files. Send it, and it can be repaired.</string>
     <string name="crash_report">Crash report</string>
     <string name="crash_no_browser">No browser found. Copy the report instead.</string>

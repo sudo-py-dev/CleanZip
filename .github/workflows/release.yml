@@ -71,4 +71,4 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           gh release create "v$VERSION" CleanZip.apk mapping.txt --draft --target "$GITHUB_SHA" \
-            --title "CleanZip $VERSION" --notes-file notes.md
+            --title "CleanFolder $VERSION" --notes-file notes.md
