@@ -13,5 +13,9 @@
         <exclude
             domain="sharedpref"
             path="passwords.xml" />
+        <!-- The folders of this phone are not on the other one -->
+        <exclude
+            domain="sharedpref"
+            path="history.xml" />
     </device-transfer>
 </data-extraction-rules>

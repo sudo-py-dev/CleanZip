@@ -15,6 +15,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
+import com.cleanzip.app.engine.ending
 import com.cleanzip.app.ui.ControlShape
 import com.cleanzip.app.ui.QuietButton
 import com.cleanzip.app.ui.fieldColors
@@ -25,11 +26,11 @@ import java.io.File
 /** The ending stays, because it says what kind of archive it is. */
 @Composable
 fun RenameDialog(
-    archive: File,
+    file: File,
     onRename: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    val name = rememberTextFieldState(archive.nameWithoutExtension)
+    val name = rememberTextFieldState(file.name.removeSuffix(file.ending))
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     AlertDialog(
@@ -41,7 +42,7 @@ fun RenameDialog(
                 name,
                 Modifier.fillMaxWidth().focusRequester(focus),
                 label = { Text(stringResource(R.string.name)) },
-                supportingText = { Text(together(".${archive.extension}")) },
+                supportingText = file.ending.takeIf { it.isNotEmpty() }?.let { { Text(together(it)) } },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 shape = ControlShape,
                 colors = fieldColors(),

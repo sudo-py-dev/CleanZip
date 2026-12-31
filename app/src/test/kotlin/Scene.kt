@@ -14,23 +14,25 @@ import com.cleanzip.app.engine.Contents
 import com.cleanzip.app.engine.Entry
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.Space
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.Way
 import com.cleanzip.app.inside.Tree
+import com.cleanzip.app.ui.together
 import java.io.File
 
 /** A folder with made-up files, and an archive in it, for all pictures. */
 internal object Scene {
     val download = File("/phone/Download")
     val trip = download.resolve("Trip.rar")
-    val way = Way("Download", "Phone \u203A Download")
+    val way = Way("Download", together("/Phone/Download"), "Phone")
     val actions = FoldersActions(onUp = {})
 
     fun item(
         name: String,
         amount: Long,
         kind: Kind = Kind.of(name),
-    ) = Item(download.resolve(name), kind, amount)
+    ) = Item(download.resolve(name), kind, amount, 1_798_000_000_000 + name.length * 3_700_000L)
 
     val items =
         listOf(
@@ -62,7 +64,7 @@ internal object Scene {
     val inside = Tree.of(contents).let { Inside(contents, it, Tree.startOf(it)) }
     private val shots = List(4) { Shot(it, sky(it)) }
     val opened = Opened(trip, inside, shots)
-    val state = DeskState(download, items)
+    val state = DeskState(download, items, space = Space(422_000_000_000, 478_000_000_000))
     private val fresh = Fresh(listOf(download.resolve("Trip")), trip)
     val after = state.copy(items = items + item("Trip", 5, Kind.FOLDER), fresh = fresh)
 

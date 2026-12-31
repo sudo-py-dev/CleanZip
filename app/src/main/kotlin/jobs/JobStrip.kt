@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,7 +19,7 @@ import com.cleanzip.app.desk.Job
 import com.cleanzip.app.ui.BIG_TEXT
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.SmoothBar
-import com.cleanzip.app.ui.theme.Corner
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.theme.Space
 
 /** The job that runs while the person does something else. A touch shows all of them. */
@@ -31,30 +29,26 @@ fun JobStrip(
     waiting: Int,
     onOpen: () -> Unit,
     onStop: () -> Unit,
-) = Surface(
-    Modifier.fillMaxWidth(),
-    RoundedCornerShape(Corner.card),
-    MaterialTheme.colorScheme.surfaceContainer,
+) = Row(
+    Modifier
+        .fillMaxWidth()
+        .lineBelow()
+        .clickable(onClickLabel = stringResource(R.string.jobs), onClick = onOpen)
+        .padding(start = Space.l, end = Space.xs)
+        .padding(vertical = Space.s),
+    verticalAlignment = Alignment.CenterVertically,
 ) {
-    Row(
-        Modifier
-            .clickable(onClickLabel = stringResource(R.string.jobs), onClick = onOpen)
-            .padding(start = Space.l, end = Space.xs)
-            .padding(vertical = Space.s),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                titleOf(job),
-                overflow = TextOverflow.MiddleEllipsis,
-                maxLines = 1,
-                style = MaterialTheme.typography.titleMedium,
-            )
-            HowFar(job, waiting)
-            if (!job.work.isWaiting) SmoothBar(job.work.part, Modifier.padding(top = Space.xs))
-        }
-        IconAction(R.drawable.ic_stop, stringResource(R.string.stop), onClick = onStop)
+    Column(Modifier.weight(1f)) {
+        Text(
+            titleOf(job),
+            overflow = TextOverflow.MiddleEllipsis,
+            maxLines = 1,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        HowFar(job, waiting)
+        if (!job.work.isWaiting) SmoothBar(job.work.part, Modifier.padding(top = Space.xs))
     }
+    IconAction(R.drawable.ic_stop, stringResource(R.string.stop), onClick = onStop)
 }
 
 /** By itself, because it changes many times in a second. */

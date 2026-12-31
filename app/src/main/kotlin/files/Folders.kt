@@ -7,6 +7,8 @@ data class Item(
     val file: File,
     val kind: Kind,
     val amount: Long?,
+    /** When it was changed last. */
+    val time: Long = 0,
 ) {
     val isFolder get() = kind == Kind.FOLDER || kind == Kind.PHONE || kind == Kind.CARD
 }
@@ -15,6 +17,9 @@ data class Item(
 class Folders(
     /** A folder that holds only an archive from another app. */
     val isGuest: (File?) -> Boolean = { false },
+    private val look: () -> Look = { Look() },
+    /** Where the app begins. Null, or a folder that is gone: at [start]. */
+    private val first: () -> File? = { null },
     /** The inner storage first, then memory cards. */
     private val storages: () -> List<File>,
 ) {
@@ -38,6 +43,9 @@ class Folders(
         return main.resolve("Download").takeIf { it.isDirectory } ?: main
     }
 
+    /** What the app shows first. */
+    fun home(): File? = first()?.takeIf { it.isDirectory } ?: start()
+
     /** Where the files of [archive] go. One from another app has nothing beside it. */
     fun besides(archive: File): File? = archive.parentFile?.let { if (isGuest(it)) start() else it }
 
@@ -50,12 +58,18 @@ class Folders(
     fun list(folder: File?): List<Item>? {
         if (folder == null) return storages().map { Item(it, if (isMain(it)) Kind.PHONE else Kind.CARD, null) }
         val files = folder.listFiles() ?: return null
+        val shown = look()
         if (isGuest(folder)) return files.map { Item(it, Kind.ARCHIVE, it.length()) } // whatever its name says
         return files
-            .filter { !it.name.startsWith(".") }
+            .filter { shown.shows(it.name) }
             .map { file ->
-                if (file.isDirectory) Item(file, Kind.FOLDER, null) else Item(file, Kind.of(file.name), file.length())
-            }.sortedWith(compareBy<Item> { !it.isFolder }.then(compareBy(Natural) { it.file.name }))
+                val time = file.lastModified()
+                if (file.isDirectory) {
+                    Item(file, Kind.FOLDER, null, time)
+                } else {
+                    Item(file, Kind.of(file.name), file.length(), time)
+                }
+            }.sortedWith(shown.order)
     }
 
     /** Takes a moment in a big folder, so the list is shown without it first. */
@@ -66,7 +80,7 @@ class Folders(
                 amount =
                     item.file
                         .list()
-                        ?.count { !it.startsWith(".") }
+                        ?.count(look()::shows)
                         ?.toLong(),
             )
         }

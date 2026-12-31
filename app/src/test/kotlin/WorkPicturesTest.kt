@@ -1,7 +1,11 @@
 package com.cleanzip.app
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.isToggleable
@@ -9,6 +13,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.cleanzip.app.Scene.actions
+import com.cleanzip.app.Scene.after
 import com.cleanzip.app.Scene.download
 import com.cleanzip.app.Scene.item
 import com.cleanzip.app.Scene.items
@@ -20,6 +25,7 @@ import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.Draft
 import com.cleanzip.app.compress.OTHER
 import com.cleanzip.app.compress.stuffOf
+import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Ending
 import com.cleanzip.app.desk.Fresh
 import com.cleanzip.app.desk.Job
@@ -56,6 +62,35 @@ class WorkPicturesTest(
             val picked = setOf(download.resolve("Work"), download.resolve("Sunset.jpg"))
             FoldersScreen(way, state.copy(picked = picked), actions)
         }
+
+    /** Files rise into the bar, the tools become the ring, and the ring goes again. */
+    @Test
+    fun motion() {
+        var now by mutableStateOf(state) // why: the test goes on to the next moment
+        draw("bar-0") { FoldersScreen(way, now, actions) }
+
+        fun next(
+            name: String,
+            state: DeskState,
+        ) {
+            compose.runOnUiThread {
+                now = state
+                Snapshot.sendApplyNotifications()
+            }
+            moments("bar-$name")
+        }
+        val two = setOf(download.resolve("Invoices.zip"), trip)
+        val job = Job(1, JobKind.EXTRACT, trip, Work(402_000_000, 0.55f, 9, 14))
+        next("1-choose", state.copy(picked = two))
+        next("2-work", state.copy(jobs = listOf(job)))
+        next(
+            "3-done",
+            after.copy(jobs = listOf(job.copy(ending = Ending.Done(listOf(download.resolve("Trip")), 12, 9)))),
+        )
+        next("4-shut", after)
+    }
+
+    @Test fun ring() = draw("ring") { FoldersScreen(way, state.copy(jobs = listOf(making, waiting)), actions) }
 
     @Test fun besides() =
         draw("strip") { FoldersScreen(way, state.copy(opened = opened, jobs = listOf(making, waiting)), actions) }

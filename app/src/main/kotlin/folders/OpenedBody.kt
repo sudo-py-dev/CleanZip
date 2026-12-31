@@ -4,23 +4,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Inside
 import com.cleanzip.app.desk.Opened
 import com.cleanzip.app.inside.NodeRow
-import com.cleanzip.app.jobs.howFar
+import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
 
@@ -31,15 +28,20 @@ internal fun OpenedBody(
     actions: FoldersActions,
 ) {
     val inside = opened.inside ?: return
-    Column(Modifier.fillMaxWidth().padding(bottom = Space.m)) {
+    Column(Modifier.fillMaxWidth()) {
         if (opened.pictures.isNotEmpty()) Photos(opened)
         val nodes = inside.start.children
         nodes.take(MOST_LINES).forEach { node ->
-            NodeRow(node, opened, onChoose = { actions.onChoose(node) }, onOpen = { actions.onInside(node) })
+            NodeRow(
+                node,
+                opened,
+                onChoose = { actions.onChoose(node) },
+                onOpen = { actions.onInside(node) },
+                isUnder = true,
+            )
         }
         if (nodes.size > MOST_LINES) AllRow(inside) { actions.onInside(inside.start) }
-        inside.contents.missing?.let { Line(stringResource(R.string.missing_part, together(it)), isError = true) }
-        Line(howMuch(inside, opened))
+        inside.contents.missing?.let { Missing(it) }
     }
 }
 
@@ -52,32 +54,30 @@ private fun AllRow(
     onClick: () -> Unit,
 ) {
     val count = inside.start.files.size
+    val color = MaterialTheme.colorScheme.secondary
     ThingRow(
-        R.drawable.ic_archive,
+        { PlainIcon(R.drawable.ic_list, color) },
         stringResource(R.string.show_all),
         pluralStringResource(R.plurals.files, count, count),
-        Modifier.clip(RoundedCornerShape(Corner.card)).clickable(onClick = onClick),
+        Modifier.lineBelow().clickable(onClick = onClick),
+        start = Space.xl,
     )
 }
 
 @Composable
-private fun Line(
-    text: String,
-    isError: Boolean = false,
-) = Text(
-    text,
-    Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.xs),
-    if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-    textAlign = TextAlign.Center,
-    style = MaterialTheme.typography.bodyMedium,
-)
+private fun Missing(part: String) =
+    Text(
+        stringResource(R.string.missing_part, together(part)),
+        Modifier.fillMaxWidth().lineBelow().padding(Space.l),
+        MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodyMedium,
+    )
 
 @Composable
 internal fun howMuch(
     inside: Inside,
     opened: Opened,
 ): String {
-    opened.work?.let { return howFar(it) }
     val chosen = opened.chosen
     if (chosen.isEmpty()) {
         return stringResource(R.string.sizes, sizeText(inside.contents.weight), sizeText(inside.contents.size))

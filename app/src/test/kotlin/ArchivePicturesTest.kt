@@ -36,7 +36,10 @@ class ArchivePicturesTest(
     @Test fun partly() =
         draw("partly") { FoldersScreen(way, after.copy(notice = Notice.Partly(broken = 2, refused = 1)), actions) }
 
-    @Test fun inside() = draw("inside") { InsideScreen(inside.start, opened.copy(chosen = setOf(1, 9)), actions) {} }
+    @Test fun inside() =
+        draw("inside") {
+            InsideScreen(inside.start, state.copy(opened = opened.copy(chosen = setOf(1, 9))), way, actions) {}
+        }
 
     /** The archive opens, works, and closes again with its new folder above it. */
     @Test

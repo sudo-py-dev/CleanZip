@@ -14,108 +14,86 @@ import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.engine.Facts
 import com.cleanzip.app.engine.Format
+import com.cleanzip.app.engine.Names
 import com.cleanzip.app.engine.isOneFile
 import com.cleanzip.app.folders.MoreActions
-import com.cleanzip.app.folders.MoreSheet
 import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.tools.FactsSheet
-import com.cleanzip.app.tools.FavoritesSheet
 import com.cleanzip.app.tools.RenameDialog
 import com.cleanzip.app.tools.SpeedScreen
-import java.io.File
 
 /** What lies over the folders. */
-internal enum class Over { MORE, INFO, RENAME, FAVORITES }
+internal enum class Over { INFO, RENAME }
 
-/** The three dots, and what comes from them. [into] is the folder in the archive that is on the screen. */
+/** The open archive, or the one thing that is chosen. */
+private fun DeskState.named() = opened?.item ?: picked?.singleOrNull()
+
 @Composable
 internal fun ToolsOver(
     over: Over,
     desk: Desk,
     state: DeskState,
-    into: String,
-    onOver: (Over?) -> Unit,
-    onScreen: (Screen) -> Unit,
+    onClose: () -> Unit,
 ) {
-    val close = { onOver(null) }
-    val archive = state.opened?.item
+    val file = state.named() ?: return LaunchedEffect(Unit) { onClose() }
     when (over) {
-        Over.MORE -> {
-            val actions =
-                MoreActions(
-                    onInfo = { onOver(Over.INFO) },
-                    onTest = desk.tools::test,
-                    onAdd = { desk.changing.beginAdding(into) },
-                    onDelete = desk.changing::delete,
-                    onConvert = { onScreen(Screen.CONVERT) },
-                    onRepair = { archive?.let(desk.tools::mend) },
-                    onRename = { onOver(Over.RENAME) },
-                    onFavorites = { onOver(Over.FAVORITES) },
-                    onJobs = { onScreen(Screen.JOBS) },
-                    onSpeed = { onScreen(Screen.SPEED) },
-                    onSettings = { onScreen(Screen.SETTINGS) },
-                )
-            MoreSheet(actions, usable(state), close)
-        }
         Over.INFO -> {
             val facts by produceState<Facts?>(null, state.opened?.inside) {
-                value =
-                    desk.tools.facts() ?: return@produceState close()
+                value = desk.tools.facts() ?: return@produceState onClose()
             }
-            val known = facts
-            if (known != null && archive != null) FactsSheet(archive.name, known, close)
+            facts?.let { FactsSheet(file.name, it, onClose) }
         }
-        Over.RENAME ->
-            if (archive !=
-                null
-            ) {
-                RenameDialog(archive, desk.changing::rename, close)
-            } else {
-                LaunchedEffect(Unit) { close() }
+        Over.RENAME -> {
+            val rename = { name: String ->
+                if (state.opened != null) desk.changing.rename(name) else desk.picking.rename(file, name)
             }
-        Over.FAVORITES -> Favorites(desk, state.folder, close)
+            RenameDialog(file, rename, onClose)
+        }
     }
 }
 
-/** Null when no archive is open, or when it is not read yet. */
+/** What the three dots do. */
 @Composable
-private fun usable(state: DeskState): Usable? {
-    val app = LocalContext.current.applicationContext as CleanZipApp
-    val opened = state.opened ?: return null
-    val contents = opened.inside?.contents ?: return null
-    val isLent = app.folders.isGuest(opened.item.parentFile)
-    return Usable(
-        opened.item.name,
-        opened.chosen.size,
-        isLent,
-        contents.format != null,
-        canRepair = !isLent && contents.format == Format.ZIP,
-        canRename = !isLent && contents.isOneFile && state.jobs.none { it.needs(opened.item) },
+internal fun moreActions(
+    desk: Desk,
+    state: DeskState,
+    onOver: (Over) -> Unit,
+    onScreen: (Screen) -> Unit,
+): MoreActions {
+    val context = LocalContext.current
+    return MoreActions(
+        onTest = desk.tools::test,
+        onRepair = { state.opened?.let { desk.tools.mend(it.item) } },
+        onConvert = { onScreen(Screen.CONVERT) },
+        onRename = { onOver(Over.RENAME) },
+        onSend = {
+            val files = state.opened?.let { listOf(it.item) } ?: state.picked.orEmpty().toList()
+            if (!context.send(files)) desk.say(Notice.NoApp)
+        },
+        onInfo = { onOver(Over.INFO) },
+        onSearch = { desk.finding.begin(state.folder) },
+        onJobs = { onScreen(Screen.JOBS) },
+        onSpeed = { onScreen(Screen.SPEED) },
+        onSettings = { onScreen(Screen.SETTINGS) },
     )
 }
 
-@Composable
-private fun Favorites(
-    desk: Desk,
-    here: File?,
-    onClose: () -> Unit,
-) {
-    val app = LocalContext.current.applicationContext as CleanZipApp
-    val settings by app.settings.state.collectAsStateWithLifecycle()
-    val change = { how: (List<String>) -> List<String> ->
-        app.settings.change { it.copy(favorites = how(it.favorites)) }
-    }
-    val isNew = here != null && here.path !in settings.favorites && !app.folders.isGuest(here)
-    FavoritesSheet(
-        settings.favorites.map { File(it) to wayTo(File(it)) },
-        if (isNew) wayTo(here) else null,
-        onOpen = desk::go,
-        onAdd = { if (here != null) change { it + here.path } },
-        onRemove = { gone -> change { it - gone.path } },
-        onClose,
+internal fun usable(state: DeskState): Usable {
+    val contents = state.opened?.inside?.contents
+    val file = state.named()
+    val isWhole = if (contents == null) file != null && !Names.isPart(file.name) else contents.isOneFile
+    val picked =
+        state.items
+            .orEmpty()
+            .filter { it.file in state.picked.orEmpty() }
+    return Usable(
+        hasArchive = contents != null,
+        canRepair = !state.isGuest && contents?.format == Format.ZIP,
+        canRename = !state.isGuest && file != null && isWhole && state.jobs.none { it.needs(file) },
+        canSend = contents?.isOneFile ?: (picked.isNotEmpty() && picked.none { it.isFolder }),
     )
 }
 

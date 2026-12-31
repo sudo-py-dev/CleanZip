@@ -16,8 +16,9 @@ enum class Kind(
     PICTURE(R.drawable.ic_image),
     MOVIE(R.drawable.ic_movie, setOf("mp4", "mkv", "avi", "mov", "webm", "3gp", "m4v")),
     MUSIC(R.drawable.ic_music, setOf("mp3", "m4a", "wav", "ogg", "opus", "flac", "aac", "mid")),
+    PDF(R.drawable.ic_pdf, setOf("pdf")),
     APP(R.drawable.ic_android, setOf("apk", "apks", "xapk", "apkm")),
-    OTHER(R.drawable.ic_description),
+    OTHER(R.drawable.ic_file),
     ;
 
     companion object {

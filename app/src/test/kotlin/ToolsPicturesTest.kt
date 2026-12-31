@@ -1,6 +1,18 @@
 package com.cleanzip.app
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.Scene.actions
 import com.cleanzip.app.Scene.download
 import com.cleanzip.app.Scene.opened
@@ -10,24 +22,36 @@ import com.cleanzip.app.Scene.way
 import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.desk.Adding
+import com.cleanzip.app.desk.Course
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.JobKind
 import com.cleanzip.app.desk.Measured
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.Work
+import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Facts
+import com.cleanzip.app.engine.Manner
 import com.cleanzip.app.engine.Speed
+import com.cleanzip.app.extract.ExtractActions
+import com.cleanzip.app.extract.ExtractScreen
+import com.cleanzip.app.extract.Goal
+import com.cleanzip.app.extract.Load
+import com.cleanzip.app.files.Space
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.MoreActions
-import com.cleanzip.app.folders.MoreSheet
+import com.cleanzip.app.folders.MoreLines
+import com.cleanzip.app.folders.Side
+import com.cleanzip.app.folders.SideActions
+import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Usable
 import com.cleanzip.app.folders.Way
+import com.cleanzip.app.folders.WithSide
 import com.cleanzip.app.tools.FactsSheet
-import com.cleanzip.app.tools.FavoritesSheet
 import com.cleanzip.app.tools.RenameDialog
 import com.cleanzip.app.tools.SpeedScreen
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
+import com.cleanzip.app.ui.together
 import org.junit.Test
 
 /** The three dots, and all that comes from them. */
@@ -37,23 +61,21 @@ class ToolsPicturesTest(
     @Composable
     private fun Behind() = FoldersScreen(way, state.copy(opened = opened), actions)
 
-    @Test fun more() =
-        draw("more") {
-            FoldersScreen(way, state, actions)
-            MoreSheet(MoreActions()) {}
+    /** Only its lines. A menu has a window of its own, and that cannot be drawn here. */
+    private fun menu(
+        name: String,
+        usable: Usable,
+    ) = draw(name) {
+        Surface(Modifier.safeDrawingPadding(), color = MaterialTheme.colorScheme.surfaceContainer) {
+            Column(Modifier.width(IntrinsicSize.Max).verticalScroll(rememberScrollState())) {
+                MoreLines(usable, MoreActions(), {}) {}
+            }
         }
+    }
 
-    @Test fun moreRar() =
-        draw("more-rar") {
-            Behind()
-            MoreSheet(MoreActions(), Usable("Trip.rar", 0, false, false, false, true)) {}
-        }
+    @Test fun more() = menu("more", Usable())
 
-    @Test fun moreZip() =
-        draw("more-zip") {
-            Behind()
-            MoreSheet(MoreActions(), Usable("Trip to the sea with everybody.zip", 2, false, true, true, true)) {}
-        }
+    @Test fun moreZip() = menu("more-zip", Usable(true, true, true, true))
 
     @Test fun info() =
         draw("info") {
@@ -69,18 +91,48 @@ class ToolsPicturesTest(
             RenameDialog(trip, {}, {})
         }
 
-    private fun favorites(
+    private fun side(
         name: String,
         vararg folders: String,
     ) = draw(name) {
-        FoldersScreen(way, state, actions)
-        val all = folders.map { download.resolve(it) to Way(it, "Phone \u203A Download \u203A $it") }
-        FavoritesSheet(all, Way("Download", "Phone \u203A Download"), {}, {}, {}, {})
+        val space = Space(422_000_000_000, 478_000_000_000)
+        val places = folders.map { download.resolve(it) to Way(it, together("/Phone/Download/$it")) }
+        val storages =
+            listOf(
+                Storage(download, stringResource(R.string.phone), false, space),
+                Storage(download, stringResource(R.string.memory_card), true, Space(9_000_000_000, 64_000_000_000)),
+            )
+        val side = Side(storages, places.take(2), way, places)
+        WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions()) { FoldersScreen(way, state, actions) }
     }
 
-    @Test fun favorites() = favorites("favorites", "Work", "Photos of the summer holiday")
+    @Test fun side() = side("side", "Work", "Photos of the summer holiday", "Trip.rar")
 
-    @Test fun noFavorites() = favorites("favorites-empty")
+    @Test fun sideEmpty() = side("side-empty")
+
+    private fun extract(
+        name: String,
+        load: Load,
+        goal: Goal,
+        course: Course = Course(),
+        isSaved: Boolean = true,
+    ) = draw(name) { ExtractScreen(load, goal, course, isSaved, ExtractActions()) }
+
+    @Test fun extract() =
+        extract(
+            "extract",
+            Load("Trip.rar", files = 12, size = 402_000_000),
+            Goal(together("/Phone/Download/Trip"), true, 56_000_000_000),
+        )
+
+    @Test fun extractMany() =
+        extract(
+            "extract-many",
+            Load("Trip.rar", 3, size = 314_000_000),
+            Goal(together("/Phone/Download"), false, 56_000_000_000),
+            Course(manner = Manner(Choice.SKIP, true, true)),
+            isSaved = false,
+        )
 
     @Test fun speed() = draw("speed") { SpeedScreen(Measured(), {}, {}, {}) }
 

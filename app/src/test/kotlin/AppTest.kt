@@ -15,11 +15,14 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
+import com.cleanzip.app.engine.Choice
+import com.cleanzip.app.engine.Manner
 import com.cleanzip.app.engine.zip
 import com.cleanzip.app.files.linkIn
 import com.cleanzip.app.inside.Tree
@@ -98,9 +101,9 @@ class AppTest {
     fun `open, extract, and look into the new folder`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")
-        press("Extract all")
-        press("Open Trip")
-        shows("Phone \u203A Download \u203A Trip")
+        extract()
+        shows("/Phone/Download/Trip")
+        shows("b")
         assertEquals(9L, download.resolve("Trip/a.txt").length())
     }
 
@@ -109,9 +112,9 @@ class AppTest {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")
         press("a.txt")
-        shows("Extract 1 file")
+        shows("1 chosen")
         compose.activityRule.scenario.recreate()
-        shows("Extract 1 file")
+        shows("1 chosen")
     }
 
     @Test
@@ -133,9 +136,8 @@ class AppTest {
     @Test
     fun `choose a file, compress it, and share the archive`() {
         begin { it.resolve("a.txt").writeText("some text") }
-        press("Compress")
-        press("a.txt")
-        press("Compress 1 item")
+        touch("Choose a.txt")
+        touch("Compress")
         shows("7z")
         press("Compress")
         press("Share a.zip")
@@ -160,8 +162,7 @@ class AppTest {
         jump(2)
         shows("Nothing is at work. What you extract or compress is shown here.")
         jump(0)
-        shows("Download")
-        shows("Compress")
+        shows("/Phone/Download")
     }
 
     private fun back() = compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -202,8 +203,9 @@ class AppTest {
         visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
         shows("From another app")
         assertEquals(listOf("a.txt"), download.list()?.asList())
-        press("Extract all")
-        shows("Phone \u203A Download \u203A archive files")
+        touch("Extract")
+        press("Extract")
+        shows("/Phone/Download/archive files")
         assertEquals(5, download.resolve("archive files/Trip/b.txt").length())
     }
 
@@ -230,8 +232,7 @@ class AppTest {
     }
 
     private fun settings() {
-        touch("More")
-        press("Settings")
+        more("Settings")
     }
 
     @Test
@@ -241,10 +242,10 @@ class AppTest {
             it.resolve("b/c").apply { mkdirs() }.zip("Holiday Trip.zip", "x.txt" to ByteArray(9))
         }
         shows("a.txt")
-        touch("Search")
+        more("Search")
         compose.onNode(hasSetTextAction()).performTextInput("trip hol")
         press("Holiday Trip.zip")
-        shows("Phone \u203A Download \u203A b \u203A c")
+        shows("/Phone/Download/b/c")
         shows("x.txt")
         assertFalse(download.resolve("b/c/Holiday Trip").exists())
     }
@@ -255,23 +256,23 @@ class AppTest {
         press("Trip.zip")
         press("b")
         shows("c.txt")
-        touch("Search")
+        more("Search")
         compose.onNode(hasSetTextAction()).performTextInput("A.")
         press("a.txt")
-        shows("Extract 1 file")
+        shows("1 chosen")
         back()
         shows("c.txt")
-        shows("Extract 1 file")
+        shows("1 chosen")
     }
 
     private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()
 
     @Test
-    fun `the gear leads to the settings, and Back out of each screen again`() {
+    fun `the three dots lead to the settings, and Back out of each screen again`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
         settings()
-        press("About")
+        touch("About")
         press("Licenses")
         press("unRAR")
         shows("unRAR")
@@ -304,9 +305,8 @@ class AppTest {
         press("Theme")
         press("Dark")
         touch("Back")
-        press("Compress")
-        press("a.txt")
-        press("Compress 1 item")
+        touch("Choose a.txt")
+        touch("Compress")
         shows("a.7z")
         assertEquals(
             Appearance.DARK,
@@ -317,10 +317,10 @@ class AppTest {
 
     @Test
     fun `with Ask each time, Extract asks for the place first`() {
-        (app as CleanZipApp).settings.change { it.copy(extractTo = ExtractTo.ASK) }
+        (app as CleanZipApp).settings.change { it.copy(extracting = it.extracting.copy(to = ExtractTo.ASK)) }
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
         press("Trip.zip")
-        press("Extract all")
+        extract()
         val asked = compose.runOnIdle { shadowOf(app).nextStartedActivity }
         assertEquals(Intent.ACTION_OPEN_DOCUMENT_TREE, asked.action)
         assertFalse(download.resolve("Trip").exists())
@@ -338,21 +338,30 @@ class AppTest {
         assertNull(above("Trip", startOf("Trip/1", "Trip/2")))
     }
 
-    private fun more() = compose.onNodeWithContentDescription("More").performClick()
+    private fun more(what: String) {
+        touch("More")
+        press(what)
+    }
+
+    /** The tool in the bar, and then the page with the options. */
+    private fun extract() {
+        shows("a.txt")
+        touch("Extract")
+        shows("When a file is already there")
+        press("Extract")
+    }
 
     @Test
-    fun `the three dots delete a chosen file in a ZIP after a question, and rename it`() {
+    fun `a chosen file in a ZIP is deleted after a question, and the ZIP gets another name`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b.txt" to ByteArray(7)) }
         press("Trip.zip")
         press("a.txt")
-        shows("Extract 1 file")
-        more()
-        press("Delete 1 file inside")
+        shows("1 chosen")
+        touch("Delete")
         shows("Delete 1 file?")
         press("Delete")
         shows("1 file was deleted.")
-        more()
-        press("Rename")
+        more("Rename")
         compose.onNode(hasSetTextAction()).performTextInput(" of us")
         press("Rename")
         shows("Trip of us.zip")
@@ -364,12 +373,11 @@ class AppTest {
         begin { it.resolve("Work/Deep").mkdirs() }
         press("Work")
         press("Deep")
-        more()
-        press("Favorites")
-        press("Add Deep")
-        shows("Phone \u203A Download \u203A Work \u203A Deep")
+        shows("/Phone/Download/Work/Deep")
+        touch("Menu")
+        press("Add this folder") // the menu stays, and shows it
         compose.activityRule.scenario.onActivity { (app as CleanZipApp).desk.home() }
-        press("Deep")
+        compose.onNode(has("Deep")).performScrollTo().performClick()
         compose.waitUntil(10_000) {
             (app as CleanZipApp)
                 .desk.state.value.folder
@@ -381,12 +389,68 @@ class AppTest {
     fun `an open archive is converted from the three dots`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
         press("Trip.zip")
-        shows("Extract all")
-        more()
-        press("Convert")
+        shows("a.txt")
+        more("Convert")
         press("7z")
         press("Convert")
         shows("Share Trip.7z")
         assertTrue(download.resolve("Trip.zip").exists() && download.resolve("Trip.7z").exists())
+    }
+
+    @Test
+    fun `chosen files of the phone are deleted after a question, and the others stay`() {
+        begin {
+            it.resolve("a.txt").writeText("x")
+            it.resolve("b.txt").writeText("x")
+        }
+        touch("Choose a.txt")
+        touch("Delete")
+        shows("Delete a.txt?")
+        press("Delete")
+        shows("1 file was deleted.")
+        assertEquals(listOf("b.txt"), download.list()?.asList())
+    }
+
+    @Test
+    fun `a tool with nothing chosen says what to do first`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        touch("Extract")
+        shows("Tick files first")
+        touch("Choose a.txt")
+        touch("Extract")
+        shows("Tick an archive, or open one")
+        touch("Stop choosing")
+        shows("CleanZip")
+    }
+
+    @Test
+    fun `what is chosen on the page is the usual way after Save as default`() {
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
+        press("Trip.zip")
+        shows("a.txt")
+        touch("Extract")
+        press("Skip it")
+        press("Without folders")
+        press("Save as default")
+        shows("This is the default")
+        val manner =
+            SettingsStore(app)
+                .state.value.extracting.manner
+        assertEquals(Manner(Choice.SKIP, isFlat = true), manner)
+    }
+
+    @Test
+    fun `the side menu leads back to where a person was`() {
+        begin { it.resolve("Work").apply { mkdirs() }.zip("Trip.zip", "a.txt" to ByteArray(9)) }
+        press("Work")
+        press("Trip.zip")
+        shows("a.txt")
+        compose.activityRule.scenario.onActivity { (app as CleanZipApp).desk.home() }
+        shows("/Phone/Download")
+        touch("Menu")
+        press("Trip.zip")
+        shows("/Phone/Download/Work")
+        shows("a.txt")
     }
 }

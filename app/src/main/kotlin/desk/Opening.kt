@@ -25,6 +25,7 @@ internal class Opening(
     private val io: CoroutineDispatcher,
     private val onFailed: () -> Unit,
     private val onFits: (File, String) -> Unit,
+    private val onOpened: (File) -> Unit,
 ) {
     private var looking: Job? = null // why: another archive makes the last look useless
 
@@ -44,6 +45,7 @@ internal class Opening(
         close()
         password = known
         now.update { it.copy(opened = Opened(file)).with(jobs.all.value) }
+        onOpened(file)
         look(file)
     }
 

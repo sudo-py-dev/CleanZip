@@ -70,6 +70,11 @@ sealed class Problem : Exception() {
         val count: Int,
     ) : Problem()
 
+    /** A small archive that becomes huge. It has to be looked at first. */
+    class TooHuge(
+        val size: Long,
+    ) : Problem()
+
     /** A ZIP does not take the letters of this password. */
     class ZipPassword : Problem()
 

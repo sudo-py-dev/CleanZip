@@ -8,13 +8,14 @@ import com.cleanzip.app.R
 import com.cleanzip.app.ui.together
 import java.io.File
 
-/** Phone > Download > Trip, and not /storage/emulated/0/Download/Trip. */
+/** /Phone/Download/Trip, and not /storage/emulated/0/Download/Trip. */
 @Composable
 fun wayTo(folder: File?): Way {
     val folders = (LocalContext.current.applicationContext as CleanZipApp).folders
     val app = stringResource(R.string.app_name)
     if (folders.isGuest(folder)) {
-        return Way(stringResource(R.string.from_other_app), stringResource(R.string.goes_to_download))
+        val from = stringResource(R.string.from_other_app)
+        return Way(from, stringResource(R.string.goes_to_download), from)
     }
     val storage = folder?.let(folders::storageOf) ?: return Way(app, stringResource(R.string.storages))
     val first = stringResource(if (folders.isMain(storage)) R.string.phone else R.string.memory_card)
@@ -23,5 +24,5 @@ fun wayTo(folder: File?): Way {
             .removePrefix(storage.path)
             .split('/')
             .filter { it.isNotEmpty() }
-    return Way(steps.lastOrNull() ?: first, together((listOf(first) + steps).joinToString(" \u203A ")))
+    return Way(steps.lastOrNull() ?: first, together("/" + (listOf(first) + steps).joinToString("/")), first)
 }

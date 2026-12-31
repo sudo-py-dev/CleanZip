@@ -3,9 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
-import com.cleanzip.app.engine.Extractor
 import com.cleanzip.app.engine.Halves
-import com.cleanzip.app.engine.Names
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
@@ -34,19 +32,21 @@ class Desk(
     io: CoroutineDispatcher,
     /** This password opened this archive, and the person wants it to be kept. */
     onFits: (File, String) -> Unit = { _, _ -> },
+    private val traces: Traces = Traces(),
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::go)
     val visiting = Visiting(now, folders, borrowed, scope, io, { show(it) }, shelf::read)
-    private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits)
+    private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits, ::remember)
     private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
-    private val extracting = Extracting(now, jobs, Extractor(archives, halves), after::ended)
+    private val engines = Engines(archives, halves)
+    private val extracting = Extracting(now, jobs, engines, after::ended, folders::besides)
     val compressing = Compressing(now, jobs, Compressor(archives, halves), after::ended)
-    val tools = Tools(now, jobs, opening, Engines(archives, halves), after::ended)
-    val changing = Changing(now, jobs, opening, compressing, Engines(archives, halves), ::show, after::ended)
-
+    val tools = Tools(now, jobs, opening, engines, after::ended)
+    val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
+    val picking = Picking(now, jobs, after::ended, ::refresh)
     val speed = Speeding(scope, io)
     val finding = Finding(folders, scope, io)
 
@@ -59,15 +59,21 @@ class Desk(
     }
 
     /** Where storage access was just given, or when the person comes back to the app. */
-    fun refresh() = if (now.value.folder == null) go(folders.start()) else shelf.read(now.value.folder)
+    fun refresh() = if (now.value.folder == null) go(folders.home()) else shelf.read(now.value.folder)
 
     fun go(folder: File?) {
         opening.close()
         now.update {
-            val picked = it.picked?.let { emptySet<File>() }
+            // Only for an archive files are looked for in many folders
+            val picked = it.adding?.let { emptySet<File>() }
             it.copy(folder = folder, items = null, notice = null, fresh = null, picked = picked)
         }
         shelf.read(folder)
+        if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
+    }
+
+    private fun remember(place: File) {
+        if (!folders.isGuest(place.parentFile)) traces.onPlace(place)
     }
 
     fun up() = go(now.value.folder?.let(folders::parentOf))
@@ -75,8 +81,11 @@ class Desk(
     /** The folder that the app begins with. */
     fun home() {
         compressing.leave()
-        go(folders.start())
+        go(folders.home())
     }
+
+    /** The start of the phone or the card. */
+    fun top() = now.value.folder?.let { go(folders.storageOf(it)) }
 
     /** An archive that lies in a folder of the phone. Another app only pointed at it. */
     fun show(
@@ -94,6 +103,7 @@ class Desk(
         val made = job.ending?.made?.firstOrNull() ?: return
         compressing.leave()
         go(if (job.kind == JobKind.EXTRACT) made else made.parentFile)
+        if (job.kind == JobKind.EXTRACT) remember(made)
         now.tell(job)
     }
 
@@ -101,7 +111,7 @@ class Desk(
     fun back(): Boolean {
         val state = now.value
         when {
-            state.picked != null -> changing.leave()
+            state.picked != null || state.adding != null -> changing.leave()
             state.opened != null -> opening.close().also { visiting.leave() }
             folders.canGoUp(state.folder) -> up()
             else -> return false
@@ -152,10 +162,14 @@ class Desk(
         now.change(opened.item) { it.copy(chosen = chosen) }
     }
 
-    /** Into [place], or beside the archive. */
-    fun extract(place: File? = null) {
-        val item = now.value.opened?.item ?: return
-        extracting.into = (place ?: folders.besides(item) ?: return).resolve(Names.folderFor(item.name))
+    fun chooseNone() {
+        now.value.opened?.let { opened -> now.change(opened.item) { it.copy(chosen = emptySet()) } }
+    }
+
+    /** What is chosen in the open archive, or the archives that are chosen in the list. */
+    fun extract(course: Course = Course()) {
+        if (now.value.opened == null) return extracting.beginAll(now.value.pickedArchives, course)
+        extracting.course = course
         begin(isHugeFine = false)
     }
 
@@ -173,14 +187,6 @@ class Desk(
     fun stopAsking() {
         jobs.all.value
             .find { it.asks != null }
-            ?.let { jobs.stop(it.id) }
-    }
-
-    /** The job of the open archive. */
-    fun stop() {
-        val archive = now.value.opened?.item ?: return
-        jobs.all.value
-            .find { it.isFor(archive) }
             ?.let { jobs.stop(it.id) }
     }
 }

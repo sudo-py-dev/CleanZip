@@ -8,12 +8,12 @@ import androidx.core.view.WindowCompat
 
 private val Activity.bars get() = WindowCompat.getInsetsController(window, window.decorView)
 
-/** The clock and Android's signs can be read on the app's own theme, also when the phone has the other one. */
+/** The clock is white on the cobalt bar. Android's buttons below can be read on the app's own theme. */
 @Composable
 internal fun ClockFor(dark: Boolean) {
     val activity = LocalActivity.current ?: return
     DisposableEffect(activity, dark) {
-        activity.bars.isAppearanceLightStatusBars = !dark
+        activity.bars.isAppearanceLightStatusBars = false
         activity.bars.isAppearanceLightNavigationBars = !dark
         onDispose {}
     }

@@ -13,6 +13,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.io.InputStream
 import kotlin.random.Random
 
@@ -100,7 +101,9 @@ class DeskTest : OnDesk() {
         download.resolve("Trip/a.txt").writeText("old")
         open(download.zip("Trip.zip", "a.txt" to "new".toByteArray()))
         work()
-        desk.stop()
+        desk.jobs.all.value
+            .last()
+            .let { desk.jobs.stop(it.id) }
         assertTrue(until { it.notice != null }.notice is Notice.Stopped)
         assertEquals("old", download.resolve("Trip/a.txt").readText())
     }
@@ -128,10 +131,61 @@ class DeskTest : OnDesk() {
     fun `another place gets the folder`() {
         open(download.zip("Trip.zip", "a.txt" to ByteArray(3)))
         val music = phone.resolve("Music").apply { mkdir() }
-        desk.extract(music)
+        desk.extract(Course(music))
         until { it.fresh != null }
         assertTrue(music.resolve("Trip/a.txt").isFile)
         assertFalse(download.resolve("Trip").exists())
+    }
+
+    private fun pick(vararg files: File) {
+        desk.go(download)
+        until { state -> files.all { file -> state.items.orEmpty().any { it.file == file } } }
+        desk.compressing.begin()
+        files.forEach(desk.compressing::turn)
+    }
+
+    @Test
+    fun `archives that are ticked come out one after the other, each in a folder of its own`() {
+        pick(download.zip("a.zip", "1.txt" to ByteArray(1)), download.zip("b.zip", "2.txt" to ByteArray(1)))
+        desk.extract(Course(showsFiles = true))
+        until { state -> state.jobs.size == 2 && state.jobs.none { it.isOpen } }
+        assertTrue(download.resolve("a/1.txt").isFile && download.resolve("b/2.txt").isFile)
+        assertEquals(download, desk.state.value.folder)
+    }
+
+    @Test
+    fun `without a folder of its own files lie beside the archive, and with the tick they are shown`() {
+        open(download.zip("Trip.zip", "a.txt" to ByteArray(3)))
+        desk.extract(Course(hasOwnFolder = false))
+        until { it.jobs.singleOrNull()?.isOpen == false }
+        assertTrue(download.resolve("a.txt").isFile)
+        open(download.resolve("Trip.zip"))
+        desk.extract(Course(showsFiles = true))
+        until { it.folder == download.resolve("Trip") }
+    }
+
+    @Test
+    fun `chosen files of the phone go only after the question`() {
+        val gone = download.resolve("gone").apply { mkdir() }
+        gone.resolve("a.txt").writeText("x")
+        download.resolve("stays.txt").writeText("x")
+        pick(gone)
+        desk.picking.delete()
+        val question = until { it.question != null }.question as Question.Delete
+        assertTrue(question.hasFolders)
+        assertTrue(gone.isDirectory)
+        question.go()
+        until { it.notice is Notice.Deleted }
+        assertEquals(listOf("stays.txt"), download.list()?.asList())
+    }
+
+    @Test
+    fun `another name never takes the place of another file`() {
+        val file = download.resolve("a.txt").apply { writeText("one") }
+        download.resolve("b.txt").writeText("two")
+        desk.picking.rename(file, "b")
+        assertEquals("two", download.resolve("b.txt").readText())
+        assertEquals("one", checkNotNull(desk.state.value.fresh).first.readText())
     }
 
     @Test
@@ -153,7 +207,7 @@ class DeskTest : OnDesk() {
         desk.go(phone)
         assertEquals(
             "Trip.zip",
-            desk.state.value.otherJob
+            desk.state.value.nextJob
                 ?.file
                 ?.name,
         )
@@ -177,8 +231,10 @@ class DeskTest : OnDesk() {
         val again = desk.state.value
         assertEquals(1, again.jobs.size)
         assertTrue(again.opened?.work != null)
-        assertNull(again.otherJob)
-        desk.stop()
+        assertEquals(again.jobs.single(), again.nextJob)
+        desk.jobs.all.value
+            .last()
+            .let { desk.jobs.stop(it.id) }
         assertTrue(until { it.notice != null }.notice is Notice.Stopped)
     }
 

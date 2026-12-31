@@ -45,7 +45,7 @@ fun SpeedScreen(
     },
 ) { modifier ->
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(vertical = Space.s),
+        modifier.verticalScroll(rememberScrollState()).padding(Space.l),
         Arrangement.spacedBy(Space.m),
     ) {
         Beside(

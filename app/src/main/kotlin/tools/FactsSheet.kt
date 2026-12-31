@@ -20,7 +20,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Facts
-import com.cleanzip.app.ui.AppCard
 import com.cleanzip.app.ui.Sheet
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Size
@@ -37,7 +36,7 @@ fun FactsSheet(
 ) = Sheet(onClose) {
     Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(Space.m)) {
         Text(together(name), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-        AppCard {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
             Line(stringResource(R.string.kind), facts.format)
             Line(stringResource(R.string.content), howMany(facts))
             Line(stringResource(R.string.size_here), sizeText(facts.weight))
@@ -53,7 +52,7 @@ fun FactsSheet(
             if (facts.isSolid) Line(stringResource(R.string.solid), stringResource(R.string.yes))
         }
         if (facts.comment != null) {
-            AppCard {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 Text(stringResource(R.string.comment), style = MaterialTheme.typography.titleMedium)
                 SelectionContainer { Text(facts.comment, style = MaterialTheme.typography.bodyMedium) }
             }

@@ -1,7 +1,6 @@
 package com.cleanzip.app.folders
 
 import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -14,12 +13,13 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 
 @Composable
 internal fun Items(
     items: List<Item>,
+    way: Way,
     state: DeskState,
     actions: FoldersActions,
     modifier: Modifier,
@@ -31,21 +31,21 @@ internal fun Items(
         if (opened?.inside == null) return@LaunchedEffect
         // After a turn of the phone it can be far below
         val isInSight = list.layoutInfo.visibleItemsInfo.any { it.key == opened.item.path }
-        if (!isInSight) list.scrollToItem(items.indexOfFirst { it.file == opened.item }.coerceAtLeast(0))
+        if (!isInSight) list.scrollToItem(lineOf(items, opened.item).coerceAtLeast(0))
         list.follow(opened.item.path)
     }
     val made = state.fresh?.first
     LaunchedEffect(made, items.any { it.file == made }) {
-        val at = items.indexOfFirst { it.file == made }
+        val at = made?.let { lineOf(items, it) } ?: -1
         if (at >= 0 && list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.animateScrollToItem(at)
     }
-    LazyColumn(modifier, list, contentPadding = PaddingValues(vertical = Space.s)) {
+    LazyColumn(modifier, list) {
+        if (state.folder != null) item(UP) { UpRow(way, state, actions) }
         items(items, key = { it.file.path }, contentType = { it.kind == Kind.ARCHIVE }) { item ->
             if (item.kind == Kind.ARCHIVE && state.picked == null) {
                 ArchiveRow(
                     item,
-                    state.opened?.takeIf { it.item == item.file },
-                    state.fresh?.made?.contains(item.file) == true,
+                    state,
                     actions,
                     Modifier.animateItem(placementSpec = Motion.open()),
                 )
@@ -55,6 +55,14 @@ internal fun Items(
         }
     }
 }
+
+private const val UP = "up"
+
+/** The way up is the first line. */
+private fun lineOf(
+    items: List<Item>,
+    file: File,
+): Int = items.indexOfFirst { it.file == file }.let { if (it < 0) it else it + 1 }
 
 /** The archive opens downward, so near the bottom the list comes up with it. A finger on the list stops that. */
 private suspend fun LazyListState.follow(key: String) {

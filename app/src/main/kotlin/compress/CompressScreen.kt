@@ -1,32 +1,34 @@
 package com.cleanzip.app.compress
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Level
 import com.cleanzip.app.engine.Recipe
+import com.cleanzip.app.files.Kind
 import com.cleanzip.app.ui.AppCard
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Chips
+import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.LineField
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PasswordField
-import com.cleanzip.app.ui.SwitchRow
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.TickRow
 import com.cleanzip.app.ui.WorkButton
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
@@ -46,10 +48,7 @@ fun CompressScreen(
         onBack = onBack,
         bottom = { WorkButton(ButtonJob(title, icon, isOn = draft.isGood) { onStart(draft.recipe(stuff)) }) },
     ) { modifier ->
-        Column(
-            modifier.imePadding().verticalScroll(rememberScrollState()).padding(vertical = Space.s),
-            Arrangement.spacedBy(Space.m),
-        ) {
+        Column(modifier.verticalScroll(rememberScrollState())) {
             Result(stuff, draft)
             AppCard { NameAndKind(draft) }
             AnimatedVisibility(draft.format.canLock) { AppCard { Lock(draft, stuff.wasLocked) } }
@@ -62,14 +61,14 @@ fun CompressScreen(
 private fun Result(
     stuff: Stuff,
     draft: Draft,
-) = AppCard {
+) {
     val target = draft.target(stuff.folder)
     val count = pluralStringResource(R.plurals.files, stuff.files, stuff.files)
     ThingRow(
-        R.drawable.ic_archive,
+        { KindIcon(Kind.ARCHIVE) },
         target.name,
         stuff.size?.let { sizeText(it) },
-        inset = 0.dp,
+        Modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow(),
         under = {
             Quiet(stringResource(R.string.from_folder, count, together(stuff.from)))
             if (target.name != draft.fullName()) Quiet(stringResource(R.string.name_exists))
@@ -138,9 +137,8 @@ private fun ColumnScope.Lock(
         label = stringResource(R.string.password_if),
     )
     AnimatedVisibility(hasPassword && draft.format == Format.SEVEN_ZIP) {
-        SwitchRow(stringResource(R.string.hide_names), stringResource(R.string.hide_names_about), draft.hidesNames) {
-            draft.hidesNames = it
-        }
+        val about = stringResource(R.string.hide_names_about)
+        TickRow(stringResource(R.string.hide_names), draft.hidesNames, about, Space.none) { draft.hidesNames = it }
     }
 }
 
@@ -163,9 +161,8 @@ private fun ColumnScope.More(
         )
     }
     if (!canDelete) return
-    SwitchRow(
-        stringResource(R.string.delete_originals),
-        stringResource(R.string.delete_originals_about),
-        draft.deletesSources,
-    ) { draft.deletesSources = it }
+    val about = stringResource(R.string.delete_originals_about)
+    TickRow(stringResource(R.string.delete_originals), draft.deletesSources, about, Space.none) {
+        draft.deletesSources = it
+    }
 }

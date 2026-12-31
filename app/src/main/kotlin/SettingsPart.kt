@@ -21,8 +21,14 @@ import com.cleanzip.app.access.browse
 import com.cleanzip.app.crash.Crashes
 import com.cleanzip.app.crash.CrashesScreen
 import com.cleanzip.app.crash.Place
+import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.settings.AboutActions
 import com.cleanzip.app.settings.AboutScreen
+import com.cleanzip.app.settings.ExtractTo
+import com.cleanzip.app.settings.Extracting
+import com.cleanzip.app.settings.ExtractingActions
+import com.cleanzip.app.settings.ExtractingScreen
+import com.cleanzip.app.settings.HelpScreen
 import com.cleanzip.app.settings.LicenseScreen
 import com.cleanzip.app.settings.LicensesScreen
 import com.cleanzip.app.settings.NewsScreen
@@ -34,12 +40,15 @@ import com.cleanzip.app.settings.chooseLanguage
 import com.cleanzip.app.settings.chosenLanguage
 import com.cleanzip.app.settings.parts
 import com.cleanzip.app.ui.theme.Appearance
+import java.io.File
 
 /** The screens behind the gear, and where Back leads from each. */
 private enum class Room(
     val before: Room?,
 ) {
     SETTINGS(null),
+    EXTRACTING(SETTINGS),
+    HELP(SETTINGS),
     PASSWORDS(SETTINGS),
     NEWS(SETTINGS),
     ABOUT(SETTINGS),
@@ -68,6 +77,8 @@ internal fun SettingsPart(onLeave: () -> Unit) {
         when (room) {
             Room.SETTINGS -> TheSettings(hasNoBrowser, onLink, { room = it }, onBack)
             Room.PASSWORDS -> PasswordsPart(onBack)
+            Room.EXTRACTING -> TheExtracting(onBack)
+            Room.HELP -> HelpScreen(onBack)
             Room.NEWS -> NewsScreen(onBack)
             Room.ABOUT -> {
                 val actions =
@@ -108,22 +119,56 @@ private fun TheSettings(
     val settings by store.state.collectAsStateWithLifecycle()
     val actions =
         SettingsActions(
+            onChange = store::change,
             onAppearance = { chosen ->
                 store.change { it.copy(appearance = chosen) }
                 context.startIn(chosen)
             },
             onLanguage = { activity?.chooseLanguage(it, store) },
-            onExtractTo = { chosen -> store.change { it.copy(extractTo = chosen) } },
-            onFormat = { chosen -> store.change { it.copy(format = chosen) } },
+            onExtracting = { onRoom(Room.EXTRACTING) },
             onPasswords = { onRoom(Room.PASSWORDS) },
             onNews = { onRoom(Room.NEWS) },
             onFeedback = { onLink("$REPOSITORY/issues/new/choose") },
             onAbout = { onRoom(Room.ABOUT) },
+            onHelp = { onRoom(Room.HELP) },
             onBack = onBack,
         )
     val language = context.chosenLanguage(settings.language)
     val names by (context.applicationContext as CleanZipApp).passwords.names.collectAsStateWithLifecycle()
     SettingsScreen(settings.copy(language = language), actions, hasNoBrowser, names.size) { UpdateSettings(onLink) }
+}
+
+@Composable
+private fun TheExtracting(onBack: () -> Unit) {
+    val app = LocalContext.current.applicationContext as CleanZipApp
+    val settings by app.settings.state.collectAsStateWithLifecycle()
+    val places by app.history.places.collectAsStateWithLifecycle()
+    var isWrong by rememberSaveable { mutableStateOf(false) } // why: Compose keeps the answer of Android in here
+    val change = { new: Extracting ->
+        isWrong = false
+        app.settings.change { it.copy(extracting = new) }
+    }
+    val extracting = settings.extracting
+    val pick =
+        rememberFolderPicker({ isWrong = true }) { change(extracting.copy(to = ExtractTo.SAME, folder = it.path)) }
+    val keep = { isOn: Boolean ->
+        app.settings.change { it.copy(listing = it.listing.copy(hasHistory = isOn)) }
+        if (!isOn) app.history.clear()
+    }
+    val actions = ExtractingActions(change, pick, keep, app.history::clear.takeIf { places.isNotEmpty() }, onBack)
+    val folder =
+        extracting.folder
+            .ifEmpty { null }
+            ?.let { wayTo(File(it)).path }
+            .orEmpty()
+    ExtractingScreen(extracting, folder, settings.listing.hasHistory, actions, isWrong)
+}
+
+@Composable
+internal fun HelpPart(onLeave: () -> Unit) {
+    SideEffect { Place.screen = "help" }
+    BackHandler(onBack = onLeave)
+    HelpScreen(onLeave)
 }
 
 /** The empty window that Android shows first has the chosen theme too. Before Android 12 it has the one of the phone. */

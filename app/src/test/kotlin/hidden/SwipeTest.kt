@@ -62,6 +62,8 @@ class SwipeTest {
     fun `swipes in a long archive never end the app`() =
         compose.swipeAtRandom {
             val opened = Opened(place.resolve("a.zip"), inside)
-            AppTheme(Appearance.LIGHT) { InsideScreen(inside.start, opened, FoldersActions()) {} }
+            AppTheme(Appearance.LIGHT) {
+                InsideScreen(inside.start, start.copy(opened = opened), Way("a", "a"), FoldersActions()) {}
+            }
         }
 }

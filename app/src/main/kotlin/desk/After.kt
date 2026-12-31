@@ -28,9 +28,12 @@ internal class After(
                 now.tell(job)
             }
             else -> {
+                // Who has walked on or does something else is not taken away from it
+                val isHere = now.value.run { folder == job.file.parentFile && opened == null && picked == null }
+                val shows = job.showsFiles && ending is Ending.Done && (isInFront || isHere)
                 if (isInFront) opening.close()
-                if (isInFront && visiting.isOut(job)) {
-                    showMade(job) // the files themselves, because the archive is not beside them
+                if ((isInFront && visiting.isOut(job)) || shows) {
+                    showMade(job) // for a lent archive always, because it is not beside them
                 } else {
                     now.tell(job)
                     visiting.leave()

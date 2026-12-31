@@ -6,6 +6,11 @@ import com.cleanzip.app.passwords.PasswordsScreen
 import com.cleanzip.app.passwords.Shown
 import com.cleanzip.app.settings.AboutActions
 import com.cleanzip.app.settings.AboutScreen
+import com.cleanzip.app.settings.ExtractTo
+import com.cleanzip.app.settings.Extracting
+import com.cleanzip.app.settings.ExtractingActions
+import com.cleanzip.app.settings.ExtractingScreen
+import com.cleanzip.app.settings.HelpScreen
 import com.cleanzip.app.settings.LicenseScreen
 import com.cleanzip.app.settings.LicensesScreen
 import com.cleanzip.app.settings.NewsScreen
@@ -30,6 +35,14 @@ class SettingsPicturesTest(
 
     @Test fun settingsNoBrowser() =
         draw("settings-no-browser") { SettingsScreen(Settings(), SettingsActions(), hasNoBrowser = true) }
+
+    @Test fun extracting() =
+        draw("extracting") {
+            val here = Extracting(ExtractTo.SAME, "/phone/Work")
+            ExtractingScreen(here, "/Phone/Work", true, ExtractingActions(onClear = {}))
+        }
+
+    @Test fun help() = draw("help") { HelpScreen {} }
 
     @Test fun passwords() =
         draw("passwords") {

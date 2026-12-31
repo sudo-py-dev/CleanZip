@@ -64,13 +64,6 @@
     </plurals>
     <string name="choose_name">בחירה של %1$s</string>
     <string name="extract">חילוץ</string>
-    <string name="extract_all">חילוץ הכול</string>
-    <plurals name="extract_files">
-        <item quantity="one">חילוץ קובץ אחד</item>
-        <item quantity="two">חילוץ שני קבצים</item>
-        <item quantity="other">חילוץ %1$d קבצים</item>
-    </plurals>
-    <string name="other_place">בחירת מקום אחר</string>
     <string name="open_folder">פתיחת %1$s</string>
     <string name="done_of">%1$s מתוך %2$s</string>
     <plurals name="seconds_left">
@@ -89,11 +82,6 @@
     <string name="choose_files">בחירת קבצים</string>
     <string name="choose_all">הכול</string>
     <string name="leave_choosing">סיום הבחירה</string>
-    <plurals name="compress_items">
-        <item quantity="one">כיווץ פריט אחד</item>
-        <item quantity="two">כיווץ שני פריטים</item>
-        <item quantity="other">כיווץ %1$d פריטים</item>
-    </plurals>
     <string name="from_folder">%1$s, מתוך %2$s</string>
     <string name="name">שם</string>
     <string name="name_exists">השם הזה כבר קיים, לכן נוסף מספר.</string>
@@ -206,7 +194,6 @@
     <string name="language">שפה</string>
     <string name="archives">ארכיונים</string>
     <string name="extract_to">חילוץ אל</string>
-    <string name="new_folder_beside">תיקייה חדשה ליד הארכיון</string>
     <string name="ask_each_time">לשאול בכל פעם</string>
     <string name="compress_as">כיווץ בתור</string>
     <string name="support">תמיכה</string>
@@ -267,7 +254,6 @@
     <string name="no">לא</string>
     <string name="comment">הערה</string>
     <string name="test">בדיקה</string>
-    <string name="test_about">קורא כל קובץ ולא כותב דבר</string>
     <string name="testing">בדיקת %1$s</string>
     <string name="work_test">בדיקת ארכיון</string>
     <plurals name="fine_files">
@@ -280,8 +266,6 @@
         <item quantity="two">שני קבצים פגומים.</item>
         <item quantity="other">%1$d קבצים פגומים.</item>
     </plurals>
-    <string name="add_files">הוספת קבצים</string>
-    <string name="makes_copy">יוצר עותק ZIP</string>
     <plurals name="add_items">
         <item quantity="one">הוספת פריט אחד אל %2$s</item>
         <item quantity="two">הוספת שני פריטים אל %2$s</item>
@@ -291,13 +275,6 @@
         <item quantity="one">פריט אחד נוסף.</item>
         <item quantity="two">שני פריטים נוספו.</item>
         <item quantity="other">%1$d פריטים נוספו.</item>
-    </plurals>
-    <string name="delete_files">מחיקת קבצים מבפנים</string>
-    <string name="choose_first">קודם בוחרים אותם בארכיון</string>
-    <plurals name="delete_chosen">
-        <item quantity="one">מחיקת קובץ אחד מבפנים</item>
-        <item quantity="two">מחיקת שני קבצים מבפנים</item>
-        <item quantity="other">מחיקת %1$d קבצים מבפנים</item>
     </plurals>
     <plurals name="delete_title">
         <item quantity="one">למחוק קובץ אחד?</item>
@@ -317,11 +294,9 @@
     <string name="changing">שינוי %1$s</string>
     <string name="work_change">שינוי ארכיון</string>
     <string name="convert">המרה</string>
-    <string name="convert_about">ל⁠-ZIP, ל⁠-7z או ל⁠-TAR, והישן נשאר</string>
     <string name="converting">יצירת %1$s</string>
     <string name="password_not_taken">לארכיון הישן יש סיסמה. בלי סיסמה כאן, כל אחד יוכל לפתוח את החדש.</string>
     <string name="repair">תיקון</string>
-    <string name="repair_about">קובץ ZIP חדש עם כל מה שעוד שלם</string>
     <string name="repairing">תיקון לתוך %1$s</string>
     <string name="work_repair">תיקון ארכיון</string>
     <plurals name="lost_files">
@@ -332,7 +307,6 @@
     <string name="rename">שינוי שם</string>
     <string name="favorites">מועדפים</string>
     <string name="no_favorites">תיקיות שנמצאות בשימוש תכוף. נגיעה אחת פותחת אותן.</string>
-    <string name="add_folder">הוספת %1$s</string>
     <string name="speed_test">בדיקת מהירות</string>
     <string name="speed_about">יוצר ארכיון בזיכרון ומפרק אותו שוב. שום קובץ לא נכתב.</string>
     <string name="speed_failed">זה לא הצליח הפעם. כדאי לסגור אפליקציות אחרות ולנסות שוב.</string>
@@ -354,4 +328,108 @@
     <string name="touch_to_show">נגיעה מציגה אותה</string>
     <string name="cannot_open_password">הטלפון כבר לא יכול לפתוח אותה. כדאי להסיר אותה ולהקליד שוב בפעם הבאה.</string>
     <string name="passwords_about">הן מוצפנות, נשארות בטלפון הזה ולא נמצאות בשום גיבוי. כל אחת נפתחת עם האצבע, הפנים או קוד הטלפון.</string>
+
+    <!-- The bar, the menus, and the page before files come out -->
+    <string name="percent">%1$d%%</string>
+    <string name="menu">תפריט</string>
+    <string name="done">סיום</string>
+    <string name="add">הוספה</string>
+    <string name="up">למעלה</string>
+    <string name="top">להתחלה</string>
+    <string name="refresh">רענון</string>
+    <string name="help">עזרה</string>
+    <string name="used_of">%1$s מתוך %2$s בשימוש</string>
+    <string name="send">שליחה</string>
+    <string name="hide">הסתרה</string>
+    <string name="show">הצגה</string>
+    <string name="places">מקומות</string>
+    <string name="change_favorites">שינוי המועדפים</string>
+    <string name="add_this_folder">הוספת התיקייה הזאת</string>
+    <string name="history">היסטוריה</string>
+    <string name="no_history">כאן מופיעות התיקיות והארכיונים שפתחת.</string>
+    <string name="tick_first">קודם צריך לסמן קבצים</string>
+    <string name="tick_archive">צריך לסמן ארכיון, או לפתוח אחד</string>
+    <string name="cannot_change">אי אפשר לשנות כאן את הארכיון הזה. קודם צריך לחלץ אותו.</string>
+    <string name="open_locked">לארכיון הזה יש סיסמה. צריך לפתוח אותו לבד.</string>
+    <string name="open_huge">הארכיון הזה הופך לגדול מאוד. צריך לפתוח אותו לבד.</string>
+    <string name="goes_to">אל</string>
+    <string name="browse">בחירה</string>
+    <string name="ask_place">תופיע שאלה באיזו תיקייה</string>
+    <string name="each_own_folder">כל אחד בתיקייה משלו</string>
+    <string name="is_new_folder">תיקייה חדשה</string>
+    <string name="is_old_folder">התיקייה קיימת</string>
+    <string name="is_free">%1$s פנויים</string>
+    <string name="size_when_out">%1$s אחרי החילוץ</string>
+    <string name="when_there">כשקובץ כבר קיים שם</string>
+    <string name="ask_me">לשאול אותי</string>
+    <string name="replace_it">להחליף אותו</string>
+    <string name="skip_it">לדלג עליו</string>
+    <string name="keep_broken">לשמור קבצים פגומים</string>
+    <string name="keep_broken_about">מה שעוד אפשר לקרוא מהם</string>
+    <string name="without_folders">בלי תיקיות</string>
+    <string name="without_folders_about">כל הקבצים זה ליד זה</string>
+    <string name="show_when_done">להציג את הקבצים בסיום</string>
+    <string name="save_default">שמירה כברירת מחדל</string>
+    <string name="is_default">זו ברירת המחדל</string>
+    <string name="delete_one">למחוק את %1$s?</string>
+    <string name="delete_from_phone">המחיקה היא מהטלפון. אי אפשר לבטל אותה.</string>
+    <string name="delete_with_folders">תיקיות נמחקות עם כל מה שבתוכן. אי אפשר לבטל את זה.</string>
+    <string name="deleting">מחיקת %1$s</string>
+    <string name="work_delete">מחיקת קבצים</string>
+    <string name="list_of_files">קבצים</string>
+    <string name="sort_files">מיון לפי</string>
+    <string name="by_name">שם</string>
+    <string name="by_newest">החדשים קודם</string>
+    <string name="by_biggest">הגדולים קודם</string>
+    <string name="by_kind">סוג</string>
+    <string name="shows">להציג ברשימה</string>
+    <string name="dates">תאריכים</string>
+    <string name="sizes_of_files">גדלים</string>
+    <string name="hidden_files">קבצים מוסתרים</string>
+    <string name="only_names">רק שמות</string>
+    <string name="first_folder">התיקייה הראשונה</string>
+    <string name="download_folder">הורדות</string>
+    <string name="last_folder">האחרונה</string>
+    <string name="extracting_page">חילוץ</string>
+    <string name="beside_archive">ליד הארכיון</string>
+    <string name="same_folder">תמיד אותה תיקייה</string>
+    <string name="when_extracting">בזמן החילוץ</string>
+    <string name="own_folder">תיקייה חדשה בשם הארכיון</string>
+    <string name="own_folder_about">הארכיון Trip.rar נכנס לתיקייה Trip</string>
+    <string name="ask_options">לשאול על האפשרויות בכל פעם</string>
+    <string name="ask_options_about">הדף שלפני החילוץ</string>
+    <string name="keep_history">לזכור תיקיות וארכיונים</string>
+    <string name="clear_history">ניקוי ההיסטוריה</string>
+    <string name="help_open">פתיחת ארכיון</string>
+    <string name="help_open_about">נגיעה בו ברשימה. הקבצים שלו מופיעים מתחתיו. נגיעה נוספת סוגרת אותו.</string>
+    <string name="help_extract_about">לארכיון הפתוח, או לארכיונים שסימנת. סימון קבצים בפנים מוציא רק אותם.</string>
+    <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
+    <string name="help_delete_about">מוחק את מה שסימנת, בטלפון או בארכיון. קודם מופיעה שאלה.</string>
+    <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם חיפוש, עבודות והגדרות.</string>
+    <string name="help_menu_about">הטלפון וכרטיס הזיכרון, התיקיות המועדפות, והמקומות האחרונים.</string>
+    <plurals name="are_chosen">
+        <item quantity="one">אחד מסומן</item>
+        <item quantity="two">שניים מסומנים</item>
+        <item quantity="other">%1$d מסומנים</item>
+    </plurals>
+    <plurals name="archives">
+        <item quantity="one">ארכיון אחד</item>
+        <item quantity="two">שני ארכיונים</item>
+        <item quantity="other">%1$d ארכיונים</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">למחוק פריט אחד?</item>
+        <item quantity="two">למחוק שני פריטים?</item>
+        <item quantity="other">למחוק %1$d פריטים?</item>
+    </plurals>
+    <plurals name="kept_broken">
+        <item quantity="one">קובץ אחד פגום. נשמר מה שאפשר היה לקרוא.</item>
+        <item quantity="two">שני קבצים פגומים. נשמר מה שאפשר היה לקרוא.</item>
+        <item quantity="other">%1$d קבצים פגומים. נשמר מה שאפשר היה לקרוא.</item>
+    </plurals>
+    <plurals name="not_deleted">
+        <item quantity="one">פריט אחד לא נמחק.</item>
+        <item quantity="two">שני פריטים לא נמחקו.</item>
+        <item quantity="other">%1$d פריטים לא נמחקו.</item>
+    </plurals>
 </resources>

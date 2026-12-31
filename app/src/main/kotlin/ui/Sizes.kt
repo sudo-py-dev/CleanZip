@@ -1,7 +1,10 @@
 package com.cleanzip.app.ui
 
 import android.content.res.Resources
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import com.cleanzip.app.R
 import java.text.NumberFormat
@@ -21,6 +24,17 @@ fun Resources.sizeText(bytes: Long): String {
 
 /** A number, a name or a way through folders inside a sentence. Without it, it jumps to the wrong side in Hebrew. */
 fun together(text: String) = "\u2068$text\u2069"
+
+/** 12/29/26 5:56 PM, in the way that the person chose in Android. Empty when nobody knows it. */
+@Composable
+fun dateText(time: Long): String {
+    val context = LocalContext.current
+    return remember(time, context) {
+        if (time <= 0) return@remember ""
+        val day = DateFormat.getDateFormat(context).format(time)
+        together("$day ${DateFormat.getTimeFormat(context).format(time)}")
+    }
+}
 
 @Composable
 fun sizeText(bytes: Long): String = LocalResources.current.sizeText(bytes)

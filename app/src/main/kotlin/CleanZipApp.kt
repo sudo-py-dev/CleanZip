@@ -6,6 +6,7 @@ import android.os.SystemClock
 import com.cleanzip.app.crash.CrashActivity
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Jobs
+import com.cleanzip.app.desk.Traces
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Halves
@@ -14,6 +15,8 @@ import com.cleanzip.app.files.storages
 import com.cleanzip.app.jobs.keepAlive
 import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
+import com.cleanzip.app.settings.FirstFolder
+import com.cleanzip.app.settings.History
 import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -39,12 +42,24 @@ class CleanZipApp : Application() {
     /** An archive from another app. Null: it was taken already. */
     val link = MutableStateFlow<Uri?>(null)
 
-    val folders by lazy { Folders(borrowed::isIn, ::storages) }
+    val folders by lazy { Folders(borrowed::isIn, { settings.state.value.listing.look }, ::firstFolder, ::storages) }
+
+    val history by lazy { History(getSharedPreferences("history", MODE_PRIVATE)) }
+
+    private fun firstFolder(): File? =
+        when (settings.state.value.listing.first) {
+            FirstFolder.PHONE -> storages().firstOrNull()
+            FirstFolder.DOWNLOAD -> null
+            FirstFolder.LAST -> history.last
+        }
+
+    private val traces =
+        Traces({ history.last = it }) { if (settings.state.value.listing.hasHistory) history.add(it) }
 
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
         keepAlive(jobs, scope)
-        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep)
+        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep, traces)
     }
 
     override fun onCreate() {

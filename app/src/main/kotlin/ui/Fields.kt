@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CheckboxDefaults
@@ -17,7 +16,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
@@ -75,43 +73,15 @@ private fun OneChip(
     }
 }
 
-/** On or off, and what that means. The whole line can be pressed. */
-@Composable
-fun SwitchRow(
-    title: String,
-    about: String,
-    isOn: Boolean,
-    onTurn: (Boolean) -> Unit,
-) {
-    val feel = rememberFeel()
-    val turn = { on: Boolean ->
-        feel.turned(on)
-        onTurn(on)
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .toggleable(isOn, role = Role.Switch, onValueChange = turn)
-            .heightIn(min = Size.touchMin),
-        Arrangement.spacedBy(Space.m),
-        Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(about, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        }
-        Switch(isOn, onCheckedChange = null)
-    }
-}
-
 /** The box at the end of a line. With [onPress] it can be pressed by itself, and then it needs a [name]. */
 @Composable
 fun RowCheck(
     state: ToggleableState,
     name: String,
     onPress: (() -> Unit)? = null,
+    /** On the cobalt cover it is white. */
+    isOnCover: Boolean = false,
 ) {
-    val colors = MaterialTheme.colorScheme
     val press =
         if (onPress == null) {
             Modifier
@@ -121,7 +91,8 @@ fun RowCheck(
                 .semantics { contentDescription = name }
         }
     Box(Modifier.size(Size.touchMin).then(press), Alignment.Center) {
-        val ink = CheckboxDefaults.colors(colors.secondary, checkmarkColor = colors.background)
+        val white = MaterialTheme.colorScheme.onPrimary
+        val ink = if (isOnCover) CheckboxDefaults.colors(uncheckedColor = white) else checkColors()
         TriStateCheckbox(state, onClick = null, colors = ink)
     }
 }

@@ -2,13 +2,17 @@ package com.cleanzip.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Found
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.folders.LocalListing
 import com.cleanzip.app.folders.SearchActions
 import com.cleanzip.app.folders.SearchScreen
 import com.cleanzip.app.folders.wayTo
@@ -21,6 +25,7 @@ internal fun SearchPart(
     notice: Notice?,
 ) {
     val context = LocalContext.current
+    val app = context.applicationContext as CleanZipApp
     val finding = desk.finding
     SideEffect { Place.screen = "search" }
     BackHandler(onBack = finding::leave)
@@ -32,5 +37,8 @@ internal fun SearchPart(
                 !context.show(item.file) -> desk.say(Notice.NoApp)
             }
         }, finding::leave)
-    SearchScreen(found, wayTo(found.folder).name, notice, actions)
+    val settings by app.settings.state.collectAsStateWithLifecycle()
+    CompositionLocalProvider(LocalListing provides settings.listing) {
+        SearchScreen(found, wayTo(found.folder).name, notice, actions)
+    }
 }

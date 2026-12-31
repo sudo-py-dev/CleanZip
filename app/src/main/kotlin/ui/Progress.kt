@@ -10,6 +10,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.cleanzip.app.ui.theme.Motion
+import com.cleanzip.app.ui.theme.Space
 
 /**
  * Work comes in steps, what is shown runs from one to the next: it keeps its speed, and never swings back.
@@ -30,5 +31,5 @@ fun SmoothBar(
     modifier: Modifier = Modifier,
 ) {
     val shown = gliding(part)
-    LinearProgressIndicator({ shown.value }, modifier.fillMaxWidth())
+    LinearProgressIndicator({ shown.value }, modifier.fillMaxWidth(), gapSize = Space.none) {}
 }

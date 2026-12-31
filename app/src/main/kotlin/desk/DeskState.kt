@@ -3,8 +3,9 @@ package com.cleanzip.app.desk
 import android.graphics.Bitmap
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.Space
 import com.cleanzip.app.inside.Node
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -16,6 +17,8 @@ data class DeskState(
     val folder: File? = null,
     /** Null while it is read for the first time. */
     val items: List<Item>? = null,
+    /** How full the storage is that [folder] lies in. */
+    val space: Space? = null,
     val opened: Opened? = null,
     /** The files that are chosen to be compressed. Null: nobody is choosing. */
     val picked: Set<File>? = null,
@@ -38,8 +41,16 @@ data class DeskState(
     /** Can be shown without the access to all files. */
     val isGuest get() = coming != null || (guest != null && folder?.startsWith(guest) == true)
 
-    /** The job that runs or comes next, unless it is seen in the open archive already. */
-    val otherJob get() = jobs.firstOrNull { it.isOpen && !(opened != null && it.isFor(opened.item)) }
+    val pickedArchives get() =
+        items.orEmpty().filter { it.kind == Kind.ARCHIVE && it.file in picked.orEmpty() }.map { it.file }
+
+    /** How many files are ticked, in the folder or in the open archive. */
+    val ticked get() = picked?.size ?: opened?.takeIf { it.work == null }?.chosen?.size ?: 0
+
+    val isChoosing get() = picked != null || ticked > 0
+
+    /** The job that runs or comes next. */
+    val nextJob get() = jobs.firstOrNull { it.isOpen }
 }
 
 /** Files are chosen for the folder [into] of [archive]. */
@@ -105,56 +116,18 @@ sealed interface Question {
         val go: () -> Unit,
     ) : Question
 
+    /** Files and folders of the phone. [name] is the first of them. */
+    class Delete(
+        val name: String,
+        val count: Int,
+        val hasFolders: Boolean,
+        val go: () -> Unit,
+    ) : Question
+
     /** A small archive that becomes huge can fill the phone on purpose. */
     class Huge(
         val size: Long,
     ) : Question
-}
-
-/** One line for the person, until the next touch. */
-sealed interface Notice {
-    /** [name] is of the archive, when it is not in front of the person. */
-    class Failed(
-        val problem: Problem,
-        val name: String? = null,
-    ) : Notice
-
-    /** It is out, but not all of it. */
-    class Partly(
-        val broken: Int,
-        val refused: Int,
-    ) : Notice
-
-    class Stopped(
-        val files: Int,
-    ) : Notice
-
-    /** [broken] of [files] are. */
-    class Tested(
-        val name: String,
-        val files: Int,
-        val broken: Int,
-    ) : Notice
-
-    /** A ZIP was repaired, but [lost] files were too broken. */
-    class Mended(
-        val files: Int,
-        val lost: Int,
-    ) : Notice
-
-    class Changed(
-        val added: Int,
-        val deleted: Int,
-    ) : Notice
-
-    /** The phone or the app ended while it worked. */
-    class Unfinished(
-        val name: String,
-    ) : Notice
-
-    data object NoApp : Notice
-
-    data object WrongPlace : Notice
 }
 
 internal fun MutableStateFlow<DeskState>.change(

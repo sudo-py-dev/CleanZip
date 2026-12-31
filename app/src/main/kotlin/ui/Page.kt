@@ -3,75 +3,136 @@ package com.cleanzip.app.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.offset
+import androidx.compose.ui.unit.sp
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** A screen: its title, a middle that can scroll by itself, and the main button always near the thumb. */
+/**
+ * A screen: a cobalt bar from edge to edge, a middle that can scroll by itself, and what is always near the thumb.
+ * [bottom] is for buttons. [foot] is for lines that reach the edges, in its place.
+ */
 @Composable
 fun Page(
     title: String,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
-    end: @Composable RowScope.() -> Unit = {},
+    /** In the place of the arrow back. */
+    start: (@Composable () -> Unit)? = null,
+    end: (@Composable RowScope.() -> Unit)? = null,
     bottom: (@Composable () -> Unit)? = null,
+    foot: (@Composable ColumnScope.() -> Unit)? = null,
+    /** Another bar in the place of the usual one. */
+    bar: (@Composable () -> Unit)? = null,
+    /** Long lists reach the edges on a tablet too. */
+    isWide: Boolean = false,
     content: @Composable (Modifier) -> Unit,
-) = Box(modifier.windowInsetsPadding(WindowInsets.safeDrawing), Alignment.TopCenter) {
-    Column(Modifier.widthIn(max = Size.contentMax).padding(horizontal = Space.l)) {
-        Row(
-            // The arrow itself, not the space to press around it, is on the line of what is below
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = Size.mainButton)
-                .padding(vertical = Space.xs)
-                .atEdge(start = onBack != null),
-            Arrangement.spacedBy(Space.xs),
-            Alignment.CenterVertically,
-        ) {
-            if (onBack != null) {
-                IconAction(R.drawable.ic_arrow_back, stringResource(R.string.back), onClick = onBack)
-            }
-            Text(
-                title,
-                Modifier.weight(1f).semantics { heading() },
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 2,
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            end()
-        }
-        content(Modifier.weight(1f).fillMaxWidth())
-        if (bottom != null) {
-            Column(
-                Modifier.fillMaxWidth().padding(vertical = Space.m),
-                Arrangement.spacedBy(Space.s),
-                Alignment.CenterHorizontally,
-            ) { bottom() }
-        }
+) = Column(modifier.fillMaxSize()) {
+    val back = onBack?.let { leave -> @Composable { BackArrow(leave) } }
+    if (bar != null) bar() else Bar(title, start ?: back, end)
+    val most = if (isWide) Modifier else Modifier.widthIn(max = Size.contentMax)
+    val under: (@Composable ColumnScope.() -> Unit)? = foot ?: bottom?.let { { Buttons(it) } }
+    val free = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+    val sides = WindowInsets.safeDrawing.only(if (under == null) free else WindowInsetsSides.Horizontal)
+    Box(Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(sides), Alignment.TopCenter) {
+        content(most.fillMaxSize())
+    }
+    if (under == null) return@Column
+    HorizontalDivider()
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(free)), content = under)
     }
 }
+
+@Composable
+private fun BackArrow(onBack: () -> Unit) =
+    IconAction(R.drawable.ic_arrow_back, stringResource(R.string.back), onClick = onBack)
+
+/** With big text the title has its own line under the icons, or no word of it could be read. */
+@Composable
+private fun Bar(
+    title: String,
+    start: (@Composable () -> Unit)?,
+    end: (@Composable RowScope.() -> Unit)?,
+) = Surface(color = MaterialTheme.colorScheme.primary) {
+    val top = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    Column(Modifier.fillMaxWidth().windowInsetsPadding(top)) {
+        val isLower = end != null && LocalDensity.current.fontScale >= BIG_TEXT
+        Row(
+            // The icon itself, not the space to press around it, is on the line of what is below
+            Modifier.fillMaxWidth().heightIn(min = Size.bar).padding(horizontal = Space.xs),
+            Arrangement.spacedBy(Space.none),
+            Alignment.CenterVertically,
+        ) {
+            start?.invoke()
+            if (isLower) {
+                Spacer(Modifier.weight(1f))
+            } else {
+                BarTitle(title, Modifier.weight(1f).padding(start = if (start == null) Space.m else Space.s))
+            }
+            end?.invoke(this)
+        }
+        if (isLower) BarTitle(title, Modifier.fillMaxWidth().padding(horizontal = Space.l).padding(bottom = Space.s))
+    }
+}
+
+@Composable
+internal fun BarTitle(
+    title: String,
+    modifier: Modifier,
+    lines: Int = 2,
+) = Text(
+    title,
+    modifier.semantics { heading() },
+    autoSize = TextAutoSize.StepBased(SMALLEST, MaterialTheme.typography.titleLarge.fontSize, 1.sp),
+    overflow = TextOverflow.Ellipsis,
+    maxLines = lines,
+    style = MaterialTheme.typography.titleLarge,
+)
+
+private val SMALLEST = 16.sp
+
+/** Buttons at the bottom of a page, never wider than a hand can use. */
+@Composable
+fun ColumnScope.Buttons(buttons: @Composable () -> Unit) =
+    Column(
+        Modifier
+            .align(Alignment.CenterHorizontally)
+            .widthIn(max = Size.contentMax)
+            .fillMaxWidth()
+            .padding(horizontal = Space.l, vertical = Space.m),
+        Arrangement.spacedBy(Space.s),
+        Alignment.CenterHorizontally,
+    ) { buttons() }
 
 /** Moves the empty space around an icon out of the page, so the icon itself ends on the line of the page. */
 fun Modifier.atEdge(

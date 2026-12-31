@@ -10,20 +10,19 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -37,26 +36,32 @@ import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** Rows that belong together, in one card under their name. */
+/** Rows that belong together, under their name. [end] stands beside the name. */
 @Composable
 fun Group(
     title: String,
+    end: (@Composable () -> Unit)? = null,
     rows: @Composable ColumnScope.() -> Unit,
-) = Column {
-    Text(
-        title,
-        Modifier.padding(start = Space.l, top = Space.l, bottom = Space.s).semantics { heading() },
-        color = MaterialTheme.colorScheme.secondary,
-        style = MaterialTheme.typography.titleSmall,
-    )
-    RowsCard(rows)
+) = Column(Modifier.fillMaxWidth().lineBelow().padding(vertical = Space.s)) {
+    Row(
+        Modifier.heightIn(min = Size.touchMin).padding(start = Space.l, end = Space.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            title,
+            Modifier.weight(1f).semantics { heading() },
+            color = MaterialTheme.colorScheme.secondary,
+            style = MaterialTheme.typography.titleSmall,
+        )
+        end?.invoke()
+    }
+    rows()
 }
 
+/** The same without a name. */
 @Composable
 fun RowsCard(rows: @Composable ColumnScope.() -> Unit) =
-    Surface(Modifier.fillMaxWidth(), RoundedCornerShape(Corner.card), MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(vertical = Space.xs), content = rows)
-    }
+    Column(Modifier.fillMaxWidth().lineBelow().padding(vertical = Space.s), content = rows)
 
 /** A whole row to press. [value] is what is chosen now. [end] says where it leads: into the app, or out of it. */
 @Composable
@@ -68,9 +73,9 @@ fun PressRow(
     @DrawableRes end: Int = R.drawable.ic_chevron_right,
     control: (@Composable () -> Unit)? = null,
     onClick: () -> Unit,
-) = Surface(onClick, modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainer) {
+) = Surface(onClick, modifier.fillMaxWidth(), color = Color.Transparent) {
     Row(
-        Modifier.heightIn(min = Size.row).padding(horizontal = Space.l, vertical = Space.s),
+        Modifier.heightIn(min = Size.rowSmall).padding(horizontal = Space.l, vertical = Space.s),
         Arrangement.spacedBy(Space.l),
         Alignment.CenterVertically,
     ) {
@@ -119,19 +124,9 @@ fun <T> ChoiceDialog(
     text = {
         Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
             choices.forEach { (value, name) ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = Size.touchMin)
-                        .selectable(value == chosen, role = Role.RadioButton) {
-                            onClose()
-                            onChoose(value)
-                        },
-                    Arrangement.spacedBy(Space.m),
-                    Alignment.CenterVertically,
-                ) {
-                    RadioButton(value == chosen, onClick = null)
-                    Text(name, style = MaterialTheme.typography.bodyLarge)
+                RadioRow(name, value == chosen, inset = Space.none) {
+                    onClose()
+                    onChoose(value)
                 }
             }
         }

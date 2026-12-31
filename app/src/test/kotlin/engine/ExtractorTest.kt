@@ -45,13 +45,14 @@ class ExtractorTest {
         file: File,
         password: String? = null,
         watch: Watch = Watch(),
+        manner: Manner = Manner(),
         choose: (Entry) -> Boolean = { true },
     ): Outcome {
         val contents = archives.open(file, password)
         return Extractor(
             archives,
             halves,
-        ).extract(Order(contents, contents.entries.filter(choose), target, password), watch)
+        ).extract(Order(contents, contents.entries.filter(choose), target, password, manner), watch)
     }
 
     /** Every file below a folder, half ones and hidden ones too. */
@@ -179,6 +180,39 @@ class ExtractorTest {
         val outcome = extract(file)
         assertEquals(listOf("a.bin"), outcome.broken)
         assertEquals(listOf("b.bin"), target.tree())
+    }
+
+    @Test
+    fun `what can be read of a broken file is kept when a person wants it`() {
+        val data = Random(1).nextBytes(5_000)
+        val file = root.zip("a.zip", "a.bin" to data, "b.bin" to Random(2).nextBytes(5_000))
+        file.writeBytes(file.readBytes().also { it[200] = (it[200] + 1).toByte() })
+        val outcome = extract(file, manner = Manner(keepsBroken = true))
+        assertEquals(listOf("a.bin"), outcome.broken)
+        assertEquals(listOf("a.bin", "b.bin"), target.tree())
+        assertEquals(5_000, target.resolve("a.bin").length())
+    }
+
+    @Test
+    fun `without folders all files lie side by side, and none is lost`() {
+        val file = root.zip("a.zip", "x/a.txt" to ByteArray(1), "y/z/a.txt" to ByteArray(2), "../b.txt" to ByteArray(3))
+        val outcome = extract(file, manner = Manner(Choice.REPLACE, isFlat = true))
+        assertEquals(listOf("a (2).txt", "a.txt"), target.tree())
+        assertEquals(1, outcome.refused.size)
+        assertFalse(root.resolve("b.txt").exists())
+    }
+
+    @Test
+    fun `with an answer from the page nobody is asked`() {
+        val file = root.zip("a.zip", "a.txt" to "new".toByteArray())
+        listOf(Choice.SKIP to "old", Choice.REPLACE to "new").forEach { (choice, text) ->
+            target.mkdirs()
+            target.resolve("a.txt").writeText("old")
+            val watch = Watch()
+            extract(file, watch = watch, manner = Manner(choice))
+            assertEquals(emptyList<String>(), watch.asked)
+            assertEquals(text, target.resolve("a.txt").readText())
+        }
     }
 
     @Test

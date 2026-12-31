@@ -21,6 +21,7 @@ internal fun NoticeLine(notice: Notice) {
         notice is Notice.Stopped ||
             notice is Notice.Unfinished ||
             notice is Notice.Changed ||
+            (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
     Text(
         textOf(notice),
@@ -45,7 +46,9 @@ internal fun textOf(notice: Notice): String =
             }
         is Notice.Partly ->
             listOfNotNull(
-                notice.broken.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.broken_files, it, it) },
+                notice.broken.takeIf { it > 0 }?.let {
+                    pluralStringResource(if (notice.isKept) R.plurals.kept_broken else R.plurals.broken_files, it, it)
+                },
                 notice.refused.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.refused_files, it, it) },
             ).joinToString(" ")
         is Notice.Tested -> stringResource(R.string.named, together(notice.name), testedText(notice))
@@ -56,8 +59,16 @@ internal fun textOf(notice: Notice): String =
             } else {
                 pluralStringResource(R.plurals.deleted_files, notice.deleted, notice.deleted)
             }
+        is Notice.Deleted ->
+            listOfNotNull(
+                pluralStringResource(R.plurals.deleted_files, notice.files, notice.files),
+                notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_deleted, it, it) },
+            ).joinToString(" ")
         is Notice.Unfinished -> stringResource(R.string.unfinished, together(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
+        Notice.TickFirst -> stringResource(R.string.tick_first)
+        Notice.TickArchive -> stringResource(R.string.tick_archive)
+        Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)
     }
 
@@ -70,7 +81,9 @@ private fun testedText(tested: Notice.Tested): String {
 @Composable
 internal fun textOf(problem: Problem): String =
     when (problem) {
-        is Problem.NeedsPassword, is Problem.WrongPassword -> stringResource(R.string.wrong_password)
+        is Problem.NeedsPassword -> stringResource(R.string.open_locked)
+        is Problem.TooHuge -> stringResource(R.string.open_huge, sizeText(problem.size))
+        is Problem.WrongPassword -> stringResource(R.string.wrong_password)
         is Problem.Unreadable -> stringResource(R.string.unreadable)
         is Problem.MissingPart -> stringResource(R.string.missing_part, together(problem.name))
         is Problem.NoSpace -> stringResource(R.string.no_space, sizeText(problem.missing))

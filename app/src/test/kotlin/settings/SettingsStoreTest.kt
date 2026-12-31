@@ -2,7 +2,11 @@ package com.cleanzip.app.settings
 
 import android.content.Context
 import androidx.core.content.edit
+import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Format
+import com.cleanzip.app.engine.Manner
+import com.cleanzip.app.files.Look
+import com.cleanzip.app.files.SortBy
 import com.cleanzip.app.ui.theme.Appearance
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -16,7 +20,15 @@ class SettingsStoreTest {
 
     @Test
     fun `every choice is kept`() {
-        val chosen = Settings(Appearance.DARK, "iw", ExtractTo.ASK, Format.SEVEN_ZIP, listOf("/a/b, c", "/d"))
+        val chosen =
+            Settings(
+                Appearance.DARK,
+                "iw",
+                Extracting(ExtractTo.SAME, "/a", false, false, false, Manner(Choice.SKIP, true, true)),
+                Format.SEVEN_ZIP,
+                listOf("/a/b, c", "/d"),
+                Listing(Look(SortBy.BIGGEST, true), false, false, FirstFolder.LAST, false),
+            )
         SettingsStore(file).change { chosen }
         assertEquals(chosen, SettingsStore(file).state.value)
     }

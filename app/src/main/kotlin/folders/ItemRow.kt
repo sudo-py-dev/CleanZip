@@ -1,12 +1,13 @@
 package com.cleanzip.app.folders
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.triStateToggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -15,12 +16,19 @@ import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.live.rises
+import com.cleanzip.app.settings.Listing
+import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.dateText
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
 
-/** A line that is no open archive. While a person chooses, a file is chosen by a touch, and a folder by its box. */
+/** What a person wants to see of each file. */
+val LocalListing = staticCompositionLocalOf { Listing() }
+
+/** A line that is no open archive. Its box chooses it. While a person chooses, a touch on a file does that too. */
 @Composable
 internal fun ItemRow(
     item: Item,
@@ -37,21 +45,49 @@ internal fun ItemRow(
     val choose = stringResource(R.string.choose_name, name)
     val picked = state.picked
     val isPicked = ToggleableState(picked != null && item.file in picked)
-    val pick = { actions.onPick(item) }.takeIf { item.kind != Kind.PHONE && item.kind != Kind.CARD }
+    val pick = { actions.onPick(item) }.takeIf { canPick(item, state) }
+    val isTurned = picked != null && !item.isFolder
     val touch =
-        if (picked != null && !item.isFolder) {
+        if (isTurned) {
             Modifier.triStateToggleable(isPicked, role = Role.Checkbox) { actions.onPick(item) }
         } else {
             Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = pick) { actions.onItem(item) }
         }
-    ThingRow(item.kind.icon, name, factOf(item), Modifier.clip(RoundedCornerShape(Corner.card)).then(touch), ink) {
-        if (picked != null && pick != null) RowCheck(isPicked, choose, pick.takeIf { item.isFolder })
-    }
+    val tint =
+        if (isPicked == ToggleableState.On) {
+            Modifier.background(MaterialTheme.colorScheme.secondaryContainer)
+        } else {
+            Modifier
+        }
+    val box = @Composable { RowCheck(isPicked, choose, pick.takeUnless { isTurned }) }
+    ThingRow(
+        { Box(Modifier.rises(item.file.path, item.kind, isPicked == ToggleableState.On)) { KindIcon(item.kind) } },
+        name,
+        factOf(item),
+        tint.lineBelow().then(touch),
+        ink,
+        end = if (pick == null) null else ({ box() }),
+    )
 }
 
+/** Neither a whole storage, nor what another app only lent. */
+internal fun canPick(
+    item: Item,
+    state: DeskState,
+) = item.kind != Kind.PHONE && item.kind != Kind.CARD && !state.isGuest
+
+/** The size and the day. A folder without a day says how much is in it. */
 @Composable
 internal fun factOf(item: Item): String? {
-    val amount = item.amount ?: return null
-    if (!item.isFolder) return sizeText(amount)
-    return pluralStringResource(R.plurals.items, amount.toInt(), amount.toInt())
+    val listing = LocalListing.current
+    val amount = item.amount
+    val date = if (listing.hasDates) dateText(item.time).ifEmpty { null } else null
+    val size =
+        when {
+            amount == null || !listing.hasSizes -> null
+            !item.isFolder -> sizeText(amount)
+            date == null -> pluralStringResource(R.plurals.items, amount.toInt(), amount.toInt())
+            else -> null
+        }
+    return listOfNotNull(size, date).joinToString(" \u00B7 ").ifEmpty { null }
 }

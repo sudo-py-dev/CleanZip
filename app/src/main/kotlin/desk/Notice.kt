@@ -1,0 +1,66 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.Problem
+
+/** One line for the person, until the next touch. */
+sealed interface Notice {
+    /** [name] is of the archive, when it is not in front of the person. */
+    class Failed(
+        val problem: Problem,
+        val name: String? = null,
+    ) : Notice
+
+    /** It is out, but not all of it. */
+    class Partly(
+        val broken: Int,
+        val refused: Int,
+        /** What could be read of the broken ones is there. */
+        val isKept: Boolean = false,
+    ) : Notice
+
+    class Stopped(
+        val files: Int,
+    ) : Notice
+
+    /** [broken] of [files] are. */
+    class Tested(
+        val name: String,
+        val files: Int,
+        val broken: Int,
+    ) : Notice
+
+    /** A ZIP was repaired, but [lost] files were too broken. */
+    class Mended(
+        val files: Int,
+        val lost: Int,
+    ) : Notice
+
+    class Changed(
+        val added: Int,
+        val deleted: Int,
+    ) : Notice
+
+    /** Files of the phone. [left] could not be. */
+    class Deleted(
+        val files: Int,
+        val left: Int,
+    ) : Notice
+
+    /** The phone or the app ended while it worked. */
+    class Unfinished(
+        val name: String,
+    ) : Notice
+
+    data object NoApp : Notice
+
+    /** The button needs something that is chosen. */
+    data object TickFirst : Notice
+
+    /** Only archives can be extracted. */
+    data object TickArchive : Notice
+
+    /** It is lent, or still read. */
+    data object CannotChange : Notice
+
+    data object WrongPlace : Notice
+}

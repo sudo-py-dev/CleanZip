@@ -3,6 +3,7 @@ package com.cleanzip.app
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.cleanzip.app.Scene.actions
@@ -37,9 +38,10 @@ class PicturesTest(
 
     @Test fun guest() =
         draw("guest") {
-            val way = Way(stringResource(R.string.from_other_app), stringResource(R.string.goes_to_download))
+            val from = stringResource(R.string.from_other_app)
+            val way = Way(from, stringResource(R.string.goes_to_download), from)
             val only = Scene.items.filter { it.file == Scene.trip }
-            FoldersScreen(way, Scene.state.copy(items = only, opened = Scene.opened), Scene.actions)
+            FoldersScreen(way, Scene.state.copy(items = only, space = null, opened = Scene.opened), Scene.actions)
         }
 
     @Test fun folders() = draw("folders") { FoldersScreen(way, state, actions) }
@@ -67,10 +69,12 @@ class PicturesTest(
 
     @Test fun insideSearch() =
         draw("inside-search", {
-            it.onNode(hasContentDescription("Search") or hasContentDescription("חיפוש")).performClick()
+            it.onNode(hasContentDescription("More") or hasContentDescription("עוד")).performClick()
+            it.mainClock.advanceTimeBy(500)
+            it.onNode(hasText("Search") or hasText("חיפוש")).performClick()
             it.mainClock.advanceTimeBy(500)
             it.onNode(hasSetTextAction()).performTextInput("a")
         }) {
-            InsideScreen(Scene.inside.root, Scene.opened, Scene.actions) {}
+            InsideScreen(Scene.inside.root, state.copy(opened = Scene.opened), way, actions) {}
         }
 }

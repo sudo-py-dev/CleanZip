@@ -2,6 +2,7 @@ package com.cleanzip.app.desk
 
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.spaceOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -27,6 +28,8 @@ internal class Shelf(
             scope.launch {
                 val items = withContext(io) { folders.list(folder) } ?: return@launch goToStart(folder)
                 show(folder, items)
+                val space = withContext(io) { folder?.let(folders::storageOf)?.let(::spaceOf) }
+                now.update { if (it.folder == folder) it.copy(space = space) else it }
                 show(folder, withContext(io) { folders.counted(items) })
             }
     }
@@ -38,7 +41,7 @@ internal class Shelf(
 
     /** The folder was deleted meanwhile. */
     private fun goToStart(gone: File?) {
-        val start = folders.start()
+        val start = folders.home()
         if (start != gone) onGone(start) else show(gone, emptyList())
     }
 }

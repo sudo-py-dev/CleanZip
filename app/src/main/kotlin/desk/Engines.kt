@@ -12,7 +12,7 @@ import com.cleanzip.app.engine.Tester
 /** What the tools work with. */
 internal class Engines(
     val archives: Archives,
-    halves: Halves,
+    val halves: Halves,
 ) {
     val tester = Tester(archives)
     val changer = Changer(archives, halves)

@@ -20,7 +20,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
 import kotlin.random.Random
 
 /** From choosing files to the new archive in the list. */
@@ -82,7 +81,7 @@ class CompressingTest {
     }
 
     @Test
-    fun `all, then none, and a folder opens while choosing goes on`() {
+    fun `all, then none, and in another folder choosing begins anew`() {
         until { it.items?.size == 3 }
         desk.compressing.begin()
         desk.compressing.turnAll()
@@ -92,22 +91,16 @@ class CompressingTest {
                 ?.size,
         )
         desk.compressing.turnAll()
-        assertEquals(
-            0,
-            desk.state.value.picked
-                ?.size,
-        )
-        desk.compressing.turn(phone.resolve("a.txt"))
+        assertNull(desk.state.value.picked)
+        desk.compressing.begin(phone.resolve("a.txt"))
         desk.tap(Item(phone.resolve("Work"), Kind.FOLDER, 1))
-        assertEquals(emptySet<File>(), desk.state.value.picked)
+        assertNull(desk.state.value.picked)
         until {
             it.items
                 ?.single()
                 ?.file
                 ?.name == "plan.txt"
         }
-        desk.back()
-        assertNull(desk.state.value.picked)
         assertEquals(
             "Work",
             desk.state.value.folder

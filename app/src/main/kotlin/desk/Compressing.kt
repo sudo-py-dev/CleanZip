@@ -3,6 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Recipe
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.Kind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File
@@ -23,7 +24,9 @@ class Compressing internal constructor(
     fun turn(file: File) =
         now.update { state ->
             val picked = state.picked ?: return@update state
-            state.copy(picked = if (file in picked) picked - file else picked + file)
+            val next = if (file in picked) picked - file else picked + file
+            // Without a tick nobody is choosing any more, unless files are looked for an archive
+            state.copy(picked = next.takeIf { it.isNotEmpty() || state.adding != null })
         }
 
     /** Everything here, or nothing when all is chosen already. */
@@ -32,9 +35,11 @@ class Compressing internal constructor(
             val all =
                 state.items
                     .orEmpty()
+                    .filter { it.kind != Kind.PHONE && it.kind != Kind.CARD }
                     .map(Item::file)
                     .toSet()
-            state.copy(picked = if (state.picked == all) emptySet() else all)
+            val next = if (state.picked == all) emptySet() else all
+            state.copy(picked = next.takeIf { it.isNotEmpty() || state.adding != null }, opened = null, notice = null)
         }
 
     fun start(recipe: Recipe) {

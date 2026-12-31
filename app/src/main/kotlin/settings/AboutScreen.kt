@@ -23,6 +23,7 @@ import com.cleanzip.app.ui.Group
 import com.cleanzip.app.ui.Logo
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PressRow
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
@@ -41,9 +42,9 @@ fun AboutScreen(
     actions: AboutActions,
     hasNoBrowser: Boolean = false,
 ) = Page(stringResource(R.string.about), onBack = actions.onBack) { modifier ->
-    Column(modifier.verticalScroll(rememberScrollState()).padding(bottom = Space.l)) {
+    Column(modifier.verticalScroll(rememberScrollState())) {
         Column(
-            Modifier.fillMaxWidth().padding(vertical = Space.l),
+            Modifier.fillMaxWidth().lineBelow().padding(Space.l),
             Arrangement.spacedBy(Space.xs),
             Alignment.CenterHorizontally,
         ) {

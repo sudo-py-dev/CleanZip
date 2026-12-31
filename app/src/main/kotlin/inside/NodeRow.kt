@@ -1,19 +1,17 @@
 package com.cleanzip.app.inside
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.triStateToggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.pluralStringResource
@@ -24,13 +22,16 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Opened
 import com.cleanzip.app.folders.DoneMark
+import com.cleanzip.app.live.rises
+import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
+import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
+import com.cleanzip.app.ui.theme.Space
 
 /** A file is chosen by a touch on its line. A folder opens, and its box chooses all in it. */
 @Composable
@@ -42,6 +43,8 @@ fun NodeRow(
     modifier: Modifier = Modifier,
     /** Where it is, when the other lines are from other folders. */
     place: String? = null,
+    /** It hangs under its archive in the list. */
+    isUnder: Boolean = false,
 ) {
     val isChosen = remember(node, opened.chosen) { chosenState(node, opened.chosen) }
     val isAtWork = opened.work != null
@@ -61,11 +64,20 @@ fun NodeRow(
         } else {
             sizeText(node.size)
         }
-    val shape = RoundedCornerShape(Corner.card)
-    val under: @Composable ColumnScope.() -> Unit = { if (!place.isNullOrEmpty()) PlaceOf(place) }
-    ThingRow(node.kind.icon, node.name, fact, modifier.clip(shape).filling(node, opened).then(touch), under = under) {
-        Mark(node, isChosen, opened, onChoose)
-    }
+    val soft = MaterialTheme.colorScheme.secondaryContainer
+    val isTinted = isChosen == ToggleableState.On && !isAtWork
+    ThingRow(
+        { Box(Modifier.rises(node.path, node.kind, isTinted)) { KindIcon(node.kind) } },
+        node.name,
+        fact,
+        modifier
+            .then(if (isTinted) Modifier.background(soft) else Modifier)
+            .filling(node, opened)
+            .lineBelow()
+            .then(touch),
+        start = if (isUnder) Space.xl else Space.l,
+        under = { if (!place.isNullOrEmpty()) PlaceOf(place) },
+    ) { Mark(node, isChosen, opened, onChoose) }
 }
 
 /** The line fills while its files come out. */

@@ -14,13 +14,12 @@ object Space {
 }
 
 object Corner {
-    val icon = 12.dp
-    val picture = 14.dp
-    val card = 20.dp
+    val picture = 4.dp
+    val card = 8.dp
 
-    /** Buttons and fields: half as round as they are high, so their ends are round. */
-    val control = 28.dp
-    val sheet = 28.dp
+    /** Buttons and fields. */
+    val control = 10.dp
+    val sheet = 16.dp
     val tooth = 2.dp
 }
 
@@ -29,10 +28,25 @@ object Size {
     val choice = 40.dp
     val touchMin = 48.dp
     val mainButton = 56.dp
-    val row = 58.dp
+    val bar = 56.dp
+
+    /** A round tool in the open bar, and the ring that it becomes. */
+    val tool = 56.dp
+    val ring = 112.dp
+
+    /** From this height on there is room for the open bar. */
+    val roomy = 520.dp
+
+    /** Below this width the title does not fit beside the tools. */
+    val narrow = 360.dp
+    val row = 64.dp
+    val rowSmall = 56.dp
+    val line = 1.dp
     val iconSmall = 20.dp
     val icon = 24.dp
     val badge = 40.dp
+    val file = 32.dp
+    val mark = 18.dp
     val check = 22.dp
     val logo = 72.dp
     val picture = 72.dp
@@ -42,6 +56,8 @@ object Size {
     val toothHigh = 7.dp
     val toothStep = 14.dp
     val contentMax = 640.dp
+    val side = 312.dp
+    val menu = 232.dp
 }
 
 object Motion {
@@ -53,6 +69,13 @@ object Motion {
 
     /** After this time [open] is at rest. */
     const val OPEN_MILLIS = 1_000L
+
+    /** The bar opens, and all that is in it goes to its place. */
+    fun <T> scene() = spring<T>(dampingRatio = 0.72f, stiffness = 130f)
+
+    /** A file on its way out of the ring, and how long the check mark stays. */
+    const val STREAM_MILLIS = 2_600
+    const val DONE_MILLIS = 1_600L
 
     /** Colors and whatever must not swing. */
     fun <T> calm() = spring<T>(dampingRatio = 1f, stiffness = 500f)

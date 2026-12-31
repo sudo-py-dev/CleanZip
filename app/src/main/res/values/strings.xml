@@ -63,12 +63,6 @@
     </plurals>
     <string name="choose_name">Choose %1$s</string>
     <string name="extract">Extract</string>
-    <string name="extract_all">Extract all</string>
-    <plurals name="extract_files">
-        <item quantity="one">Extract %1$d file</item>
-        <item quantity="other">Extract %1$d files</item>
-    </plurals>
-    <string name="other_place">Choose another place</string>
     <string name="open_folder">Open %1$s</string>
     <string name="done_of">%1$s of %2$s</string>
     <plurals name="seconds_left">
@@ -85,10 +79,6 @@
     <string name="choose_files">Choose files</string>
     <string name="choose_all">All</string>
     <string name="leave_choosing">Stop choosing</string>
-    <plurals name="compress_items">
-        <item quantity="one">Compress %1$d item</item>
-        <item quantity="other">Compress %1$d items</item>
-    </plurals>
     <string name="from_folder">%1$s, from %2$s</string>
     <string name="name">Name</string>
     <string name="name_exists">This name exists, so a number is added.</string>
@@ -196,7 +186,6 @@
     <string name="language">Language</string>
     <string name="archives">Archives</string>
     <string name="extract_to">Extract to</string>
-    <string name="new_folder_beside">New folder beside the archive</string>
     <string name="ask_each_time">Ask each time</string>
     <string name="compress_as">Compress as</string>
     <string name="support">Support</string>
@@ -256,7 +245,6 @@
     <string name="no">No</string>
     <string name="comment">Comment</string>
     <string name="test">Test</string>
-    <string name="test_about">Reads every file, writes nothing</string>
     <string name="testing">Testing %1$s</string>
     <string name="work_test">Testing an archive</string>
     <plurals name="fine_files">
@@ -267,8 +255,6 @@
         <item quantity="one">%1$d file is broken.</item>
         <item quantity="other">%1$d files are broken.</item>
     </plurals>
-    <string name="add_files">Add files</string>
-    <string name="makes_copy">Makes a ZIP copy</string>
     <plurals name="add_items">
         <item quantity="one">Add %1$d item to %2$s</item>
         <item quantity="other">Add %1$d items to %2$s</item>
@@ -276,12 +262,6 @@
     <plurals name="added_items">
         <item quantity="one">%1$d item was added.</item>
         <item quantity="other">%1$d items were added.</item>
-    </plurals>
-    <string name="delete_files">Delete files inside</string>
-    <string name="choose_first">Choose them in the archive first</string>
-    <plurals name="delete_chosen">
-        <item quantity="one">Delete %1$d file inside</item>
-        <item quantity="other">Delete %1$d files inside</item>
     </plurals>
     <plurals name="delete_title">
         <item quantity="one">Delete %1$d file?</item>
@@ -299,11 +279,9 @@
     <string name="changing">Changing %1$s</string>
     <string name="work_change">Changing an archive</string>
     <string name="convert">Convert</string>
-    <string name="convert_about">To ZIP, 7z or TAR, the old one stays</string>
     <string name="converting">Making %1$s</string>
     <string name="password_not_taken">The old archive has a password. Without one here, everybody can open the new one.</string>
     <string name="repair">Repair</string>
-    <string name="repair_about">A new ZIP with all that is still whole</string>
     <string name="repairing">Repairing into %1$s</string>
     <string name="work_repair">Repairing an archive</string>
     <plurals name="lost_files">
@@ -313,7 +291,6 @@
     <string name="rename">Rename</string>
     <string name="favorites">Favorites</string>
     <string name="no_favorites">Folders that you use often. One touch opens them.</string>
-    <string name="add_folder">Add %1$s</string>
     <string name="speed_test">Speed test</string>
     <string name="speed_about">Makes an archive in the memory and takes it apart again. No file is written.</string>
     <string name="speed_failed">It did not work this time. Close other apps and try again.</string>
@@ -334,4 +311,103 @@
     <string name="touch_to_show">Touch to show</string>
     <string name="cannot_open_password">This phone cannot open it any more. Remove it and type it again next time.</string>
     <string name="passwords_about">They are encrypted, stay on this phone and are in no backup. Each one opens with your finger, your face or the PIN of the phone.</string>
+
+    <!-- The bar, the menus, and the page before files come out -->
+    <string name="percent">%1$d%%</string>
+    <string name="menu">Menu</string>
+    <string name="done">Done</string>
+    <string name="add">Add</string>
+    <string name="up">Up one level</string>
+    <string name="top">To the top</string>
+    <string name="refresh">Refresh</string>
+    <string name="help">Help</string>
+    <string name="used_of">%1$s of %2$s used</string>
+    <string name="send">Send</string>
+    <string name="hide">Hide</string>
+    <string name="show">Show</string>
+    <string name="places">Places</string>
+    <string name="change_favorites">Change the favorites</string>
+    <string name="add_this_folder">Add this folder</string>
+    <string name="history">History</string>
+    <string name="no_history">Folders and archives that you open are shown here.</string>
+    <string name="tick_first">Tick files first</string>
+    <string name="tick_archive">Tick an archive, or open one</string>
+    <string name="cannot_change">This archive cannot be changed here. Extract it first.</string>
+    <string name="open_locked">This one has a password. Open it by itself.</string>
+    <string name="open_huge">This one becomes very big. Open it by itself.</string>
+    <string name="goes_to">To</string>
+    <string name="browse">Browse</string>
+    <string name="ask_place">You are asked for the folder</string>
+    <string name="each_own_folder">Each one in a folder of its own</string>
+    <string name="is_new_folder">New folder</string>
+    <string name="is_old_folder">This folder exists</string>
+    <string name="is_free">%1$s free</string>
+    <string name="size_when_out">%1$s when extracted</string>
+    <string name="when_there">When a file is already there</string>
+    <string name="ask_me">Ask me</string>
+    <string name="replace_it">Replace it</string>
+    <string name="skip_it">Skip it</string>
+    <string name="keep_broken">Keep broken files</string>
+    <string name="keep_broken_about">What can still be read of them</string>
+    <string name="without_folders">Without folders</string>
+    <string name="without_folders_about">All files side by side</string>
+    <string name="show_when_done">Show the files when done</string>
+    <string name="save_default">Save as default</string>
+    <string name="is_default">This is the default</string>
+    <string name="delete_one">Delete %1$s?</string>
+    <string name="delete_from_phone">It is deleted from the phone. There is no undo.</string>
+    <string name="delete_with_folders">Folders are deleted with everything in them. There is no undo.</string>
+    <string name="deleting">Deleting %1$s</string>
+    <string name="work_delete">Deleting files</string>
+    <string name="list_of_files">Files</string>
+    <string name="sort_files">Sort by</string>
+    <string name="by_name">Name</string>
+    <string name="by_newest">Newest first</string>
+    <string name="by_biggest">Biggest first</string>
+    <string name="by_kind">Kind</string>
+    <string name="shows">Show in the list</string>
+    <string name="dates">Dates</string>
+    <string name="sizes_of_files">Sizes</string>
+    <string name="hidden_files">Hidden files</string>
+    <string name="only_names">Only names</string>
+    <string name="first_folder">First folder</string>
+    <string name="download_folder">Download</string>
+    <string name="last_folder">The last one</string>
+    <string name="extracting_page">Extracting</string>
+    <string name="beside_archive">Beside the archive</string>
+    <string name="same_folder">Always the same folder</string>
+    <string name="when_extracting">When extracting</string>
+    <string name="own_folder">New folder with its name</string>
+    <string name="own_folder_about">Trip.rar goes into Trip</string>
+    <string name="ask_options">Ask for options each time</string>
+    <string name="ask_options_about">The page before the files come out</string>
+    <string name="keep_history">Remember folders and archives</string>
+    <string name="clear_history">Clear the history</string>
+    <string name="help_open">Open an archive</string>
+    <string name="help_open_about">Touch it in the list. Its files come out below it. Touch it again to close it.</string>
+    <string name="help_extract_about">For the open archive, or for the archives that you ticked. Tick files inside to take out only those.</string>
+    <string name="help_add_about">Tick files and folders to make an archive of them. With an open archive, it adds files to it.</string>
+    <string name="help_delete_about">Deletes what you ticked, on the phone or in the archive. It asks first.</string>
+    <string name="help_more_about">Test, repair, convert, rename, send and info. Also search, jobs and settings.</string>
+    <string name="help_menu_about">Phone and memory card, your favorite folders, and where you were last.</string>
+    <plurals name="are_chosen">
+        <item quantity="one">%1$d chosen</item>
+        <item quantity="other">%1$d chosen</item>
+    </plurals>
+    <plurals name="archives">
+        <item quantity="one">%1$d archive</item>
+        <item quantity="other">%1$d archives</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="one">Delete %1$d item?</item>
+        <item quantity="other">Delete %1$d items?</item>
+    </plurals>
+    <plurals name="kept_broken">
+        <item quantity="one">%1$d file is broken. What could be read was kept.</item>
+        <item quantity="other">%1$d files are broken. What could be read was kept.</item>
+    </plurals>
+    <plurals name="not_deleted">
+        <item quantity="one">%1$d could not be deleted.</item>
+        <item quantity="other">%1$d could not be deleted.</item>
+    </plurals>
 </resources>

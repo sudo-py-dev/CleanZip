@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.text.TextLayoutResult
@@ -33,11 +34,17 @@ val PHONE_BARS: WindowInsetsCompat =
  */
 fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     val page = onAllNodes(isRoot()).fetchSemanticsNodes().first().boundsInRoot
-    val all = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }
+    val pressed = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { Thing(it, page) }
+    // The round tools stand on a curve on purpose, and what covers the page is no part of it
+    val all = pressed.filterNot { it.isRound || it.covers(page) }
     // What is in a line that is only half in sight is not judged either
     val things = all.filter { one -> one.isWhole && all.none { !it.isWhole && it.holds(one) } }
     val texts = onAllNodes(HAS_TEXT, useUnmergedTree = true).fetchSemanticsNodes()
-    val isPhonePage = onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() && page.width < 600 * density.density
+    val isPhonePage =
+        onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() &&
+            onAllNodes(isPopup()).fetchSemanticsNodes().isEmpty() &&
+            page.width < 600 * density.density &&
+            pressed.none { it.covers(page) }
     return texts.mapNotNull(::brokenText) +
         things.filter { it.isTiny }.map { "${it.name}: too small" } +
         (if (hasKeys) emptyList() else things.filter { it.isBareNumber }.map { "${it.name}: a number of what?" }) +
@@ -72,8 +79,8 @@ private fun places(
         ).map { "${one.name}: $it" }
     }
 
-/** There are two lines: the edge of the page, and the inside of a card. */
-private fun isOnLine(place: Float) = listOf(Space.l, Space.l * 2).any { abs(it.value - place) < 1 }
+/** The edge of the screen, for what fills a line, the line of the page, and the inside of a dialog. */
+private fun isOnLine(place: Float) = listOf(Space.none, Space.l, Space.l * 2).any { abs(it.value - place) < 1 }
 
 private class Thing(
     private val node: SemanticsNode,
@@ -90,7 +97,10 @@ private class Thing(
             abs(it.width - node.size.width) < 1 &&
                 abs(it.height - node.size.height) < 1
         }
+    val isRound = node.size.width == node.size.height && abs(node.size.width - Size.tool.value * dp) < 1
     val isTiny = minOf(node.size.width, node.size.height) < Size.choice.value * dp - 1
+
+    fun covers(page: Rect) = node.boundsInRoot.height >= page.height
 
     // Of an icon alone the icon counts, not the empty space to press around it
     private val isIcon = words == null && node.size.width <= Size.touchMin.value * dp + 1

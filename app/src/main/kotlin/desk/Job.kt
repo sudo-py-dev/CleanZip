@@ -3,7 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Problem
 import java.io.File
 
-enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE }
+enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE }
 
 /** Work with one archive. [file] is the archive that is read or made. */
 data class Job(
@@ -15,6 +15,8 @@ data class Job(
     val beside: File = file,
     /** The numbers of the chosen files. None: everything. */
     val chosen: Set<Int> = emptySet(),
+    /** What came out is shown as soon as it is there. */
+    val showsFiles: Boolean = false,
     /** It waits for this answer. */
     val asks: Question.SameName? = null,
     /** Null until it is over. */
@@ -25,7 +27,7 @@ data class Job(
     /** The archive that it reads. Null when it makes one out of files. */
     val archive: File? get() =
         when (kind) {
-            JobKind.COMPRESS -> null
+            JobKind.COMPRESS, JobKind.DELETE -> null
             JobKind.CONVERT, JobKind.REPAIR -> beside
             JobKind.EXTRACT, JobKind.TEST, JobKind.CHANGE -> file
         }

@@ -54,4 +54,28 @@ class FoldersTest {
         phone.resolve("Download").mkdir()
         assertEquals("Download", folders.start()?.name)
     }
+
+    @Test
+    fun `the order that a person chose, with folders first`() {
+        phone.resolve("Work").mkdir()
+        listOf("b.zip" to 3, "a.jpg" to 1, ".c.jpg" to 2).forEach { (name, size) ->
+            phone.resolve(name).apply { writeText("x".repeat(size)) }.setLastModified(9_000_000L - size * 1_000_000)
+        }
+
+        fun names(look: Look) = Folders(look = { look }) { listOf(phone) }.list(phone)?.map { it.file.name }
+        assertEquals(listOf("Work", "a.jpg", "b.zip"), names(Look(SortBy.NAME)))
+        assertEquals(listOf("Work", "b.zip", ".c.jpg", "a.jpg"), names(Look(SortBy.BIGGEST, hasHidden = true)))
+        assertEquals(listOf("Work", "a.jpg", ".c.jpg", "b.zip"), names(Look(SortBy.NEWEST, hasHidden = true)))
+        assertEquals("Work", names(Look(SortBy.KIND))?.first())
+    }
+
+    @Test
+    fun `the first folder is the one that was chosen, as long as it is there`() {
+        phone.resolve("Download").mkdir()
+        val work = phone.resolve("Work").apply { mkdir() }
+        val folders = Folders(first = { work }) { listOf(phone) }
+        assertEquals(work, folders.home())
+        work.delete()
+        assertEquals("Download", folders.home()?.name)
+    }
 }

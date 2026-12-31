@@ -1,20 +1,11 @@
 package com.cleanzip.app.desk
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,15 +20,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.ui.PasswordField
 import com.cleanzip.app.ui.QuietButton
+import com.cleanzip.app.ui.TickRow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
 
@@ -61,6 +51,7 @@ fun QuestionDialog(
     is Question.Password -> PasswordDialog(question.wasWrong, actions)
     is Question.SameName -> SameNameDialog(question, actions.onStop)
     is Question.Change -> ChangeDialog(question, actions.onLeave)
+    is Question.Delete -> DeleteDialog(question, actions.onLeave)
     is Question.Huge ->
         AlertDialog(
             onDismissRequest = actions.onLeave,
@@ -126,7 +117,12 @@ private fun PasswordDialog(
             val error = if (wasWrong) stringResource(R.string.wrong_password) else null
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus))
-                if (actions.canKeep) Tick(stringResource(R.string.remember_password), keeps) { keeps = it }
+                if (actions.canKeep) {
+                    TickRow(stringResource(R.string.remember_password), keeps, inset = Space.none) {
+                        keeps =
+                            it
+                    }
+                }
                 if (onSaved != null) {
                     QuietButton(stringResource(R.string.use_saved), onSaved, icon = R.drawable.ic_key)
                 }
@@ -151,7 +147,7 @@ private fun SameNameDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.same_name_about, together(question.name)))
-                Tick(stringResource(R.string.same_for_all), isForAll) { isForAll = it }
+                TickRow(stringResource(R.string.same_for_all), isForAll, inset = Space.none) { isForAll = it }
             }
         },
         confirmButton = {
@@ -170,20 +166,26 @@ private fun SameNameDialog(
     )
 }
 
+/** Files of the phone. Nothing brings them back, so it says how many. */
 @Composable
-private fun Tick(
-    text: String,
-    isOn: Boolean,
-    onTurn: (Boolean) -> Unit,
-) = Row(
-    Modifier
-        .fillMaxWidth()
-        .padding(top = Space.s)
-        .toggleable(isOn, role = Role.Checkbox, onValueChange = onTurn)
-        .heightIn(min = Size.touchMin),
-    Arrangement.spacedBy(Space.m),
-    Alignment.CenterVertically,
+private fun DeleteDialog(
+    question: Question.Delete,
+    onLeave: () -> Unit,
 ) {
-    Checkbox(isOn, onCheckedChange = null, colors = CheckboxDefaults.colors(MaterialTheme.colorScheme.secondary))
-    Text(text)
+    val count = question.count
+    val title =
+        if (count == 1) {
+            stringResource(R.string.delete_one, together(question.name))
+        } else {
+            pluralStringResource(R.plurals.delete_items, count, count)
+        }
+    val about = if (question.hasFolders) R.string.delete_with_folders else R.string.delete_from_phone
+    AlertDialog(
+        onDismissRequest = onLeave,
+        title = { Text(title) },
+        text = { Text(stringResource(about)) },
+        confirmButton = { QuietButton(stringResource(R.string.delete), question.go) },
+        dismissButton = { QuietButton(stringResource(R.string.cancel), onLeave) },
+        shape = RoundedCornerShape(Corner.sheet),
+    )
 }

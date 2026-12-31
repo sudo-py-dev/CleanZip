@@ -40,7 +40,7 @@ import com.cleanzip.app.ui.theme.Space
 @Composable
 internal fun Photos(opened: Opened) =
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = Space.s, vertical = Space.s).height(Size.picture),
+        Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s).height(Size.picture),
         Arrangement.spacedBy(Space.s),
     ) {
         opened.pictures.forEach { shot ->

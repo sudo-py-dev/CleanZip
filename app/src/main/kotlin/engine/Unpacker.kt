@@ -36,7 +36,7 @@ internal class Unpacker(
 
     // why: the engine calls one after the other, and each call goes on where the last one ended
     private var now: Half? = null
-    private var forAll: Choice? = null
+    private var forAll: Choice? = order.manner.clash
     private var total = 1L
     private var bytes = 0L
     private var reached = 0
@@ -67,7 +67,10 @@ internal class Unpacker(
         if (mode != ExtractAskMode.EXTRACT || entry == null) return null
         reached = index
         seen += index
-        val place = SafeName.placeIn(base, entry.path)
+        val isFlat = order.manner.isFlat
+        if (isFlat && entry.isFolder) return null
+        val path = if (isFlat && !entry.leadsOut()) entry.path.split('/', '\\').last() else entry.path
+        val place = SafeName.placeIn(base, path)
         if (place == null) {
             refused += entry.path
             return null
@@ -80,6 +83,9 @@ internal class Unpacker(
         make(target.absoluteFile.parentFile ?: base)
         return begin(entry, target)
     }
+
+    /** Flat or not, a name that wants out of the folder is refused. */
+    private fun Entry.leadsOut() = SafeName.placeIn(base, path) == null
 
     private fun begin(
         entry: Entry,
@@ -132,10 +138,13 @@ internal class Unpacker(
         now = null
         done.out.close()
         if (result == ExtractOperationResult.OK) return finish(done)
-        half.delete()
+        val keeps = order.manner.keepsBroken && half.length() > 0
+        if (!keeps) half.delete()
         if (result == ExtractOperationResult.WRONG_PASSWORD) stopFor(Problem.WrongPassword())
         checkPassword(done.entry)
         broken += done.entry.path
+        // A good file that is there never gives way to a broken one
+        if (keeps && !half.renameTo(SafeName.free(done.target))) stopFor(Problem.CannotWrite())
     }
 
     /** The very first is broken, and it is locked: then it is the password. */

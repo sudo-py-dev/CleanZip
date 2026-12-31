@@ -31,6 +31,7 @@ class Order(
     val chosen: List<Entry>,
     val target: File,
     val password: String?,
+    val manner: Manner = Manner(),
 )
 
 /** How it ended. The names are of files that are not on the phone now. */
@@ -91,6 +92,7 @@ class Extractor(
 
     /** Trip.rar often holds one folder Trip. Then its files go into Trip, and not into Trip/Trip. */
     private fun folderFor(order: Order): File {
+        if (order.manner.isFlat) return order.target
         val top =
             order.contents.entries
                 .map { it.path.split('/', '\\').first() }

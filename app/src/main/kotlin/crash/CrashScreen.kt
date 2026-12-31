@@ -1,6 +1,5 @@
 package com.cleanzip.app.crash
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -30,7 +29,6 @@ import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.QuietButton
 import com.cleanzip.app.ui.SideButton
 import com.cleanzip.app.ui.rememberFeel
-import com.cleanzip.app.ui.theme.Space
 
 /** Says what happened, and shows the whole report before anybody gets it. */
 @Composable
@@ -121,8 +119,8 @@ private fun Report(
     report: String,
     about: String,
     modifier: Modifier,
-) = Column(modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(Space.m)) {
-    Text(about, color = MaterialTheme.colorScheme.onSurfaceVariant)
+) = Column(modifier.verticalScroll(rememberScrollState())) {
+    AppCard { Text(about, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     AppCard {
         Text(stringResource(R.string.crash_report), style = MaterialTheme.typography.titleMedium)
         SelectionContainer {

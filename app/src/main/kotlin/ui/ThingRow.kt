@@ -1,30 +1,24 @@
 package com.cleanzip.app.ui
 
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -32,73 +26,60 @@ import com.cleanzip.app.ui.theme.Space
 class RowInk(
     val text: Color,
     val quiet: Color,
-    val icon: Color,
-    val box: Color,
 )
 
 @Composable
-fun rowInk() = MaterialTheme.colorScheme.run { RowInk(onSurface, onSurfaceVariant, secondary, secondaryContainer) }
+fun rowInk() = MaterialTheme.colorScheme.run { RowInk(onSurface, onSurfaceVariant) }
 
 /**
- * A file or folder, on the phone or in an archive: its icon in a box, its name, and one fact. More about it can stand
- * [under] the name. In a card, which has its own edge, the [inset] is 0.
+ * A file or folder, on the phone or in an archive: its icon, its name, and a fact under it. More can stand [under]
+ * that. [end] is an icon or a box, whose own empty space reaches the edge.
  */
 @Composable
 fun ThingRow(
-    @DrawableRes icon: Int,
+    icon: @Composable () -> Unit,
     name: String,
     fact: String?,
     modifier: Modifier = Modifier,
     ink: RowInk = rowInk(),
-    inset: Dp = Space.s,
+    /** What is in something else begins later. */
+    start: Dp = Space.l,
     under: @Composable ColumnScope.() -> Unit = {},
-    end: @Composable RowScope.() -> Unit = {},
+    end: (@Composable RowScope.() -> Unit)? = null,
 ) = Row(
-    modifier.heightIn(min = Size.row).padding(horizontal = inset, vertical = Space.xs),
+    modifier
+        .fillMaxWidth()
+        .heightIn(min = Size.row)
+        .padding(start, Space.s, if (end == null) Space.l else Space.xs, Space.s),
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
-    Box(Modifier.size(Size.badge).background(ink.box, RoundedCornerShape(Corner.icon)), Alignment.Center) {
-        Icon(painterResource(icon), null, Modifier.size(Size.icon), ink.icon)
-    }
-    // With big text the fact goes under the name, or no name could be read
-    val isBig = LocalDensity.current.fontScale >= BIG_TEXT
+    Box(Modifier.size(Size.badge), Alignment.Center) { icon() }
     Column(Modifier.weight(1f)) {
-        Name(name, ink)
-        if (isBig) Fact(fact, ink)
+        Text(
+            together(name),
+            color = ink.text,
+            overflow = TextOverflow.MiddleEllipsis,
+            maxLines = 1,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        if (!fact.isNullOrEmpty()) {
+            Text(fact, color = ink.quiet, maxLines = 2, style = MaterialTheme.typography.bodyMedium)
+        }
         under()
     }
-    if (!isBig) Fact(fact, ink)
-    end()
-}
-
-@Composable
-private fun Name(
-    name: String,
-    ink: RowInk,
-) = Text(
-    together(name),
-    color = ink.text,
-    overflow = TextOverflow.MiddleEllipsis,
-    maxLines = 1,
-    style = MaterialTheme.typography.titleMedium,
-)
-
-@Composable
-private fun Fact(
-    fact: String?,
-    ink: RowInk,
-) {
-    if (fact != null) Text(fact, color = ink.quiet, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
+    end?.invoke(this)
 }
 
 /** Where something is, when its name alone does not tell. The end of the way says the most. */
 @Composable
 fun PlaceOf(
     path: String,
-    style: TextStyle = MaterialTheme.typography.bodySmall,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
 ) = Text(
     path,
+    modifier,
     color = MaterialTheme.colorScheme.onSurfaceVariant,
     overflow = TextOverflow.StartEllipsis,
     maxLines = 1,
