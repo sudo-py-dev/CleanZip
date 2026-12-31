@@ -20,8 +20,6 @@ import com.cleanzip.app.files.pathOf
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.MOST_LINES
-import com.cleanzip.app.folders.MoreActions
-import com.cleanzip.app.folders.MoreSheet
 import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.inside.Node
@@ -39,7 +37,7 @@ internal fun Files(
     val context = LocalContext.current
     val app = context.applicationContext as CleanZipApp
     var inside by rememberSaveable { mutableStateOf<String?>(null) } // why: Compose keeps it over a turn of the phone
-    var isMoreOpen by rememberSaveable { mutableStateOf(false) } // why: the same
+    var over by rememberSaveable { mutableStateOf<Over?>(null) } // why: the same
     val picker =
         rememberLauncherForActivityResult(OpenDocumentTree()) { uri ->
             val place = uri?.let(context::pathOf)
@@ -67,13 +65,14 @@ internal fun Files(
                 if (fresh?.isFolder == true) desk.go(fresh.first)
                 if (fresh?.isFolder == false && !context.send(fresh.made)) desk.say(Notice.NoApp)
             },
-            onPicking = desk.compressing.run { if (state.picked == null) ({ begin() }) else ::leave },
+            onPicking = desk.compressing.run { if (state.picked == null) ({ begin() }) else desk.changing::leave },
             onPick = { desk.compressing.run { if (state.picked == null) begin(it.file) else turn(it.file) } },
             onPickAll = desk.compressing::turnAll,
             onCompress = { onScreen(Screen.COMPRESS) },
+            onAdd = { desk.changing.add().also { askForNotes() } },
             onJobs = { onScreen(Screen.JOBS) },
             onSearch = { desk.finding.begin(state.folder) },
-            onMore = { isMoreOpen = true },
+            onMore = { over = Over.MORE },
             onStopJob = { desk.jobs.stop(it.id) },
             onUp = if (canGoUp(state)) desk::up else null,
         )
@@ -89,10 +88,14 @@ internal fun Files(
         BackHandler(opened != null || state.picked != null || canGoUp(state)) { desk.back() }
         FoldersScreen(wayTo(state.folder), state, actions)
     }
-    if (isMoreOpen) {
-        val tools = MoreActions(onJobs = { onScreen(Screen.JOBS) }, onSettings = { onScreen(Screen.SETTINGS) })
-        MoreSheet(tools) { isMoreOpen = false }
-    }
+    // New files come where the person looks: in the open folder, or in the one that the list shows
+    val into =
+        node?.path ?: opened
+            ?.inside
+            ?.start
+            ?.path
+            .orEmpty()
+    over?.let { now -> ToolsOver(now, desk, state, into, { over = it }, onScreen) }
 }
 
 /** Null: out of the archive, back to the list, which shows the start itself when that is short. */

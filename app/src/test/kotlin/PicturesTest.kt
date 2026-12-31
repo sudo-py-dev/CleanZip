@@ -16,8 +16,6 @@ import com.cleanzip.app.desk.Found
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.folders.FoldersScreen
-import com.cleanzip.app.folders.MoreActions
-import com.cleanzip.app.folders.MoreSheet
 import com.cleanzip.app.folders.SearchActions
 import com.cleanzip.app.folders.SearchScreen
 import com.cleanzip.app.folders.Way
@@ -66,12 +64,6 @@ class PicturesTest(
     @Test fun searchEmpty() = search("search-empty", Found(Scene.download))
 
     @Test fun searchNothing() = search("search-nothing", Found(Scene.download, text = "xyz"))
-
-    @Test fun more() =
-        draw("more") {
-            FoldersScreen(Scene.way, Scene.state, Scene.actions)
-            MoreSheet(MoreActions()) {}
-        }
 
     @Test fun insideSearch() =
         draw("inside-search", {

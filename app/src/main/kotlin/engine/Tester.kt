@@ -21,12 +21,13 @@ class Tester(
         contents: Contents,
         password: String?,
         progress: Progress,
+        files: List<Entry> = contents.files,
     ): Tested? {
-        if (password == null && contents.files.any { it.isLocked }) throw Problem.NeedsPassword()
-        val testing = Testing(contents, password, progress)
+        if (password == null && files.any { it.isLocked }) throw Problem.NeedsPassword()
+        val testing = Testing(files, password, progress)
         val problem =
             try {
-                archives.extract(contents, password, contents.files, testing)
+                archives.extract(contents, password, files, testing)
                 null
             } catch (problem: Problem) {
                 problem
@@ -39,12 +40,12 @@ class Tester(
         if (broken.isNotEmpty()) contents.missing?.let { throw Problem.MissingPart(it) }
         // It gave up without naming a file
         if (problem != null && broken.isEmpty()) throw problem
-        return Tested(contents.files.size, broken)
+        return Tested(files.size, broken)
     }
 }
 
 private class Testing(
-    private val contents: Contents,
+    private val files: List<Entry>,
     private val password: String?,
     private val progress: Progress,
 ) : IArchiveExtractCallback,
@@ -57,12 +58,12 @@ private class Testing(
     private var hasWrongPassword = false
 
     /** What the engine did not name at all is broken too: a whole block can be. */
-    fun broken() = contents.files.filter { it.index !in good }.map { it.path }
+    fun broken() = files.filter { it.index !in good }.map { it.path }
 
     /** Nothing that is locked could be read. A single broken file would not do that. */
     val isPasswordWrong: Boolean
         get() {
-            val locked = contents.files.filter { it.isLocked && it.size != 0L }
+            val locked = files.filter { it.isLocked && it.size != 0L }
             return hasWrongPassword || (locked.isNotEmpty() && locked.none { it.index in good })
         }
 

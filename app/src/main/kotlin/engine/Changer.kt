@@ -36,6 +36,9 @@ class Changer(
         val kept = contents.after(change, new)
         val missing = file.length() + new.sumOf { it.size } - folder.usableSpace
         if (missing > 0) throw Problem.NoSpace(missing)
+        // With a wrong password the old files would stay under theirs, and the new ones would get another
+        val probe = contents.files.filter { it.isLocked && it.size != 0L }.minByOrNull { it.size ?: Long.MAX_VALUE }
+        Tester(archives).test(contents, password, Stretch(progress, 0f, 0f), listOfNotNull(probe)) ?: return null
         val half = halves.begin(folder, file.name)
         try {
             val order = Rewrite(half, format, kept, new, password, hidesNames(contents))

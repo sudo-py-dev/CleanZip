@@ -14,10 +14,19 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
 | The phone turns off while compressing | The half-made archive is removed at the next start, originals are untouched | yes |
 | Add or delete in a RAR | Offers a ZIP copy. The RAR stays | yes |
+| Files are added to an archive | They are chosen in any folder, and go into the folder of the archive that was open. A new file takes the place of one with its name | yes |
+| An archive is tested | Every file is read to its end, nothing is written. It says how many are broken | yes |
+| An archive is converted | A new one beside it, and the old one stays. One broken file inside, and nothing is made | yes |
+| A ZIP is repaired | A new ZIP "Name.fixed.zip" with all that is still whole. It says how many files were too broken | yes |
+| Something else changes the archive while it is open | The work ends with a message, and nothing is mixed up | yes |
+| An archive is only lent by another app | Info, test and convert work. Add, delete and rename are not shown | yes |
+| Several parts are one archive | Rename is not shown, because the parts belong together by their names | yes |
 | Delete inside a ZIP or 7z | Asks first, writes a new archive, checks it, then swaps. No undo | yes |
 | Five jobs | One after the other, in order | yes |
 | The archive is locked | Asks for the password. Remember is off until ticked | yes |
-| Saved passwords | Encrypted on the phone, opened with finger or face | yes |
+| Saved passwords | Encrypted on the phone, opened with finger, face or the PIN of the phone. Then the archive opens by itself | yes |
+| The phone has no lock of its own | Remember is not shown, because everybody could open the passwords | yes |
+| A saved password does not fit any more | It asks as always | yes |
 | Wrong password, broken or empty archive | A clear message, no half files | yes |
 | Too little space | Says how much is missing, before it starts | yes |
 | A part of a split archive is missing | Names the missing part | yes |

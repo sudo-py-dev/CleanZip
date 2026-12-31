@@ -70,6 +70,9 @@ sealed class Problem : Exception() {
         val count: Int,
     ) : Problem()
 
+    /** A ZIP does not take the letters of this password. */
+    class ZipPassword : Problem()
+
     /** The archive is another one than the person saw. */
     class Changed : Problem()
 }

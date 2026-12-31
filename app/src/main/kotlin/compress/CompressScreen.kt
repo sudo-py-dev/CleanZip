@@ -15,7 +15,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cleanzip.app.R
-import com.cleanzip.app.engine.Amount
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Level
 import com.cleanzip.app.engine.Recipe
@@ -31,53 +30,48 @@ import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
-import java.io.File
 
-/** What the chosen files become. The top says it at once, and everything below changes it. */
+/** What the chosen files become, or an archive of another kind. The top says it, and everything below changes it. */
 @Composable
 fun CompressScreen(
-    sources: List<File>,
-    /** Null while it is counted, or when it cannot be. */
-    amount: Amount?,
+    stuff: Stuff,
     onBack: () -> Unit,
     onStart: (Recipe) -> Unit,
-    draft: Draft = rememberDraft(sources),
-) = Page(
-    stringResource(R.string.compress),
-    onBack = onBack,
-    bottom = {
-        val text = stringResource(R.string.compress)
-        WorkButton(ButtonJob(text, R.drawable.ic_compress, isOn = draft.isGood) { onStart(draft.recipe(sources)) })
-    },
-) { modifier ->
-    Column(
-        modifier.imePadding().verticalScroll(rememberScrollState()).padding(vertical = Space.s),
-        Arrangement.spacedBy(Space.m),
-    ) {
-        Result(sources, amount, draft)
-        AppCard { NameAndKind(draft) }
-        AnimatedVisibility(draft.format.canLock) { AppCard { Lock(draft) } }
-        AppCard { More(draft) }
+    draft: Draft = rememberDraft(stuff),
+) {
+    val title = stringResource(if (stuff.isArchive) R.string.convert else R.string.compress)
+    val icon = if (stuff.isArchive) R.drawable.ic_convert else R.drawable.ic_compress
+    Page(
+        title,
+        onBack = onBack,
+        bottom = { WorkButton(ButtonJob(title, icon, isOn = draft.isGood) { onStart(draft.recipe(stuff)) }) },
+    ) { modifier ->
+        Column(
+            modifier.imePadding().verticalScroll(rememberScrollState()).padding(vertical = Space.s),
+            Arrangement.spacedBy(Space.m),
+        ) {
+            Result(stuff, draft)
+            AppCard { NameAndKind(draft) }
+            AnimatedVisibility(draft.format.canLock) { AppCard { Lock(draft, stuff.wasLocked) } }
+            AppCard { More(draft, canDelete = !stuff.isArchive) }
+        }
     }
 }
 
 @Composable
 private fun Result(
-    sources: List<File>,
-    amount: Amount?,
+    stuff: Stuff,
     draft: Draft,
 ) = AppCard {
-    val target = draft.target(sources)
-    val folder = sources.first().parentFile
-    val files = amount?.files ?: sources.size
-    val count = pluralStringResource(R.plurals.files, files, files)
+    val target = draft.target(stuff.folder)
+    val count = pluralStringResource(R.plurals.files, stuff.files, stuff.files)
     ThingRow(
         R.drawable.ic_archive,
         target.name,
-        amount?.let { sizeText(it.bytes) },
+        stuff.size?.let { sizeText(it) },
         inset = 0.dp,
         under = {
-            Quiet(stringResource(R.string.from_folder, count, together(folder?.name.orEmpty())))
+            Quiet(stringResource(R.string.from_folder, count, together(stuff.from)))
             if (target.name != draft.fullName()) Quiet(stringResource(R.string.name_exists))
         },
     )
@@ -123,13 +117,22 @@ private fun ColumnScope.NameAndKind(draft: Draft) {
 }
 
 @Composable
-private fun ColumnScope.Lock(draft: Draft) {
+private fun ColumnScope.Lock(
+    draft: Draft,
+    wasLocked: Boolean,
+) {
     val isWrong = !draft.isPasswordGood
-    val hint = if (isWrong) R.string.zip_password else R.string.password_lost
     val hasPassword = draft.password.text.isNotEmpty()
+    val hint =
+        when {
+            isWrong -> R.string.zip_password
+            hasPassword -> R.string.password_lost
+            wasLocked -> R.string.password_not_taken
+            else -> null
+        }
     PasswordField(
         draft.password,
-        if (hasPassword) stringResource(hint) else null,
+        hint?.let { stringResource(it) },
         isWrong,
         onDone = {},
         label = stringResource(R.string.password_if),
@@ -142,7 +145,10 @@ private fun ColumnScope.Lock(draft: Draft) {
 }
 
 @Composable
-private fun ColumnScope.More(draft: Draft) {
+private fun ColumnScope.More(
+    draft: Draft,
+    canDelete: Boolean,
+) {
     Title(stringResource(R.string.split))
     val sizes = PART_SIZES.map { it to sizeText(it) }
     val all =
@@ -156,6 +162,7 @@ private fun ColumnScope.More(draft: Draft) {
             keyboard = DIGITS,
         )
     }
+    if (!canDelete) return
     SwitchRow(
         stringResource(R.string.delete_originals),
         stringResource(R.string.delete_originals_about),

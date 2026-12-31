@@ -28,7 +28,26 @@ internal fun howFar(work: Work): String {
     return "$done, $time"
 }
 
-internal val JobKind.title get() = if (this == JobKind.EXTRACT) R.string.extracting else R.string.making
+/** With the name of the archive. */
+internal val JobKind.title get() =
+    when (this) {
+        JobKind.EXTRACT -> R.string.extracting
+        JobKind.COMPRESS -> R.string.making
+        JobKind.TEST -> R.string.testing
+        JobKind.CONVERT -> R.string.converting
+        JobKind.REPAIR -> R.string.repairing
+        JobKind.CHANGE -> R.string.changing
+    }
+
+/** Without it, for a locked phone. */
+internal val JobKind.shortTitle get() =
+    when (this) {
+        JobKind.EXTRACT -> R.string.work_extract
+        JobKind.COMPRESS, JobKind.CONVERT -> R.string.work_compress
+        JobKind.TEST -> R.string.work_test
+        JobKind.REPAIR -> R.string.work_repair
+        JobKind.CHANGE -> R.string.work_change
+    }
 
 @Composable
 internal fun titleOf(job: Job) = stringResource(job.kind.title, together(job.file.name))

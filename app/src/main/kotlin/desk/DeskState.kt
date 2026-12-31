@@ -29,6 +29,8 @@ data class DeskState(
     val coming: Coming? = null,
     /** Where an archive from another app lies, and then what came out of it. */
     val guest: File? = null,
+    /** What is [picked] goes into this archive. Null: into a new one. */
+    val adding: Adding? = null,
 ) {
     /** The own question goes before the one of a job. */
     val question get() = asked ?: jobs.firstNotNullOfOrNull { it.asks }
@@ -39,6 +41,14 @@ data class DeskState(
     /** The job that runs or comes next, unless it is seen in the open archive already. */
     val otherJob get() = jobs.firstOrNull { it.isOpen && !(opened != null && it.isFor(opened.item)) }
 }
+
+/** Files are chosen for the folder [into] of [archive]. */
+class Adding(
+    val archive: File,
+    val contents: Contents,
+    val into: String,
+    val password: String?,
+)
 
 /** The new folder or archive with its parts, and the file that it stands beside. */
 class Fresh(
@@ -85,6 +95,16 @@ sealed interface Question {
         val answer: (Answer) -> Unit,
     ) : Question
 
+    /** Files go into an archive or out of it, and then there is no way back. */
+    class Change(
+        val name: String,
+        val adds: Int,
+        val deletes: Int,
+        /** The archive cannot be changed, so a ZIP is made that has the change. */
+        val isCopy: Boolean,
+        val go: () -> Unit,
+    ) : Question
+
     /** A small archive that becomes huge can fill the phone on purpose. */
     class Huge(
         val size: Long,
@@ -107,6 +127,24 @@ sealed interface Notice {
 
     class Stopped(
         val files: Int,
+    ) : Notice
+
+    /** [broken] of [files] are. */
+    class Tested(
+        val name: String,
+        val files: Int,
+        val broken: Int,
+    ) : Notice
+
+    /** A ZIP was repaired, but [lost] files were too broken. */
+    class Mended(
+        val files: Int,
+        val lost: Int,
+    ) : Notice
+
+    class Changed(
+        val added: Int,
+        val deleted: Int,
     ) : Notice
 
     /** The phone or the app ended while it worked. */

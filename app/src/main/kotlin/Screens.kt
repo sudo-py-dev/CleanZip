@@ -15,6 +15,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.access.browse
 import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.rememberDraft
+import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Notice
@@ -28,7 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, COMPRESS, JOBS, SETTINGS }
+internal enum class Screen { FOLDERS, COMPRESS, CONVERT, JOBS, SPEED, SETTINGS }
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -74,13 +75,15 @@ internal fun Screens(desk: Desk) {
             BackHandler(onBack = toFolders)
             val sources = remember(picked) { picked.toList() }
             val settings by app.settings.state.collectAsStateWithLifecycle()
-            val draft = rememberDraft(sources, settings.format)
-            CompressScreen(sources, amountOf(sources), toFolders, {
+            val stuff = stuffOf(sources, amountOf(sources))
+            CompressScreen(stuff, toFolders, {
                 desk.compressing.start(it)
                 toFolders()
                 askForNotes()
-            }, draft)
+            }, rememberDraft(stuff, settings.format))
         }
+        screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
+        screen == Screen.SPEED -> SpeedPart(desk, toFolders)
         screen == Screen.SETTINGS -> SettingsPart(toFolders)
         found != null -> found?.let { SearchPart(desk, it, state.notice) }
         else -> {

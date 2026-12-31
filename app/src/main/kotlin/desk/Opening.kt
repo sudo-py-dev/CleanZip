@@ -30,18 +30,39 @@ internal class Opening(
     /** It is asked once for as long as the archive is open. */
     var password: String? = null
 
-    fun open(file: File) {
+    /** What to do once the password is typed. */
+    var again: () -> Unit = {} // why: each work has another way to begin
+
+    fun open(
+        file: File,
+        known: String? = null,
+    ) {
         close()
+        password = known
         now.update { it.copy(opened = Opened(file)).with(jobs.all.value) }
         look(file)
     }
 
+    /** Also when it has changed. What was read before is shown until then. */
     fun look(file: File) {
+        rest()
         looking =
             scope.launch {
                 try {
                     val inside = withContext(io) { inside(file) }
-                    now.change(file) { it.copy(inside = inside) }
+                    now.change(file) {
+                        it.copy(
+                            inside = inside,
+                            chosen =
+                                if (it.work ==
+                                    null
+                                ) {
+                                    emptySet()
+                                } else {
+                                    it.chosen
+                                },
+                        )
+                    }
                     archives.pictures(inside, password, io) { shot ->
                         now.change(file) { it.copy(pictures = it.pictures + shot) }
                     }
@@ -92,7 +113,7 @@ internal class Opening(
 
     /** What was unpacked only to read it, once neither a person nor a job needs it. */
     fun letGo(archive: File) {
-        val isNeeded = now.value.opened?.item == archive || jobs.all.value.any { it.isFor(archive) }
+        val isNeeded = now.value.opened?.item == archive || jobs.all.value.any { it.needs(archive) }
         if (isNeeded) return
         scope.launch(io) {
             archives.forget(Names.firstPart(archive))

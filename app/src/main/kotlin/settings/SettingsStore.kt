@@ -19,6 +19,8 @@ data class Settings(
     val extractTo: ExtractTo = ExtractTo.NEW_FOLDER,
     /** What a new archive is at first. */
     val format: Format = Format.ZIP,
+    /** Paths of folders that a person wants to find again, the newest last. */
+    val favorites: List<String> = emptyList(),
 )
 
 class SettingsStore(
@@ -36,6 +38,7 @@ class SettingsStore(
             putString(LANGUAGE, next.language)
             putString(EXTRACT_TO, next.extractTo.name)
             putString(FORMAT, next.format.name)
+            putString(FAVORITES, next.favorites.joinToString(BETWEEN))
         }
         now.value = next
     }
@@ -48,6 +51,7 @@ class SettingsStore(
             saved.getString(LANGUAGE, null) ?: first.language,
             ExtractTo.entries.find { it.name == saved.getString(EXTRACT_TO, null) } ?: first.extractTo,
             Format.entries.find { it.name == saved.getString(FORMAT, null) } ?: first.format,
+            saved.getString(FAVORITES, null)?.split(BETWEEN)?.filter { it.isNotEmpty() } ?: first.favorites,
         )
     }
 
@@ -56,5 +60,7 @@ class SettingsStore(
         const val LANGUAGE = "language"
         const val EXTRACT_TO = "extractTo"
         const val FORMAT = "format"
+        const val FAVORITES = "favorites"
+        const val BETWEEN = "//" // no path has it
     }
 }

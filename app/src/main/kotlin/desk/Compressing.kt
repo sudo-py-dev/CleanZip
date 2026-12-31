@@ -16,9 +16,9 @@ class Compressing internal constructor(
 ) {
     /** With [first], when a long press on it began the choosing. */
     fun begin(first: File? = null) =
-        now.update { it.copy(picked = setOfNotNull(first), opened = null, notice = null, fresh = null) }
+        now.update { it.copy(picked = setOfNotNull(first), opened = null, notice = null, fresh = null, adding = null) }
 
-    fun leave() = now.update { it.copy(picked = null) }
+    fun leave() = now.update { it.copy(picked = null, adding = null) }
 
     fun turn(file: File) =
         now.update { state ->

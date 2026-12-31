@@ -248,4 +248,95 @@
     <string name="copy">העתקה</string>
     <string name="copied">הועתק</string>
     <string name="report_on_github">דיווח ב-GitHub</string>
+
+    <!-- Tools -->
+    <string name="info">מידע</string>
+    <string name="kind">סוג</string>
+    <string name="content">תוכן</string>
+    <plurals name="folders">
+        <item quantity="one">תיקייה אחת</item>
+        <item quantity="two">שתי תיקיות</item>
+        <item quantity="other">%1$d תיקיות</item>
+    </plurals>
+    <string name="size_here">גודל כאן</string>
+    <string name="size_out">אחרי חילוץ</string>
+    <string name="saved_space">נחסך</string>
+    <string name="method">שיטה</string>
+    <string name="solid">נדחס כגוש אחד</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="comment">הערה</string>
+    <string name="test">בדיקה</string>
+    <string name="test_about">קורא כל קובץ ולא כותב דבר</string>
+    <string name="testing">בדיקת %1$s</string>
+    <string name="work_test">בדיקת ארכיון</string>
+    <plurals name="fine_files">
+        <item quantity="one">הקובץ תקין.</item>
+        <item quantity="two">שני הקבצים תקינים.</item>
+        <item quantity="other">כל %1$d הקבצים תקינים.</item>
+    </plurals>
+    <plurals name="are_broken">
+        <item quantity="one">קובץ אחד פגום.</item>
+        <item quantity="two">שני קבצים פגומים.</item>
+        <item quantity="other">%1$d קבצים פגומים.</item>
+    </plurals>
+    <string name="add_files">הוספת קבצים</string>
+    <string name="makes_copy">יוצר עותק ZIP</string>
+    <plurals name="add_items">
+        <item quantity="one">הוספת פריט אחד אל %2$s</item>
+        <item quantity="two">הוספת שני פריטים אל %2$s</item>
+        <item quantity="other">הוספת %1$d פריטים אל %2$s</item>
+    </plurals>
+    <plurals name="added_items">
+        <item quantity="one">פריט אחד נוסף.</item>
+        <item quantity="two">שני פריטים נוספו.</item>
+        <item quantity="other">%1$d פריטים נוספו.</item>
+    </plurals>
+    <string name="delete_files">מחיקת קבצים מבפנים</string>
+    <string name="choose_first">קודם בוחרים אותם בארכיון</string>
+    <plurals name="delete_chosen">
+        <item quantity="one">מחיקת קובץ אחד מבפנים</item>
+        <item quantity="two">מחיקת שני קבצים מבפנים</item>
+        <item quantity="other">מחיקת %1$d קבצים מבפנים</item>
+    </plurals>
+    <plurals name="delete_title">
+        <item quantity="one">למחוק קובץ אחד?</item>
+        <item quantity="two">למחוק שני קבצים?</item>
+        <item quantity="other">למחוק %1$d קבצים?</item>
+    </plurals>
+    <string name="delete_about">המחיקה היא מתוך %1$s, ואי אפשר לבטל אותה.</string>
+    <plurals name="deleted_files">
+        <item quantity="one">קובץ אחד נמחק.</item>
+        <item quantity="two">שני קבצים נמחקו.</item>
+        <item quantity="other">%1$d קבצים נמחקו.</item>
+    </plurals>
+    <string name="copy_title">ליצור עותק ZIP?</string>
+    <string name="copy_without">אי אפשר לשנות את %1$s. קובץ ZIP חדש לידו יקבל את הכול בלי הקבצים שנבחרו, ו⁠-%1$s יישאר כמו שהוא.</string>
+    <string name="copy_with">אי אפשר לשנות את %1$s. קובץ ZIP חדש לידו יקבל את הכול ואת הקבצים החדשים, ו⁠-%1$s יישאר כמו שהוא.</string>
+    <string name="make_copy">יצירת עותק</string>
+    <string name="changing">שינוי %1$s</string>
+    <string name="work_change">שינוי ארכיון</string>
+    <string name="convert">המרה</string>
+    <string name="convert_about">ל⁠-ZIP, ל⁠-7z או ל⁠-TAR, והישן נשאר</string>
+    <string name="converting">יצירת %1$s</string>
+    <string name="password_not_taken">לארכיון הישן יש סיסמה. בלי סיסמה כאן, כל אחד יוכל לפתוח את החדש.</string>
+    <string name="repair">תיקון</string>
+    <string name="repair_about">קובץ ZIP חדש עם כל מה שעוד שלם</string>
+    <string name="repairing">תיקון לתוך %1$s</string>
+    <string name="work_repair">תיקון ארכיון</string>
+    <plurals name="lost_files">
+        <item quantity="one">כל השאר ניצל, אבל קובץ אחד פגום מדי.</item>
+        <item quantity="two">כל השאר ניצל, אבל שני קבצים פגומים מדי.</item>
+        <item quantity="other">כל השאר ניצל, אבל %1$d קבצים פגומים מדי.</item>
+    </plurals>
+    <string name="rename">שינוי שם</string>
+    <string name="favorites">מועדפים</string>
+    <string name="no_favorites">תיקיות שנמצאות בשימוש תכוף. נגיעה אחת פותחת אותן.</string>
+    <string name="add_folder">הוספת %1$s</string>
+    <string name="speed_test">בדיקת מהירות</string>
+    <string name="speed_about">יוצר ארכיון בזיכרון ומפרק אותו שוב. שום קובץ לא נכתב.</string>
+    <string name="speed_failed">זה לא הצליח הפעם. כדאי לסגור אפליקציות אחרות ולנסות שוב.</string>
+    <string name="start">התחלה</string>
+    <string name="measure_again">מדידה חוזרת</string>
+    <string name="in_a_second">%1$s לשנייה</string>
 </resources>

@@ -13,7 +13,6 @@ import com.cleanzip.app.MainActivity
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Ending
 import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.JobKind
 import com.cleanzip.app.quick.LiveWork
 import com.cleanzip.app.quick.jumpIntent
 import com.cleanzip.app.ui.together
@@ -53,10 +52,9 @@ internal class WorkNotes(
     fun work(job: Job): Notification {
         val percent = NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
         val far = percent.format(job.work.part)
-        val title = if (job.kind == JobKind.EXTRACT) R.string.work_extract else R.string.work_compress
         val word = NotificationCompat.Action(R.drawable.ic_stop, context.getString(R.string.stop), stop)
         val detail = "${together(job.file.name)} \u00B7 $far"
-        return live.build(context.getString(title), detail, job.work.part, far, open, word)
+        return live.build(context.getString(job.kind.shortTitle), detail, job.work.part, far, open, word)
     }
 
     fun showWork(job: Job) = show(WORK, work(job))

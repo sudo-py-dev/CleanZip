@@ -3,9 +3,9 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Problem
 import java.io.File
 
-enum class JobKind { EXTRACT, COMPRESS }
+enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE }
 
-/** One archive that is taken apart or made. [file] is the archive. */
+/** Work with one archive. [file] is the archive that is read or made. */
 data class Job(
     val id: Long,
     val kind: JobKind,
@@ -21,6 +21,17 @@ data class Job(
     val ending: Ending? = null,
 ) {
     val isOpen get() = ending == null
+
+    /** The archive that it reads. Null when it makes one out of files. */
+    val archive: File? get() =
+        when (kind) {
+            JobKind.COMPRESS -> null
+            JobKind.CONVERT, JobKind.REPAIR -> beside
+            JobKind.EXTRACT, JobKind.TEST, JobKind.CHANGE -> file
+        }
+
+    /** It still needs [archive] as it is. */
+    fun needs(archive: File) = isOpen && this.archive == archive
 }
 
 data class Work(
@@ -41,8 +52,8 @@ sealed interface Ending {
         override val made: List<File>,
         val files: Int,
         val bytes: Long,
-        /** Out, but not all of it. */
-        val partly: Notice.Partly? = null,
+        /** What else there is to say, such as files that are broken. */
+        val note: Notice? = null,
     ) : Ending
 
     /** So many finished files are there. */

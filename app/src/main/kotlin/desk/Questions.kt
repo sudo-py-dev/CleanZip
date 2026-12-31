@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.cleanzip.app.R
@@ -54,6 +55,7 @@ fun QuestionDialog(
 ) = when (question) {
     is Question.Password -> PasswordDialog(question.wasWrong, actions)
     is Question.SameName -> SameNameDialog(question, actions.onStop)
+    is Question.Change -> ChangeDialog(question, actions.onLeave)
     is Question.Huge ->
         AlertDialog(
             onDismissRequest = actions.onLeave,
@@ -63,6 +65,42 @@ fun QuestionDialog(
             dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
             shape = RoundedCornerShape(Corner.sheet),
         )
+}
+
+@Composable
+private fun ChangeDialog(
+    question: Question.Change,
+    onLeave: () -> Unit,
+) {
+    val count = question.deletes
+    val isDeleting = count > 0
+    val button = if (question.isCopy) R.string.make_copy else R.string.delete
+    AlertDialog(
+        onDismissRequest = onLeave,
+        title = {
+            Text(
+                when {
+                    question.isCopy -> stringResource(R.string.copy_title)
+                    else -> pluralStringResource(R.plurals.delete_title, count, count)
+                },
+            )
+        },
+        text = {
+            Text(
+                stringResource(
+                    when {
+                        !question.isCopy -> R.string.delete_about
+                        isDeleting -> R.string.copy_without
+                        else -> R.string.copy_with
+                    },
+                    together(question.name),
+                ),
+            )
+        },
+        confirmButton = { QuietButton(stringResource(button), question.go) },
+        dismissButton = { QuietButton(stringResource(R.string.cancel), onLeave) },
+        shape = RoundedCornerShape(Corner.sheet),
+    )
 }
 
 @Composable

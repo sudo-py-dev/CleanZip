@@ -238,4 +238,86 @@
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <string name="report_on_github">Report on GitHub</string>
+
+    <!-- Tools -->
+    <string name="info">Info</string>
+    <string name="kind">Kind</string>
+    <string name="content">Content</string>
+    <plurals name="folders">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <string name="size_here">Size here</string>
+    <string name="size_out">When extracted</string>
+    <string name="saved_space">Saved</string>
+    <string name="method">Method</string>
+    <string name="solid">Compressed as one</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="comment">Comment</string>
+    <string name="test">Test</string>
+    <string name="test_about">Reads every file, writes nothing</string>
+    <string name="testing">Testing %1$s</string>
+    <string name="work_test">Testing an archive</string>
+    <plurals name="fine_files">
+        <item quantity="one">%1$d file is fine.</item>
+        <item quantity="other">All %1$d files are fine.</item>
+    </plurals>
+    <plurals name="are_broken">
+        <item quantity="one">%1$d file is broken.</item>
+        <item quantity="other">%1$d files are broken.</item>
+    </plurals>
+    <string name="add_files">Add files</string>
+    <string name="makes_copy">Makes a ZIP copy</string>
+    <plurals name="add_items">
+        <item quantity="one">Add %1$d item to %2$s</item>
+        <item quantity="other">Add %1$d items to %2$s</item>
+    </plurals>
+    <plurals name="added_items">
+        <item quantity="one">%1$d item was added.</item>
+        <item quantity="other">%1$d items were added.</item>
+    </plurals>
+    <string name="delete_files">Delete files inside</string>
+    <string name="choose_first">Choose them in the archive first</string>
+    <plurals name="delete_chosen">
+        <item quantity="one">Delete %1$d file inside</item>
+        <item quantity="other">Delete %1$d files inside</item>
+    </plurals>
+    <plurals name="delete_title">
+        <item quantity="one">Delete %1$d file?</item>
+        <item quantity="other">Delete %1$d files?</item>
+    </plurals>
+    <string name="delete_about">They are removed from %1$s. There is no undo.</string>
+    <plurals name="deleted_files">
+        <item quantity="one">%1$d file was deleted.</item>
+        <item quantity="other">%1$d files were deleted.</item>
+    </plurals>
+    <string name="copy_title">Make a ZIP copy?</string>
+    <string name="copy_without">%1$s cannot be changed. A new ZIP beside it gets everything without the chosen files, and %1$s stays as it is.</string>
+    <string name="copy_with">%1$s cannot be changed. A new ZIP beside it gets everything and the new files, and %1$s stays as it is.</string>
+    <string name="make_copy">Make a copy</string>
+    <string name="changing">Changing %1$s</string>
+    <string name="work_change">Changing an archive</string>
+    <string name="convert">Convert</string>
+    <string name="convert_about">To ZIP, 7z or TAR, the old one stays</string>
+    <string name="converting">Making %1$s</string>
+    <string name="password_not_taken">The old archive has a password. Without one here, everybody can open the new one.</string>
+    <string name="repair">Repair</string>
+    <string name="repair_about">A new ZIP with all that is still whole</string>
+    <string name="repairing">Repairing into %1$s</string>
+    <string name="work_repair">Repairing an archive</string>
+    <plurals name="lost_files">
+        <item quantity="one">Everything else is saved, but %1$d file was too broken.</item>
+        <item quantity="other">Everything else is saved, but %1$d files were too broken.</item>
+    </plurals>
+    <string name="rename">Rename</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_favorites">Folders that you use often. One touch opens them.</string>
+    <string name="add_folder">Add %1$s</string>
+    <string name="speed_test">Speed test</string>
+    <string name="speed_about">Makes an archive in the memory and takes it apart again. No file is written.</string>
+    <string name="speed_failed">It did not work this time. Close other apps and try again.</string>
+    <string name="start">Start</string>
+    <string name="measure_again">Measure again</string>
+    <string name="in_a_second">%1$s/s</string>
 </resources>

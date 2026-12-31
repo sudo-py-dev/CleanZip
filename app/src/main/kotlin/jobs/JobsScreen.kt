@@ -116,7 +116,7 @@ private fun About(job: Job) {
         when (val ending = job.ending) {
             null -> if (job.asks != null) stringResource(R.string.needs_answer) else howFar(job.work)
             is Ending.Done ->
-                ending.partly?.let { textOf(it) }
+                ending.note?.let { textOf(it) }
                     ?: stringResource(R.string.ready, sizeText(ending.bytes))
             is Ending.Stopped -> textOf(Notice.Stopped(ending.files))
             is Ending.Failed -> textOf(ending.problem)

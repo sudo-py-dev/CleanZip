@@ -19,6 +19,7 @@ import com.cleanzip.app.Scene.way
 import com.cleanzip.app.compress.CompressScreen
 import com.cleanzip.app.compress.Draft
 import com.cleanzip.app.compress.OTHER
+import com.cleanzip.app.compress.stuffOf
 import com.cleanzip.app.desk.Ending
 import com.cleanzip.app.desk.Fresh
 import com.cleanzip.app.desk.Job
@@ -77,7 +78,7 @@ class WorkPicturesTest(
     ) = draw(name, press) {
         val sources = listOf(download.resolve("Work"), download.resolve("Sunset.jpg"))
         val draft = remember { Draft("Download").apply(change) }
-        CompressScreen(sources, Amount(13, 402_000_000), {}, {}, draft)
+        CompressScreen(stuffOf(sources, Amount(13, 402_000_000)), {}, {}, draft)
     }
 
     @Test fun compress() = compress("compress") { }

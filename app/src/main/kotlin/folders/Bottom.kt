@@ -46,8 +46,15 @@ private fun jobFor(
             )
         picked.isEmpty() -> ButtonJob(stringResource(R.string.choose_files), R.drawable.ic_compress, isOn = false) {}
         else -> {
-            val text = pluralStringResource(R.plurals.compress_items, picked.size, picked.size)
-            ButtonJob(text, R.drawable.ic_compress, onPress = actions.onCompress)
+            val count = picked.size
+            val adding = state.adding
+            if (adding == null) {
+                val text = pluralStringResource(R.plurals.compress_items, count, count)
+                ButtonJob(text, R.drawable.ic_compress, onPress = actions.onCompress)
+            } else {
+                val text = pluralStringResource(R.plurals.add_items, count, count, together(adding.archive.name))
+                ButtonJob(text, R.drawable.ic_add, onPress = actions.onAdd)
+            }
         }
     }
 }
@@ -69,16 +76,12 @@ internal fun extractJob(
     actions: FoldersActions,
 ): ButtonJob {
     val work = opened.work
-    if (work !=
-        null
-    ) {
+    if (work != null) {
         return ButtonJob(stringResource(R.string.stop), R.drawable.ic_stop, work.part, onPress = actions.onStop)
     }
     val count = opened.chosen.size
     val text =
-        if (count ==
-            0
-        ) {
+        if (count == 0) {
             stringResource(R.string.extract_all)
         } else {
             pluralStringResource(R.plurals.extract_files, count, count)

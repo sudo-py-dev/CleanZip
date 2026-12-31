@@ -37,11 +37,15 @@ class Desk(
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::go)
-    val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::read)
+    val visiting = Visiting(now, folders, borrowed, scope, io, { show(it) }, shelf::read)
     private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave)
-    private val extracting = Extracting(now, jobs, Extractor(archives, halves), ::ended)
-    val compressing = Compressing(now, jobs, Compressor(archives, halves), ::ended)
+    private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
+    private val extracting = Extracting(now, jobs, Extractor(archives, halves), after::ended)
+    val compressing = Compressing(now, jobs, Compressor(archives, halves), after::ended)
+    val tools = Tools(now, jobs, opening, Engines(archives, halves), after::ended)
+    val changing = Changing(now, jobs, opening, compressing, Engines(archives, halves), ::show, after::ended)
 
+    val speed = Speeding(scope, io)
     val finding = Finding(folders, scope, io)
 
     init {
@@ -73,11 +77,14 @@ class Desk(
     }
 
     /** An archive that lies in a folder of the phone. Another app only pointed at it. */
-    fun show(archive: File) {
+    fun show(
+        archive: File,
+        password: String? = null,
+    ) {
         visiting.stop()
         compressing.leave()
         go(archive.parentFile)
-        opening.open(archive)
+        opening.open(archive, password)
     }
 
     /** Where the job put it. */
@@ -92,7 +99,7 @@ class Desk(
     fun back(): Boolean {
         val state = now.value
         when {
-            state.picked != null -> compressing.leave()
+            state.picked != null -> changing.leave()
             state.opened != null -> opening.close().also { visiting.leave() }
             folders.canGoUp(state.folder) -> up()
             else -> return false
@@ -120,7 +127,7 @@ class Desk(
         opening.password = typed
         now.ask(null)
         val opened = now.value.opened ?: return
-        if (opened.inside == null) opening.look(opened.item) else begin(isHugeFine = true)
+        if (opened.inside == null) opening.look(opened.item) else opening.again()
     }
 
     /** No password, no huge archive: back to the list. */
@@ -152,27 +159,8 @@ class Desk(
     }
 
     private fun begin(isHugeFine: Boolean) {
+        opening.again = { begin(isHugeFine = true) }
         if (extracting.begin(opening.password, isHugeFine)) opening.rest()
-    }
-
-    /** Some files can be there also when it gave up. Then the archive stays open for the next try. */
-    private fun ended(job: Job) {
-        val isInFront = job.kind == JobKind.EXTRACT && now.value.opened?.item == job.file
-        val ending = job.ending
-        if (ending is Ending.Failed && isInFront) {
-            jobs.forget(job.id) // it is told right here, and the next try is a job of its own
-            opening.failed(job.file, ending.problem)
-        } else {
-            if (isInFront) opening.close()
-            if (isInFront && visiting.isOut(job)) {
-                showMade(job) // the files themselves, because the archive is not beside them
-            } else {
-                now.tell(job)
-                visiting.leave()
-            }
-            opening.letGo(job.file)
-        }
-        shelf.read(now.value.folder)
     }
 
     /** Stop, pressed in the question of a job. */

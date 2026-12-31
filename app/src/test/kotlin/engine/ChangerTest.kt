@@ -134,7 +134,7 @@ class ChangerTest {
             0.9f,
         ).forEach { assertNull(change(file, "secret", Run(stopAt = it), more = listOf(new))) }
         assertThrows(Problem.NeedsPassword::class.java) { change(file, more = listOf(new)) }
-        assertThrows(Problem.NotMade::class.java) { change(file, "wrong", more = listOf(new)) }
+        assertThrows(Problem.WrongPassword::class.java) { change(file, "wrong", more = listOf(new)) }
         assertArrayEquals(before, file.readBytes())
         val broken = bench.make(Format.TAR, level = Level.NONE)
         val zip = bench.phone.zip("a.zip", "a.bin" to ByteArray(90_000) { (it * it).toByte() }, "b.txt" to ByteArray(9))

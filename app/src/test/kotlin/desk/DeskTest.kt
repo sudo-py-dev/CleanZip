@@ -1,83 +1,22 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Lent
 import com.cleanzip.app.engine.PASSWORD
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.sample
 import com.cleanzip.app.engine.zip
-import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import java.io.File
 import java.io.InputStream
 import kotlin.random.Random
 
-/** The real engine and real files, from a tap to the end. */
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
-class DeskTest {
-    @get:Rule val folder = TemporaryFolder()
-    private val phone by lazy { folder.newFolder("0") }
-    private val download by lazy { phone.resolve("Download").apply { mkdir() } }
-    private val borrowed by lazy { Borrowed(folder.root.resolve("borrowed")) }
-    private val desk by lazy {
-        download
-        val archives = Archives(folder.root.resolve("inner"))
-        val scope = CoroutineScope(Dispatchers.Unconfined)
-        val halves = Halves(folder.root.resolve("halves"))
-        Desk(
-            Folders(borrowed::isIn) { listOf(phone) },
-            archives,
-            borrowed,
-            halves,
-            Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
-            scope,
-            Dispatchers.IO,
-        ).apply { refresh() }
-    }
-
-    private fun until(test: (DeskState) -> Boolean): DeskState =
-        runBlocking {
-            withTimeout(20_000) { desk.state.first(test) }
-        }
-
-    private fun tap(file: File) = desk.tap(Item(file, Kind.of(file.name), file.length()))
-
-    private fun open(file: File) {
-        tap(file)
-        until { it.opened?.inside != null }
-    }
-
-    private fun done() =
-        desk.jobs.all.value
-            .last()
-            .ending as Ending.Done
-
-    private fun work(): DeskState {
-        desk.extract()
-        return until { it.fresh != null || it.notice != null || it.question != null }
-    }
-
+class DeskTest : OnDesk() {
     @Test
     fun `an archive opens in the list, and comes out beside it`() {
         open(download.zip("Trip.zip", "a.txt" to ByteArray(3), "b/c.txt" to ByteArray(4)))

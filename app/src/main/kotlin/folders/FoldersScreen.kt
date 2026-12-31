@@ -39,6 +39,8 @@ class FoldersActions(
     val onPick: (Item) -> Unit = {},
     val onPickAll: () -> Unit = {},
     val onCompress: () -> Unit = {},
+    /** What was chosen goes into the archive that was open. */
+    val onAdd: () -> Unit = {},
     val onJobs: () -> Unit = {},
     val onSearch: () -> Unit = {},
     val onMore: () -> Unit = {},

@@ -49,7 +49,7 @@ class Draft(
     fun fullName() = SafeName.of("${name.trim()}.${format.ending}")
 
     /** With a number when the name exists. */
-    fun target(sources: List<File>): File = SafeName.freeArchive(sources.first().resolveSibling(fullName()))
+    fun target(folder: File): File = SafeName.freeArchive(folder.resolve(fullName()))
 
     private fun partSize(): Long? =
         when (part) {
@@ -58,10 +58,10 @@ class Draft(
             else -> part
         }
 
-    fun recipe(sources: List<File>) =
+    fun recipe(stuff: Stuff) =
         Recipe(
-            sources,
-            target(sources),
+            stuff.sources,
+            target(stuff.folder),
             format,
             level,
             password.text.toString().takeIf { it.isNotEmpty() && format.canLock },
@@ -88,19 +88,8 @@ class Draft(
     }
 }
 
-/** One file gives its name to the archive, several the one of their folder. */
-internal fun nameFor(sources: List<File>): String {
-    val one =
-        sources.singleOrNull() ?: return sources
-            .first()
-            .parentFile
-            ?.name
-            .orEmpty()
-    return if (one.isDirectory) one.name else one.nameWithoutExtension.ifEmpty { one.name }
-}
-
 @Composable
 fun rememberDraft(
-    sources: List<File>,
+    stuff: Stuff,
     format: Format = Format.ZIP,
-): Draft = rememberSaveable(saver = Draft.saver) { Draft(nameFor(sources), format) }
+): Draft = rememberSaveable(saver = Draft.saver) { Draft(stuff.name, format) }

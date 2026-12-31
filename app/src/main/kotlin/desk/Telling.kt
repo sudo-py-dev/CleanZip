@@ -11,9 +11,9 @@ internal fun MutableStateFlow<DeskState>.tell(job: Job) =
         val isNew = isHere && made.isNotEmpty()
         val notice =
             when (val ending = job.ending) {
-                is Ending.Failed -> Notice.Failed(ending.problem, job.file.name)
+                is Ending.Failed -> Notice.Failed(ending.problem, (job.archive ?: job.file).name)
                 is Ending.Stopped -> Notice.Stopped(ending.files)
-                is Ending.Done -> ending.partly
+                is Ending.Done -> ending.note
                 null -> null
             }
         state.copy(

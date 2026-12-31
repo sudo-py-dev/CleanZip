@@ -89,7 +89,9 @@ internal class ZipScan(
         val tail = if (hasMark) at + ZipReader.MARK_SIZE else at
         if (from.bytes(tail, 4).int(0) != real.crc) throw DataFormatException()
         val isLong = tail + LONG_TAIL <= from.length && from.bytes(tail + 4, 16).longSize(8) == real.size
-        return real to tail + if (isLong) LONG_TAIL else SHORT_TAIL
+        val end = tail + if (isLong) LONG_TAIL else SHORT_TAIL
+        if (end > from.length) throw EOFException()
+        return real to end
     }
 
     /** Its bytes cannot be read, so the mark behind them has to say how many there were. */

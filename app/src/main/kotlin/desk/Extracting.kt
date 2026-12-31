@@ -52,4 +52,5 @@ internal class Extracting(
     }
 }
 
-internal fun Job.isFor(archive: File) = isOpen && kind == JobKind.EXTRACT && file == archive
+/** The open archive shows this work itself. */
+internal fun Job.isFor(archive: File) = needs(archive) && kind == JobKind.EXTRACT
