@@ -50,6 +50,8 @@ data class Settings(
     /** Paths of folders that a person wants to find again, the newest last. */
     val favorites: List<String> = emptyList(),
     val listing: Listing = Listing(),
+    /** The app that always opens files with this ending. */
+    val openers: Map<String, String> = emptyMap(),
 )
 
 class SettingsStore(
@@ -67,6 +69,7 @@ class SettingsStore(
             putString(LANGUAGE, next.language)
             putString(FORMAT, next.format.name)
             putString(FAVORITES, next.favorites.joinToString(BETWEEN))
+            putString(OPENERS, next.openers.entries.joinToString(BETWEEN) { "${it.key}$IS${it.value}" })
             next.extracting.run {
                 putString(EXTRACT_TO, to.name)
                 putString(FOLDER, folder)
@@ -98,8 +101,17 @@ class SettingsStore(
             one(FORMAT) ?: first.format,
             saved.getString(FAVORITES, null)?.split(BETWEEN)?.filter { it.isNotEmpty() } ?: first.favorites,
             readListing(first.listing),
+            readOpeners(),
         )
     }
+
+    private fun readOpeners() =
+        saved
+            .getString(OPENERS, null)
+            .orEmpty()
+            .split(BETWEEN)
+            .filter { IS in it }
+            .associate { it.substringBefore(IS) to it.substringAfter(IS) }
 
     private fun readExtracting(first: Extracting) =
         Extracting(
@@ -133,6 +145,7 @@ class SettingsStore(
         const val LANGUAGE = "language"
         const val FORMAT = "format"
         const val FAVORITES = "favorites"
+        const val OPENERS = "openers"
         const val EXTRACT_TO = "extractTo"
         const val FOLDER = "extractFolder"
         const val OWN_FOLDER = "ownFolder"
@@ -149,6 +162,9 @@ class SettingsStore(
         const val HISTORY = "history"
     }
 }
+
+/** Between an ending and its app. */
+private const val IS = "="
 
 /** Between two paths. No path has it. */
 internal const val BETWEEN = "//"

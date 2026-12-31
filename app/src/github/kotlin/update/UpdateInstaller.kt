@@ -6,9 +6,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.content.pm.PackageInstaller
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
+import androidx.core.content.edit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,6 +48,8 @@ sealed interface Getting {
 class UpdateInstaller(
     private val context: Application,
     private val scope: CoroutineScope,
+    /** It outlives the app, because some phones end the app when Android's switch is turned. */
+    private val saved: SharedPreferences,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val open: (Release) -> Download = ::openDownload,
 ) {
@@ -72,6 +76,7 @@ class UpdateInstaller(
     fun start(release: Release) {
         work?.cancel()
         question = null
+        saved.edit { putString(WANTED, release.version.takeIf { !isAllowed() }) }
         if (!isAllowed()) return _state.run { value = Getting.NotAllowed }
         _state.value = Getting.Loading(0)
         work =
@@ -88,9 +93,16 @@ class UpdateInstaller(
             }
     }
 
+    /** Back from Android's switch: what the person wanted begins by itself, also when the app had to start again. */
+    fun resume(release: Release) {
+        val isWanted = state.value == Getting.NotAllowed || saved.getString(WANTED, null) == release.version
+        if (isWanted && isAllowed()) start(release)
+    }
+
     /** Also when the person does not want to go on. Nothing stays on the phone. */
     fun stop() {
         work?.cancel()
+        saved.edit { remove(WANTED) }
         _state.value = null
         installer.mySessions.forEach { abandon(it.sessionId) }
     }
@@ -160,12 +172,17 @@ class UpdateInstaller(
         }
 
     companion object {
+        private const val WANTED = "wanted"
+
         @Volatile
         private var only: UpdateInstaller? = null // why: the first screen and Settings show the same update
 
+        private fun create(app: Application) =
+            UpdateInstaller(app, MainScope(), app.getSharedPreferences("updates", Context.MODE_PRIVATE))
+
         fun of(context: Context): UpdateInstaller =
             only ?: synchronized(this) {
-                only ?: UpdateInstaller(context.applicationContext as Application, MainScope()).also { only = it }
+                only ?: create(context.applicationContext as Application).also { only = it }
             }
     }
 }

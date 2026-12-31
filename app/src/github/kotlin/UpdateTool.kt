@@ -3,7 +3,6 @@ package com.cleanzip.app
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,10 +13,10 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.access.tryToOpen
-import com.cleanzip.app.update.Getting
 import com.cleanzip.app.update.Release
 import com.cleanzip.app.update.UpdateActions
 import com.cleanzip.app.update.UpdateInstaller
+import com.cleanzip.app.update.UpdateJob
 import com.cleanzip.app.update.UpdateRows
 import com.cleanzip.app.update.UpdateSheet
 import com.cleanzip.app.update.Updates
@@ -28,7 +27,13 @@ import com.cleanzip.app.update.download
 fun UpdateNotice(onLink: (String) -> Unit) {
     val updates = rememberUpdates()
     val state by updates.state.collectAsStateWithLifecycle()
-    LaunchedEffect(updates) { updates.lookIfDue() }
+    val context = LocalContext.current
+    LifecycleResumeEffect(updates) {
+        updates.lookIfDue()
+        UpdateJob.schedule(context, updates)
+        UpdateJob.seen(context)
+        onPauseOrDispose {}
+    }
     state.newer?.let { Update(it, state.isOn && !state.isHidden, onLink, updates::later, updates::ignore) }
 }
 
@@ -37,7 +42,12 @@ fun UpdateSettings(onLink: (String) -> Unit) {
     val updates = rememberUpdates()
     val state by updates.state.collectAsStateWithLifecycle()
     var isOpen by rememberSaveable { mutableStateOf(false) } // why: Compose keeps in here
-    UpdateRows(state, updates::turn, updates::look) { isOpen = true }
+    val context = LocalContext.current
+    val turn = { isOn: Boolean ->
+        updates.turn(isOn)
+        UpdateJob.schedule(context, updates)
+    }
+    UpdateRows(state, turn, updates::look) { isOpen = true }
     state.newer?.let { newer ->
         Update(newer, isOpen, onLink, { isOpen = false }) {
             isOpen = false
@@ -59,8 +69,7 @@ private fun Update(
     val installer = remember(context) { UpdateInstaller.of(context) }
     val getting by installer.state.collectAsStateWithLifecycle()
     LifecycleResumeEffect(installer, release) {
-        // Back from Android's switch
-        if (installer.state.value == Getting.NotAllowed && installer.isAllowed()) installer.start(release)
+        installer.resume(release)
         onPauseOrDispose {}
     }
     if (!isOpen && getting == null) return

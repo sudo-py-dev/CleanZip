@@ -1,5 +1,6 @@
 package com.cleanzip.app.update
 
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +23,7 @@ import java.io.IOException
 @RunWith(RobolectricTestRunner::class)
 class UpdateInstallerTest {
     private val app = RuntimeEnvironment.getApplication()
+    private val saved = app.getSharedPreferences("test", Context.MODE_PRIVATE)
     private val new = Release("9.0.0", emptyList())
     private val file = ByteArray(1_000_000) { it.toByte() }
     private var opened = 0 // why: counts the downloads
@@ -31,7 +33,7 @@ class UpdateInstallerTest {
     fun allow() = shadowOf(app.packageManager).setCanRequestPackageInstalls(true)
 
     private fun TestScope.installer() =
-        UpdateInstaller(app, this, StandardTestDispatcher(testScheduler)) {
+        UpdateInstaller(app, this, saved, StandardTestDispatcher(testScheduler)) {
             opened++
             Download(size, file.inputStream())
         }
@@ -59,7 +61,25 @@ class UpdateInstallerTest {
             installer.start(new)
             runCurrent()
             assertEquals(Getting.NotAllowed, installer.state.value)
+            installer.resume(new)
+            runCurrent()
             assertEquals(0, opened)
+        }
+
+    @Test
+    fun `once it is allowed the update begins by itself, also when the app had to start again`() =
+        runTest {
+            shadowOf(app.packageManager).setCanRequestPackageInstalls(false)
+            installer().start(new)
+            allow()
+            val again = installer()
+            again.resume(new)
+            runCurrent()
+            assertEquals(Getting.Asking, again.state.value)
+            again.stop()
+            again.resume(new)
+            runCurrent()
+            assertEquals("Only once", 1, opened)
         }
 
     @Test
@@ -95,7 +115,8 @@ class UpdateInstallerTest {
     @Test
     fun `no internet says so, and Stop leaves nothing on the phone`() =
         runTest {
-            val offline = UpdateInstaller(app, this, StandardTestDispatcher(testScheduler)) { throw IOException() }
+            val offline =
+                UpdateInstaller(app, this, saved, StandardTestDispatcher(testScheduler)) { throw IOException() }
             offline.start(new)
             runCurrent()
             assertEquals(Getting.Failed, offline.state.value)

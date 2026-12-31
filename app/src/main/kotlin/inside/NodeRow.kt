@@ -3,6 +3,7 @@ package com.cleanzip.app.inside
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.triStateToggleable
@@ -21,9 +22,12 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Opened
+import com.cleanzip.app.files.Kind
 import com.cleanzip.app.folders.DoneMark
 import com.cleanzip.app.live.rises
-import com.cleanzip.app.ui.KindIcon
+import com.cleanzip.app.opening.Face
+import com.cleanzip.app.opening.FaceIcon
+import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
@@ -33,13 +37,15 @@ import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** A file is chosen by a touch on its line. A folder opens, and its box chooses all in it. */
+/** A touch opens a file or a folder, and the box chooses it. While a person chooses, a touch on a file does that too. */
 @Composable
 fun NodeRow(
     node: Node,
     opened: Opened,
     onChoose: () -> Unit,
     onOpen: () -> Unit,
+    /** A file is opened without extracting it. True: with another app than usual. */
+    onView: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     /** Where it is, when the other lines are from other folders. */
     place: String? = null,
@@ -48,11 +54,18 @@ fun NodeRow(
 ) {
     val isChosen = remember(node, opened.chosen) { chosenState(node, opened.chosen) }
     val isAtWork = opened.work != null
+    val isTurned = !node.isFolder && opened.chosen.isNotEmpty()
+    val face = nodeFace(node, opened)
     val touch =
         when {
             node.isFolder -> Modifier.clickable(onClickLabel = stringResource(R.string.open), onClick = onOpen)
             isAtWork || node.files.isEmpty() -> Modifier
-            else -> Modifier.triStateToggleable(isChosen, role = Role.Checkbox, onClick = onChoose)
+            isTurned -> Modifier.triStateToggleable(isChosen, role = Role.Checkbox, onClick = onChoose)
+            else -> {
+                val label = stringResource(R.string.open_with)
+                val ask = { onView(true) }
+                Modifier.combinedClickable(onLongClickLabel = label, onLongClick = ask) { onView(false) }
+            }
         }
     val fact =
         if (node.isFolder) {
@@ -67,7 +80,7 @@ fun NodeRow(
     val soft = MaterialTheme.colorScheme.secondaryContainer
     val isTinted = isChosen == ToggleableState.On && !isAtWork
     ThingRow(
-        { Box(Modifier.rises(node.path, node.kind, isTinted)) { KindIcon(node.kind) } },
+        { Box(Modifier.rises(node.path, node.kind, isTinted, face)) { FaceIcon(node.kind, face) } },
         node.name,
         fact,
         modifier
@@ -77,7 +90,19 @@ fun NodeRow(
             .then(touch),
         start = if (isUnder) Space.xl else Space.l,
         under = { if (!place.isNullOrEmpty()) PlaceOf(place) },
-    ) { Mark(node, isChosen, opened, onChoose) }
+    ) { Mark(node, isChosen, opened, onChoose.takeUnless { isTurned }) }
+}
+
+/** The first photos of an archive are read already. Of all others the app is known. */
+@Composable
+private fun nodeFace(
+    node: Node,
+    opened: Opened,
+): Face? {
+    if (node.kind == Kind.FOLDER || node.kind == Kind.ARCHIVE) return null
+    val app = faceOf(node.name, null)
+    val shot = opened.pictures.find { it.index == node.files.first() }
+    return remember(shot, app) { shot?.let { Face(it.picture, isPreview = true) } ?: app }
 }
 
 /** The line fills while its files come out. */
@@ -105,16 +130,16 @@ internal fun partOut(
     return node.partDone(work.reached)
 }
 
-/** On a folder it can be pressed by itself, because the line opens the folder. */
+/** Without [onChoose] the whole line chooses. */
 @Composable
 private fun Mark(
     node: Node,
     state: ToggleableState,
     opened: Opened,
-    onChoose: () -> Unit,
+    onChoose: (() -> Unit)?,
 ) {
     if (opened.work == null && node.files.isNotEmpty()) {
-        RowCheck(state, stringResource(R.string.choose_name, node.name), onChoose.takeIf { node.isFolder })
+        RowCheck(state, stringResource(R.string.choose_name, node.name), onChoose)
     } else {
         Box(Modifier.size(Size.touchMin), Alignment.Center) {
             if (partOut(node, opened) >= 1f && node.files.isNotEmpty()) DoneMark()

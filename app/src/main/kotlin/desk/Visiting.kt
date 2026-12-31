@@ -27,13 +27,32 @@ class Visiting internal constructor(
     private val borrowed: Borrowed,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
-    private val onCame: (File) -> Unit,
+    private val onCame: (File, String?) -> Unit,
     private val onLeft: (File?) -> Unit,
 ) {
     private var bringing: Coroutine? = null // why: a newer archive makes the one before it useless
 
+    /** The archive that the open one came out of, with its password. */
+    private var outer: Pair<File, String?>? = null // why: Back leads there
+
+    /** [inner] was in the open archive. It is a guest from there, and Back leads to the archive that is open now. */
+    internal fun enter(
+        inner: File,
+        password: String?,
+    ) {
+        val opened = now.value.opened?.item
+        // The copy of a guest is gone when its inner one is open, so Back leads to the one on the phone
+        if (opened != null && !folders.isGuest(opened.parentFile)) outer = opened to password
+        scope.launch {
+            val copy = withContext(io) { borrowed.keep(inner) }
+            now.update { it.copy(guest = copy.parentFile) }
+            onCame(copy, null)
+        }
+    }
+
     fun bring(lent: Lent) {
         stop()
+        outer = null
         now.update { it.copy(coming = Coming(lent.name, lent.size?.let { 0f }), notice = null, picked = null) }
         bringing =
             scope.launch {
@@ -51,7 +70,7 @@ class Visiting internal constructor(
                 now.update { it.copy(coming = null) }
                 result.getOrNull()?.let { archive ->
                     now.update { it.copy(guest = archive.parentFile) }
-                    onCame(archive)
+                    onCame(archive, null)
                 }
                 val problem = result.exceptionOrNull() ?: return@launch
                 now.update { it.copy(notice = Notice.Failed(problem as? Problem ?: Problem.CannotRead(lent.name))) }
@@ -67,6 +86,10 @@ class Visiting internal constructor(
     internal fun leave() {
         val state = now.value
         if (state.opened != null || !folders.isGuest(state.folder)) return
+        outer?.let { (archive, password) ->
+            outer = null
+            return onCame(archive, password)
+        }
         val start = folders.start()
         now.update { it.copy(folder = start, items = null) }
         onLeft(start)

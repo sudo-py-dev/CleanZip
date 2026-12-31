@@ -1,0 +1,66 @@
+package com.cleanzip.app.engine
+
+import java.io.File
+
+/**
+ * Takes one file out of an archive, only to look at it. It lies in a private place, and other apps read it from there.
+ * [now] is the time in milliseconds.
+ */
+class Viewed(
+    private val home: File,
+    private val archives: Archives,
+    halves: Halves,
+    private val now: () -> Long = System::currentTimeMillis,
+) {
+    private val extractor = Extractor(archives, halves)
+
+    /** Not at each start, because Android can end this app while another one still reads. After a day nobody does. */
+    fun clean() =
+        home
+            .listFiles()
+            .orEmpty()
+            .filter { now() - it.lastModified() > DAY }
+            .forEach { it.deleteRecursively() }
+
+    fun isIn(file: File) = file.parentFile?.parentFile == home
+
+    /** Throws a [Problem]. Null when it was stopped. */
+    fun take(
+        contents: Contents,
+        entry: Entry,
+        password: String?,
+        progress: Progress,
+    ): File? {
+        clean()
+        val file = contents.file
+        val folder = home.resolve("${file.path.hashCode()}-${file.length()}-${file.lastModified()}-${entry.index}")
+        folder.taken()?.let { return it.also { folder.setLastModified(now()) } }
+        folder.mkdirs()
+        val order = Order(contents, listOf(entry), folder, password, Manner(Choice.REPLACE, isFlat = true))
+        val outcome =
+            try {
+                extractor.extract(order, Alone(progress))
+            } catch (problem: Problem) {
+                folder.deleteRecursively()
+                throw problem
+            }
+        val taken = folder.taken()
+        if (taken == null) folder.deleteRecursively()
+        if (taken == null && !outcome.isStopped) throw Problem.CannotRead(entry.way.substringAfterLast('/'))
+        return taken
+    }
+
+    private fun File.taken() = listFiles().orEmpty().singleOrNull { !Halves.isHalf(it.name) }
+
+    /** Nothing else is in its folder, so there is nothing to ask. */
+    private class Alone(
+        progress: Progress,
+    ) : Watcher,
+        Progress by progress {
+        override fun sameName(file: File) = Answer(Choice.REPLACE, isForAll = true)
+    }
+
+    private companion object {
+        const val DAY = 24 * 60 * 60 * 1_000L
+    }
+}

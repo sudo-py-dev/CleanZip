@@ -30,6 +30,9 @@ data class DeskState(
     val fresh: Fresh? = null,
     /** An archive is on its way from another app. */
     val coming: Coming? = null,
+    /** One file is on its way out of the open archive, only to be seen, and then it is the [view]. */
+    val taking: Coming? = null,
+    val view: View? = null,
     /** Where an archive from another app lies, and then what came out of it. */
     val guest: File? = null,
     /** What is [picked] goes into this archive. Null: into a new one. */

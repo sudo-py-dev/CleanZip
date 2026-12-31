@@ -29,8 +29,7 @@ class Borrowed(
         isStopped: () -> Boolean,
         onPart: (Float) -> Unit,
     ): File? {
-        clean()
-        val folder = generateSequence(1) { it + 1 }.map { home.resolve("$it") }.first { it.mkdirs() }
+        val folder = room()
         val missing = (lent.size ?: 0) - folder.usableSpace
         val copy = folder.resolve(SafeName.of(lent.name))
         val isWhole =
@@ -47,6 +46,15 @@ class Borrowed(
         if (!isWhole) folder.deleteRecursively()
         return copy.takeIf { isWhole }
     }
+
+    /** A folder for one archive. */
+    private fun room(): File {
+        clean()
+        return generateSequence(1) { it + 1 }.map { home.resolve("$it") }.first { it.mkdirs() }
+    }
+
+    /** [archive] came out of another one, and lies in a private place already. */
+    fun keep(archive: File): File = room().resolve(archive.name).also(archive::renameTo)
 
     private fun input(lent: Lent): InputStream =
         try {

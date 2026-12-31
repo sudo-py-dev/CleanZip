@@ -15,6 +15,7 @@ object Space {
 
 object Corner {
     val picture = 4.dp
+    val preview = 6.dp
     val card = 8.dp
 
     /** Buttons and fields. */
@@ -50,6 +51,10 @@ object Size {
     val icon = 24.dp
     val badge = 40.dp
     val file = 32.dp
+
+    /** The icon of another app, and the mark on a film. */
+    val app = 36.dp
+    val play = 20.dp
     val mark = 18.dp
     val check = 22.dp
     val logo = 72.dp
@@ -80,6 +85,9 @@ object Motion {
     /** A file on its way out of the ring, and how long the check mark stays. */
     const val STREAM_MILLIS = 2_600
     const val DONE_MILLIS = 1_600L
+
+    /** What is done sooner needs no window. */
+    const val PATIENCE_MILLIS = 400L
 
     /** Colors and whatever must not swing. */
     fun <T> calm() = spring<T>(dampingRatio = 1f, stiffness = 500f)

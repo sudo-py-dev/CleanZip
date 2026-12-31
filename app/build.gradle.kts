@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleanzip.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 6
-        versionName = "0.3.1"
+        versionCode = 7
+        versionName = "0.4.0"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {
@@ -57,7 +57,12 @@ android {
     }
     flavorDimensions += "store"
     productFlavors {
-        create("github") { isDefault = true } // looks for updates by itself
+        // looks for updates by itself
+        create("github") {
+            isDefault = true
+            // Every phone has one of these two. Google Play gives each phone its own, so there all four can stay
+            ndk.abiFilters += setOf("arm64-v8a", "armeabi-v7a")
+        }
         create("play") // Google Play does that, so this one has no internet
     }
     lint {
@@ -66,6 +71,8 @@ android {
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
         // why: we never delete the cache of other apps to make room, so only the space that is really free counts
         disable += "UsableSpace"
+        // why: computers with Android run the build for phones too, and this file has to stay small
+        disable += "ChromeOsAbiSupport"
     }
     testOptions.unitTests {
         isIncludeAndroidResources = true
@@ -108,6 +115,8 @@ val texts by tasks.registering(Texts::class) {
 
 androidComponents {
     onVariants { it.sources.assets?.addGeneratedSourceDirectory(texts, Texts::into) }
+    // why: the engine is most of the app. Packed, the download is less than half as big
+    onVariants(selector().withFlavor("store" to "github")) { it.packaging.jniLibs.useLegacyPackaging = true }
 }
 
 kotlin {

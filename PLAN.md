@@ -44,10 +44,19 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | The other app only lends it (a chat, a mail) | It is copied to a private place first, with a bar and Stop. It comes out in Download, and then its files are shown | yes |
 | The lent archive is closed, or the app starts again | The copy is removed, but never while a job reads it | yes |
 | A name is very long | One line everywhere. The middle is left out, so its beginning and its kind stay. A way loses its beginning. The whole name is in Info | yes |
+| A file is touched | The app that the person chose for its kind opens it, or else the one of Android. With several and no default, a sheet asks. The other app may read only this file | yes |
+| A file is held, or "Open with..." | The sheet with all apps that can open it, and "Always for these files". On a folder or an archive, holding ticks it | yes |
+| A file inside an archive is touched | Only this one comes out, into a private place, with a bar and Stop when it takes long. Nothing comes into the folder. The box ticks. While something is ticked, a touch ticks too | yes |
+| It is locked, or huge | It asks for the password and goes on, or says how much space is missing | yes |
+| It is an archive itself | It opens too, and Back leads to the first one | yes |
+| Nobody knows what a file is | The app looks at how it begins. If that says nothing, it asks: text, picture, sound or video | yes |
+| No app can open it | It says so, and offers to open it as another kind | yes |
+| The chosen app is not on the phone any more | The one of Android opens the file. Settings says that it is gone | yes |
+| A photo or film cannot be read | It keeps an icon, and the list goes on | yes |
 | Something is searched | By any part of the name, below this folder or on the whole phone, the nearest first. At most 500, and it says when there are more. A folder or archive is shown in its place | yes |
 | Something is searched in an open archive | In all its folders. What is chosen stays chosen | yes |
-| A new version is there (GitHub only) | Once a day a sheet from below, with Update, Ignore (until the next one) and Later (a day). It never comes on the first day | yes |
-| Android does not allow it to install yet | The sheet says why and opens the switch. Back from it, it goes on by itself | yes |
+| A new version is there (GitHub only) | It looks each day at about 10:00, also when the app is closed, and tells it with one notification. In the app a sheet from below, with Update, Ignore (until the next one) and Later (a day). A new install looks at once. Settings says the hour and the last check | yes |
+| Android does not allow it to install yet | The sheet says why and opens the switch. Once it is on, the update begins by itself, also when Android closed the app in between | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
 | Theme or language is changed | It is there at once, and nothing that was open is lost | yes |
 | Folders and archives are opened | The last ones are in the side menu, until the history is cleared or turned off | yes |
@@ -67,13 +76,15 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Jobs | Running, waiting, done | Stop |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
-| Settings | Theme, language, order and look of the file list, first folder, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
+| Settings | Theme, language, order and look of the file list, first folder, apps that open files, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
 | About | Version, source code, privacy, licenses, the last crash report | none |
 
 ## What is saved
 | Thing | What it holds | Until when | Leaves the phone? |
 |---|---|---|---|
 | Settings, favorites | Choices and folder paths | Removed by the person | No |
+| Apps for files | Which app opens which ending | Removed in Settings | No |
+| Files opened from an archive | Copies in the private cache | A day, then the next start | No |
 | History | The paths of the last 20 folders and archives, not in backups | Cleared, or turned off | No |
 | Benchmark | The two speeds of the last run, not in backups | The next run | No |
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
@@ -89,6 +100,7 @@ Style: flat, lines from edge to edge, a cobalt bar with small icons, square corn
 Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
+Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
 | Color | Light | Dark |
 |---|---|---|
@@ -116,7 +128,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 
 ## Known limits
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
-- The engine takes about 2 MB for each type of phone, and the app with all four about 9 MB. Its licenses (LGPL, unRAR) are shown in About.
+- The engine takes about 2 MB for each type of phone, and unpacked the app has all four. The file on GitHub has only the two that real phones use, and packs them: about 4 MB. Its licenses (LGPL, unRAR) are shown in About.
 - Names in an old ZIP that is not in Unicode can look wrong. A choice of the letters is not there yet.
 - ZST cannot be opened: the engine for Android does not know it yet.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
@@ -131,4 +143,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.2.0 | Search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
 | 0.3.0 | The whole app in the look and order of WinRAR: bar, boxes, side menu, options of extracting, the bar that opens, several archives at once, deleting files of the phone, sorting, history, help | The same |
 | 0.3.1 | Benchmark in the place of the speed test | The same |
+| 0.4.0 | Previews and app icons in the list, opening files from an archive, Open with, updates at a known hour, a smaller app | The same |
 | 1.0.0 | Google Play and GitHub | Approved and published |

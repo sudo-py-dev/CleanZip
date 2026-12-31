@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,18 +24,20 @@ import com.cleanzip.app.access.openAccessPage
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Notice
+import com.cleanzip.app.opening.LocalFaces
 
 /** Connects the screens with the app and with Android. */
 @Composable
 fun AppRoot(desk: Desk) {
     val context = LocalContext.current
+    val app = context.applicationContext as CleanZipApp
     var isAllowed by remember { mutableStateOf(context.canUseFiles()) } // why: Android does not tell when it changes
     LifecycleResumeEffect(Unit) {
         isAllowed = context.canUseFiles()
+        app.faces.lookAgain() // an app can be new, or gone
         if (isAllowed) desk.refresh()
         onPauseOrDispose { }
     }
-    val app = context.applicationContext as CleanZipApp
     val link by app.link.collectAsStateWithLifecycle()
     val state by desk.state.collectAsStateWithLifecycle()
     // One archive from another app needs no access: Android 11 and newer let every app put new files in Download
@@ -42,7 +45,7 @@ fun AppRoot(desk: Desk) {
     if (isAllowed ||
         isGuest
     ) {
-        Screens(desk)
+        CompositionLocalProvider(LocalFaces provides app.faces) { Screens(desk) }
     } else {
         Access(state.notice, { app.link.value = it }) {
             isAllowed =

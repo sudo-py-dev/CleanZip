@@ -14,6 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.IOException
+import java.time.ZoneOffset
 import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -27,7 +28,7 @@ class UpdatesTest {
     private fun release(tag: String) = """{"tag_name": "$tag", "body": "## 0.0.10\n\n- Quicker\n- More"}"""
 
     private fun TestScope.updates() =
-        Updates(saved, "0.0.9-test", backgroundScope, { time }) {
+        Updates(saved, "0.0.9-test", backgroundScope, { time }, { ZoneOffset.UTC }) {
             asked++
             answer()
         }
@@ -58,13 +59,19 @@ class UpdatesTest {
             val updates = updates()
             updates.lookIfDue()
             runCurrent()
-            assertEquals("A new install does not ask", 0, asked)
-            time += TimeUnit.DAYS.toMillis(1)
+            assertEquals("A new install looks at once", 1, asked)
+            time += TimeUnit.HOURS.toMillis(9)
+            updates.lookIfDue()
+            runCurrent()
+            assertEquals("Before ten o'clock it is still the look of yesterday", 1, asked)
+            assertEquals(TimeUnit.HOURS.toMillis(1), updates.untilNext())
+            time += TimeUnit.HOURS.toMillis(1)
             repeat(3) {
                 updates.lookIfDue()
                 runCurrent()
             }
-            assertEquals(1, asked)
+            assertEquals(2, asked)
+            assertEquals(TimeUnit.DAYS.toMillis(1), updates.untilNext())
             assertEquals(Release("0.0.10", listOf("Quicker", "More")), updates.state.value.newer)
             updates.later()
             assertTrue("Also after a new start", updates().state.value.isHidden)
@@ -93,8 +100,6 @@ class UpdatesTest {
     fun `no internet is quiet, and asked again`() =
         runTest {
             val updates = updates()
-            updates.lookIfDue()
-            time += TimeUnit.DAYS.toMillis(2)
             answer = { throw IOException() }
             repeat(2) {
                 updates.lookIfDue()
@@ -109,7 +114,6 @@ class UpdatesTest {
     fun `turned off, it never asks by itself`() =
         runTest {
             val updates = updates()
-            updates.lookIfDue()
             updates.turn(false)
             time += TimeUnit.DAYS.toMillis(5)
             updates.lookIfDue()

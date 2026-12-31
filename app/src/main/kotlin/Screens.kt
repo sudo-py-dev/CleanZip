@@ -99,6 +99,7 @@ internal fun Screens(desk: Desk) {
             }
         }
     }
+    OpenPart(desk, state)
     state.question?.let {
         QuestionDialog(it, questionActions(desk, state.opened?.item))
     }

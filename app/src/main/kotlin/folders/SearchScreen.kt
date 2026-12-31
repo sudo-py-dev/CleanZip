@@ -15,9 +15,10 @@ import com.cleanzip.app.desk.Found
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.NoticeLine
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.opening.FaceIcon
+import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.ui.Centered
 import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.LateLoading
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
@@ -84,7 +85,7 @@ private fun FoundRow(
     modifier: Modifier,
     onClick: () -> Unit,
 ) = ThingRow(
-    { KindIcon(item.kind) },
+    { FaceIcon(item.kind, if (item.hasFace) faceOf(item.file.name, item.file) else null) },
     item.file.name,
     factOf(item),
     modifier.lineBelow().clickable(onClick = onClick),

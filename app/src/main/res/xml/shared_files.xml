@@ -8,4 +8,8 @@
     <root-path
         name="storage"
         path="storage/" />
+    <!-- One file that was taken out of an archive to be seen -->
+    <cache-path
+        name="viewed"
+        path="viewed/" />
 </paths>

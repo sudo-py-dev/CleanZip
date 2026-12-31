@@ -1,5 +1,15 @@
 # Changes
 
+## 0.4.0
+
+- Photos and videos are small previews in the list, and every other file has the icon of the app that opens it.
+- Touch a file inside an archive and it opens, without extracting the rest. An archive inside an archive opens too. The box ticks.
+- Hold a file to choose the app that opens it, once or always. Settings shows your choices.
+- A file without a known name is looked into. If that does not help, you say what it is.
+- Looks for updates each day at about 10:00, also when the app is closed, and tells you. Settings shows the hour and the last check.
+- After you allow it to install updates, the update begins by itself.
+- A much smaller download.
+
 ## 0.3.1
 
 - Benchmark, in the place of the speed test. Start flies up and becomes a dial, and every moment that is measured leaves a ray: the print of your phone.

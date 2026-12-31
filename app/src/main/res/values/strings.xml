@@ -24,7 +24,7 @@
     <!-- Folders -->
     <string name="phone">Phone</string>
     <string name="memory_card">Memory card</string>
-    <string name="from_other_app">From another app</string>
+    <string name="from_other_app">From another place</string>
     <string name="goes_to_download">Extracts to Download</string>
     <string name="fetching">Getting the archive from the other app</string>
     <string name="storages">All storages</string>
@@ -174,6 +174,24 @@
         <item quantity="other">%1$d files wanted to go outside of the folder and were refused.</item>
     </plurals>
     <string name="no_app">No app on this phone opens this file</string>
+    <string name="open_with">Open with</string>
+    <string name="always_for">Always for %1$s files</string>
+    <string name="opens_now">Opens them now</string>
+    <string name="other_kind">Open it as another kind</string>
+    <string name="what_is_it">What is this file?</string>
+    <string name="what_about">CleanZip could not find out. Open it as:</string>
+    <string name="no_app_about">No app on this phone opens such files. Try it as:</string>
+    <string name="as_text">Text</string>
+    <string name="as_picture">Picture</string>
+    <string name="as_sound">Sound</string>
+    <string name="as_video">Video</string>
+    <string name="taking_out">Taking the file out of the archive</string>
+    <string name="opening_apps">Apps that open files</string>
+    <string name="no_openers">No app is chosen yet. Hold a file, tick Always, and choose an app.</string>
+    <string name="openers_about">These files open with the app that you chose. Touch one to choose another app.</string>
+    <string name="app_gone">This app is not on the phone any more</string>
+    <string name="help_files">Open a file</string>
+    <string name="help_files_about">Touch it, also inside an archive. Hold it to choose the app.</string>
     <string name="wrong_place">Files cannot go there. Choose a folder on the phone or on a card.</string>
 
     <!-- Settings -->

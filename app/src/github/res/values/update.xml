@@ -5,7 +5,7 @@
     <string name="later">Later</string>
     <string name="ignore">Ignore</string>
     <string name="update_now">Update</string>
-    <string name="update_allow">Android asks once if CleanZip may install its updates. Turn the switch on, then come back.</string>
+    <string name="update_allow">Android asks once if CleanZip may install its updates. Turn the switch on, and the update starts by itself.</string>
     <string name="update_open_switch">Open the switch</string>
     <string name="update_loading">Downloading</string>
     <string name="percent">%1$d%%</string>
@@ -17,11 +17,14 @@
     <string name="update_did_not_work">The update did not work. Check the internet and the free space, then try again.</string>
     <string name="update_browser">Open in the browser</string>
     <string name="update_by_itself">Look for updates</string>
-    <string name="update_by_itself_about">Once a day</string>
+    <string name="update_each_day">Each day at about %1$s, and a notification when there is one</string>
+    <string name="update_last">Last check: %1$s</string>
+    <string name="update_channel">Updates</string>
+    <string name="update_touch">Touch to update</string>
     <string name="update_look">Check now</string>
     <string name="update_looking">Checking</string>
     <string name="update_newest">You have the newest version.</string>
     <string name="update_failed">No answer. Check the internet, then try again.</string>
     <string name="try_again">Try again</string>
-    <string name="privacy_internet_about">Once a day CleanZip asks GitHub for the number of the newest version. GitHub sees the internet address of the phone, as every website does, and nothing else about you. You can turn it off in Settings.</string>
+    <string name="privacy_internet_about">Each day at about 10:00 CleanZip asks GitHub for the number of the newest version. GitHub sees the internet address of the phone, as every website does, and nothing else about you. You can turn it off in Settings.</string>
 </resources>

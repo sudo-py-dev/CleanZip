@@ -1,11 +1,18 @@
 package com.cleanzip.app.update
 
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.settings.REPOSITORY
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.SwitchRow
+import com.cleanzip.app.ui.dateText
+import com.cleanzip.app.ui.together
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
 
 /** Always a file of our own page. */
 val Release.download get() = "$REPOSITORY/releases/download/v$version/CleanZip.apk"
@@ -21,7 +28,7 @@ fun UpdateRows(
     SwitchRow(
         R.drawable.ic_sync,
         stringResource(R.string.update_by_itself),
-        stringResource(R.string.update_by_itself_about),
+        stringResource(R.string.update_each_day, timeText()),
         state.isOn,
         onTurn,
     )
@@ -40,9 +47,27 @@ fun UpdateRows(
         PressRow(
             R.drawable.ic_refresh,
             stringResource(R.string.update_look),
-            value = about?.let { stringResource(it) },
+            value =
+                listOfNotNull(
+                    about?.let { stringResource(it) },
+                    lastText(state),
+                ).joinToString("\n").ifEmpty { null },
             control = {}, // it opens nothing, the answer comes right here
             onClick = onLook,
         )
     }
+}
+
+/** 10:00 AM, or 10:00, as the person chose in Android. */
+@Composable
+private fun timeText(): String {
+    val context = LocalContext.current
+    val today = LocalDate.now().atTime(lookTime).atZone(ZoneId.systemDefault())
+    return together(DateFormat.getTimeFormat(context).format(Date.from(today.toInstant())))
+}
+
+@Composable
+private fun lastText(state: UpdateState): String? {
+    val date = dateText(state.last)
+    return if (date.isEmpty() || state.answer == Answer.LOOKING) null else stringResource(R.string.update_last, date)
 }

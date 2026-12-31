@@ -4,6 +4,7 @@ import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Compressor
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
@@ -26,6 +27,7 @@ class Desk(
     private val folders: Folders,
     archives: Archives,
     borrowed: Borrowed,
+    private val viewed: Viewed,
     halves: Halves,
     val jobs: Jobs,
     scope: CoroutineScope,
@@ -39,13 +41,14 @@ class Desk(
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::go)
-    val visiting = Visiting(now, folders, borrowed, scope, io, { show(it) }, shelf::read)
+    val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::read)
     private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits, ::remember)
     private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
     private val engines = Engines(archives, halves)
     private val extracting = Extracting(now, jobs, engines, after::ended, folders::besides)
     val compressing = Compressing(now, jobs, Compressor(archives, halves), after::ended)
     val tools = Tools(now, jobs, opening, engines, after::ended)
+    val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
     val picking = Picking(now, jobs, after::ended, ::refresh)
     val benchmark = Benchmarking(scope, io, lastSpeed)
@@ -66,8 +69,7 @@ class Desk(
         opening.close()
         now.update {
             // Only for an archive files are looked for in many folders
-            val picked = it.adding?.let { emptySet<File>() }
-            it.copy(folder = folder, items = null, notice = null, fresh = null, picked = picked)
+            it.copy(folder, items = null, notice = null, fresh = null, picked = it.adding?.let { emptySet() })
         }
         shelf.read(folder)
         if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
@@ -98,6 +100,10 @@ class Desk(
         go(archive.parentFile)
         opening.open(archive, password)
     }
+
+    /** An archive, whatever its name says. It can come out of another one. */
+    fun showFound(archive: File) =
+        if (viewed.isIn(archive)) visiting.enter(archive, opening.password) else show(archive)
 
     /** Where the job put it. */
     fun showMade(job: Job) {

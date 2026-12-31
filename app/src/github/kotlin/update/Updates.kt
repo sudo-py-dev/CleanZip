@@ -7,6 +7,7 @@ import com.cleanzip.app.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -15,12 +16,18 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
 private const val LATEST = "https://api.github.com/repos/sudo-py-dev/CleanZip/releases/latest"
 internal const val WAIT_MS = 10_000
 private const val MOST_LETTERS = 200_000
 private val EACH = TimeUnit.DAYS.toMillis(1)
+
+/** At this time of the day it looks for a new version. */
+val lookTime: LocalTime = LocalTime.of(10, 0)
 
 enum class Answer { NONE, LOOKING, NEWEST, FAILED }
 
@@ -30,6 +37,8 @@ data class UpdateState(
     val newer: Release? = null,
     val isHidden: Boolean = false,
     val answer: Answer = Answer.NONE,
+    /** When GitHub answered last, or 0. */
+    val last: Long = 0,
 )
 
 /** Asks GitHub for the number of the newest version, and nothing else. */
@@ -38,38 +47,57 @@ class Updates(
     private val current: String,
     private val scope: CoroutineScope,
     private val now: () -> Long = System::currentTimeMillis,
+    private val zone: () -> ZoneId = ZoneId::systemDefault,
     private val ask: suspend () -> String?,
 ) {
     private val _state = MutableStateFlow(read())
     val state = _state.asStateFlow()
 
-    /** At most once a day. A new install waits a day too: it is the newest already. */
+    /** When the app comes to the screen: the look of today, if it was missed. A new install looks at once. */
     fun lookIfDue() {
         _state.update { read().copy(answer = it.answer) } // "Later" may be over
         if (!state.value.isOn) return
-        if (!saved.contains(LAST)) return saved.edit { putLong(LAST, now()) }
-        if (now() - saved.getLong(LAST, 0) !in 0..<EACH) look()
+        if (saved.getLong(LAST, 0) !in lookBefore(now())..now()) look()
+    }
+
+    /** The last time that it was [lookTime]. */
+    private fun lookBefore(time: Long): Long {
+        val local = Instant.ofEpochMilli(time).atZone(zone())
+        val today = local.with(lookTime)
+        return (if (today > local) today.minusDays(1) else today).toInstant().toEpochMilli()
+    }
+
+    /** So long is it until the next look, in milliseconds. */
+    fun untilNext(): Long {
+        val next = Instant.ofEpochMilli(lookBefore(now())).atZone(zone()).plusDays(1)
+        return (next.toInstant().toEpochMilli() - now()).coerceAtLeast(0)
     }
 
     fun look() {
-        if (state.value.answer == Answer.LOOKING) return
+        if (state.value.answer != Answer.LOOKING) scope.launch { lookNow() }
+    }
+
+    /** False without an answer. The look goes on when the one who waits for it is ended. */
+    suspend fun lookNow(): Boolean = scope.async { askGitHub() }.await()
+
+    private suspend fun askGitHub(): Boolean {
         _state.update { it.copy(answer = Answer.LOOKING) }
-        scope.launch {
-            val found =
-                try {
-                    Result.success(ask())
-                } catch (_: IOException) {
-                    // No internet. It asks again the next time
-                    return@launch _state.update { it.copy(answer = Answer.FAILED) }
-                }
-            val release = found.getOrNull()?.let(::releaseIn)
-            saved.edit {
-                putLong(LAST, now())
-                putString(VERSION, release?.version)
-                putString(NEWS, release?.news?.joinToString("\n"))
+        val found =
+            try {
+                Result.success(ask())
+            } catch (_: IOException) {
+                // No internet. It asks again the next time
+                _state.update { it.copy(answer = Answer.FAILED) }
+                return false
             }
-            _state.value = read().copy(answer = Answer.NEWEST)
+        val release = found.getOrNull()?.let(::releaseIn)
+        saved.edit {
+            putLong(LAST, now())
+            putString(VERSION, release?.version)
+            putString(NEWS, release?.news?.joinToString("\n"))
         }
+        _state.value = read().copy(answer = Answer.NEWEST)
+        return true
     }
 
     fun turn(isOn: Boolean) {
@@ -108,6 +136,7 @@ class Updates(
                             .filter(String::isNotEmpty),
                     )
                 },
+            last = saved.getLong(LAST, 0),
             isHidden = version != null && (isLater || version == saved.getString(IGNORED, null)),
         )
     }

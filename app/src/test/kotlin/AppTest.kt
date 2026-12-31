@@ -3,20 +3,25 @@ package com.cleanzip.app
 import android.Manifest.permission.READ_EXTERNAL_STORAGE
 import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
 import android.app.Application
+import android.content.ComponentName
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Environment
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
@@ -111,7 +116,8 @@ class AppTest {
     fun `an open archive and a choice in it outlive a turn of the phone`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")
-        press("a.txt")
+        shows("a.txt")
+        touch("Choose a.txt")
         shows("1 chosen")
         compose.activityRule.scenario.recreate()
         shows("1 chosen")
@@ -169,8 +175,10 @@ class AppTest {
 
     @Test
     fun `an ordinary file opens in another app, which may only read it`() {
+        reader("Reader")
         begin { it.resolve("a.txt").writeText("x") }
         press("a.txt")
+        waitForAnotherApp()
         assertNull(
             (app as CleanZipApp)
                 .desk.state.value.notice,
@@ -182,6 +190,81 @@ class AppTest {
             sent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION.inv() and 3,
         )
         assertTrue(sent.data.toString().startsWith("content://"))
+    }
+
+    /** An app that shows texts. */
+    private fun reader(name: String) {
+        val place = ComponentName("com.example.${name.lowercase()}", "Show")
+        val phone = shadowOf(app.packageManager)
+        phone.addActivityIfNotPresent(place).apply {
+            exported = true
+            nonLocalizedLabel = name
+        }
+        phone.addIntentFilterForActivity(
+            place,
+            IntentFilter(Intent.ACTION_VIEW).apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+                addDataType("text/plain")
+            },
+        )
+    }
+
+    private fun waitForAnotherApp() =
+        compose.waitUntil(10_000) {
+            compose.waitForIdle()
+            shadowOf(app).peekNextStartedActivity() != null
+        }
+
+    private fun opened(): Intent {
+        waitForAnotherApp()
+        return shadowOf(app).nextStartedActivity
+    }
+
+    @Test
+    fun `a touch on a file in an archive opens it, and nothing comes into the folder`() {
+        reader("Reader")
+        begin { it.zip("Trip.zip", "b/a.txt" to "hello".toByteArray(), "c.txt" to ByteArray(3)) }
+        press("Trip.zip")
+        press("b")
+        press("a.txt")
+        val sent = opened()
+        assertEquals("com.example.reader", sent.component?.packageName)
+        val seen = sent.data?.let { app.contentResolver.openInputStream(it) }?.use { it.reader().readText() }
+        assertEquals("hello", seen)
+        assertEquals(listOf("Trip.zip"), download.list()?.asList())
+    }
+
+    @Test
+    fun `an app that is chosen for always is used without a question, until it is removed in Settings`() {
+        reader("Reader")
+        reader("Writer")
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        compose.onNode(has("a.txt")).performTouchInput { longClick() }
+        shows("Open with")
+        press("Always for .txt files")
+        compose
+            .onAllNodes(has("Writer"))
+            .onLast()
+            .performScrollTo()
+            .performClick()
+        assertEquals("com.example.writer", opened().component?.packageName)
+        press("a.txt")
+        assertEquals("com.example.writer", opened().component?.packageName)
+        settings()
+        press("Apps that open files")
+        compose.onNode(hasContentDescription("Remove", substring = true), useUnmergedTree = true).performClick()
+        shows("No app is chosen yet. Hold a file, tick Always, and choose an app.")
+    }
+
+    @Test
+    fun `nobody knows this file, so the person says what it is`() {
+        begin { it.resolve("strange").writeBytes(byteArrayOf(0, 1, 2)) }
+        press("strange")
+        shows("What is this file?")
+        reader("Reader")
+        press("Text")
+        assertEquals("text/plain", opened().type)
     }
 
     private fun visit(
@@ -201,7 +284,7 @@ class AppTest {
         settings()
         shows("Settings")
         visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
-        shows("From another app")
+        shows("From another place")
         assertEquals(listOf("a.txt"), download.list()?.asList())
         touch("Extract")
         press("Extract")
@@ -258,7 +341,8 @@ class AppTest {
         shows("c.txt")
         more("Search")
         compose.onNode(hasSetTextAction()).performTextInput("A.")
-        press("a.txt")
+        shows("a.txt")
+        touch("Choose a.txt")
         shows("1 chosen")
         back()
         shows("c.txt")
@@ -355,7 +439,8 @@ class AppTest {
     fun `a chosen file in a ZIP is deleted after a question, and the ZIP gets another name`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b.txt" to ByteArray(7)) }
         press("Trip.zip")
-        press("a.txt")
+        shows("a.txt")
+        touch("Choose a.txt")
         shows("1 chosen")
         touch("Delete")
         shows("Delete 1 file?")

@@ -18,6 +18,7 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.theme.Appearance
+import com.cleanzip.app.ui.together
 
 class SettingsActions(
     val onChange: ((Settings) -> Settings) -> Unit = {},
@@ -26,6 +27,7 @@ class SettingsActions(
     val onLanguage: (String) -> Unit = {},
     val onExtracting: () -> Unit = {},
     val onPasswords: () -> Unit = {},
+    val onOpeners: () -> Unit = {},
     val onNews: () -> Unit = {},
     val onFeedback: () -> Unit = {},
     val onAbout: () -> Unit = {},
@@ -60,7 +62,13 @@ fun SettingsScreen(
             val title = stringResource(R.string.language)
             PressRow(R.drawable.ic_language, title, value = language, onClick = ask(Asked.LANGUAGE))
         }
-        Group(stringResource(R.string.list_of_files)) { Files(settings.listing, ask) }
+        Group(stringResource(R.string.list_of_files)) {
+            Files(settings.listing, ask)
+            val endings = settings.openers.keys.joinToString { together(".$it") }
+            val chosen = endings.ifEmpty { stringResource(R.string.none) }
+            val title = stringResource(R.string.opening_apps)
+            PressRow(R.drawable.ic_apps, title, value = chosen, onClick = actions.onOpeners)
+        }
         Group(stringResource(R.string.archives)) { Archives(settings, passwords, actions, ask(Asked.FORMAT)) }
         Group(stringResource(R.string.support)) {
             updates()

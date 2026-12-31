@@ -3,6 +3,7 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
@@ -36,6 +37,7 @@ abstract class OnDesk {
             Folders(borrowed::isIn) { listOf(phone) },
             archives,
             borrowed,
+            Viewed(folder.root.resolve("viewed"), archives, halves),
             halves,
             Jobs(scope, Dispatchers.IO) { System.nanoTime() / 1_000_000 },
             scope,

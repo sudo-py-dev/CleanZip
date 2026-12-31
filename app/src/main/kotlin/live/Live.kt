@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.positionInRoot
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Ending
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.opening.Face
 import com.cleanzip.app.ui.theme.Motion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
@@ -31,6 +32,7 @@ class Flight(
     val key: String,
     val kind: Kind,
     val from: Offset,
+    val face: Face? = null,
 ) {
     /** 0 on its line, 1 in the bar. */
     val part = Animatable(0f)
@@ -44,6 +46,7 @@ private class Spot {
     // why: only read when a flight begins. As a state each scroll would draw the bar anew
     var where: LayoutCoordinates? = null
     var kind = Kind.OTHER // why: the same
+    var face: Face? = null // why: the same
     var isChosen = false // why: the same
 }
 
@@ -112,7 +115,7 @@ class Live {
         val new = spots.filter { (key, spot) -> spot.isChosen && flights.none { it.key == key } }
         new.entries.take((MOST_FLIGHTS - flights.size).coerceAtLeast(0)).forEach { (key, spot) ->
             val where = spot.where?.takeIf { it.isAttached } ?: return@forEach
-            flights += Flight(key, spot.kind, where.positionInRoot())
+            flights += Flight(key, spot.kind, where.positionInRoot(), spot.face)
         }
         flights.forEach { scope.launch { if (spots[it.key]?.isChosen != false) it.part.animateTo(1f, Motion.scene()) } }
     }
@@ -122,10 +125,12 @@ class Live {
         key: String,
         kind: Kind,
         isChosen: Boolean,
+        face: Face?,
     ): Modifier {
         val spot = remember(key) { Spot() }
         SideEffect {
             spot.kind = kind
+            spot.face = face
             spot.isChosen = isChosen
             spots[key] = spot
         }
@@ -147,7 +152,8 @@ internal fun Modifier.rises(
     key: String,
     kind: Kind,
     isChosen: Boolean,
+    face: Face? = null,
 ): Modifier {
     val live = LocalLive.current ?: return this
-    return with(live) { spot(key, kind, isChosen) }
+    return with(live) { spot(key, kind, isChosen, face) }
 }

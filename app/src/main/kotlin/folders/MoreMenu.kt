@@ -30,6 +30,7 @@ class MoreActions(
     val onConvert: () -> Unit = {},
     val onRename: () -> Unit = {},
     val onSend: () -> Unit = {},
+    val onOpenWith: () -> Unit = {},
     val onInfo: () -> Unit = {},
     val onSearch: () -> Unit = {},
     val onJobs: () -> Unit = {},
@@ -44,6 +45,8 @@ class Usable(
     val canRepair: Boolean = false,
     val canRename: Boolean = false,
     val canSend: Boolean = false,
+    /** One file is chosen, on the phone or in the archive. */
+    val canOpenWith: Boolean = false,
 )
 
 /** The three dots, and what comes down from them. */
@@ -84,6 +87,7 @@ internal fun MoreLines(
     Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair), usable.canRepair)
     Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert), isReady)
     Line(R.drawable.ic_edit, R.string.rename, then(actions.onRename), usable.canRename)
+    Line(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith), usable.canOpenWith)
     Line(R.drawable.ic_share, R.string.send, then(actions.onSend), usable.canSend)
     Line(R.drawable.ic_info, R.string.info, then(actions.onInfo), isReady)
     HorizontalDivider()

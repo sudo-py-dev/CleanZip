@@ -28,6 +28,7 @@ class SettingsStoreTest {
                 Format.SEVEN_ZIP,
                 listOf("/a/b, c", "/d"),
                 Listing(Look(SortBy.BIGGEST, true), false, false, FirstFolder.LAST, false),
+                mapOf("pdf" to "com.a/com.a.Show", "txt" to "com.b/.Read"),
             )
         SettingsStore(file).change { chosen }
         assertEquals(chosen, SettingsStore(file).state.value)

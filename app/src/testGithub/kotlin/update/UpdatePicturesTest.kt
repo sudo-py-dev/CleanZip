@@ -1,9 +1,10 @@
 package com.cleanzip.app.update
 
-import com.cleanzip.app.settings.Settings
-import com.cleanzip.app.settings.SettingsActions
-import com.cleanzip.app.settings.SettingsScreen
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.cleanzip.app.ui.Look
+import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.Pictures
 import org.junit.Test
 
@@ -12,7 +13,7 @@ class UpdatePicturesTest(
     look: Look,
 ) : Pictures(look) {
     private val release =
-        Release("0.2.0", listOf("Search in folders and archives.", "Add files to a ZIP or 7z.", "Small repairs."))
+        Release("9.0.0", listOf("Search in folders and archives.", "Add files to a ZIP or 7z.", "Small repairs."))
 
     private fun sheet(
         name: String,
@@ -29,8 +30,15 @@ class UpdatePicturesTest(
 
     @Test fun failed() = sheet("failed", Getting.Failed)
 
+    private val state = UpdateState(answer = Answer.NEWEST, last = 1_798_700_000_000)
+
     @Test fun rows() =
-        draw("settings-newer") {
-            SettingsScreen(Settings(), SettingsActions()) { UpdateRows(UpdateState(newer = release), {}, {}) {} }
+        draw("update-rows") {
+            Page("Updates", onBack = {}) { modifier ->
+                Column(modifier.verticalScroll(rememberScrollState())) {
+                    UpdateRows(state, {}, {}) {}
+                    UpdateRows(state.copy(newer = release), {}, {}) {}
+                }
+            }
         }
 }

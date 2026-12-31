@@ -1,0 +1,63 @@
+package com.cleanzip.app.desk
+
+import com.cleanzip.app.engine.PASSWORD
+import com.cleanzip.app.engine.sample
+import com.cleanzip.app.engine.zip
+import com.cleanzip.app.inside.Node
+import com.cleanzip.app.inside.Tree
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ViewingTest : OnDesk() {
+    private fun file(name: String): Node {
+        val inside =
+            checkNotNull(
+                desk.state.value.opened
+                    ?.inside,
+            )
+        val at = inside.contents.files.first { it.path.endsWith(name) }
+        return checkNotNull(Tree.fileWith(inside.root, at.index))
+    }
+
+    @Test
+    fun `a file of the archive waits to be opened, and the archive stays open`() {
+        open(download.zip("Trip.zip", "b/a.txt" to "hello".toByteArray(), "c.txt" to ByteArray(4)))
+        desk.viewing.open(file("a.txt"), asks = true)
+        val view = until { it.view != null }.view
+        assertEquals("hello", view?.file?.readText())
+        assertTrue(view?.asks == true)
+        desk.viewing.seen()
+        assertNull(desk.state.value.view)
+        assertNull(desk.state.value.taking)
+        assertEquals(listOf("Trip.zip"), download.list()?.asList())
+    }
+
+    @Test
+    fun `a locked file asks for the password, and then opens`() {
+        open(download.sample("rar5-locked.rar"))
+        val first =
+            checkNotNull(
+                desk.state.value.opened
+                    ?.inside,
+            ).contents.files.first()
+        desk.viewing.open(file(first.path))
+        until { it.question is Question.Password }
+        desk.unlock(PASSWORD)
+        until { it.view != null }
+    }
+
+    @Test
+    fun `an archive in an archive opens too, and Back leads out to the first one`() {
+        val inner = folder.root.zip("inner.zip", "deep.txt" to ByteArray(5))
+        val outer = download.zip("Outer.zip", "inner.zip" to inner.readBytes())
+        open(outer)
+        desk.viewing.open(file("inner.zip"))
+        until { it.opened?.item?.name == "inner.zip" && it.opened.inside != null }
+        file("deep.txt")
+        assertTrue(desk.back())
+        assertEquals(outer, until { it.opened?.inside != null && it.opened.item == outer }.opened?.item)
+        assertEquals(download, desk.state.value.folder)
+    }
+}

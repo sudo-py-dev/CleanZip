@@ -21,6 +21,8 @@ import com.cleanzip.app.engine.Names
 import com.cleanzip.app.engine.isOneFile
 import com.cleanzip.app.folders.MoreActions
 import com.cleanzip.app.folders.Usable
+import com.cleanzip.app.inside.Node
+import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
 import com.cleanzip.app.tools.RenameDialog
@@ -64,6 +66,7 @@ internal fun moreActions(
     onScreen: (Screen) -> Unit,
 ): MoreActions {
     val context = LocalContext.current
+    val app = context.applicationContext as CleanZipApp
     return MoreActions(
         onTest = desk.tools::test,
         onRepair = { state.opened?.let { desk.tools.mend(it.item) } },
@@ -73,12 +76,24 @@ internal fun moreActions(
             val files = state.opened?.let { listOf(it.item) } ?: state.picked.orEmpty().toList()
             if (!context.send(files)) desk.say(Notice.NoApp)
         },
+        onOpenWith = {
+            val file = state.picked?.singleOrNull()
+            val inside = state.chosenNode()
+            if (file != null) app.openings.open(context, file, asks = true)
+            if (inside != null) desk.viewing.open(inside, asks = true)
+        },
         onInfo = { onOver(Over.INFO) },
         onSearch = { desk.finding.begin(state.folder) },
         onJobs = { onScreen(Screen.JOBS) },
         onBenchmark = { onScreen(Screen.BENCHMARK) },
         onSettings = { onScreen(Screen.SETTINGS) },
     )
+}
+
+/** The one file that is chosen in the open archive. */
+private fun DeskState.chosenNode(): Node? {
+    val one = opened?.chosen?.singleOrNull() ?: return null
+    return opened.inside?.let { Tree.fileWith(it.root, one) }
 }
 
 internal fun usable(state: DeskState): Usable {
@@ -93,6 +108,7 @@ internal fun usable(state: DeskState): Usable {
         hasArchive = contents != null,
         canRepair = !state.isGuest && contents?.format == Format.ZIP,
         canRename = !state.isGuest && file != null && isWhole && state.jobs.none { it.needs(file) },
+        canOpenWith = picked.singleOrNull()?.isFolder == false || state.opened?.chosen?.size == 1,
         canSend = contents?.isOneFile ?: (picked.isNotEmpty() && picked.none { it.isFolder }),
     )
 }

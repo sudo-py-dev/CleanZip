@@ -22,7 +22,7 @@
     <!-- Folders -->
     <string name="phone">טלפון</string>
     <string name="memory_card">כרטיס זיכרון</string>
-    <string name="from_other_app">מאפליקציה אחרת</string>
+    <string name="from_other_app">ממקום אחר</string>
     <string name="goes_to_download">חילוץ אל Download</string>
     <string name="fetching">הארכיון מגיע מהאפליקציה האחרת</string>
     <string name="storages">כל האחסונים</string>
@@ -182,6 +182,24 @@
         <item quantity="other">%1$d קבצים ניסו לצאת מהתיקייה ונחסמו.</item>
     </plurals>
     <string name="no_app">אין בטלפון אפליקציה שפותחת את הקובץ הזה</string>
+    <string name="open_with">פתיחה באמצעות</string>
+    <string name="always_for">תמיד לקובצי %1$s</string>
+    <string name="opens_now">פותחת אותם עכשיו</string>
+    <string name="other_kind">פתיחה בתור סוג אחר</string>
+    <string name="what_is_it">מה הקובץ הזה?</string>
+    <string name="what_about">CleanZip לא הצליח לזהות אותו. לפתוח אותו בתור:</string>
+    <string name="no_app_about">אין בטלפון אפליקציה שפותחת קבצים כאלה. אפשר לנסות בתור:</string>
+    <string name="as_text">טקסט</string>
+    <string name="as_picture">תמונה</string>
+    <string name="as_sound">צליל</string>
+    <string name="as_video">סרטון</string>
+    <string name="taking_out">הקובץ יוצא מהארכיון</string>
+    <string name="opening_apps">אפליקציות לפתיחת קבצים</string>
+    <string name="no_openers">עוד לא נבחרה אפליקציה. מחזיקים אצבע על קובץ, מסמנים תמיד ובוחרים אפליקציה.</string>
+    <string name="openers_about">הקבצים האלה נפתחים באפליקציה שבחרת. נגיעה בשורה מחליפה אותה.</string>
+    <string name="app_gone">האפליקציה הזאת כבר לא בטלפון</string>
+    <string name="help_files">פתיחת קובץ</string>
+    <string name="help_files_about">נגיעה פותחת אותו, גם בתוך ארכיון. החזקה מאפשרת לבחור אפליקציה.</string>
     <string name="wrong_place">אי אפשר לשים שם קבצים. צריך לבחור תיקייה בטלפון או בכרטיס.</string>
 
     <!-- Settings -->

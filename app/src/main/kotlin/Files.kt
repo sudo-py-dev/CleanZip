@@ -55,10 +55,12 @@ internal fun Files(
             onItem = {
                 // Who goes on with something else wants to see the list. The work goes on in one line
                 state.nextJob?.let { job -> live.hide(job.id) }
-                if (!desk.tap(it) && !context.show(it.file)) desk.say(Notice.NoApp)
+                if (!desk.tap(it)) app.openings.open(context, it.file)
             },
             onChoose = desk::choose,
             onInside = { inside = it.path },
+            onOpenWith = { app.openings.open(context, it.file, asks = true) },
+            onView = desk.viewing::open,
             // New files come where the person looks: in the open folder, or in the one that the list shows
             onAdd = {
                 desk.add(

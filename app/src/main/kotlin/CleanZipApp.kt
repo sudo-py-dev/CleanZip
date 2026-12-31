@@ -10,9 +10,12 @@ import com.cleanzip.app.desk.Traces
 import com.cleanzip.app.engine.Archives
 import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Halves
+import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
 import com.cleanzip.app.jobs.keepAlive
+import com.cleanzip.app.opening.PhoneApps
+import com.cleanzip.app.opening.PhoneFaces
 import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.FirstFolder
@@ -22,6 +25,9 @@ import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -38,6 +44,18 @@ class CleanZipApp : Application() {
 
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
     private val borrowed by lazy { Borrowed(cacheDir.resolve("borrowed")) }
+    private val viewed by lazy { Viewed(cacheDir.resolve("viewed"), archives, halves) }
+    private val apps by lazy { PhoneApps(this) }
+
+    val faces by lazy { PhoneFaces(this, apps, { settings.state.value.openers }) }
+
+    val openings by lazy {
+        scope.launch {
+            val chosen = settings.state.map { it.openers }.distinctUntilChanged()
+            chosen.drop(1).collect { faces.lookAgain() }
+        }
+        Openings(apps, settings, { desk }, scope)
+    }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
     /** An archive from another app. Null: it was taken already. */
@@ -62,7 +80,19 @@ class CleanZipApp : Application() {
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
         keepAlive(jobs, scope)
-        Desk(folders, archives, borrowed, halves, jobs, scope, Dispatchers.IO, passwords::keep, traces, lastSpeed)
+        Desk(
+            folders,
+            archives,
+            borrowed,
+            viewed,
+            halves,
+            jobs,
+            scope,
+            Dispatchers.IO,
+            passwords::keep,
+            traces,
+            lastSpeed,
+        )
     }
 
     override fun onCreate() {
@@ -73,6 +103,7 @@ class CleanZipApp : Application() {
         scope.launch(Dispatchers.IO) {
             archives.forgetAll()
             borrowed.clean()
+            viewed.clean()
         }
     }
 }

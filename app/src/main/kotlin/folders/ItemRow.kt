@@ -17,8 +17,9 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.live.rises
+import com.cleanzip.app.opening.FaceIcon
+import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.settings.Listing
-import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.dateText
@@ -42,6 +43,7 @@ internal fun ItemRow(
             Kind.CARD -> stringResource(R.string.memory_card)
             else -> item.file.name
         }
+    val face = if (item.hasFace) faceOf(name, item.file) else null
     val choose = stringResource(R.string.choose_name, name)
     val picked = state.picked
     val isPicked = ToggleableState(picked != null && item.file in picked)
@@ -51,7 +53,11 @@ internal fun ItemRow(
         if (isTurned) {
             Modifier.triStateToggleable(isPicked, role = Role.Checkbox) { actions.onPick(item) }
         } else {
-            Modifier.combinedClickable(onLongClickLabel = choose, onLongClick = pick) { actions.onItem(item) }
+            val ask = { actions.onOpenWith(item) }
+            val label = if (item.hasFace) stringResource(R.string.open_with) else choose
+            Modifier.combinedClickable(onLongClickLabel = label, onLongClick = if (item.hasFace) ask else pick) {
+                actions.onItem(item)
+            }
         }
     val tint =
         if (isPicked == ToggleableState.On) {
@@ -61,7 +67,11 @@ internal fun ItemRow(
         }
     val box = @Composable { RowCheck(isPicked, choose, pick.takeUnless { isTurned }) }
     ThingRow(
-        { Box(Modifier.rises(item.file.path, item.kind, isPicked == ToggleableState.On)) { KindIcon(item.kind) } },
+        {
+            Box(
+                Modifier.rises(item.file.path, item.kind, isPicked == ToggleableState.On, face),
+            ) { FaceIcon(item.kind, face) }
+        },
         name,
         factOf(item),
         tint.lineBelow().then(touch),
@@ -69,6 +79,9 @@ internal fun ItemRow(
         end = if (pick == null) null else ({ box() }),
     )
 }
+
+/** Another app opens it, so it is shown with a picture or with that app. */
+internal val Item.hasFace get() = !isFolder && kind != Kind.ARCHIVE
 
 /** Neither a whole storage, nor what another app only lent. */
 internal fun canPick(

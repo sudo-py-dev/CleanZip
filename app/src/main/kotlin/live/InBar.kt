@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.opening.FaceIcon
 import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
@@ -115,6 +116,7 @@ internal fun Flying(
             alpha = minOf(1f, flight.part.value * 6).coerceAtLeast(0f)
         }
     Box(move, Alignment.Center) {
+        if (flight.face != null) return@Box FaceIcon(flight.kind, flight.face)
         val far = { (flight.part.value * 3 - 1.5f).coerceIn(0f, 1f) }
         Box(Modifier.graphicsLayer { alpha = 1 - far() }) { KindIcon(flight.kind) }
         Box(Modifier.graphicsLayer { alpha = far() }) { KindIcon(flight.kind, isOnCover = true) }

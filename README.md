@@ -26,6 +26,8 @@
 ## What it does now
 
 - **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2 and ISO, also locked and split ones. A touch opens an archive inside the list, with its first photos.
+- **Shows your files.** Photos and videos as small previews, other files with the icon of the app that opens them.
+- **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all. You can also decide it before.
 - **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
@@ -35,7 +37,7 @@
 - **Opens from other apps,** such as a chat or a mail.
 - **Remembers passwords,** if you want: encrypted on the phone, opened with your finger, your face or the PIN of the phone.
 - **Works in the background.** Jobs run one after the other, and a notification shows how far it is.
-- **Updates itself,** if you want: it shows what is new, and one touch installs it.
+- **Updates itself,** if you want: it looks each day at about 10:00, tells you, and one touch installs it.
 - **Stop** keeps the finished files and removes the half one.
 
 It opens RAR archives but never makes them, because their license does not allow it.
@@ -49,7 +51,7 @@ It opens RAR archives but never makes them, because their license does not allow
 
 ## Privacy
 
-Your files never leave your phone. CleanZip uses the internet for one thing: once a day it asks GitHub for the number of the newest version, and it sends nothing about you. You can turn that off in Settings. The version for Google Play has no access to the internet at all. After a crash you see a report without names of files, and nothing is sent until you send it.
+Your files never leave your phone. CleanZip uses the internet for one thing: each day at about 10:00 it asks GitHub for the number of the newest version, and it sends nothing about you. You can turn that off in Settings. The version for Google Play has no access to the internet at all. After a crash you see a report without names of files, and nothing is sent until you send it.
 
 | Permission | Why |
 |---|---|
@@ -57,6 +59,7 @@ Your files never leave your phone. CleanZip uses the internet for one thing: onc
 | Notifications | To show long work with a Stop button. It works without it too |
 | Finger or face | To open a saved password. Android does the check, the app never sees your finger or face |
 | Internet, install updates | To look for a new version on GitHub and give it to Android, which asks you. Not in the version for Google Play |
+| See if there is internet | Android wants it for the daily look. Not in the version for Google Play |
 | Work in the background, keep awake | So long work does not break off when the screen goes dark |
 
 ## For developers

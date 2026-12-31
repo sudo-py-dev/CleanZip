@@ -5,7 +5,7 @@
     <string name="later">אחר כך</string>
     <string name="ignore">התעלמות</string>
     <string name="update_now">עדכון</string>
-    <string name="update_allow">Android שואל פעם אחת אם CleanZip יכולה להתקין את העדכונים שלה. מפעילים את המתג וחוזרים לכאן.</string>
+    <string name="update_allow">Android שואל פעם אחת אם CleanZip יכולה להתקין את העדכונים שלה. מפעילים את המתג, והעדכון מתחיל לבד.</string>
     <string name="update_open_switch">פתיחת המתג</string>
     <string name="update_loading">בהורדה</string>
     <string name="percent">%1$d%%</string>
@@ -17,11 +17,14 @@
     <string name="update_did_not_work">העדכון לא הצליח. כדאי לבדוק את האינטרנט ואת המקום הפנוי ולנסות שוב.</string>
     <string name="update_browser">פתיחה בדפדפן</string>
     <string name="update_by_itself">חיפוש עדכונים</string>
-    <string name="update_by_itself_about">פעם ביום</string>
+    <string name="update_each_day">כל יום בערך בשעה %1$s, והתראה כשיש גרסה חדשה</string>
+    <string name="update_last">בדיקה אחרונה: %1$s</string>
+    <string name="update_channel">עדכונים</string>
+    <string name="update_touch">נגיעה מתחילה את העדכון</string>
     <string name="update_look">בדיקה עכשיו</string>
     <string name="update_looking">בבדיקה</string>
     <string name="update_newest">זו הגרסה החדשה ביותר.</string>
     <string name="update_failed">אין תשובה. כדאי לבדוק את האינטרנט ולנסות שוב.</string>
     <string name="try_again">ניסיון נוסף</string>
-    <string name="privacy_internet_about">פעם ביום CleanZip שואלת את GitHub מה מספר הגרסה החדשה ביותר. GitHub רואה את כתובת האינטרנט של הטלפון, כמו כל אתר, ושום דבר אחר עליך. אפשר לכבות את זה בהגדרות.</string>
+    <string name="privacy_internet_about">כל יום בערך בשעה 10:00 CleanZip שואלת את GitHub מה מספר הגרסה החדשה ביותר. GitHub רואה את כתובת האינטרנט של הטלפון, כמו כל אתר, ושום דבר אחר עליך. אפשר לכבות את זה בהגדרות.</string>
 </resources>

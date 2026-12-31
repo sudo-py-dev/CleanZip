@@ -12,5 +12,9 @@ object KindColors {
 
     /** On the cobalt bar, in both themes. */
     val onBar = Color(0xFF7BDCB0)
+
+    /** Under the play mark, on any picture. */
+    val shade = Color(0xB3000000)
+    val onShade = Color.White
     val other = Color(0xFF7584AC)
 }

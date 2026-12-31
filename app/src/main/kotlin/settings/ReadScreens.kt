@@ -72,6 +72,7 @@ fun HelpScreen(onBack: () -> Unit) =
     Page(stringResource(R.string.help), onBack = onBack) { modifier ->
         Column(modifier.verticalScroll(rememberScrollState())) {
             Fact(R.drawable.ic_folder_open, R.string.help_open, R.string.help_open_about)
+            Fact(R.drawable.ic_file, R.string.help_files, R.string.help_files_about)
             Fact(R.drawable.ic_extract, R.string.extract, R.string.help_extract_about)
             Fact(R.drawable.ic_package, R.string.add, R.string.help_add_about)
             Fact(R.drawable.ic_delete, R.string.delete, R.string.help_delete_about)

@@ -50,6 +50,7 @@ private enum class Room(
     EXTRACTING(SETTINGS),
     HELP(SETTINGS),
     PASSWORDS(SETTINGS),
+    OPENERS(SETTINGS),
     NEWS(SETTINGS),
     ABOUT(SETTINGS),
     PRIVACY(ABOUT),
@@ -77,6 +78,7 @@ internal fun SettingsPart(onLeave: () -> Unit) {
         when (room) {
             Room.SETTINGS -> TheSettings(hasNoBrowser, onLink, { room = it }, onBack)
             Room.PASSWORDS -> PasswordsPart(onBack)
+            Room.OPENERS -> OpenersPart(onBack)
             Room.EXTRACTING -> TheExtracting(onBack)
             Room.HELP -> HelpScreen(onBack)
             Room.NEWS -> NewsScreen(onBack)
@@ -127,6 +129,7 @@ private fun TheSettings(
             onLanguage = { activity?.chooseLanguage(it, store) },
             onExtracting = { onRoom(Room.EXTRACTING) },
             onPasswords = { onRoom(Room.PASSWORDS) },
+            onOpeners = { onRoom(Room.OPENERS) },
             onNews = { onRoom(Room.NEWS) },
             onFeedback = { onLink("$REPOSITORY/issues/new/choose") },
             onAbout = { onRoom(Room.ABOUT) },

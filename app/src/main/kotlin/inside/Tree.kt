@@ -86,6 +86,17 @@ object Tree {
             sequenceOf(child).filter { wanted.fits(it.name) } + search(child, wanted)
         }
 
+    /** The file with this number. */
+    fun fileWith(
+        node: Node,
+        index: Int,
+    ): Node? =
+        if (node.isFolder) {
+            node.children.find { it.files.binarySearch(index) >= 0 }?.let { fileWith(it, index) }
+        } else {
+            node
+        }
+
     fun find(
         root: Node,
         path: String,

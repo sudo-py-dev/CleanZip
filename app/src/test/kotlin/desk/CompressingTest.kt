@@ -5,6 +5,7 @@ import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Format
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Recipe
+import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
@@ -44,6 +45,7 @@ class CompressingTest {
             },
             archives,
             Borrowed(folder.root.resolve("borrowed")),
+            Viewed(folder.root.resolve("viewed"), archives, halves),
             halves,
             jobs,
             scope,
