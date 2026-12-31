@@ -87,6 +87,9 @@ class Jobs(
         change(id) { it.copy(asks = null) }
     }
 
+    /** Stop, pressed in the question of a job. */
+    fun stopAsking() = now.value.find { it.asks != null }?.let { stop(it.id) }
+
     fun forgetEnded() = now.update { all -> all.filter { it.isOpen } }
 
     fun forget(id: Long) = now.update { all -> all.filterNot { it.id == id && !it.isOpen } }

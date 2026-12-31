@@ -42,9 +42,6 @@ internal class Shelf(
     /** The folder was deleted meanwhile. */
     private fun goToStart(gone: File?) {
         val start = folders.home()
-        if (start == gone) return show(gone, emptyList())
-        val notice = now.value.notice // it can say why, such as a card that was pulled out
-        onGone(start)
-        now.update { it.copy(notice = notice) }
+        if (start != gone) onGone(start) else show(gone, emptyList())
     }
 }

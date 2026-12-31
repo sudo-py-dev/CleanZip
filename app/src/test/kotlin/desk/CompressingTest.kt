@@ -143,4 +143,12 @@ class CompressingTest {
         assertEquals("Trip.zip", (until { it.notice != null }.notice as Notice.Unfinished).name)
         assertFalse(half.exists())
     }
+
+    @Test
+    fun `what the start says is still there when the first folder opens after it`() {
+        desk.go(null)
+        desk.say(Notice.Unfinished("Trip.zip"))
+        desk.refresh()
+        assertTrue(until { it.folder != null && it.items != null }.notice is Notice.Unfinished)
+    }
 }

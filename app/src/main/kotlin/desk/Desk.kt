@@ -43,7 +43,7 @@ class Desk(
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
 
-    private val shelf = Shelf(folders, now, scope, io, ::go)
+    private val shelf = Shelf(folders, now, scope, io, ::enter)
     val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::read)
     private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits, ::remember)
     private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
@@ -69,11 +69,17 @@ class Desk(
     }
 
     /** Where storage access was just given, or when the person comes back to the app. */
-    fun refresh() = if (now.value.folder == null) go(folders.home()) else shelf.read(now.value.folder)
+    fun refresh() = if (now.value.folder == null) enter(folders.home()) else shelf.read(now.value.folder)
 
     fun go(folder: File?) {
+        now.update { it.rested() }
+        enter(folder)
+    }
+
+    /** Nobody asked for it, so what is told stays: it can say what was not finished, or that a card was pulled out. */
+    private fun enter(folder: File?) {
         opening.close()
-        now.update { it.rested().copy(folder, items = null, picked = it.adding?.let { emptySet() }) }
+        now.update { it.copy(folder, items = null, picked = it.adding?.let { emptySet() }) }
         shelf.read(folder)
         if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
     }
@@ -189,12 +195,5 @@ class Desk(
     private fun begin() {
         opening.again = ::begin
         if (extracting.begin(opening.password)) opening.rest()
-    }
-
-    /** Stop, pressed in the question of a job. */
-    fun stopAsking() {
-        jobs.all.value
-            .find { it.asks != null }
-            ?.let { jobs.stop(it.id) }
     }
 }
