@@ -1,0 +1,66 @@
+package com.cleanzip.app
+
+import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.cleanzip.app.crash.Place
+import com.cleanzip.app.desk.Desk
+import com.cleanzip.app.desk.Notice
+import com.cleanzip.app.desk.Shown
+import com.cleanzip.app.desk.canBeShown
+import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.Kind
+import com.cleanzip.app.opening.endingOf
+import com.cleanzip.app.tools.RenameDialog
+import com.cleanzip.app.view.ViewActions
+import com.cleanzip.app.view.ViewScreen
+import java.io.File
+
+/** A photo or a video is shown here. For everything else, and where the person chose an app, that app opens. */
+internal fun CleanFolderApp.isShownHere(file: File) =
+    Kind.of(file.name).canBeShown && endingOf(file.name) !in settings.state.value.openers
+
+internal fun CleanFolderApp.open(
+    context: Context,
+    item: Item,
+    among: List<Item>,
+    canChange: Boolean,
+) = if (isShownHere(item.file)) desk.showing.open(item.file, among, canChange) else openings.open(context, item.file)
+
+/** Connects the big view with the desk and with other apps. */
+@Composable
+internal fun ViewPart(
+    desk: Desk,
+    shown: Shown,
+    notice: Notice?,
+) {
+    val context = LocalContext.current
+    val app = context.applicationContext as CleanFolderApp
+    val showing = desk.showing
+    var isNaming by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it over a turn
+    SideEffect { Place.screen = "view" }
+    BackHandler(onBack = showing::leave)
+    val take = { isMove: Boolean ->
+        showing.take(isMove)
+        desk.finding.leave()
+    }
+    val actions =
+        ViewActions(
+            onTurn = showing::turnTo,
+            onSend = { if (!context.send(listOf(shown.item.file))) desk.say(Notice.NoApp) },
+            onRename = { isNaming = true },
+            onMove = { take(true) },
+            onCopy = { take(false) },
+            onDelete = showing::delete,
+            onOpenWith = { app.openings.open(context, shown.item.file, asks = true) },
+            onBack = showing::leave,
+        )
+    ViewScreen(shown, notice, actions)
+    if (isNaming) RenameDialog(shown.item.file, showing::rename) { isNaming = false }
+}

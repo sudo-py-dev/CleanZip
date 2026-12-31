@@ -57,7 +57,13 @@ class Carrying internal constructor(
                 .orEmpty()
                 .map { it.file }
                 .filter { it in picked }
-        if (files.isEmpty()) return
+        if (files.isNotEmpty()) take(files, isMove)
+    }
+
+    internal fun take(
+        files: List<File>,
+        isMove: Boolean,
+    ) {
         now.update { it.rested().copy(picked = null) }
         carry(Tray(files, isMove))
         kept.tray = now.value.tray

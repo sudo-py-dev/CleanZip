@@ -568,4 +568,12 @@
         <item quantity="two">שם חדש לשני פריטים</item>
         <item quantity="other">שם חדש ל-%1$d פריטים</item>
     </plurals>
+    <string name="place_of">%1$d מתוך %2$d</string>
+    <string name="play">נגינה</string>
+    <string name="pause">השהיה</string>
+    <string name="no_photo">הטלפון לא יכול להציג את התמונה הזו.</string>
+    <string name="no_film">הטלפון לא יכול לנגן את הסרטון הזה.</string>
+    <string name="photo_named">תמונה %1$s</string>
+    <string name="video_named">סרטון %1$s</string>
+    <string name="place_in_video">מקום בסרטון</string>
 </resources>

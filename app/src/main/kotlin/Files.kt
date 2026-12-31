@@ -57,7 +57,7 @@ internal fun Files(
             onItem = {
                 // Who goes on with something else wants to see the list. The work goes on in one line
                 state.nextJob?.let { job -> live.hide(job.id) }
-                if (!desk.tap(it)) app.openings.open(context, it.file)
+                if (!desk.tap(it)) app.open(context, it, state.items.orEmpty(), !state.isGuest)
             },
             onChoose = desk::choose,
             onInside = { inside = it.path },

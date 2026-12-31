@@ -7,6 +7,7 @@ import com.cleanzip.app.engine.Removed
 import com.cleanzip.app.engine.newFolder
 import com.cleanzip.app.engine.newNames
 import com.cleanzip.app.engine.rename
+import com.cleanzip.app.files.Item
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,13 +36,19 @@ class Picking internal constructor(
                 .orEmpty()
                 .filter { it.file in state.picked.orEmpty() }
                 .ifEmpty { return }
-        now.ask(
-            Question.Delete(chosen.first().file.name, chosen.size, chosen.any { it.isFolder }) {
-                now.update { it.copy(asked = null, picked = null, notice = null) }
-                run(chosen.map { it.file })
-            },
-        )
+        delete(chosen)
     }
+
+    internal fun delete(
+        items: List<Item>,
+        onYes: () -> Unit = {},
+    ) = now.ask(
+        Question.Delete(items.first().file.name, items.size, items.any { it.isFolder }) {
+            now.update { it.copy(asked = null, picked = null, notice = null) }
+            onYes()
+            run(items.map { it.file })
+        },
+    )
 
     private fun run(files: List<File>) =
         jobs.add(
@@ -63,20 +70,21 @@ class Picking internal constructor(
         onRenamed()
     }
 
+    /** Its new place. Null when it keeps the old one. */
     fun rename(
         file: File,
         name: String,
-    ) {
-        val problem =
+    ): File? {
+        val new =
             try {
-                val new = rename(file, bare = name)
-                now.update { it.copy(picked = null, fresh = Fresh(listOf(new), new)) }
-                null
+                rename(file, bare = name)
             } catch (problem: Problem) {
-                problem
+                now.update { it.copy(notice = Notice.Failed(problem)) }
+                null
             }
-        now.update { it.copy(notice = problem?.let(Notice::Failed)) }
+        if (new != null) now.update { it.copy(picked = null, notice = null, fresh = Fresh(listOf(new), new)) }
         onRenamed()
+        return new
     }
 
     /** All of them, or none. */

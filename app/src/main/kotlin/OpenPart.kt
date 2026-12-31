@@ -119,12 +119,14 @@ internal fun OpenPart(
     state: DeskState,
 ) {
     val context = LocalContext.current
-    val openings = (context.applicationContext as CleanFolderApp).openings
+    val app = context.applicationContext as CleanFolderApp
+    val openings = app.openings
     val asked by openings.asked.collectAsStateWithLifecycle()
     LaunchedEffect(state.view) {
         val view = state.view ?: return@LaunchedEffect
         desk.viewing.seen()
-        openings.open(context, view.file, view.asks)
+        val isShown = !view.asks && app.isShownHere(view.file)
+        if (isShown) desk.showing.openAlone(view.file) else openings.open(context, view.file, view.asks)
     }
     asked?.let { now ->
         val actions =

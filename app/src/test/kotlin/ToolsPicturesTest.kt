@@ -73,7 +73,7 @@ class ToolsPicturesTest(
     ) = draw(name) {
         Surface(Modifier.safeDrawingPadding(), color = MaterialTheme.colorScheme.surfaceContainer) {
             Column(Modifier.width(IntrinsicSize.Max).verticalScroll(rememberScrollState())) {
-                MoreLines(usable, MoreActions(), {}) {}
+                MoreLines(usable, MoreActions(), {})
             }
         }
     }

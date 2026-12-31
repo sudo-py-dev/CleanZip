@@ -8,9 +8,10 @@ internal fun stepFor(
     width: Int,
     height: Int,
     side: Int,
+    most: Long = MOST_DOTS,
 ): Int {
     val step = (minOf(width, height) / side).takeHighestOneBit().coerceAtLeast(1)
-    return generateSequence(step) { it * 2 }.first { (width.toLong() / it) * (height / it) <= MOST_DOTS }
+    return generateSequence(step) { it * 2 }.first { (width.toLong() / it) * (height / it) <= most }
 }
 
-private const val MOST_DOTS = 4_000_000L
+internal const val MOST_DOTS = 4_000_000L

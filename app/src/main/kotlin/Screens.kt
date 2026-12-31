@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,6 +35,7 @@ internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMAR
 
 private const val COMING = "coming"
 private const val SEARCH = "search"
+private const val VIEW = "view"
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -51,11 +53,15 @@ internal fun Screens(desk: Desk) {
             Jumps.JOBS -> screen = Screen.JOBS
         }
         desk.finding.leave()
+        desk.showing.leave()
         app.jump.value = null
     }
     val live = remember { Live() }
     val toFolders = { screen = Screen.FOLDERS }
-    TakeLink(desk, toFolders)
+    TakeLink(desk) {
+        desk.showing.leave()
+        toFolders()
+    }
     val picked = state.picked.orEmpty()
     // After Android closed the app nothing is chosen any more
     LaunchedEffect(picked.isEmpty()) {
@@ -63,15 +69,21 @@ internal fun Screens(desk: Desk) {
     }
     val coming = state.coming
     val found by desk.finding.state.collectAsStateWithLifecycle()
+    val shown by desk.showing.state.collectAsStateWithLifecycle()
     val stage =
         when {
             coming != null -> COMING
+            shown != null -> VIEW
             screen == Screen.FOLDERS && found != null -> SEARCH
             else -> screen.name
         }
+    // Who comes back finds the list where it was
+    val places = rememberSaveableStateHolder()
+    LaunchedEffect(found == null) { if (found == null) places.removeState(SEARCH) }
     Stage(stage, if (stage == Screen.FOLDERS.name) 0 else 1, home = Screen.FOLDERS.name) {
         when {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
+            shown != null -> shown?.let { ViewPart(desk, it, state.notice) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
                 BackHandler(onBack = toFolders)
@@ -106,9 +118,9 @@ internal fun Screens(desk: Desk) {
                 val leave = { toFolders().also { desk.refresh() } }
                 if (screen == Screen.HELP) HelpPart(leave) else SettingsPart(leave)
             }
-            found != null -> found?.let { SearchPart(desk, it, state.notice) }
+            found != null -> found?.let { places.SaveableStateProvider(SEARCH) { SearchPart(desk, it, state.notice) } }
             else -> {
-                Files(desk, state, askForNotes, live) { screen = it }
+                places.SaveableStateProvider(stage) { Files(desk, state, askForNotes, live) { screen = it } }
                 if (state.question == null) {
                     UpdateNotice { if (!context.browse(it)) desk.say(Notice.NoApp) }
                 }

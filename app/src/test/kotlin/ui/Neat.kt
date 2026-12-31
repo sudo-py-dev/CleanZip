@@ -55,7 +55,7 @@ private fun places(
     things: List<Thing>,
     page: Rect,
 ): List<String> =
-    things.filterNot { one -> things.any { it != one && it.holds(one) } }.flatMap { one ->
+    things.filterNot { one -> one.slides || things.any { it != one && it.holds(one) } }.flatMap { one ->
         val row = things.filter { it.box.top < one.box.center.y && it.box.bottom > one.box.center.y }
         val beside = row.filter { it.box.right <= one.box.left || it.box.left >= one.box.right }
         val first = (beside + one).minBy { it.start }
@@ -92,6 +92,10 @@ private class Thing(
     val isBareNumber = words.orEmpty().let { text -> text.isNotEmpty() && text.all(Char::isDigit) }
     val scrolls =
         generateSequence(node.parent) { it.parent }.any { SemanticsProperties.VerticalScrollAxisRange in it.config }
+
+    /** One of many side by side, which go on behind the edge. */
+    val slides =
+        generateSequence(node.parent) { it.parent }.any { SemanticsProperties.HorizontalScrollAxisRange in it.config }
     val isWhole =
         node.boundsInRoot.size.let {
             abs(it.width - node.size.width) < 1 &&

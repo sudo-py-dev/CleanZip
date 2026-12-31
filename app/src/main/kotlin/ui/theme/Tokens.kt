@@ -62,6 +62,13 @@ object Size {
     val check = 22.dp
     val logo = 72.dp
 
+    /** A small picture below the big one, and the one that is shown. */
+    val shot = 40.dp
+    val shotNow = 56.dp
+
+    /** The small pictures and the tools together. */
+    val viewFoot = 136.dp
+
     /** The circle around the picture of an empty page. */
     val medal = 88.dp
     val picture = 72.dp

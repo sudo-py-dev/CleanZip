@@ -87,8 +87,10 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Deleted in the bin, or the bin is emptied | Asks first. No undo | `BinTest`, `BinningTest` |
 | The clock of the phone is wrong | A date in the future counts from now, so nothing goes too early | `BinTest` |
 | Many files get a new name | All new names are shown before. The endings stay. When one name is taken, nothing starts. When one fails, all get their old names back | `NewNamesTest`, `AppTest` |
-| A photo or video is touched | It opens big, inside the app, with a swipe to the next one in the folder. "Open with" stays | not yet |
-| It is deleted in the big view | It goes into the bin, and the next one is shown | not yet |
+| A photo or video is touched | It opens big, inside the app, with a swipe to the next one in the folder. "Open with" stays, and an app that the person chose for always still opens it | `ShowingTest`, `ZoomTest`, `FilmTest`, `AppTest`, `ViewPicturesTest` |
+| It is deleted in the big view | It goes into the bin, and the next one is shown | `ShowingTest`, `AppTest` |
+| A photo inside an archive is touched | The same view, for this one. It can be sent, but not changed | `ShowingTest`, `ViewPicturesTest` |
+| This phone cannot show a photo or play a video | It says so, and offers "Open with" | `ViewPicturesTest` |
 | What fills the phone | Counts while it already shows. "Apps and Android" is what is left, because Android does not show it to apps | not yet |
 | Double files | Only files with the same content, byte by byte. One of each always stays | not yet |
 

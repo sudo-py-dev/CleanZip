@@ -7,6 +7,7 @@ import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Bitmap
 import android.os.Environment
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -581,6 +582,30 @@ class AppTest {
         shows("CleanFolder") // back in the folder, and nothing is chosen
         shows("Trip 01.txt")
         assertEquals(listOf("Trip 01.txt", "Trip 02.txt"), download.list()?.sorted())
+    }
+
+    @Test
+    fun `a touched photo is shown big, and a deleted one makes room for the next`() {
+        begin { folder ->
+            val photo = Bitmap.createBitmap(40, 30, Bitmap.Config.ARGB_8888)
+            listOf("a.png", "b.png").forEach { name ->
+                folder.resolve(name).outputStream().use { photo.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+        press("a.png")
+        compose.waitUntil(
+            10_000,
+        ) { compose.onAllNodes(hasContentDescription("Photo a.png")).fetchSemanticsNodes().any() }
+        compose.activityRule.scenario.recreate()
+        press("Delete")
+        shows("Delete a.png?")
+        press("Delete")
+        compose.waitUntil(
+            10_000,
+        ) { compose.onAllNodes(hasContentDescription("Photo b.png")).fetchSemanticsNodes().any() }
+        press("Move")
+        shows("Open a folder first") // it is in the tray, and still where it was
+        assertEquals(listOf("b.png"), download.list()?.asList())
     }
 
     @Test

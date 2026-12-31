@@ -57,10 +57,9 @@ internal fun ToolsOver(
             facts?.let { FactsSheet(file.name, it, onClose) }
         }
         else -> {
-            val rename = { name: String ->
-                if (state.opened != null) desk.changing.rename(name) else desk.picking.rename(file, name)
-            }
-            RenameDialog(file, rename, onClose)
+            RenameDialog(file, {
+                if (state.opened != null) desk.changing.rename(it) else desk.picking.rename(file, it)
+            }, onClose)
         }
     }
 }

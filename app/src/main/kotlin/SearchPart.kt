@@ -34,7 +34,7 @@ internal fun SearchPart(
             when {
                 item.isFolder -> desk.go(item.file).also { finding.leave() }
                 item.kind == Kind.ARCHIVE -> desk.show(item.file).also { finding.leave() }
-                else -> app.openings.open(context, item.file)
+                else -> app.open(context, item, found.items, canChange = true)
             }
         }, finding::leave)
     val settings by app.settings.state.collectAsStateWithLifecycle()

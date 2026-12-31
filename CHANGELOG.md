@@ -7,6 +7,8 @@
 - New folder.
 - A bin: files that you delete wait there for 7 days, and go back to where they were with one touch.
 - One new name for many files: Trip 1, Trip 2, or with the date. You see all names before.
+- Photos and videos open big inside the app. Swipe to the next one, come closer with two fingers, and send, rename, move or delete it right there.
+- The list stays where it was when you come back to it.
 - When work was not finished because the phone turned off, the next start always says so.
 
 ## 0.6.0

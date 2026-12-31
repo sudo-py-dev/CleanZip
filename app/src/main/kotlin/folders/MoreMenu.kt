@@ -60,51 +60,55 @@ internal fun MoreIcon(
     usable: Usable,
     actions: MoreActions,
     onSearch: () -> Unit = actions.onSearch,
-) = Box {
-    var isOpen by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it in here
-    IconAction(R.drawable.ic_more, stringResource(R.string.more)) { isOpen = true }
-    DropdownMenu(
-        isOpen,
-        { isOpen = false },
-        Modifier.widthIn(min = Size.menu),
-        shape = RoundedCornerShape(Corner.card),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        MoreLines(usable, actions, onSearch) { isOpen = false }
+) = DotsMenu { then -> MoreLines(usable, actions, onSearch, then) }
+
+/** The menu closes before what was pressed is done. */
+@Composable
+internal fun DotsMenu(content: @Composable ((() -> Unit) -> () -> Unit) -> Unit) =
+    Box {
+        var isOpen by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it in here
+        IconAction(R.drawable.ic_more, stringResource(R.string.more)) { isOpen = true }
+        DropdownMenu(
+            isOpen,
+            { isOpen = false },
+            Modifier.widthIn(min = Size.menu),
+            shape = RoundedCornerShape(Corner.card),
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ) {
+            content { act ->
+                {
+                    isOpen = false
+                    act()
+                }
+            }
+        }
     }
-}
 
 @Composable
 internal fun MoreLines(
     usable: Usable,
     actions: MoreActions,
     onSearch: () -> Unit,
-    onClose: () -> Unit,
+    then: (() -> Unit) -> () -> Unit = { it },
 ) {
-    val then = { act: () -> Unit ->
-        {
-            onClose()
-            act()
-        }
-    }
     // These never change their place
-    Line(R.drawable.ic_search, R.string.search, then(onSearch))
-    Line(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
-    Line(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
-    Line(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
+    MenuLine(R.drawable.ic_search, R.string.search, then(onSearch))
+    MenuLine(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
+    MenuLine(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
+    MenuLine(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
     if (usable.hasAny) HorizontalDivider()
-    if (usable.canMakeFolder) Line(R.drawable.ic_folder_new, R.string.new_folder, then(actions.onNewFolder))
-    if (usable.hasArchive) Line(R.drawable.ic_verified, R.string.test, then(actions.onTest))
-    if (usable.canRepair) Line(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
-    if (usable.hasArchive) Line(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))
-    if (usable.canRename) Line(R.drawable.ic_edit, R.string.rename, then(actions.onRename))
-    if (usable.canOpenWith) Line(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
-    if (usable.canSend) Line(R.drawable.ic_share, R.string.send, then(actions.onSend))
-    if (usable.hasArchive) Line(R.drawable.ic_info, R.string.info, then(actions.onInfo))
+    if (usable.canMakeFolder) MenuLine(R.drawable.ic_folder_new, R.string.new_folder, then(actions.onNewFolder))
+    if (usable.hasArchive) MenuLine(R.drawable.ic_verified, R.string.test, then(actions.onTest))
+    if (usable.canRepair) MenuLine(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
+    if (usable.hasArchive) MenuLine(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))
+    if (usable.canRename) MenuLine(R.drawable.ic_edit, R.string.rename, then(actions.onRename))
+    if (usable.canOpenWith) MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+    if (usable.canSend) MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
+    if (usable.hasArchive) MenuLine(R.drawable.ic_info, R.string.info, then(actions.onInfo))
 }
 
 @Composable
-private fun Line(
+internal fun MenuLine(
     @DrawableRes icon: Int,
     text: Int,
     onClick: () -> Unit,
