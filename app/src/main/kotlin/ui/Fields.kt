@@ -5,8 +5,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,8 +48,10 @@ fun <T> Chips(
 ) = Column(Modifier.selectableGroup(), Arrangement.spacedBy(Space.xs)) {
     val most = if (LocalDensity.current.fontScale >= BIG_TEXT) 2 else inLine
     choices.chunked(most).forEach { line ->
-        Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-            line.forEach { (value, text) -> OneChip(text, value == chosen, { onChoose(value) }, Modifier.weight(1f)) }
+        // With big text one word can need two lines, and then its neighbor grows along
+        Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(Space.s)) {
+            val size = Modifier.weight(1f).fillMaxHeight()
+            line.forEach { (value, text) -> OneChip(text, value == chosen, { onChoose(value) }, size) }
         }
     }
 }

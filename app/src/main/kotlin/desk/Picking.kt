@@ -4,6 +4,7 @@ import com.cleanzip.app.engine.Bin
 import com.cleanzip.app.engine.Numbering
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.Removed
+import com.cleanzip.app.engine.Remover
 import com.cleanzip.app.engine.newFolder
 import com.cleanzip.app.engine.newNames
 import com.cleanzip.app.engine.rename
@@ -41,21 +42,35 @@ class Picking internal constructor(
 
     internal fun delete(
         items: List<Item>,
+        canBeForGood: Boolean = false,
+        onEnd: () -> Unit = {},
         onYes: () -> Unit = {},
-    ) = now.ask(
-        Question.Delete(items.first().file.name, items.size, items.any { it.isFolder }) {
+    ) {
+        val go = { isForGood: Boolean ->
             now.update { it.copy(asked = null, picked = null, notice = null) }
             onYes()
-            run(items.map { it.file })
+            run(items.map { it.file }, isForGood, onEnd)
+        }
+        val forGood = { go(true) }.takeIf { canBeForGood }
+        val hasFolders = items.any { it.isFolder }
+        now.ask(Question.Delete(items.first().file.name, items.size, hasFolders, goForGood = forGood) { go(false) })
+    }
+
+    private fun run(
+        files: List<File>,
+        isForGood: Boolean,
+        then: () -> Unit,
+    ) = jobs.add(
+        Job(0, JobKind.DELETE, files.first(), Work(0)),
+        {
+            val removed = if (isForGood) Remover().remove(files, it) else bin.put(files, it)
+            removed.toEnding(isInBin = !isForGood)
+        },
+        { job ->
+            onEnd(job)
+            then()
         },
     )
-
-    private fun run(files: List<File>) =
-        jobs.add(
-            Job(0, JobKind.DELETE, files.first(), Work(0)),
-            { bin.put(files, it).toEnding(isInBin = true) },
-            onEnd,
-        )
 
     /** Shown at once. With files on their way it is opened, because they want to go there. */
     fun newFolder(name: String) {

@@ -45,6 +45,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Has a bin.** Deleted files wait 7 days, on their own storage, and go back to where they were.
 - **Renames many files at once,** with a number or the date, and shows all new names before.
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
+- **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
 - **Shows what it does.** Tick a file and the bar opens. It becomes a ring that fills while your files come out.

@@ -450,7 +450,7 @@
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
     <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>
     <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם חיפוש, עבודות והגדרות.</string>
-    <string name="help_menu_about">הטלפון וכרטיס הזיכרון, התיקיות המועדפות, והמקומות האחרונים.</string>
+    <string name="help_menu_about">הטלפון וכרטיס הזיכרון, הפח, מה ממלא את הטלפון, התיקיות המועדפות, והמקומות האחרונים.</string>
     <plurals name="are_chosen">
         <item quantity="one">אחד מסומן</item>
         <item quantity="two">שניים מסומנים</item>
@@ -576,4 +576,38 @@
     <string name="photo_named">תמונה %1$s</string>
     <string name="video_named">סרטון %1$s</string>
     <string name="place_in_video">מקום בסרטון</string>
+    <string name="fill">מה ממלא את הטלפון</string>
+    <string name="apps_and_android">אפליקציות ו-Android</string>
+    <string name="not_shown">לא מוצג לאפליקציות</string>
+    <string name="videos">סרטונים</string>
+    <string name="photos">תמונות</string>
+    <string name="music">מוזיקה</string>
+    <string name="documents">מסמכים</string>
+    <string name="other_files">קבצים אחרים</string>
+    <string name="big_files">קבצים גדולים</string>
+    <string name="big_files_about">500 MB ומעלה</string>
+    <string name="double_files">קבצים כפולים</string>
+    <string name="double_files_about">אותו קובץ פעמיים או יותר</string>
+    <string name="delete_size">מחיקה של %1$d, %2$s</string>
+    <string name="only_biggest">מוצגים רק הגדולים ביותר.</string>
+    <string name="no_doubles">לא נמצאו קבצים כפולים.</string>
+    <string name="tick_doubles">סימון הכול חוץ מהישן ביותר מכל אחד</string>
+    <string name="comparing">קבצים באותו גודל מושווים, בית אחר בית.</string>
+    <string name="move_to_bin">העברה לפח</string>
+    <string name="delete_for_good">מחיקה לצמיתות</string>
+    <plurals name="counting">
+        <item quantity="one">נספר קובץ אחד…</item>
+        <item quantity="two">נספרו שני קבצים…</item>
+        <item quantity="other">נספרו %1$,d קבצים…</item>
+    </plurals>
+    <plurals name="the_same">
+        <item quantity="one">פעם אחת, %2$s</item>
+        <item quantity="two">פעמיים אותו קובץ, %2$s כל אחד</item>
+        <item quantity="other">%1$d פעמים אותו קובץ, %2$s כל אחד</item>
+    </plurals>
+    <plurals name="bin_or_gone">
+        <item quantity="one">בפח זה ממתין יום אחד, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
+        <item quantity="two">בפח זה ממתין יומיים, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
+        <item quantity="other">בפח זה ממתין %1$d ימים, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
+    </plurals>
 </resources>

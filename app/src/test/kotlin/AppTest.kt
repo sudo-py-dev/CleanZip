@@ -34,6 +34,7 @@ import com.cleanzip.app.engine.Manner
 import com.cleanzip.app.engine.sample
 import com.cleanzip.app.engine.zip
 import com.cleanzip.app.files.linkIn
+import com.cleanzip.app.hidden.readOnePhotoFirst
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
 import com.cleanzip.app.settings.ExtractTo
@@ -74,6 +75,8 @@ class AppTest {
                 .get(null)
         (known as MutableMap<*, *>).clear()
     }
+
+    @Before fun warmUp() = readOnePhotoFirst()
 
     private fun begin(fill: (File) -> Unit) {
         fill(download)
@@ -606,6 +609,30 @@ class AppTest {
         press("Move")
         shows("Open a folder first") // it is in the tray, and still where it was
         assertEquals(listOf("b.png"), download.list()?.asList())
+    }
+
+    @Test
+    fun `what fills the phone opens a line, deletes from it, and Back leads to the folder`() {
+        begin {
+            it.resolve("a.mp4").writeBytes(ByteArray(3_000))
+            it.resolve("b.txt").writeBytes(ByteArray(2_000))
+        }
+        shows("a.mp4")
+        touch("Menu")
+        press("What fills the phone")
+        press("Videos")
+        shows("a.mp4")
+        touch("Choose a.mp4")
+        press("Delete 1, 3\u00A0KB")
+        press("Move to the bin")
+        shows("1 item is in the bin now.")
+        press("Bin") // it opens the bin, and Back leads here again
+        shows("a.mp4")
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        press("Documents")
+        shows("b.txt")
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        shows("/Phone/Download")
     }
 
     @Test

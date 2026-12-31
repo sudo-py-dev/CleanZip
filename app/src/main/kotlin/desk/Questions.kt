@@ -166,6 +166,7 @@ private fun DeleteDialog(
             question.hasFolders -> stringResource(R.string.delete_with_folders)
             else -> stringResource(R.string.delete_from_phone)
         }
+    if (question.goForGood != null) return BinOrGoneDialog(title, question.go, question.goForGood, onLeave)
     Ask(
         R.drawable.ic_delete,
         title,
@@ -175,3 +176,18 @@ private fun DeleteDialog(
         isGrave = question.isForGood,
     ) { Text(about) }
 }
+
+/** The bin is safe, but only what is gone for good frees room at once. */
+@Composable
+private fun BinOrGoneDialog(
+    title: String,
+    onBin: () -> Unit,
+    onGone: () -> Unit,
+    onLeave: () -> Unit,
+) = Ask(R.drawable.ic_delete, title, onLeave, {
+    Column(horizontalAlignment = Alignment.End) {
+        QuietButton(stringResource(R.string.move_to_bin), onBin)
+        QuietButton(stringResource(R.string.delete_for_good), onGone)
+        Cancel(onLeave)
+    }
+}) { Text(pluralStringResource(R.plurals.bin_or_gone, Bin.DAYS, Bin.DAYS)) }

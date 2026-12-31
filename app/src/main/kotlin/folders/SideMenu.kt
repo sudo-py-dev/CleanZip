@@ -49,6 +49,8 @@ class Side(
     val storages: List<Storage>,
     /** How much is in the bin, or null when it is empty. */
     val bin: String? = null,
+    /** How much room is left on the phone. */
+    val free: String? = null,
     val favorites: List<Pair<File, Way>> = emptyList(),
     /** The open folder, when it is no favorite yet. */
     val here: Way? = null,
@@ -64,6 +66,7 @@ class SideActions(
     val onTop: () -> Unit = {},
     val onHelp: () -> Unit = {},
     val onBin: () -> Unit = {},
+    val onFill: () -> Unit = {},
     val onAdd: () -> Unit = {},
     val onRemove: (File) -> Unit = {},
 )
@@ -128,6 +131,13 @@ private fun Menu(
                     value = side.bin ?: stringResource(R.string.is_empty),
                     control = {},
                     onClick = then(actions.onBin),
+                )
+                PressRow(
+                    R.drawable.ic_fill,
+                    stringResource(R.string.fill),
+                    value = side.free,
+                    control = {},
+                    onClick = then(actions.onFill),
                 )
             }
             Favorites(side, actions, go)

@@ -34,6 +34,7 @@ internal fun SidePart(
     state: DeskState,
     onHelp: () -> Unit,
     onBin: () -> Unit,
+    onFill: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val app = LocalContext.current.applicationContext as CleanFolderApp
@@ -43,10 +44,13 @@ internal fun SidePart(
         app.settings.change { it.copy(favorites = how(it.favorites)) }
     }
     val isNew = here != null && here.path !in settings.favorites && !app.folders.isGuest(here)
+    val storages = storagesOf(app, drawer.isOpen)
+    val room = storages.firstOrNull()?.space
     val side =
         Side(
-            storagesOf(app, drawer.isOpen),
+            storages,
             binText(desk, drawer.isOpen),
+            room?.let { stringResource(R.string.is_free, sizeText(it.all - it.used)) },
             settings.favorites.map { File(it) to wayTo(File(it)) },
             if (isNew) wayTo(here) else null,
             if (settings.listing.hasHistory) historyOf(app, drawer.isOpen) else null,
@@ -59,6 +63,7 @@ internal fun SidePart(
             onTop = { desk.top() },
             onHelp = onHelp,
             onBin = onBin,
+            onFill = onFill,
             onAdd = { if (here != null) change { it + here.path } },
             onRemove = { gone -> change { it - gone.path } },
         )

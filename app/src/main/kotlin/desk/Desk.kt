@@ -57,6 +57,7 @@ class Desk(
     val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
     val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
+    val filling = Filling(now, picking, folders, scope, io)
     val showing = Showing(now, picking, carrying)
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
@@ -188,10 +189,7 @@ class Desk(
     }
 
     /** The person knows that it becomes huge. */
-    fun allowHuge() {
-        now.ask(null)
-        opening.allow()
-    }
+    fun allowHuge() = now.ask(null).also { opening.allow() }
 
     private fun begin() {
         opening.again = ::begin

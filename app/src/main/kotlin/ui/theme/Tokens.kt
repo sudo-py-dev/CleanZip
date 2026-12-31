@@ -50,6 +50,9 @@ object Size {
     val row = 64.dp
     val rowSmall = 56.dp
     val line = 1.dp
+
+    /** The bar with what fills the phone. */
+    val fillBar = 12.dp
     val iconSmall = 20.dp
     val icon = 24.dp
     val badge = 40.dp

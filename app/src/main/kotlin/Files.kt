@@ -113,7 +113,14 @@ internal fun Files(
                 InsideScreen(node, state, way, actions, usable(state), live, up)
             } else {
                 BackHandler(opened != null || state.picked != null || canGoUp) { desk.back() }
-                SidePart(drawer, desk, state, { onScreen(Screen.HELP) }, { onScreen(Screen.BIN) }) {
+                SidePart(
+                    drawer,
+                    desk,
+                    state,
+                    { onScreen(Screen.HELP) },
+                    { onScreen(Screen.BIN) },
+                    { onScreen(Screen.FILL) },
+                ) {
                     FoldersScreen(way, state, actions, usable(state), live)
                 }
             }

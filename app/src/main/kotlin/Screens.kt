@@ -31,7 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN, NAMES }
+internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN, NAMES, FILL }
 
 private const val COMING = "coming"
 private const val SEARCH = "search"
@@ -54,12 +54,14 @@ internal fun Screens(desk: Desk) {
         }
         desk.finding.leave()
         desk.showing.leave()
+        desk.filling.leave()
         app.jump.value = null
     }
     val live = remember { Live() }
     val toFolders = { screen = Screen.FOLDERS }
     TakeLink(desk) {
         desk.showing.leave()
+        desk.filling.leave()
         toFolders()
     }
     val picked = state.picked.orEmpty()
@@ -80,10 +82,11 @@ internal fun Screens(desk: Desk) {
     // Who comes back finds the list where it was
     val places = rememberSaveableStateHolder()
     LaunchedEffect(found == null) { if (found == null) places.removeState(SEARCH) }
+    LaunchedEffect(stage) { if (stage == Screen.FOLDERS.name) places.removeState(Screen.FILL.name) }
     Stage(stage, if (stage == Screen.FOLDERS.name) 0 else 1, home = Screen.FOLDERS.name) {
         when {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
-            shown != null -> shown?.let { ViewPart(desk, it, state.notice) }
+            shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
                 BackHandler(onBack = toFolders)
@@ -111,7 +114,15 @@ internal fun Screens(desk: Desk) {
             screen == Screen.NAMES && picked.isNotEmpty() -> NamesPart(desk, picked, toFolders)
             screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
             screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-            screen == Screen.BIN -> BinPart(desk, state.notice, toFolders)
+            screen == Screen.BIN ->
+                // Who came from what fills the phone goes back there
+                BinPart(desk, state.notice) {
+                    screen = if (desk.filling.state.value == null) Screen.FOLDERS else Screen.FILL
+                }
+            screen == Screen.FILL ->
+                places.SaveableStateProvider(stage) {
+                    FillPart(desk, state.notice, { screen = Screen.BIN }, toFolders)
+                }
             screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
             screen == Screen.SETTINGS || screen == Screen.HELP -> {
                 // Another order, or hidden files: the list is read again

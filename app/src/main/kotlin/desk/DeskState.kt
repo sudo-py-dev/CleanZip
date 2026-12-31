@@ -128,6 +128,8 @@ sealed interface Question {
         val hasFolders: Boolean,
         /** Out of the bin. Otherwise into it. */
         val isForGood: Boolean = false,
+        /** The other way, for who needs the room at once. Null: it is not offered. */
+        val goForGood: (() -> Unit)? = null,
         val go: () -> Unit,
     ) : Question
 

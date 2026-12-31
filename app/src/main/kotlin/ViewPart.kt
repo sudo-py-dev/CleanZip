@@ -39,6 +39,8 @@ internal fun ViewPart(
     desk: Desk,
     shown: Shown,
     notice: Notice?,
+    /** It is in the tray now, and wants a folder. */
+    onTaken: () -> Unit,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
@@ -49,6 +51,8 @@ internal fun ViewPart(
     val take = { isMove: Boolean ->
         showing.take(isMove)
         desk.finding.leave()
+        desk.filling.leave()
+        onTaken()
     }
     val actions =
         ViewActions(
