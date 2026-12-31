@@ -606,6 +606,7 @@
     <string name="app_sizes">%1$s, מתוכם %2$s מטמון</string>
     <string name="cache_cleared">Android ניקה את המטמון.</string>
     <string name="cache_freed">התפנו %1$s.</string>
+    <string name="deleted_all">נמחק.</string>
     <string name="delete_size">מחיקה של %1$d, %2$s</string>
     <string name="only_biggest">מוצגים רק הגדולים ביותר.</string>
     <string name="no_doubles">לא נמצאו קבצים כפולים.</string>

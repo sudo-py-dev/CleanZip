@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -47,27 +46,25 @@ internal fun LazyListScope.freeing(
     item(FREE) { FreeHead(filled) { actions.onTurn(FillLine.Free) } }
     if (!filled.isFreeing) return
     if (filled.isPhone && actions.onCache != null) {
-        item("cache") { Cache(filled.cache, actions.onCache, coming()) }
+        item("cache") { Cache(filled.cache, actions.onCache, Modifier.animateItem()) }
     }
-    if (filled.fill.bin > 0) item("empty bin") { EmptyBin(filled.fill.bin, actions, coming()) }
+    if (filled.fill.bin > 0) item("empty bin") { EmptyBin(filled.fill.bin, actions, Modifier.animateItem()) }
     val spare = filled.fill.spare
     Can.entries.forEach { can ->
         val size = if (can.line == FillLine.Doubles) filled.waste else spare[can.spare]?.sumOf { it.amount ?: 0 } ?: 0
         if (can.line != FillLine.Doubles && filled.itemsOf(can.line).isEmpty()) return@forEach
         val isOpen = filled.open == can.line
-        item(can.name) { CanRow(can, size, isOpen, { actions.onTurn(can.line) }, coming()) }
+        item(can.name) { CanRow(can, size, isOpen, { actions.onTurn(can.line) }, Modifier.animateItem()) }
         when {
             !isOpen -> Unit
             can.line == FillLine.Doubles -> doubles(filled, actions, boxes)
             else -> {
-                if (can.spare?.isSafe == true) item(ALL) { TickAll(actions.onTickAll, coming()) }
+                if (can.spare?.isSafe == true) item(ALL) { TickAll(actions.onTickAll, Modifier.animateItem()) }
                 files(filled, actions, boxes)
             }
         }
     }
 }
-
-private fun LazyItemScope.coming() = Modifier.animateItem(placementSpec = Motion.open())
 
 /** Null: it is not known yet. */
 private val Filled.waste get() = twins?.sumOf { it.waste }

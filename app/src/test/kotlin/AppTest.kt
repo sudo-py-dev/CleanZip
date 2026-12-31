@@ -766,7 +766,7 @@ class AppTest {
         press("Tick all")
         press("Delete 1")
         press("Delete for good")
-        shows("1 file was deleted.")
+        shows("Deleted.")
         assertEquals(false, checkNotNull(old[0]).exists())
     }
 

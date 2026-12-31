@@ -68,6 +68,19 @@ internal fun FillPart(
         if (!isAway.value) desk.say(Notice.NoApp)
     }
     val cache = rememberLauncherForActivityResult(StartActivityForResult()) { filling.cleared() }
+    val clearCache =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            {
+                filling.clearing()
+                try {
+                    cache.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE))
+                } catch (_: ActivityNotFoundException) {
+                    desk.say(Notice.NoApp)
+                }
+            }
+        } else {
+            null
+        }
     val filled = state ?: return
     val actions =
         FillActions(
@@ -85,9 +98,7 @@ internal fun FillPart(
             onBin = onBin,
             onDelete = filling::delete,
             onAgain = { filling.show(filled.fill.storage) },
-            onCache =
-                { filling.clearing().also { cache.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE)) } }
-                    .takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.R },
+            onCache = clearCache,
             onEmptyBin = { desk.binning.empty(filled.fill.storage, filling::again) },
             onAllowApps = { leaveTo(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) },
             onApp = { leaveTo(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$it".toUri())) },

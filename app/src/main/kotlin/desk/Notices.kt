@@ -84,11 +84,12 @@ internal fun textOf(notice: Notice): String =
             }
         is Notice.Deleted ->
             listOfNotNull(
-                pluralStringResource(
-                    if (notice.isInBin) R.plurals.now_in_bin else R.plurals.deleted_files,
-                    notice.files,
-                    notice.files,
-                ),
+                when {
+                    notice.isInBin -> pluralStringResource(R.plurals.now_in_bin, notice.files, notice.files)
+                    // Only empty folders
+                    notice.files == 0 && notice.left == 0 -> stringResource(R.string.deleted_all)
+                    else -> pluralStringResource(R.plurals.deleted_files, notice.files, notice.files)
+                },
                 notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_deleted, it, it) },
             ).joinToString(" ")
         is Notice.PutBack ->

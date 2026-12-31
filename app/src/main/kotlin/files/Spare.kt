@@ -79,7 +79,7 @@ internal class SpareFinder(
             step.folder.toPath().startsWith(closed) -> Unit
             step.folder.name == PREVIEWS && step.size > 0 -> leftovers += item
             !step.hasFiles && now - step.time > DAY && !step.folder.isUsual() -> {
-                while (leftovers.size > step.before) leftovers.removeLast()
+                leftovers.subList(step.before, leftovers.size).clear()
                 leftovers += item
             }
             !step.hasFiles -> above.hasFiles = true // this one stays, so the outer one is not empty

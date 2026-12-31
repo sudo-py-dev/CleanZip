@@ -569,6 +569,7 @@
     <string name="app_sizes">%1$s, %2$s of it is cache</string>
     <string name="cache_cleared">Android cleared the cache.</string>
     <string name="cache_freed">%1$s are free again.</string>
+    <string name="deleted_all">Deleted.</string>
     <string name="delete_size">Delete %1$d, %2$s</string>
     <string name="only_biggest">Only the biggest are shown.</string>
     <string name="no_doubles">No double files were found.</string>
