@@ -354,7 +354,7 @@ class AppTest {
             it.resolve("b/c").apply { mkdirs() }.zip("Holiday Trip.zip", "x.txt" to ByteArray(9))
         }
         shows("a.txt")
-        more("Search")
+        touch("Search")
         compose.onNode(hasSetTextAction()).performTextInput("trip hol")
         press("Holiday Trip.zip")
         shows("/Phone/Download/b/c")
@@ -368,7 +368,7 @@ class AppTest {
         press("Trip.zip")
         press("b")
         shows("c.txt")
-        more("Search")
+        touch("Search")
         compose.onNode(hasSetTextAction()).performTextInput("A.")
         shows("a.txt")
         hold("a.txt")
@@ -492,9 +492,10 @@ class AppTest {
     fun `the three dots show only what can be done now`() {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
         shows("Trip.zip")
+        compose.onNodeWithContentDescription("Delete").assertDoesNotExist() // nothing is chosen
         touch("More")
-        shows("Search")
-        listOf("Test", "Repair", "Convert", "Rename", "Open with", "Send", "Info").forEach {
+        shows("Jobs")
+        listOf("Search", "Test", "Repair", "Convert", "Rename", "Open with", "Send", "Info").forEach {
             compose.onNodeWithText(it).assertDoesNotExist()
         }
         press("Jobs")
@@ -502,7 +503,7 @@ class AppTest {
         press("Trip.zip")
         shows("a.txt")
         touch("More")
-        listOf("Test", "Repair", "Convert", "Rename", "Send", "Info", "Search").forEach { shows(it) }
+        listOf("Test", "Repair", "Convert", "Rename", "Send", "Info").forEach { shows(it) }
         compose.onNodeWithText("Open with").assertDoesNotExist()
     }
 
@@ -652,6 +653,8 @@ class AppTest {
         assertEquals(0, boxes())
         hold("a.txt")
         shows("1 chosen")
+        compose.onNodeWithContentDescription("Delete").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Search").assertDoesNotExist()
         assertEquals(2, boxes())
         press("b.txt")
         shows("2 chosen")
@@ -662,15 +665,30 @@ class AppTest {
     }
 
     @Test
-    fun `a tool with nothing chosen says what to do first`() {
-        begin { it.resolve("a.txt").writeText("x") }
-        shows("a.txt")
-        touch("Extract")
-        shows("Hold a file to choose it")
-        hold("a.txt")
-        compose.onNodeWithContentDescription("Extract").assertDoesNotExist() // nothing there can be extracted
+    fun `a tool is only in the bar when it has something to work on`() {
+        begin {
+            it.resolve("b.txt").writeText("x")
+            it.zip("Trip.zip", "a.txt" to ByteArray(9))
+        }
+        val none = { names: List<String> ->
+            names.forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        }
+        shows("b.txt")
+        none(listOf("Compress", "Add", "Extract", "Copy", "Move", "Delete"))
+        hold("b.txt")
+        shows("1 chosen")
+        compose.onNodeWithContentDescription("Compress").assertIsDisplayed()
+        none(listOf("Extract", "Search")) // nothing there can be extracted
         touch("Stop choosing")
         shows("CleanFolder")
+        hold("Trip.zip")
+        compose.onNodeWithContentDescription("Extract").assertIsDisplayed()
+        touch("Stop choosing")
+        shows("CleanFolder")
+        press("Trip.zip")
+        shows("a.txt")
+        listOf("Add", "Extract", "Search").forEach { compose.onNodeWithContentDescription(it).assertIsDisplayed() }
+        none(listOf("Delete"))
     }
 
     @Test

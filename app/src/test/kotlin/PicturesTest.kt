@@ -3,7 +3,6 @@ package com.cleanzip.app
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.cleanzip.app.Scene.actions
@@ -69,9 +68,7 @@ class PicturesTest(
 
     @Test fun insideSearch() =
         draw("inside-search", {
-            it.onNode(hasContentDescription("More") or hasContentDescription("עוד")).performClick()
-            it.mainClock.advanceTimeBy(500)
-            it.onNode(hasText("Search") or hasText("חיפוש")).performClick()
+            it.onNode(hasContentDescription("Search") or hasContentDescription("חיפוש")).performClick()
             it.mainClock.advanceTimeBy(500)
             it.onNode(hasSetTextAction()).performTextInput("a")
         }) {

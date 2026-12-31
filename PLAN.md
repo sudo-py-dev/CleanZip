@@ -15,7 +15,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | "Replace it" or "Skip it" is chosen | No question comes | yes |
 | "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
 | "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
-| Add, Extract or Delete with nothing chosen | It says to hold a file to choose it, and nothing happens | yes |
+| Nothing is chosen (0.7.0) | The bar has only Search and the three dots. Compress, Extract, Copy, Move and Delete come when a file is chosen, and Search is in the three dots then. With an open archive Add and Extract are there too | `AppTest` |
 | A file, folder or archive is held (0.7.0) | It is chosen, and only now all lines have a box. A touch chooses more. Without a chosen file the boxes are gone. The same in the bin and in what fills the phone | `AppTest` |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
@@ -99,7 +99,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Bar with Add, Extract, Delete and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens in the list | Extract |
+| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens in the list | Extract |
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside a big archive | The full list, folders, search, choosing | Extract |

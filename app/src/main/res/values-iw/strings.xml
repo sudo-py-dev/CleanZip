@@ -449,7 +449,7 @@
     <string name="help_extract_about">לארכיון הפתוח, או לארכיונים שסימנת. סימון קבצים בפנים מוציא רק אותם.</string>
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
     <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>
-    <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם חיפוש, עבודות והגדרות.</string>
+    <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם עבודות, מבחן ביצועים והגדרות.</string>
     <string name="help_menu_about">הטלפון וכרטיס הזיכרון, הפח, מה ממלא את הטלפון, התיקיות המועדפות, והמקומות האחרונים.</string>
     <plurals name="are_chosen">
         <item quantity="one">אחד מסומן</item>

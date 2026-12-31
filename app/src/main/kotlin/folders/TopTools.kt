@@ -54,15 +54,18 @@ internal fun FilesBar(
             onBack != null -> BarActions(Lines.BACK, stringResource(R.string.back), onBack, actions.onStopJob)
             else -> BarActions(Lines.MENU, stringResource(R.string.menu), actions.onSide, actions.onStopJob)
         }
+    val tools = toolsFor(state, actions, usable, onSearch)
+    // In the open bar there is no room for it, so then it is in the menu
+    val isInBar = stage == Stage.SHUT && tools.any { it.isShy && it.onClick === onSearch }
     val about = if (stage == Stage.WORKING && shown != null) howFar(shown.work) else null
     LiveBar(
         text,
         about,
         live,
         state,
-        toolsFor(state, actions, usable),
+        tools,
         bar,
-    ) { MoreIcon(usable, actions.more, onSearch) }
+    ) { MoreIcon(usable, actions.more, onSearch.takeUnless { isInBar }) }
 }
 
 @Composable
@@ -70,6 +73,7 @@ private fun toolsFor(
     state: DeskState,
     actions: FoldersActions,
     usable: Usable,
+    onSearch: () -> Unit,
 ): List<Tool> {
     val isInside = state.opened != null
     if (state.isCarrying && !isInside) {
@@ -89,12 +93,19 @@ private fun toolsFor(
     val copy = take(R.drawable.ic_copy, false, stringResource(R.string.copy))
     val move = take(R.drawable.ic_move, true, stringResource(R.string.move))
     return listOfNotNull(
-        Tool(add, actions.onAdd) { ParcelTool(primary) },
-        Tool(stringResource(R.string.extract), actions.onExtract, isMain = isExtracting, isShy = !isExtracting) {
-            PlainTool(R.drawable.ic_extract)
-        },
+        // In the list they have nothing to work on until something is chosen. An open archive is enough for them
+        Tool(add, actions.onAdd, isExtra = !isInside) { ParcelTool(primary) },
+        Tool(
+            stringResource(R.string.extract),
+            actions.onExtract,
+            isMain = isExtracting,
+            isExtra = !isInside,
+            isShy = !isExtracting,
+        ) { PlainTool(R.drawable.ic_extract) },
         copy.takeUnless { isInside },
         move.takeUnless { isInside },
-        Tool(stringResource(R.string.delete), actions.onDelete) { PlainTool(R.drawable.ic_delete) },
+        // Without a chosen file there is nothing to delete, and Search stands in its place
+        Tool(stringResource(R.string.delete), actions.onDelete, isExtra = true) { PlainTool(R.drawable.ic_delete) },
+        Tool(stringResource(R.string.search), onSearch, isShy = true) { PlainTool(R.drawable.ic_search) },
     )
 }

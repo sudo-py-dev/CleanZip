@@ -78,6 +78,7 @@ fun HelpScreen(onBack: () -> Unit) =
             Fact(R.drawable.ic_package, R.string.add, R.string.help_add_about)
             Fact(R.drawable.ic_move, R.string.help_move, R.string.help_move_about)
             Fact(R.drawable.ic_delete, R.string.delete, R.string.help_delete_about)
+            Fact(R.drawable.ic_search, R.string.search, R.string.search_about)
             Fact(R.drawable.ic_more, R.string.more, R.string.help_more_about)
             Fact(R.drawable.ic_menu, R.string.menu, R.string.help_menu_about)
         }

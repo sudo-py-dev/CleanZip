@@ -10,6 +10,7 @@
 - Photos and videos open big inside the app. Swipe to the next one, come closer with two fingers, and send, rename, move or delete it right there.
 - What fills the phone: how much each kind takes, the biggest files, and files that are there twice. Choose, delete, and there is room.
 - Cleaner lists: the boxes come only when you hold a file, and go when nothing is chosen. "Open with" is in the three dots then.
+- A tidy bar at the top: Search is always there, and the other tools come when they have something to work on.
 - The list stays where it was when you come back to it.
 - When work was not finished because the phone turned off, the next start always says so.
 

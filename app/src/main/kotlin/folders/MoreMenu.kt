@@ -59,7 +59,8 @@ class Usable(
 internal fun MoreIcon(
     usable: Usable,
     actions: MoreActions,
-    onSearch: () -> Unit = actions.onSearch,
+    /** Null: it is in the bar now. */
+    onSearch: (() -> Unit)?,
 ) = DotsMenu { then -> MoreLines(usable, actions, onSearch, then) }
 
 /** The menu closes before what was pressed is done. */
@@ -88,11 +89,11 @@ internal fun DotsMenu(content: @Composable ((() -> Unit) -> () -> Unit) -> Unit)
 internal fun MoreLines(
     usable: Usable,
     actions: MoreActions,
-    onSearch: () -> Unit,
+    onSearch: (() -> Unit)?,
     then: (() -> Unit) -> () -> Unit = { it },
 ) {
     // These never change their place
-    MenuLine(R.drawable.ic_search, R.string.search, then(onSearch))
+    if (onSearch != null) MenuLine(R.drawable.ic_search, R.string.search, then(onSearch))
     MenuLine(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
     MenuLine(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
     MenuLine(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
