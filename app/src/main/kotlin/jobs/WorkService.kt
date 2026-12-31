@@ -11,6 +11,7 @@ import androidx.core.app.ServiceCompat
 import com.cleanzip.app.CleanZipApp
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.Jobs
+import com.cleanzip.app.settings.inChosenLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +27,7 @@ import kotlinx.coroutines.Job as Following
 class WorkService : Service() {
     private val app get() = application as CleanZipApp
     private val jobs get() = app.desk.jobs
-    private val notes by lazy { WorkNotes(this) }
+    private val notes by lazy { WorkNotes(inChosenLanguage()) }
     private var follow: Following? = null // why: a second start must not follow twice
     private var last = 0 // why: only the newest start may end the service
     private val awake by lazy {
@@ -131,7 +132,7 @@ internal fun Context.keepAlive(
             .collect { if (it) startWork() }
     }
     scope.launch {
-        jobs.ended.collect { if (!isSeen()) WorkNotes(this@keepAlive).showEnd(it) }
+        jobs.ended.collect { if (!isSeen()) WorkNotes(inChosenLanguage()).showEnd(it) }
     }
 }
 

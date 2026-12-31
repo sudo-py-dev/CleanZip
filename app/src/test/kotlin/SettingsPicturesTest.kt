@@ -1,0 +1,47 @@
+package com.cleanzip.app
+
+import com.cleanzip.app.crash.Crashes
+import com.cleanzip.app.crash.CrashesScreen
+import com.cleanzip.app.settings.AboutActions
+import com.cleanzip.app.settings.AboutScreen
+import com.cleanzip.app.settings.LicenseScreen
+import com.cleanzip.app.settings.LicensesScreen
+import com.cleanzip.app.settings.NewsScreen
+import com.cleanzip.app.settings.PrivacyScreen
+import com.cleanzip.app.settings.Settings
+import com.cleanzip.app.settings.SettingsActions
+import com.cleanzip.app.settings.SettingsScreen
+import com.cleanzip.app.settings.parts
+import com.cleanzip.app.ui.Look
+import com.cleanzip.app.ui.Pictures
+import org.junit.Test
+import org.robolectric.RuntimeEnvironment
+
+/** Settings, About, and what can be read there. */
+class SettingsPicturesTest(
+    look: Look,
+) : Pictures(look) {
+    @Test fun settings() = draw("settings") { SettingsScreen(Settings(), SettingsActions()) { UpdateSettings {} } }
+
+    @Test fun settingsNoBrowser() =
+        draw("settings-no-browser") { SettingsScreen(Settings(), SettingsActions(), hasNoBrowser = true) }
+
+    @Test fun about() = draw("about") { AboutScreen(hasCrashed = false, AboutActions()) }
+
+    @Test fun news() = draw("news") { NewsScreen {} }
+
+    @Test fun privacy() = draw("privacy") { PrivacyScreen {} }
+
+    @Test fun licenses() = draw("licenses") { LicensesScreen({}) {} }
+
+    @Test fun license() = draw("license") { LicenseScreen(parts[2]) {} }
+
+    @Test fun noCrash() = draw("crash-none") { CrashesScreen(crashes()) {} }
+
+    @Test fun lastCrash() =
+        draw("crash-last") {
+            CrashesScreen(crashes().apply { keep("App: 0.1.1 (3)\nAndroid: 15 (API 35)\nCode: Desk.tap:91") }) {}
+        }
+
+    private fun crashes() = Crashes(RuntimeEnvironment.getApplication())
+}

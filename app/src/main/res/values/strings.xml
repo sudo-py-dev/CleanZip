@@ -164,6 +164,49 @@
     <string name="no_app">No app on this phone opens this file</string>
     <string name="wrong_place">Files cannot go there. Choose a folder on the phone or on a card.</string>
 
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="same_as_phone">Same as phone</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="archives">Archives</string>
+    <string name="extract_to">Extract to</string>
+    <string name="new_folder_beside">New folder beside the archive</string>
+    <string name="ask_each_time">Ask each time</string>
+    <string name="compress_as">Compress as</string>
+    <string name="support">Support</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="no_browser">No browser found on this phone.</string>
+
+    <!-- About -->
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="about_app">Opens, extracts and makes archives. Free, no ads. Your files stay on the phone.</string>
+    <string name="the_app">The app</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy">Privacy</string>
+    <string name="what_leaves">What leaves the phone</string>
+    <string name="licenses">Licenses</string>
+    <string name="no_rar">RAR archives can be opened, but not made: the license of unRAR does not allow it.</string>
+    <string name="problems">Problems</string>
+    <string name="crash_reports">Crash reports</string>
+    <string name="none">None</string>
+    <string name="one_report">One, not sent by itself</string>
+    <string name="no_crash">No crash reports. If CleanZip ever closes by itself, the report waits here.</string>
+    <string name="crash_later">This is the last one. It has no names of files, and it stays on your phone until you send it.</string>
+    <string name="delete">Delete</string>
+    <string name="privacy_files">Your files</string>
+    <string name="privacy_files_about">Everything is done on this phone. No file, and no name of a file, is ever sent.</string>
+    <string name="privacy_internet">Internet</string>
+    <string name="privacy_passwords">Passwords</string>
+    <string name="privacy_passwords_about">They are used once and never saved.</string>
+    <string name="privacy_crash">Crash reports</string>
+    <string name="privacy_crash_about">They wait on the phone. You see the whole text first, and only you can send it.</string>
+
     <!-- After a crash -->
     <string name="crash_title">CleanZip closed by itself</string>
     <string name="crash_about">Your archives are safe. This report has no names of files. Send it, and it can be repaired.</string>

@@ -173,6 +173,49 @@
     <string name="no_app">אין בטלפון אפליקציה שפותחת את הקובץ הזה</string>
     <string name="wrong_place">אי אפשר לשים שם קבצים. צריך לבחור תיקייה בטלפון או בכרטיס.</string>
 
+    <!-- Settings -->
+    <string name="settings">הגדרות</string>
+    <string name="appearance">מראה</string>
+    <string name="theme">ערכת צבעים</string>
+    <string name="same_as_phone">כמו בטלפון</string>
+    <string name="light">בהירה</string>
+    <string name="dark">כהה</string>
+    <string name="language">שפה</string>
+    <string name="archives">ארכיונים</string>
+    <string name="extract_to">חילוץ אל</string>
+    <string name="new_folder_beside">תיקייה חדשה ליד הארכיון</string>
+    <string name="ask_each_time">לשאול בכל פעם</string>
+    <string name="compress_as">כיווץ בתור</string>
+    <string name="support">תמיכה</string>
+    <string name="whats_new">מה חדש</string>
+    <string name="send_feedback">שליחת משוב</string>
+    <string name="no_browser">לא נמצא דפדפן בטלפון הזה.</string>
+
+    <!-- About -->
+    <string name="about">על האפליקציה</string>
+    <string name="version">גרסה %1$s</string>
+    <string name="about_app">פותחת, מחלצת ויוצרת ארכיונים. בחינם, בלי פרסומות. הקבצים נשארים בטלפון.</string>
+    <string name="the_app">האפליקציה</string>
+    <string name="source_code">קוד המקור</string>
+    <string name="privacy">פרטיות</string>
+    <string name="what_leaves">מה יוצא מהטלפון</string>
+    <string name="licenses">רישיונות</string>
+    <string name="no_rar">אפשר לפתוח ארכיוני RAR אבל לא ליצור אותם: הרישיון של unRAR לא מרשה.</string>
+    <string name="problems">תקלות</string>
+    <string name="crash_reports">דוחות קריסה</string>
+    <string name="none">אין</string>
+    <string name="one_report">אחד, לא נשלח מעצמו</string>
+    <string name="no_crash">אין דוחות קריסה. אם CleanZip תיסגר פעם מעצמה, הדוח יחכה כאן.</string>
+    <string name="crash_later">זה הדוח האחרון. אין בו שמות של קבצים, והוא נשאר בטלפון עד שתשלחו אותו.</string>
+    <string name="delete">מחיקה</string>
+    <string name="privacy_files">הקבצים שלך</string>
+    <string name="privacy_files_about">הכול נעשה בטלפון הזה. אף קובץ ואף שם של קובץ לא נשלחים לעולם.</string>
+    <string name="privacy_internet">אינטרנט</string>
+    <string name="privacy_passwords">סיסמאות</string>
+    <string name="privacy_passwords_about">משתמשים בהן פעם אחת והן אף פעם לא נשמרות.</string>
+    <string name="privacy_crash">דוחות קריסה</string>
+    <string name="privacy_crash_about">הם מחכים בטלפון. קודם רואים את כל הטקסט, ורק אתם יכולים לשלוח אותו.</string>
+
     <!-- After a crash -->
     <string name="crash_title">CleanZip נסגרה מעצמה</string>
     <string name="crash_about">הארכיונים בטוחים. בדוח הזה אין שמות של קבצים. אם תשלחו אותו, אפשר יהיה לתקן.</string>

@@ -1,12 +1,9 @@
 package com.cleanzip.app
 
-import android.Manifest.permission.POST_NOTIFICATIONS
-import android.content.Context
-import android.os.Build
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
-import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -17,9 +14,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.cleanzip.app.access.tryToOpen
 import com.cleanzip.app.compress.CompressScreen
+import com.cleanzip.app.compress.rememberDraft
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.DeskState
@@ -38,11 +37,12 @@ import com.cleanzip.app.inside.Node
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.jobs.JobsActions
 import com.cleanzip.app.jobs.JobsScreen
+import com.cleanzip.app.settings.ExtractTo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private enum class Screen { FOLDERS, COMPRESS, JOBS }
+private enum class Screen { FOLDERS, COMPRESS, JOBS, SETTINGS }
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -82,13 +82,30 @@ internal fun Screens(desk: Desk) {
             SideEffect { Place.screen = "compress" }
             BackHandler(onBack = toFolders)
             val sources = remember(picked) { picked.toList() }
+            val settings by app.settings.state.collectAsStateWithLifecycle()
+            val draft = rememberDraft(sources, settings.format)
             CompressScreen(sources, amountOf(sources), toFolders, {
                 desk.compressing.start(it)
                 toFolders()
                 askForNotes()
-            })
+            }, draft)
         }
-        else -> Files(desk, state, askForNotes) { screen = it }
+        screen == Screen.SETTINGS -> SettingsPart(toFolders)
+        else -> {
+            Files(desk, state, askForNotes) { screen = it }
+            if (state.question ==
+                null
+            ) {
+                UpdateNotice {
+                    if (!context.tryToOpen(
+                            Intent(Intent.ACTION_VIEW, it.toUri()),
+                        )
+                    ) {
+                        desk.say(Notice.NoApp)
+                    }
+                }
+            }
+        }
     }
     state.question?.let {
         QuestionDialog(it, QuestionActions(desk::unlock, desk::extractHuge, desk::stopAsking, desk::leaveQuestion))
@@ -112,6 +129,7 @@ private fun Files(
     onScreen: (Screen) -> Unit,
 ) {
     val context = LocalContext.current
+    val app = context.applicationContext as CleanZipApp
     var inside by rememberSaveable { mutableStateOf<String?>(null) } // why: Compose keeps it over a turn of the phone
     val picker =
         rememberLauncherForActivityResult(OpenDocumentTree()) { uri ->
@@ -127,7 +145,12 @@ private fun Files(
             onItem = { if (!desk.tap(it) && !context.show(it.file)) desk.say(Notice.NoApp) },
             onChoose = desk::choose,
             onInside = { inside = it.path },
-            onExtract = { desk.extract().also { askForNotes() } },
+            onExtract = {
+                when (app.settings.state.value.extractTo) {
+                    ExtractTo.NEW_FOLDER -> desk.extract().also { askForNotes() }
+                    ExtractTo.ASK -> picker.launch(null)
+                }
+            },
             onOtherPlace = { picker.launch(null) },
             onStop = desk::stop,
             onFresh = {
@@ -140,6 +163,7 @@ private fun Files(
             onPickAll = desk.compressing::turnAll,
             onCompress = { onScreen(Screen.COMPRESS) },
             onJobs = { onScreen(Screen.JOBS) },
+            onSettings = { onScreen(Screen.SETTINGS) },
             onStopJob = { desk.jobs.stop(it.id) },
             onUp = if (canGoUp(state)) desk::up else null,
         )
@@ -171,18 +195,4 @@ internal fun above(
 private fun canGoUp(state: DeskState): Boolean {
     val app = LocalContext.current.applicationContext as CleanZipApp
     return remember(state.folder) { app.folders.canGoUp(state.folder) }
-}
-
-/** With the first job, and only once: may the work be shown outside of the app? It runs with a No too. */
-@Composable
-private fun rememberNoteQuestion(): () -> Unit {
-    val context = LocalContext.current
-    val question = rememberLauncherForActivityResult(RequestPermission()) { }
-    return {
-        val asked = context.getSharedPreferences("asked", Context.MODE_PRIVATE)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !asked.getBoolean("notes", false)) {
-            asked.edit { putBoolean("notes", true) }
-            question.launch(POST_NOTIFICATIONS)
-        }
-    }
 }

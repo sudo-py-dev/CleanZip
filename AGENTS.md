@@ -6,19 +6,19 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 
 ```bash
 ./gradlew ktlintFormat                                   # style
-./gradlew testDebugUnitTest --tests '*ExtractorTest*'
-./gradlew testDebugUnitTest --tests '*PicturesTest*' -Plooks=LIGHT,SMALL_BIG_TEXT   # pictures in build/pictures
-./gradlew ktlintCheck testDebugUnitTest lintRelease assembleRelease assemblePreview
+./gradlew testGithubDebugUnitTest --tests '*ExtractorTest*'
+./gradlew testGithubDebugUnitTest --tests '*PicturesTest*' -Plooks=LIGHT,SMALL_BIG_TEXT   # pictures in build/pictures
+./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease compilePlayReleaseKotlin assembleGithubPreview
 ```
 
-`assemblePreview` makes the test app: the small code of the release, its own id, and the public key `test.p12`. Never sign a release with that key.
+`assembleGithubPreview` makes the test app: the small code of the release, its own id, and the public key `test.p12`. Never sign a release with that key.
 
 ## Tree
 
 ```
 app/src/main/kotlin/
   CleanZipApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. Sharing sends files to other apps
+  AppRoot, Screens          the access first, then the screens with the desk and Android. SettingsPart connects the settings, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives, Halves removes what was not finished, Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
@@ -29,9 +29,11 @@ app/src/main/kotlin/
   compress/                 what the chosen files become. Draft is what was chosen until now
   jobs/                     the list of jobs, the strip above the button, and the notification with its service
   quick/                    the long press on the icon, and the live notification
+  settings/                 what a person chose (SettingsStore), Settings, About, and what can be read there: news, privacy, licenses
   access/                   the access to the files
-  crash/                    the screen after a crash, in a process of its own
+  crash/                    the screen after a crash, in a process of its own. Crashes keeps the last report for About
   ui/                       parts used by two screens or more, and theme/
+app/src/github/             updates inside the app, with the internet. app/src/play/ has the same functions, empty
 ```
 
 `engine/` is 7-Zip for Android, built from its source. `engine/README.md` says how. The tests use the same version, built for a computer with Linux.

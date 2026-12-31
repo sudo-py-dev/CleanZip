@@ -11,6 +11,7 @@ import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.storages
 import com.cleanzip.app.jobs.keepAlive
 import com.cleanzip.app.quick.Jump
+import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +24,8 @@ class CleanZipApp : Application() {
 
     /** Where a long press on the icon or a notification leads. Null: it was followed already. */
     val jump = MutableStateFlow<Jump?>(null)
+
+    val settings by lazy { SettingsStore(this) }
 
     private val archives by lazy { Archives(cacheDir.resolve("inner")) }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }

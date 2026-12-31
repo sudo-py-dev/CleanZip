@@ -94,7 +94,7 @@ private fun Title(text: String) = Text(text, style = MaterialTheme.typography.ti
 private fun ColumnScope.NameAndKind(draft: Draft) {
     LineField(draft.name, { draft.name = it }, stringResource(R.string.name))
     Chips(
-        listOf(Format.ZIP to "ZIP", Format.SEVEN_ZIP to "7z", Format.TAR to "TAR"),
+        Format.entries.map { it to it.title },
         draft.format,
         { draft.format = it },
     )

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Asks GitHub once a day for the newest version, and gets it when the person presses Update -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Gives the new version to Android, which asks the person -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

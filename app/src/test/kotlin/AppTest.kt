@@ -11,6 +11,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.core.content.FileProvider
@@ -19,7 +20,11 @@ import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.zip
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.inside.contents
+import com.cleanzip.app.settings.ExtractTo
+import com.cleanzip.app.settings.SettingsStore
+import com.cleanzip.app.ui.theme.Appearance
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -172,6 +177,68 @@ class AppTest {
             sent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION.inv() and 3,
         )
         assertTrue(sent.data.toString().startsWith("content://"))
+    }
+
+    private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()
+
+    @Test
+    fun `the gear leads to the settings, and Back out of each screen again`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        touch("Settings")
+        press("About")
+        press("Licenses")
+        press("unRAR")
+        shows("unRAR")
+        listOf("7-Zip-JBinding", "Source code", "Send feedback", "a.txt").forEach {
+            back()
+            shows(it)
+        }
+    }
+
+    @Test
+    fun `the language changes at once, and the settings stay open`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        touch("Settings")
+        press("Language")
+        press("עברית")
+        shows("הגדרות")
+        press("שפה")
+        press("כמו בטלפון")
+        shows("Settings")
+    }
+
+    @Test
+    fun `a new archive has the kind that was chosen, and the theme is kept`() {
+        begin { it.resolve("a.txt").writeText("x") }
+        shows("a.txt")
+        touch("Settings")
+        press("Compress as")
+        press("7z")
+        press("Theme")
+        press("Dark")
+        touch("Back")
+        press("Compress")
+        press("a.txt")
+        press("Compress 1 item")
+        shows("a.7z")
+        assertEquals(
+            Appearance.DARK,
+            SettingsStore(app)
+                .state.value.appearance,
+        )
+    }
+
+    @Test
+    fun `with Ask each time, Extract asks for the place first`() {
+        (app as CleanZipApp).settings.change { it.copy(extractTo = ExtractTo.ASK) }
+        begin { it.zip("Trip.zip", "a.txt" to ByteArray(9)) }
+        press("Trip.zip")
+        press("Extract all")
+        val asked = compose.runOnIdle { shadowOf(app).nextStartedActivity }
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT_TREE, asked.action)
+        assertFalse(download.resolve("Trip").exists())
     }
 
     @Test

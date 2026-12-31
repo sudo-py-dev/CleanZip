@@ -1,0 +1,117 @@
+package com.cleanzip.app.settings
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.cleanzip.app.R
+import com.cleanzip.app.ui.AppCard
+import com.cleanzip.app.ui.EnglishText
+import com.cleanzip.app.ui.Page
+import com.cleanzip.app.ui.PressRow
+import com.cleanzip.app.ui.RowsCard
+import com.cleanzip.app.ui.theme.Size
+import com.cleanzip.app.ui.theme.Space
+import com.cleanzip.app.ui.together
+
+private val Between = Arrangement.spacedBy(Space.m)
+private val Around = PaddingValues(vertical = Space.s)
+
+/** Every version, and what came with it. */
+@Composable
+fun NewsScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val news = remember { newsIn(context.textOf("CHANGELOG.md")) }
+    Page(stringResource(R.string.whats_new), onBack = onBack) { modifier ->
+        LazyColumn(modifier, contentPadding = Around, verticalArrangement = Between) {
+            items(news, { it.version }) { one ->
+                AppCard {
+                    Text(one.version, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    one.points.forEach { EnglishText(it, style = MaterialTheme.typography.bodyLarge) }
+                }
+            }
+        }
+    }
+}
+
+/** What stays, and the little that leaves the phone. The second one is another one in the version for Google Play. */
+@Composable
+fun PrivacyScreen(onBack: () -> Unit) =
+    Page(stringResource(R.string.privacy), onBack = onBack) { modifier ->
+        Column(modifier.verticalScroll(rememberScrollState()).padding(Around), Between) {
+            Fact(R.drawable.ic_folder, R.string.privacy_files, R.string.privacy_files_about)
+            Fact(R.drawable.ic_language, R.string.privacy_internet, R.string.privacy_internet_about)
+            Fact(R.drawable.ic_lock, R.string.privacy_passwords, R.string.privacy_passwords_about)
+            Fact(R.drawable.ic_warning, R.string.privacy_crash, R.string.privacy_crash_about)
+        }
+    }
+
+@Composable
+private fun Fact(
+    @DrawableRes icon: Int,
+    @StringRes title: Int,
+    @StringRes about: Int,
+) = AppCard {
+    Row(horizontalArrangement = Between, verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(icon), null, Modifier.size(Size.icon), MaterialTheme.colorScheme.secondary)
+        Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    }
+    Text(stringResource(about), color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+fun LicensesScreen(
+    onPart: (Part) -> Unit,
+    onBack: () -> Unit,
+) = Page(stringResource(R.string.licenses), onBack = onBack) { modifier ->
+    Column(modifier.verticalScroll(rememberScrollState()).padding(Around), Between) {
+        Text(stringResource(R.string.no_rar), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        RowsCard {
+            parts.forEach {
+                PressRow(
+                    R.drawable.ic_description,
+                    together(it.name),
+                    value = it.license,
+                ) { onPart(it) }
+            }
+        }
+    }
+}
+
+/** A license is long, so only the paragraphs that are seen are drawn. */
+@Composable
+fun LicenseScreen(
+    part: Part,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val paragraphs = remember(part) { paragraphsOf(context.textOf(part.file)) }
+    Page(together(part.name), onBack = onBack) { modifier ->
+        SelectionContainer(modifier) {
+            LazyColumn(contentPadding = Around, verticalArrangement = Between) {
+                items(paragraphs) { EnglishText(it, style = MaterialTheme.typography.bodyMedium) }
+            }
+        }
+    }
+}

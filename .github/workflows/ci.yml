@@ -18,7 +18,7 @@ jobs:
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with: { distribution: temurin, java-version: 21, cache: gradle }
-      - run: ./gradlew ktlintCheck testDebugUnitTest lintRelease assembleRelease --continue
+      - run: ./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease compilePlayReleaseKotlin --continue
       - if: failure()           # the reports say why it failed
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with: { name: reports, path: "**/build/reports/" }

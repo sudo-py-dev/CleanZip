@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.cleanzip.app.R
@@ -15,6 +16,7 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.inside.Node
+import com.cleanzip.app.ui.BIG_TEXT
 import com.cleanzip.app.ui.Centered
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.LateLoading
@@ -38,6 +40,7 @@ class FoldersActions(
     val onPickAll: () -> Unit = {},
     val onCompress: () -> Unit = {},
     val onJobs: () -> Unit = {},
+    val onSettings: () -> Unit = {},
     val onStopJob: (Job) -> Unit = {},
     /** Null at the top, where nothing is above. */
     val onUp: (() -> Unit)? = null,
@@ -71,27 +74,22 @@ fun FoldersScreen(
     }
 }
 
-/** The way out of choosing, or to the jobs when there are some. */
+/** With big text two icons leave no place for the title. Then the jobs are one line lower. */
+private val jobsAreLower @Composable get() = LocalDensity.current.fontScale >= BIG_TEXT
+
+/** The way out of choosing. Otherwise to the settings, and to the jobs when there are some. */
 @Composable
 private fun TopEnd(
     state: DeskState,
     actions: FoldersActions,
-) = when {
-    state.picked != null ->
-        IconAction(
-            R.drawable.ic_close,
-            stringResource(R.string.leave_choosing),
-            Modifier.atEdge(end = true),
-            onClick = actions.onPicking,
-        )
-    state.jobs.isNotEmpty() ->
-        IconAction(
-            R.drawable.ic_checklist,
-            stringResource(R.string.jobs),
-            Modifier.atEdge(end = true),
-            onClick = actions.onJobs,
-        )
-    else -> Unit
+) {
+    val last = Modifier.atEdge(end = true)
+    if (state.picked != null) {
+        IconAction(R.drawable.ic_close, stringResource(R.string.leave_choosing), last, actions.onPicking)
+        return
+    }
+    if (state.jobs.isNotEmpty() && !jobsAreLower) JobsIcon(actions.onJobs)
+    IconAction(R.drawable.ic_settings, stringResource(R.string.settings), last, actions.onSettings)
 }
 
 @Composable
@@ -110,8 +108,16 @@ private fun PathLine(
     )
     if (state.picked != null) {
         QuietButton(stringResource(R.string.choose_all), actions.onPickAll, icon = R.drawable.ic_checklist)
+    } else if (state.jobs.isNotEmpty() && jobsAreLower) {
+        JobsIcon(actions.onJobs, Modifier.atEdge(end = true))
     }
 }
+
+@Composable
+private fun JobsIcon(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) = IconAction(R.drawable.ic_checklist, stringResource(R.string.jobs), modifier, onClick)
 
 /** What was just made stands right above its archive, where the eye still is. */
 internal fun inOrder(

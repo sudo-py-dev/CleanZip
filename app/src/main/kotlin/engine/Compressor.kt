@@ -19,6 +19,9 @@ enum class Format(
     TAR("tar", ArchiveFormat.TAR),
     ;
 
+    /** As people write it. */
+    val title get() = if (this == SEVEN_ZIP) ending else ending.uppercase()
+
     val canLock get() = this != TAR
 
     /** A ZIP knows only the signs of an English keyboard in its password. */

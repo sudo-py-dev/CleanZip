@@ -29,10 +29,11 @@ internal val DIGITS = KeyboardOptions(keyboardType = KeyboardType.Number)
 /** What a person chose until now. It outlives a turn of the phone. */
 class Draft(
     name: String,
+    format: Format = Format.ZIP,
 ) {
     // why: Compose keeps what is chosen in here
     var name by mutableStateOf(name)
-    var format by mutableStateOf(Format.ZIP)
+    var format by mutableStateOf(format)
     var level by mutableStateOf(Level.NORMAL)
     var hidesNames by mutableStateOf(false)
     var part by mutableLongStateOf(WHOLE)
@@ -99,4 +100,7 @@ internal fun nameFor(sources: List<File>): String {
 }
 
 @Composable
-fun rememberDraft(sources: List<File>): Draft = rememberSaveable(saver = Draft.saver) { Draft(nameFor(sources)) }
+fun rememberDraft(
+    sources: List<File>,
+    format: Format = Format.ZIP,
+): Draft = rememberSaveable(saver = Draft.saver) { Draft(nameFor(sources), format) }

@@ -25,6 +25,10 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | A tiny archive that would grow huge | Warns with the real size before it starts | yes |
 | No access to all files | Opens and shares through Android's own file picker | yes |
 | An archive is opened from another app | CleanZip shows it opened, nothing is extracted yet | yes |
+| A new version is there (GitHub only) | Once a day a sheet from below, with Update, Ignore (until the next one) and Later (a day). It never comes on the first day | yes |
+| Android does not allow it to install yet | The sheet says why and opens the switch. Back from it, it goes on by itself | yes |
+| The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
+| Theme or language is changed | It is there at once, and nothing that was open is lost | yes |
 | Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
 
 ## Screens
@@ -35,7 +39,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Compress | Name, ZIP / 7z / TAR, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
 | Tools (More) | Test, repair ZIP, convert, info and comment, rename, favorites, passwords, speed test | One each |
-| Settings, About | Theme, language, updates, privacy | none |
+| Settings | Theme, language, where to extract, the first kind of archive, updates, what is new, feedback | none |
+| About | Version, source code, privacy, licenses, the last crash report | none |
 
 ## What is saved
 | Thing | What it holds | Until when | Leaves the phone? |
@@ -44,7 +49,8 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | Passwords | Only ticked ones, encrypted, not in backups | Removed by the person | No |
 | Job list | Names and state of jobs, only in the memory of the app | The list is cleared, or the app is closed | No |
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
-| Crash report | Error text without file names | Sent or deleted | Only with one tap |
+| Crash report | The last one: error text without file names | Deleted, or the next one | Only with one tap |
+| Updates | The number and news of the newest version, and when it asked | The next answer | It asks GitHub for that number, and nothing else. Not in the Play version |
 
 ## Look
 From: film A, chosen 2026-12-30 (`docs/design/film-light.js`, `film-dark.js`)
@@ -71,6 +77,8 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 ## Decided for you
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
 - Opens: RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ISO. Makes: ZIP, 7z, TAR (also GZ, XZ).
+- Two builds, `github` and `play`. Only `github` has the internet and the permission to install updates.
+- "Extract to" has two answers: a new folder beside the archive, or ask each time. Loose files in a folder are not offered, because they cannot be told apart later.
 - Originals stay after compressing, unless "Delete originals" is ticked for that job.
 - Engine: 7-Zip 26.07 through 7-Zip-JBinding, built from the source (`engine/README.md`), because the ready Android build has a 7-Zip from 2016.
 
@@ -85,5 +93,6 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 |---|---|---|
 | 0.0.1 | Engine, folders, the archive that opens, extract, passwords, Stop | Tried on a real phone |
 | 0.1.0 | Compress to ZIP, 7z, TAR; split; jobs; notification; long press on the icon | Every line above for them has a test |
-| 0.2.0 | Settings and About, search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
-| 1.0.0 | Google Play and GitHub, updates | Approved and published |
+| 0.1.1 | Settings, About, what is new, updates inside the app | The same |
+| 0.2.0 | Search, opening from another app, Android's own file picker, add and delete inside, test, repair ZIP, convert, info, favorites, saved passwords, speed test | The same |
+| 1.0.0 | Google Play and GitHub | Approved and published |

@@ -29,6 +29,7 @@
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all.
 - **Compresses** files and folders to ZIP, 7z or TAR, with a password, in parts, and with four levels of strength.
 - **Works in the background.** Jobs run one after the other, and a notification shows how far it is.
+- **Updates itself,** if you want: it shows what is new, and one touch installs it.
 - **Stop** keeps the finished files and removes the half one.
 
 It opens RAR archives but never makes them, because their license does not allow it.
@@ -42,12 +43,13 @@ It opens RAR archives but never makes them, because their license does not allow
 
 ## Privacy
 
-Everything happens on your phone. CleanZip has no access to the internet. After a crash you see a report without names of files, and nothing is sent until you send it.
+Your files never leave your phone. CleanZip uses the internet for one thing: once a day it asks GitHub for the number of the newest version, and it sends nothing about you. You can turn that off in Settings. The version for Google Play has no access to the internet at all. After a crash you see a report without names of files, and nothing is sent until you send it.
 
 | Permission | Why |
 |---|---|
 | All files | To show your folders, and to put files beside their archive |
 | Notifications | To show long work with a Stop button. It works without it too |
+| Internet, install updates | To look for a new version on GitHub and give it to Android, which asks you. Not in the version for Google Play |
 | Work in the background, keep awake | So long work does not break off when the screen goes dark |
 
 ## For developers

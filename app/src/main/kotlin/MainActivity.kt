@@ -1,25 +1,33 @@
 package com.cleanzip.app
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
 import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.quick.jumpFrom
 import com.cleanzip.app.quick.showJumps
+import com.cleanzip.app.settings.inChosenLanguage
 import com.cleanzip.app.ui.theme.AppTheme
-import com.cleanzip.app.ui.theme.Appearance
 
 class MainActivity : ComponentActivity() {
     private val app get() = application as CleanZipApp
+
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(base.inChosenLanguage())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         showJumps(this, MainActivity::class, Jumps.all)
         if (savedInstanceState == null) jump(intent)
-        setContent { AppTheme(Appearance.SYSTEM) { AppRoot(app.desk) } }
+        setContent {
+            val settings by app.settings.state.collectAsStateWithLifecycle()
+            AppTheme(settings.appearance) { AppRoot(app.desk) }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

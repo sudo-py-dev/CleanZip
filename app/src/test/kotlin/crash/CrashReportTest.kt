@@ -2,10 +2,12 @@ package com.cleanzip.app.crash
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 class CrashReportTest {
@@ -25,5 +27,15 @@ class CrashReportTest {
         val first = RuntimeException()
         first.initCause(RuntimeException(first))
         assertTrue(crashReport(first, "").isNotEmpty())
+    }
+
+    @Test
+    fun `the last report waits until it is deleted`() {
+        val app = RuntimeEnvironment.getApplication()
+        Crashes(app).keep("first")
+        Crashes(app).keep("second")
+        assertEquals("second", Crashes(app).last)
+        Crashes(app).forget()
+        assertNull(Crashes(app).last)
     }
 }

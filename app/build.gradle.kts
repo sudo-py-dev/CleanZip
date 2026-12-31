@@ -15,8 +15,8 @@ android {
         applicationId = "com.cleanzip.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.1.1"
         buildConfigField("String", "LANGUAGES", "\"${languages.joinToString(",")}\"")
     }
     androidResources {
@@ -55,6 +55,11 @@ android {
             signingConfig = signingConfigs.getByName("preview")
         }
     }
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") { isDefault = true } // looks for updates by itself
+        create("play") // Google Play does that, so this one has no internet
+    }
     lint {
         warningsAsErrors = true
         // why: a new version somewhere must not turn our checks red. Dependabot tells about it
@@ -74,6 +79,35 @@ android {
             it.systemProperty("looks", providers.gradleProperty("looks").getOrElse(""))
         }
     }
+}
+
+/** The news and the licenses, word for word as in the project, so that the app can show them. */
+abstract class Texts : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val from: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val into: DirectoryProperty
+
+    @get:Inject
+    abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun copy() {
+        files.sync {
+            from(this@Texts.from)
+            into(this@Texts.into.dir("texts"))
+        }
+    }
+}
+
+val texts by tasks.registering(Texts::class) {
+    from.from(rootProject.files("CHANGELOG.md", "LICENSE"), rootProject.fileTree("licenses"))
+}
+
+androidComponents {
+    onVariants { it.sources.assets?.addGeneratedSourceDirectory(texts, Texts::into) }
 }
 
 kotlin {
