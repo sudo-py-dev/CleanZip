@@ -1,4 +1,4 @@
-package com.cleanzip.app.live
+package com.cleanzip.app.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -6,6 +6,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
@@ -30,7 +35,11 @@ internal fun LineIcon(
     name: String,
     onClick: () -> Unit,
 ) = IconButton(onClick, Modifier.size(Size.touchMin).semantics { contentDescription = name }) {
-    val ends = lines.ends.map { animateFloatAsState(it, Motion.open(), label = "line") }
+    val turns = LocalArrival.current?.turnsMenu == true
+    // why: the first picture is the icon of the page before, and then it turns
+    var shown by remember { mutableStateOf(if (turns) lines.other else lines) }
+    LaunchedEffect(lines) { shown = lines }
+    val ends = shown.ends.map { animateFloatAsState(it, Motion.open(), label = "line") }
     val color = LocalContentColor.current
     Canvas(Modifier.size(Size.icon)) {
         val one = size.width / BOX
@@ -42,5 +51,8 @@ internal fun LineIcon(
         for (n in ends.indices step 4) drawLine(color, at(n), at(n + 2), one * 2, StrokeCap.Round)
     }
 }
+
+/** What it was on the page before. */
+private val Lines.other get() = if (this == Lines.MENU) Lines.BACK else Lines.MENU
 
 private const val BOX = 24f

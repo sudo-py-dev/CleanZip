@@ -8,7 +8,6 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.jobs.howFar
 import com.cleanzip.app.jobs.titleOf
 import com.cleanzip.app.live.BarActions
-import com.cleanzip.app.live.Lines
 import com.cleanzip.app.live.Live
 import com.cleanzip.app.live.LiveBar
 import com.cleanzip.app.live.ParcelTool
@@ -16,6 +15,7 @@ import com.cleanzip.app.live.PlainTool
 import com.cleanzip.app.live.Stage
 import com.cleanzip.app.live.Tool
 import com.cleanzip.app.live.stage
+import com.cleanzip.app.ui.Lines
 
 /** The bar of the list and of an archive, with the same tools in the same places. */
 @Composable

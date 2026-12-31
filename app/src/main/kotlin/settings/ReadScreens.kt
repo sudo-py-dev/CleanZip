@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.AppCard
 import com.cleanzip.app.ui.EnglishText
+import com.cleanzip.app.ui.NewPoint
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.RowsCard
@@ -47,7 +48,7 @@ fun NewsScreen(onBack: () -> Unit) {
             items(news, { it.version }) { one ->
                 AppCard {
                     Text(one.version, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                    one.points.forEach { EnglishText(it, style = MaterialTheme.typography.bodyLarge) }
+                    one.points.forEach { NewPoint(it) }
                 }
             }
         }

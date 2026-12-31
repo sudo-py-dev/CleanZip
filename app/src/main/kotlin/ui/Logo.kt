@@ -22,7 +22,7 @@ private const val ROUND = 23 // percent, so it looks the same in every size
 fun Logo(
     size: Dp,
     modifier: Modifier = Modifier,
-) = Box(modifier.size(size).clip(RoundedCornerShape(ROUND)), Alignment.Center) {
+) = Box(modifier.popsIn().size(size).clip(RoundedCornerShape(ROUND)), Alignment.Center) {
     val whole = Modifier.requiredSize(size * HIDDEN_PART)
     Image(painterResource(R.drawable.ic_launcher_background), null, whole)
     Image(painterResource(R.drawable.ic_launcher_foreground), null, whole)

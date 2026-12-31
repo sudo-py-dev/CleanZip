@@ -42,6 +42,8 @@ import androidx.compose.ui.zIndex
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.ui.BarTitle
+import com.cleanzip.app.ui.LineIcon
+import com.cleanzip.app.ui.Lines
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space

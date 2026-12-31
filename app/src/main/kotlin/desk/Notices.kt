@@ -1,19 +1,27 @@
 package com.cleanzip.app.desk
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Problem
+import com.cleanzip.app.ui.popsIn
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.theme.Size
+import com.cleanzip.app.ui.theme.Space
 
 @Composable
 internal fun NoticeLine(notice: Notice) {
@@ -23,12 +31,22 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.Changed ||
             (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
-    Text(
-        textOf(notice),
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        if (isCalm) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-        textAlign = TextAlign.Center,
-    )
+    val colors = MaterialTheme.colorScheme
+    val isDone = isCalm && notice !is Notice.Stopped && notice !is Notice.Unfinished
+    val (icon, tint) =
+        when {
+            isDone -> R.drawable.ic_check to colors.tertiary
+            isCalm -> R.drawable.ic_info to colors.onSurfaceVariant
+            else -> R.drawable.ic_error to colors.error
+        }
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(icon), null, Modifier.popsIn(notice).size(Size.iconSmall), tint)
+        Text(
+            textOf(notice),
+            Modifier.weight(1f, fill = false).semantics { liveRegion = LiveRegionMode.Polite },
+            if (isCalm) colors.onSurfaceVariant else colors.error,
+        )
+    }
 }
 
 @Composable

@@ -39,6 +39,7 @@ import com.cleanzip.app.settings.SettingsScreen
 import com.cleanzip.app.settings.chooseLanguage
 import com.cleanzip.app.settings.chosenLanguage
 import com.cleanzip.app.settings.parts
+import com.cleanzip.app.ui.Stage
 import com.cleanzip.app.ui.theme.Appearance
 import java.io.File
 
@@ -73,37 +74,41 @@ internal fun SettingsPart(onLeave: () -> Unit) {
     val onLink = { page: String -> hasNoBrowser = !context.browse(page) }
     SideEffect { Place.screen = room.name }
     BackHandler(onBack = onBack)
-    // Each one is as it was, also how far it was scrolled
-    rememberSaveableStateHolder().SaveableStateProvider(room) {
-        when (room) {
-            Room.SETTINGS -> TheSettings(hasNoBrowser, onLink, { room = it }, onBack)
-            Room.PASSWORDS -> PasswordsPart(onBack)
-            Room.OPENERS -> OpenersPart(onBack)
-            Room.EXTRACTING -> TheExtracting(onBack)
-            Room.HELP -> HelpScreen(onBack)
-            Room.NEWS -> NewsScreen(onBack)
-            Room.ABOUT -> {
-                val actions =
-                    AboutActions(
-                        onSource = { onLink(REPOSITORY) },
-                        onPrivacy = { room = Room.PRIVACY },
-                        onLicenses = { room = Room.LICENSES },
-                        onCrashes = { room = Room.CRASHES },
-                        onBack = onBack,
+    val steps = remember(room) { generateSequence(room) { it.before }.count() }
+    val rooms = rememberSaveableStateHolder()
+    Stage(room, steps) {
+        // Each one is as it was, also how far it was scrolled
+        rooms.SaveableStateProvider(room) {
+            when (room) {
+                Room.SETTINGS -> TheSettings(hasNoBrowser, onLink, { room = it }, onBack)
+                Room.PASSWORDS -> PasswordsPart(onBack)
+                Room.OPENERS -> OpenersPart(onBack)
+                Room.EXTRACTING -> TheExtracting(onBack)
+                Room.HELP -> HelpScreen(onBack)
+                Room.NEWS -> NewsScreen(onBack)
+                Room.ABOUT -> {
+                    val actions =
+                        AboutActions(
+                            onSource = { onLink(REPOSITORY) },
+                            onPrivacy = { room = Room.PRIVACY },
+                            onLicenses = { room = Room.LICENSES },
+                            onCrashes = { room = Room.CRASHES },
+                            onBack = onBack,
+                        )
+                    AboutScreen(remember { Crashes(context).last != null }, actions, hasNoBrowser)
+                }
+                Room.PRIVACY -> PrivacyScreen(onBack)
+                Room.LICENSES ->
+                    LicensesScreen(
+                        {
+                            part = parts.indexOf(it)
+                            room = Room.LICENSE
+                        },
+                        onBack,
                     )
-                AboutScreen(remember { Crashes(context).last != null }, actions, hasNoBrowser)
+                Room.LICENSE -> LicenseScreen(parts[part], onBack)
+                Room.CRASHES -> CrashesScreen(remember { Crashes(context) }, onBack)
             }
-            Room.PRIVACY -> PrivacyScreen(onBack)
-            Room.LICENSES ->
-                LicensesScreen(
-                    {
-                        part = parts.indexOf(it)
-                        room = Room.LICENSE
-                    },
-                    onBack,
-                )
-            Room.LICENSE -> LicenseScreen(parts[part], onBack)
-            Room.CRASHES -> CrashesScreen(remember { Crashes(context) }, onBack)
         }
     }
 }

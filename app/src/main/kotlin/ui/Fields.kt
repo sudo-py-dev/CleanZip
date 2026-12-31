@@ -1,5 +1,7 @@
 package com.cleanzip.app.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -28,6 +31,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
+import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -55,13 +59,17 @@ private fun OneChip(
     modifier: Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val touch = remember { MutableInteractionSource() }
+    val color = if (isChosen) colors.primary else colors.secondaryContainer
+    val ink = if (isChosen) colors.onPrimary else colors.onSecondaryContainer
     Surface(
         isChosen,
         onClick,
-        modifier.semantics { role = Role.RadioButton },
+        modifier.givesWay(touch).semantics { role = Role.RadioButton },
         shape = ControlShape,
-        color = if (isChosen) colors.primary else colors.secondaryContainer,
-        contentColor = if (isChosen) colors.onPrimary else colors.onSecondaryContainer,
+        color = animateColorAsState(color, Motion.calm(), label = "chip").value,
+        contentColor = animateColorAsState(ink, Motion.calm(), label = "word").value,
+        interactionSource = touch,
     ) {
         Row(
             Modifier.heightIn(min = Size.choice).padding(Space.xs, Space.s),

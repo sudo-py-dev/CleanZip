@@ -11,6 +11,9 @@ object Space {
     val m = 12.dp
     val l = 16.dp
     val xl = 24.dp
+
+    /** So far a new page comes from the side. */
+    val way = 56.dp
 }
 
 object Corner {
@@ -58,6 +61,9 @@ object Size {
     val mark = 18.dp
     val check = 22.dp
     val logo = 72.dp
+
+    /** The circle around the picture of an empty page. */
+    val medal = 88.dp
     val picture = 72.dp
 
     /** One tooth of the zipper at the edge of an open archive, and the way to the next one. */
@@ -88,6 +94,9 @@ object Motion {
 
     /** What is done sooner needs no window. */
     const val PATIENCE_MILLIS = 400L
+
+    /** Half a wave of what floats while something is at work. */
+    const val FLOAT_MILLIS = 1_600
 
     /** Colors and whatever must not swing. */
     fun <T> calm() = spring<T>(dampingRatio = 1f, stiffness = 500f)

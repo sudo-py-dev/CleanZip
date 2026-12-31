@@ -25,11 +25,15 @@ import com.cleanzip.app.engine.sizeOf
 import com.cleanzip.app.jobs.JobsActions
 import com.cleanzip.app.jobs.JobsScreen
 import com.cleanzip.app.live.Live
+import com.cleanzip.app.ui.Stage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
 internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP }
+
+private const val COMING = "coming"
+private const val SEARCH = "search"
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -57,45 +61,53 @@ internal fun Screens(desk: Desk) {
     LaunchedEffect(picked.isEmpty()) { if (picked.isEmpty() && screen == Screen.COMPRESS) toFolders() }
     val coming = state.coming
     val found by desk.finding.state.collectAsStateWithLifecycle()
-    when {
-        coming != null -> ComingScreen(coming, desk.visiting::stop)
-        screen == Screen.JOBS -> {
-            SideEffect { Place.screen = "jobs" }
-            BackHandler(onBack = toFolders)
-            val actions =
-                JobsActions(
-                    onOpen = { desk.showMade(it).also { toFolders() } },
-                    onStop = { desk.jobs.stop(it.id) },
-                    onClear = desk.jobs::forgetEnded,
-                    onBack = toFolders,
-                )
-            JobsScreen(state.jobs, actions)
+    val stage =
+        when {
+            coming != null -> COMING
+            screen == Screen.FOLDERS && found != null -> SEARCH
+            else -> screen.name
         }
-        screen == Screen.COMPRESS && picked.isNotEmpty() -> {
-            SideEffect { Place.screen = "compress" }
-            BackHandler(onBack = toFolders)
-            val sources = remember(picked) { picked.toList() }
-            val settings by app.settings.state.collectAsStateWithLifecycle()
-            val stuff = stuffOf(sources, amountOf(sources))
-            CompressScreen(stuff, toFolders, {
-                desk.compressing.start(it)
-                toFolders()
-                askForNotes()
-            }, rememberDraft(stuff, settings.format))
-        }
-        screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-        screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-        screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
-        screen == Screen.SETTINGS || screen == Screen.HELP -> {
-            // Another order, or hidden files: the list is read again
-            val leave = { toFolders().also { desk.refresh() } }
-            if (screen == Screen.HELP) HelpPart(leave) else SettingsPart(leave)
-        }
-        found != null -> found?.let { SearchPart(desk, it, state.notice) }
-        else -> {
-            Files(desk, state, askForNotes, live) { screen = it }
-            if (state.question == null) {
-                UpdateNotice { if (!context.browse(it)) desk.say(Notice.NoApp) }
+    Stage(stage, if (stage == Screen.FOLDERS.name) 0 else 1, home = Screen.FOLDERS.name) {
+        when {
+            coming != null -> ComingScreen(coming, desk.visiting::stop)
+            screen == Screen.JOBS -> {
+                SideEffect { Place.screen = "jobs" }
+                BackHandler(onBack = toFolders)
+                val actions =
+                    JobsActions(
+                        onOpen = { desk.showMade(it).also { toFolders() } },
+                        onStop = { desk.jobs.stop(it.id) },
+                        onClear = desk.jobs::forgetEnded,
+                        onBack = toFolders,
+                    )
+                JobsScreen(state.jobs, actions)
+            }
+            screen == Screen.COMPRESS && picked.isNotEmpty() -> {
+                SideEffect { Place.screen = "compress" }
+                BackHandler(onBack = toFolders)
+                val sources = remember(picked) { picked.toList() }
+                val settings by app.settings.state.collectAsStateWithLifecycle()
+                val stuff = stuffOf(sources, amountOf(sources))
+                CompressScreen(stuff, toFolders, {
+                    desk.compressing.start(it)
+                    toFolders()
+                    askForNotes()
+                }, rememberDraft(stuff, settings.format))
+            }
+            screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
+            screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
+            screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
+            screen == Screen.SETTINGS || screen == Screen.HELP -> {
+                // Another order, or hidden files: the list is read again
+                val leave = { toFolders().also { desk.refresh() } }
+                if (screen == Screen.HELP) HelpPart(leave) else SettingsPart(leave)
+            }
+            found != null -> found?.let { SearchPart(desk, it, state.notice) }
+            else -> {
+                Files(desk, state, askForNotes, live) { screen = it }
+                if (state.question == null) {
+                    UpdateNotice { if (!context.browse(it)) desk.say(Notice.NoApp) }
+                }
             }
         }
     }

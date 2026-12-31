@@ -1,6 +1,7 @@
 package com.cleanzip.app.tools
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +21,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Facts
+import com.cleanzip.app.files.Kind
+import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.Sheet
+import com.cleanzip.app.ui.popsIn
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -35,7 +39,10 @@ fun FactsSheet(
     onClose: () -> Unit,
 ) = Sheet(onClose) {
     Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(Space.m)) {
-        Text(together(name), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        Row(Modifier, Arrangement.spacedBy(Space.m), Alignment.CenterVertically) {
+            Box(Modifier.popsIn()) { KindIcon(Kind.ARCHIVE) }
+            Text(together(name), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
         Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
             Line(stringResource(R.string.kind), facts.format)
             Line(stringResource(R.string.content), howMany(facts))

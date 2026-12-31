@@ -3,8 +3,6 @@ package com.cleanzip.app
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,10 +27,10 @@ import com.cleanzip.app.opening.Step
 import com.cleanzip.app.opening.endingOf
 import com.cleanzip.app.opening.typeByName
 import com.cleanzip.app.settings.SettingsStore
+import com.cleanzip.app.ui.Ask
 import com.cleanzip.app.ui.QuietButton
 import com.cleanzip.app.ui.SmoothBar
 import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.CoroutineScope
@@ -158,18 +156,17 @@ private fun TakingDialog(
 internal fun Taking(
     taking: Coming,
     onStop: () -> Unit,
-) = AlertDialog(
-    onDismissRequest = {},
-    title = { Text(short(taking.name)) },
-    text = {
-        Column(verticalArrangement = Arrangement.spacedBy(Space.l)) {
-            Text(stringResource(R.string.taking_out))
-            SmoothBar(taking.part ?: 0f)
-        }
-    },
-    confirmButton = { QuietButton(stringResource(R.string.stop), onStop) },
-    shape = RoundedCornerShape(Corner.sheet),
-)
+) = Ask(
+    R.drawable.ic_extract,
+    short(taking.name),
+    {},
+    { QuietButton(stringResource(R.string.stop), onStop) },
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Space.l)) {
+        Text(stringResource(R.string.taking_out))
+        SmoothBar(taking.part ?: 0f)
+    }
+}
 
 /** In Settings: which app always opens which files. */
 @Composable

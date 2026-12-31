@@ -2,10 +2,8 @@ package com.cleanzip.app.desk
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -23,12 +21,12 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Choice
+import com.cleanzip.app.ui.Ask
 import com.cleanzip.app.ui.PasswordField
 import com.cleanzip.app.ui.QuietButton
 import com.cleanzip.app.ui.TickRow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Space
 
 class QuestionActions(
@@ -53,15 +51,17 @@ fun QuestionDialog(
     is Question.Change -> ChangeDialog(question, actions.onLeave)
     is Question.Delete -> DeleteDialog(question, actions.onLeave)
     is Question.Huge ->
-        AlertDialog(
-            onDismissRequest = actions.onLeave,
-            title = { Text(stringResource(R.string.huge)) },
-            text = { Text(stringResource(R.string.huge_about, sizeText(question.size))) },
-            confirmButton = { QuietButton(stringResource(R.string.go_on), actions.onHuge) },
-            dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
-            shape = RoundedCornerShape(Corner.sheet),
-        )
+        Ask(
+            R.drawable.ic_warning,
+            stringResource(R.string.huge),
+            actions.onLeave,
+            { QuietButton(stringResource(R.string.go_on), actions.onHuge) },
+            { Cancel(actions.onLeave) },
+        ) { Text(stringResource(R.string.huge_about, sizeText(question.size))) }
 }
+
+@Composable
+private fun Cancel(onLeave: () -> Unit) = QuietButton(stringResource(R.string.cancel), onLeave)
 
 @Composable
 private fun ChangeDialog(
@@ -71,32 +71,21 @@ private fun ChangeDialog(
     val count = question.deletes
     val isDeleting = count > 0
     val button = if (question.isCopy) R.string.make_copy else R.string.delete
-    AlertDialog(
-        onDismissRequest = onLeave,
-        title = {
-            Text(
-                when {
-                    question.isCopy -> stringResource(R.string.copy_title)
-                    else -> pluralStringResource(R.plurals.delete_title, count, count)
-                },
-            )
-        },
-        text = {
-            Text(
-                stringResource(
-                    when {
-                        !question.isCopy -> R.string.delete_about
-                        isDeleting -> R.string.copy_without
-                        else -> R.string.copy_with
-                    },
-                    short(question.name),
-                ),
-            )
-        },
-        confirmButton = { QuietButton(stringResource(button), question.go) },
-        dismissButton = { QuietButton(stringResource(R.string.cancel), onLeave) },
-        shape = RoundedCornerShape(Corner.sheet),
-    )
+    val title = if (question.isCopy) null else pluralStringResource(R.plurals.delete_title, count, count)
+    val about =
+        when {
+            !question.isCopy -> R.string.delete_about
+            isDeleting -> R.string.copy_without
+            else -> R.string.copy_with
+        }
+    Ask(
+        if (question.isCopy) R.drawable.ic_copy else R.drawable.ic_delete,
+        title ?: stringResource(R.string.copy_title),
+        onLeave,
+        { QuietButton(stringResource(button), question.go) },
+        { Cancel(onLeave) },
+        isGrave = !question.isCopy,
+    ) { Text(stringResource(about, short(question.name))) }
 }
 
 @Composable
@@ -110,28 +99,24 @@ private fun PasswordDialog(
     val send = { if (typed.text.isNotEmpty()) actions.onPassword(typed.text.toString(), keeps) }
     val onSaved = actions.onSaved.takeIf { !wasWrong }
     LaunchedEffect(Unit) { if (onSaved == null) focus.requestFocus() else onSaved() }
-    AlertDialog(
-        onDismissRequest = actions.onLeave,
-        title = { Text(stringResource(R.string.is_locked)) },
-        text = {
-            val error = if (wasWrong) stringResource(R.string.wrong_password) else null
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus))
-                if (actions.canKeep) {
-                    TickRow(stringResource(R.string.remember_password), keeps, inset = Space.none) {
-                        keeps =
-                            it
-                    }
-                }
-                if (onSaved != null) {
-                    QuietButton(stringResource(R.string.use_saved), onSaved, icon = R.drawable.ic_key)
-                }
+    Ask(
+        R.drawable.ic_lock,
+        stringResource(R.string.is_locked),
+        actions.onLeave,
+        { QuietButton(stringResource(R.string.unlock), send) },
+        { Cancel(actions.onLeave) },
+    ) {
+        val error = if (wasWrong) stringResource(R.string.wrong_password) else null
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            PasswordField(typed, error, wasWrong, send, Modifier.focusRequester(focus), hasLock = false)
+            if (actions.canKeep) {
+                TickRow(stringResource(R.string.remember_password), keeps, inset = Space.none) { keeps = it }
             }
-        },
-        confirmButton = { QuietButton(stringResource(R.string.unlock), send) },
-        dismissButton = { QuietButton(stringResource(R.string.cancel), actions.onLeave) },
-        shape = RoundedCornerShape(Corner.sheet),
-    )
+            if (onSaved != null) {
+                QuietButton(stringResource(R.string.use_saved), onSaved, icon = R.drawable.ic_key)
+            }
+        }
+    }
 }
 
 /** A touch beside it does nothing: a file of the person is at stake, so they have to choose. */
@@ -141,29 +126,24 @@ private fun SameNameDialog(
     onStop: () -> Unit,
 ) {
     var isForAll by rememberSaveable { mutableStateOf(false) } // why: Compose keeps it in here
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(stringResource(R.string.same_name)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.same_name_about, short(question.name)))
-                TickRow(stringResource(R.string.same_for_all), isForAll, inset = Space.none) { isForAll = it }
+    val answers = @Composable {
+        Column(horizontalAlignment = Alignment.End) {
+            listOf(
+                Choice.KEEP_BOTH to R.string.keep_both,
+                Choice.REPLACE to R.string.replace,
+                Choice.SKIP to R.string.skip,
+            ).forEach { (choice, text) ->
+                QuietButton(stringResource(text), { question.answer(Answer(choice, isForAll)) })
             }
-        },
-        confirmButton = {
-            Column(horizontalAlignment = Alignment.End) {
-                listOf(
-                    Choice.KEEP_BOTH to R.string.keep_both,
-                    Choice.REPLACE to R.string.replace,
-                    Choice.SKIP to R.string.skip,
-                ).forEach { (choice, text) ->
-                    QuietButton(stringResource(text), { question.answer(Answer(choice, isForAll)) })
-                }
-                QuietButton(stringResource(R.string.stop), onStop)
-            }
-        },
-        shape = RoundedCornerShape(Corner.sheet),
-    )
+            QuietButton(stringResource(R.string.stop), onStop)
+        }
+    }
+    Ask(R.drawable.ic_file, stringResource(R.string.same_name), {}, answers) {
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Text(stringResource(R.string.same_name_about, short(question.name)))
+            TickRow(stringResource(R.string.same_for_all), isForAll, inset = Space.none) { isForAll = it }
+        }
+    }
 }
 
 /** Files of the phone. Nothing brings them back, so it says how many. */
@@ -180,12 +160,12 @@ private fun DeleteDialog(
             pluralStringResource(R.plurals.delete_items, count, count)
         }
     val about = if (question.hasFolders) R.string.delete_with_folders else R.string.delete_from_phone
-    AlertDialog(
-        onDismissRequest = onLeave,
-        title = { Text(title) },
-        text = { Text(stringResource(about)) },
-        confirmButton = { QuietButton(stringResource(R.string.delete), question.go) },
-        dismissButton = { QuietButton(stringResource(R.string.cancel), onLeave) },
-        shape = RoundedCornerShape(Corner.sheet),
-    )
+    Ask(
+        R.drawable.ic_delete,
+        title,
+        onLeave,
+        { QuietButton(stringResource(R.string.delete), question.go) },
+        { Cancel(onLeave) },
+        isGrave = true,
+    ) { Text(stringResource(about)) }
 }

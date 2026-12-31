@@ -1,17 +1,13 @@
 package com.cleanzip.app
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -20,11 +16,11 @@ import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Coming
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.files.incoming
+import com.cleanzip.app.ui.BigIcon
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Centered
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.theme.Size
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -63,12 +59,7 @@ internal fun ComingScreen(
         },
     ) { modifier ->
         Centered(modifier) {
-            Icon(
-                painterResource(R.drawable.ic_archive),
-                null,
-                Modifier.size(Size.logo),
-                MaterialTheme.colorScheme.primary,
-            )
+            BigIcon(R.drawable.ic_archive, isAtWork = true)
             Text(
                 stringResource(R.string.fetching),
                 textAlign = TextAlign.Center,

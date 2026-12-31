@@ -2,6 +2,7 @@ package com.cleanzip.app.jobs
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -15,16 +16,17 @@ import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.textOf
 import com.cleanzip.app.ui.ButtonJob
+import com.cleanzip.app.ui.ChangingIcon
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.SmoothBar
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
+import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
 class JobsActions(
@@ -89,7 +91,7 @@ private fun JobRow(
         IconAction(R.drawable.ic_close, text) { actions.onStop(job) }
     }
     ThingRow(
-        { PlainIcon(icon, color) },
+        { ChangingIcon(icon, null, Modifier.size(Size.icon), color) },
         job.file.name,
         null,
         modifier.then(open),

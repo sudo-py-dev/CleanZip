@@ -5,25 +5,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.cleanzip.app.BuildConfig
 import com.cleanzip.app.R
-import com.cleanzip.app.ui.EnglishText
 import com.cleanzip.app.ui.Logo
+import com.cleanzip.app.ui.NewPoint
 import com.cleanzip.app.ui.Sheet
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -95,13 +92,7 @@ private fun News(news: List<String>) =
             style = MaterialTheme.typography.labelLarge,
         )
         news.ifEmpty { listOf(stringResource(R.string.update_no_news)) }.forEach {
-            Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-                val colors = MaterialTheme.colorScheme
-                Surface(shape = CircleShape, color = colors.secondaryContainer, contentColor = colors.secondary) {
-                    Icon(painterResource(R.drawable.ic_check), null, Modifier.size(Size.icon).padding(Space.xs))
-                }
-                EnglishText(it, Modifier.weight(1f), MaterialTheme.typography.bodyLarge)
-            }
+            NewPoint(it)
         }
     }
 

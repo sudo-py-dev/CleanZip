@@ -29,6 +29,7 @@ import com.cleanzip.app.inside.Node
 import com.cleanzip.app.inside.Tree
 import com.cleanzip.app.live.Live
 import com.cleanzip.app.settings.ExtractTo
+import com.cleanzip.app.ui.Stage
 import kotlinx.coroutines.launch
 
 /** The folders, and the archive that is open in them. */
@@ -92,19 +93,27 @@ internal fun Files(
     val way = wayTo(state.folder)
     SideEffect { Place.screen = if (node != null) "inside" else "folders" }
     CompositionLocalProvider(LocalListing provides settings.listing) {
-        if (node != null) {
-            val up = { inside = above(node.path, start = opened.inside.start) }
-            BackHandler(onBack = up)
-            InsideScreen(node, state, way, actions, usable(state), live, up)
-        } else {
-            BackHandler(opened != null || state.picked != null || canGoUp) { desk.back() }
-            SidePart(drawer, desk, state, { onScreen(Screen.HELP) }) {
-                FoldersScreen(way, state, actions, usable(state), live)
+        // A folder inside of an archive is deeper than any folder of the phone
+        val depth = stepsOf(state.folder?.path) + if (node == null) 0 else INSIDE + stepsOf(node.path)
+        Stage(state.folder to node?.path, depth) {
+            if (node != null) {
+                val up = { inside = above(node.path, start = opened.inside.start) }
+                BackHandler(onBack = up)
+                InsideScreen(node, state, way, actions, usable(state), live, up)
+            } else {
+                BackHandler(opened != null || state.picked != null || canGoUp) { desk.back() }
+                SidePart(drawer, desk, state, { onScreen(Screen.HELP) }) {
+                    FoldersScreen(way, state, actions, usable(state), live)
+                }
             }
         }
     }
     over?.let { now -> ToolsOver(now, desk, state) { over = null } }
 }
+
+private fun stepsOf(path: String?) = path.orEmpty().split('/').count { it.isNotEmpty() }
+
+private const val INSIDE = 1_000
 
 /** Null: out of the archive, back to the list, which shows the start itself when that is short. */
 internal fun above(

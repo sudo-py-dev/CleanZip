@@ -107,6 +107,7 @@ From: "A with 1", chosen 2026-12-31 (`docs/design/winrar-list.png`, `winrar-menu
 Style: flat, lines from edge to edge, a cobalt bar with small icons, square corners; light and dark
 Its own thing: the archive that opens inside the list. It shows what is in it and how far the work is. One touch opens or closes it
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
+Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that springs in. It floats only while something is at work
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
@@ -157,5 +158,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.4.2 | Hebrew names in old archives | The same |
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
-| 0.6.0 | Makes TAR.GZ and TAR.XZ | Every line above for them has a test |
+| 0.6.0 | Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
 | 1.0.0 | Google Play too | Approved and published |

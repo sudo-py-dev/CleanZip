@@ -25,16 +25,37 @@ internal fun Question(
     when (asked) {
         Asked.THEME -> {
             val choices = Appearance.entries.map { it to stringResource(it.label) }
-            ChoiceDialog(stringResource(R.string.theme), choices, settings.appearance, actions.onAppearance, onClose)
+            ChoiceDialog(
+                R.drawable.ic_palette,
+                stringResource(R.string.theme),
+                choices,
+                settings.appearance,
+                actions.onAppearance,
+                onClose,
+            )
         }
         Asked.LANGUAGE -> {
             val choices = (listOf("") + languages).map { it to nameOrPhone(it) }
-            ChoiceDialog(stringResource(R.string.language), choices, settings.language, actions.onLanguage, onClose)
+            ChoiceDialog(
+                R.drawable.ic_language,
+                stringResource(R.string.language),
+                choices,
+                settings.language,
+                actions.onLanguage,
+                onClose,
+            )
         }
         Asked.SORT -> {
             val choices = SortBy.entries.map { it to stringResource(it.label) }
             val choose = { sort: SortBy -> change { it.copy(look = it.look.copy(sort = sort)) } }
-            ChoiceDialog(stringResource(R.string.sort_files), choices, listing.look.sort, choose, onClose)
+            ChoiceDialog(
+                R.drawable.ic_sort,
+                stringResource(R.string.sort_files),
+                choices,
+                listing.look.sort,
+                choose,
+                onClose,
+            )
         }
         Asked.SHOWS -> {
             val ticks =
@@ -47,17 +68,31 @@ internal fun Question(
                         change { it.copy(look = it.look.copy(hasHidden = on)) }
                     },
                 )
-            TicksDialog(stringResource(R.string.shows), ticks, onClose)
+            TicksDialog(R.drawable.ic_list, stringResource(R.string.shows), ticks, onClose)
         }
         Asked.FIRST -> {
             val choices = FirstFolder.entries.map { it to stringResource(it.label) }
             val choose = { first: FirstFolder -> change { it.copy(first = first) } }
-            ChoiceDialog(stringResource(R.string.first_folder), choices, listing.first, choose, onClose)
+            ChoiceDialog(
+                R.drawable.ic_home,
+                stringResource(R.string.first_folder),
+                choices,
+                listing.first,
+                choose,
+                onClose,
+            )
         }
         Asked.FORMAT -> {
             val choices = Format.entries.map { it to it.title }
             val choose = { format: Format -> actions.onChange { it.copy(format = format) } }
-            ChoiceDialog(stringResource(R.string.compress_as), choices, settings.format, choose, onClose)
+            ChoiceDialog(
+                R.drawable.ic_package,
+                stringResource(R.string.compress_as),
+                choices,
+                settings.format,
+                choose,
+                onClose,
+            )
         }
     }
 }

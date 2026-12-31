@@ -45,7 +45,7 @@ app/src/main/kotlin/
   settings/                 what a person chose (SettingsStore), Settings, About, History, and what can be read there: news, privacy, licenses
   access/                   the access to the files
   crash/                    the screen after a crash, in a process of its own. Crashes keeps the last report for About
-  ui/                       parts used by two screens or more, and theme/
+  ui/                       parts used by two screens or more, and theme/. Stage and Arrive bring in a page, Ask is every question
 app/src/github/             updates inside the app, with the internet. app/src/play/ has the same functions, empty
 ```
 

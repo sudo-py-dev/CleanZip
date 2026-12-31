@@ -1,5 +1,8 @@
 package com.cleanzip.app.folders
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,6 +19,7 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.NameRow
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.short
+import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
 import java.io.File
 
@@ -34,11 +38,13 @@ internal fun Favorites(
         IconAction(icon, text) { isChanging = !isChanging }
     }
     Group(stringResource(R.string.favorites), if (hasSome) end else null) {
-        side.favorites.forEach { (folder, way) ->
-            val remove = stringResource(R.string.remove, short(way.name))
-            val control =
-                @Composable { if (isChanging) IconAction(R.drawable.ic_close, remove) { actions.onRemove(folder) } }
-            NameRow(R.drawable.ic_star, way.name, control = control, place = way.above, onClick = go(folder))
+        Column(Modifier.animateContentSize(Motion.calm())) {
+            side.favorites.forEach { (folder, way) ->
+                val remove = stringResource(R.string.remove, short(way.name))
+                val control =
+                    @Composable { if (isChanging) IconAction(R.drawable.ic_close, remove) { actions.onRemove(folder) } }
+                NameRow(R.drawable.ic_star, way.name, control = control, place = way.above, onClick = go(folder))
+            }
         }
         if (!hasSome) Quiet(stringResource(R.string.no_favorites))
         if (side.here != null) {
@@ -61,9 +67,12 @@ internal fun Recent(
     }
     Group(stringResource(R.string.history), if (places.isEmpty()) null else end) {
         if (places.isEmpty()) Quiet(stringResource(R.string.no_history))
-        if (!isOpen) return@Group
-        places.forEach { (place, way) ->
-            NameRow(R.drawable.ic_history, way.name, control = {}, place = way.above, onClick = go(place))
+        AnimatedVisibility(isOpen) {
+            Column {
+                places.forEach { (place, way) ->
+                    NameRow(R.drawable.ic_history, way.name, control = {}, place = way.above, onClick = go(place))
+                }
+            }
         }
     }
 }

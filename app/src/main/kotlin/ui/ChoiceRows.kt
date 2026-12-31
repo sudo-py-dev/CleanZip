@@ -1,5 +1,6 @@
 package com.cleanzip.app.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,9 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +26,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.cleanzip.app.R
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -98,17 +96,12 @@ class Tick(
 
 @Composable
 fun TicksDialog(
+    @DrawableRes icon: Int,
     title: String,
     ticks: List<Tick>,
     onClose: () -> Unit,
-) = AlertDialog(
-    onDismissRequest = onClose,
-    title = { Text(title) },
-    text = {
-        Column(Modifier.verticalScroll(rememberScrollState())) {
-            ticks.forEach { TickRow(it.text, it.isOn, inset = Space.none, onTurn = it.onTurn) }
-        }
-    },
-    confirmButton = { QuietButton(stringResource(R.string.done), onClose) },
-    shape = RoundedCornerShape(Corner.sheet),
-)
+) = Ask(icon, title, onClose, { QuietButton(stringResource(R.string.done), onClose) }) {
+    Column(Modifier.verticalScroll(rememberScrollState())) {
+        ticks.forEach { TickRow(it.text, it.isOn, inset = Space.none, onTurn = it.onTurn) }
+    }
+}

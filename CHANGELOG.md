@@ -5,6 +5,7 @@
 - Makes TAR.GZ and TAR.XZ, for Linux and Mac.
 - Opens a TAR.GZ that was cut into parts.
 - A new name for a TAR.GZ keeps its whole ending.
+- Every page, question and message moves to its place, with a clean icon.
 
 ## 0.5.1
 

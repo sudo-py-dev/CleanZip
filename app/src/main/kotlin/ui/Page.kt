@@ -1,5 +1,6 @@
 package com.cleanzip.app.ui
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
 import com.cleanzip.app.R
+import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -63,19 +65,28 @@ fun Page(
     val under: (@Composable ColumnScope.() -> Unit)? = foot ?: bottom?.let { { Buttons(it) } }
     val free = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
     val sides = WindowInsets.safeDrawing.only(if (under == null) free else WindowInsetsSides.Horizontal)
-    Box(Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(sides), Alignment.TopCenter) {
+    Box(
+        Modifier
+            .weight(1f)
+            .fillMaxWidth()
+            .windowInsetsPadding(sides)
+            .arrives(),
+        Alignment.TopCenter,
+    ) {
         content(most.fillMaxSize())
     }
     if (under == null) return@Column
     HorizontalDivider()
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(free)), content = under)
+        val low = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(free))
+        // Makes room for what comes, and never jumps
+        val grows = low.animateContentSize(Motion.calm())
+        Column(if (foot == null) grows.risesUp() else grows, content = under)
     }
 }
 
 @Composable
-private fun BackArrow(onBack: () -> Unit) =
-    IconAction(R.drawable.ic_arrow_back, stringResource(R.string.back), onClick = onBack)
+private fun BackArrow(onBack: () -> Unit) = LineIcon(Lines.BACK, stringResource(R.string.back), onBack)
 
 /** With big text the title has its own line under the icons, or no word of it could be read. */
 @Composable
@@ -97,11 +108,20 @@ private fun Bar(
             if (isLower) {
                 Spacer(Modifier.weight(1f))
             } else {
-                BarTitle(title, Modifier.weight(1f).padding(start = if (start == null) Space.m else Space.s))
+                BarTitle(title, Modifier.weight(1f).padding(start = if (start == null) Space.m else Space.s).arrives())
             }
             end?.invoke(this)
         }
-        if (isLower) BarTitle(title, Modifier.fillMaxWidth().padding(horizontal = Space.l).padding(bottom = Space.s))
+        if (isLower) {
+            BarTitle(
+                title,
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Space.l)
+                    .padding(bottom = Space.s)
+                    .arrives(),
+            )
+        }
     }
 }
 

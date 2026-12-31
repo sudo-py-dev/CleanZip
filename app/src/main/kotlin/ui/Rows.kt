@@ -1,6 +1,11 @@
 package com.cleanzip.app.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -11,9 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -32,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import com.cleanzip.app.R
-import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -84,10 +86,11 @@ fun NameRow(
     @DrawableRes icon: Int,
     name: String,
     control: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     place: String? = null,
     value: String? = null,
     onClick: () -> Unit,
-) = Pressed(icon, R.drawable.ic_chevron_right, control, Modifier, onClick) {
+) = Pressed(icon, R.drawable.ic_chevron_right, control, modifier, onClick) {
     NameLine(name)
     if (place != null) PlaceOf(place)
     if (value != null) About(value)
@@ -95,7 +98,11 @@ fun NameRow(
 
 @Composable
 private fun About(text: String) =
-    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+    AnimatedContent(
+        text,
+        transitionSpec = { (fadeIn() + slideInVertically { it / 2 }) togetherWith fadeOut() },
+        label = "value",
+    ) { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
 
 @Composable
 private fun Pressed(
@@ -142,24 +149,19 @@ fun SwitchRow(
 /** One of a few. A touch chooses and closes. */
 @Composable
 fun <T> ChoiceDialog(
+    @DrawableRes icon: Int,
     title: String,
     choices: List<Pair<T, String>>,
     chosen: T,
     onChoose: (T) -> Unit,
     onClose: () -> Unit,
-) = AlertDialog(
-    onDismissRequest = onClose,
-    title = { Text(title) },
-    text = {
-        Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
-            choices.forEach { (value, name) ->
-                RadioRow(name, value == chosen, inset = Space.none) {
-                    onClose()
-                    onChoose(value)
-                }
+) = Ask(icon, title, onClose, { QuietButton(stringResource(R.string.cancel), onClose) }) {
+    Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
+        choices.forEach { (value, name) ->
+            RadioRow(name, value == chosen, inset = Space.none) {
+                onClose()
+                onChoose(value)
             }
         }
-    },
-    confirmButton = { QuietButton(stringResource(R.string.cancel), onClose) },
-    shape = RoundedCornerShape(Corner.sheet),
-)
+    }
+}

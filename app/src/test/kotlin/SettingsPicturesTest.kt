@@ -1,7 +1,13 @@
 package com.cleanzip.app
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import com.cleanzip.app.crash.Crashes
 import com.cleanzip.app.crash.CrashesScreen
+import com.cleanzip.app.folders.FoldersActions
+import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.passwords.PasswordsScreen
 import com.cleanzip.app.passwords.Shown
 import com.cleanzip.app.settings.AboutActions
@@ -21,6 +27,7 @@ import com.cleanzip.app.settings.SettingsScreen
 import com.cleanzip.app.settings.parts
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
+import com.cleanzip.app.ui.Stage
 import org.junit.Test
 import org.robolectric.RuntimeEnvironment
 
@@ -32,6 +39,28 @@ class SettingsPicturesTest(
         draw("settings") {
             SettingsScreen(Settings(), SettingsActions(), passwords = 2) { UpdateSettings {} }
         }
+
+    /** The menu turns into the arrow while the page comes from the side, and back again. */
+    @Test
+    fun intoSettings() {
+        var isIn by mutableStateOf(false) // why: the test goes on to the next page
+        draw("way-0") {
+            Stage(isIn, if (isIn) 1 else 0, home = false) {
+                if (isIn) {
+                    SettingsScreen(Settings(), SettingsActions(), passwords = 2)
+                } else {
+                    FoldersScreen(Scene.way, Scene.state, FoldersActions())
+                }
+            }
+        }
+        listOf("in" to true, "back" to false).forEach { (name, now) ->
+            compose.runOnUiThread {
+                isIn = now
+                Snapshot.sendApplyNotifications()
+            }
+            moments("way-$name")
+        }
+    }
 
     @Test fun settingsNoBrowser() =
         draw("settings-no-browser") { SettingsScreen(Settings(), SettingsActions(), hasNoBrowser = true) }
