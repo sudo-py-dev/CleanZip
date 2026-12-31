@@ -2,7 +2,7 @@
 
 7-Zip 26.07 for Android, through [7-Zip-JBinding](https://github.com/borisbrodski/sevenzipjbinding). It does the opening, the extracting and the making of archives.
 
-**Why are finished files in this repository?** Nobody publishes this version for Android. The ready builds that can be found have a 7-Zip from 2016. So it was built from the source, with `engine/build.sh`:
+**There is no finished file in this repository,** only the way to make it: `build.sh` gets the source of exactly these versions, builds it and puts two files into `com/`, which git leaves out. It needs the Android NDK r29, CMake, a C++ compiler and Java 21, and runs once. `scripts/init.sh` starts it when it is needed. A release is always built from the source, on GitHub, where everybody can see it.
 
 | | |
 |---|---|
@@ -11,10 +11,10 @@
 | Built with | Android NDK r29 |
 | License | LGPL 2.1 or newer, with the unRAR restriction: it must not be used to make a program that creates RAR files |
 
-| File | SHA-256 |
+| File in `com/` | For |
 |---|---|
-| `sevenzipjbinding-android`, in the app | `6af599cddc1138406a3b9c41e4631d9edf9f1d0a253af7b3d0a260a5ea671246` |
-| `sevenzipjbinding-linux`, the same for the tests on a computer | `d2ffed6275875bac202ffe3e7a3719ea07a236c3b1f4b007435dd9eb5dd15704` |
+| `sevenzipjbinding-android` | The app |
+| `sevenzipjbinding-linux` | The tests on a computer |
 
 This folder is a small Maven repository, so Gradle finds the files by their names.
 

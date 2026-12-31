@@ -45,5 +45,5 @@ jar xf "$work/linux/sevenzipjbinding-Linux-amd64.jar"
 rm -rf META-INF
 jar cf "$linux" .
 
-echo "Ready. Write these SHA-256 into engine/README.md, and look if the two .pom files have this version:"
+echo "Ready. After a change of the version, look if the two .pom files have it too:"
 sha256sum "$android" "$linux"

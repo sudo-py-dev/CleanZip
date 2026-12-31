@@ -2,6 +2,9 @@
 .kotlin/
 .idea/
 build/
+*.jar
+*.aar
+*.so
 local.properties
 *.apk
 *.aab

@@ -7,5 +7,9 @@ if [ ! -f local.properties ] && [ -z "${ANDROID_HOME:-}" ]; then
   echo "Install Android Studio, or set ANDROID_HOME to the Android SDK."
   exit 1
 fi
+if ! ls engine/com/cleanzip/engine/*/*/*.aar > /dev/null 2>&1; then
+  echo "Building 7-Zip from its source. This is needed once."
+  engine/build.sh
+fi
 ./gradlew ktlintCheck testGithubDebugUnitTest assembleGithubDebug
 echo "Ready: app/build/outputs/apk/github/debug/app-github-debug.apk"

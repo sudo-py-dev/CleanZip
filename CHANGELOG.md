@@ -4,6 +4,7 @@
 
 - Safer: an archive that is made to fill the phone is stopped, also when it lies about its size. The app asks before anything becomes huge, and 100 MB always stay free.
 - A made-up picture or an archive with millions of names no longer ends the app.
+- The project holds only code that can be read. 7-Zip is built from its source.
 - A name cannot hide its real ending any more.
 
 ## 0.4.0

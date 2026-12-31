@@ -48,13 +48,14 @@ app/src/main/kotlin/
 app/src/github/             updates inside the app, with the internet. app/src/play/ has the same functions, empty
 ```
 
-`engine/` is 7-Zip for Android, built from its source. `engine/README.md` says how. The tests use the same version, built for a computer with Linux.
+`engine/` builds 7-Zip for Android from its source, once: `engine/build.sh`. `engine/README.md` says more. The tests use the same version, built for a computer with Linux.
 
 ## Rules
 
 - Only `engine/` writes files. Nothing else in the app creates, changes or deletes one.
 - Every place for a file comes from `SafeName`. A name in an archive is never trusted.
 - An archive is strange data: any error in it becomes a `Problem`, and the app goes on.
+- No jar, library or other finished code in git. Everything can be read, or is built from what can be read.
 - Never code that makes RAR archives. The unRAR license forbids it.
 - A half-written file never stays.
 - A new format gets a test in `ArchivesTest` with a real archive.

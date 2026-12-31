@@ -11,13 +11,24 @@ concurrency:                    # a new push stops the old run
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
-      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      - name: Nothing in the project that nobody can read as code
+        run: |
+          found=$(git ls-files | grep -iE '\.(jar|aar|so|a|o|dll|exe|class|dex|apk|aab|bin|wasm)$' || true)
+          [ -z "$found" ] || { echo "$found"; exit 1; }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with: { distribution: temurin, java-version: 21, cache: gradle }
+      - id: engine
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with: { path: "engine/com/**/*.?ar", key: "engine-${{ hashFiles('engine/build.sh') }}" }
+      - name: Build 7-Zip from its source
+        if: steps.engine.outputs.cache-hit != 'true'
+        run: |
+          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865" > /dev/null
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865" engine/build.sh
       - run: ./gradlew ktlintCheck testGithubDebugUnitTest lintGithubRelease assembleGithubRelease compilePlayReleaseKotlin --continue
       - if: failure()           # the reports say why it failed
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
