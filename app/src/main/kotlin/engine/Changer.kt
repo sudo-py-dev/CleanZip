@@ -122,9 +122,9 @@ class Changer(
         try {
             val made = archives.open(order.half, order.password)
             val wanted =
-                order.kept.filter { !it.isFolder }.map { it.way to it.size } +
+                order.kept.filter { !it.isFolder }.map { it.storedWay to it.size } +
                     order.new.filter { !it.isFolder }.map { it.path to it.size }
-            val hasAll = made.files.map { it.way to it.size }.sortedBy(::keyOf) == wanted.sortedBy(::keyOf)
+            val hasAll = made.files.map { it.storedWay to it.size }.sortedBy(::keyOf) == wanted.sortedBy(::keyOf)
             hasAll && Tester(archives).test(made, order.password, progress)?.broken?.isEmpty() == true
         } catch (_: Problem) {
             false

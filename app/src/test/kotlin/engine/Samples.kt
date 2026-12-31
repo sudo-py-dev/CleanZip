@@ -11,6 +11,7 @@ import net.sf.sevenzipjbinding.impl.RandomAccessFileOutStream
 import net.sf.sevenzipjbinding.util.ByteArrayStream
 import java.io.File
 import java.io.RandomAccessFile
+import java.nio.charset.Charset
 import java.util.zip.GZIPOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -28,9 +29,10 @@ fun File.sample(name: String): File =
 fun File.zip(
     name: String,
     vararg files: Pair<String, ByteArray>,
+    letters: Charset = Charsets.UTF_8,
 ): File =
     resolve(name).also { file ->
-        ZipOutputStream(file.outputStream()).use { zip ->
+        ZipOutputStream(file.outputStream(), letters).use { zip ->
             files.forEach { (path, data) ->
                 zip.putNextEntry(ZipEntry(path))
                 zip.write(data)

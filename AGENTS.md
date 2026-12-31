@@ -25,7 +25,8 @@ app/src/main/kotlin/
                             files of the phone, Converter,
                             Viewed takes one file out to be looked at,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
-                            Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts
+                            Problem is what can go wrong. SafeName decides where a file may land, Names knows archives and their parts,
+                            OldLetters reads Hebrew names from before Unicode
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
                             Compressing begin the work, Tools, Changing and Picking the rare work, Viewing a file inside an archive, After shows how it ended.

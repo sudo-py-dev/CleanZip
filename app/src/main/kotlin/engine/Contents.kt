@@ -2,7 +2,10 @@ package com.cleanzip.app.engine
 
 import java.io.File
 
-/** One file or folder inside an archive. [path] is as the archive says it, so never use it on the phone as it is. */
+/**
+ * One file or folder inside an archive. [path] is as the archive says it, so never use it on the phone as it is.
+ * [stored] is the name before [OldLetters] read it, and stays the same when other files leave the archive.
+ */
 class Entry(
     val index: Int,
     val path: String,
@@ -11,9 +14,13 @@ class Entry(
     val size: Long?,
     val time: Long?,
     val isLocked: Boolean,
+    private val stored: String = path,
 ) {
     /** Some archives write their folders with the other line. */
-    val way get() = path.replace('\\', '/').trim('/')
+    val way get() = path.asWay()
+    val storedWay get() = stored.asWay()
+
+    private fun String.asWay() = replace('\\', '/').trim('/')
 }
 
 /** What is in an archive. [file] is the first part, [weight] the bytes of all parts, [missing] a part that is not there. */

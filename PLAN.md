@@ -43,6 +43,7 @@ You open CleanZip and see the folder Download, like in WinRAR. You tap Trip.rar.
 | It would fill the phone | 100 MB always stay free, also when another app sends without an end | yes |
 | It names more than 500,000 files | A message, and the app goes on | yes |
 | Its bytes are damaged anywhere | A message, no crash, nothing outside the folder | yes |
+| An old ZIP has Hebrew names from before Unicode | They are found by themselves and shown right, and the files get these names | yes |
 | A name has signs that turn its letters around, to hide ".apk" | The real name is shown | yes |
 | No access to all files | "Open one archive" goes through Android's own file picker, and the files come out in Download. Android 11 and newer. Older ones ask for the access in one dialog | yes |
 | An archive is opened from another app, or shared to CleanZip | It is shown opened, nothing is extracted yet. A file of the phone opens in its folder | yes |
@@ -135,7 +136,7 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - Google must approve the access to all files. If it refuses, the Play version uses Android's file picker.
 - The engine takes about 2 MB for each type of phone, and unpacked the app has all four. The file on GitHub has only the two that real phones use, and packs them: about 4 MB. Its licenses (LGPL, unRAR) are shown in About.
 - An archive can ask for more memory than a small phone has. Then Android can close the app. Half files are removed at the next start.
-- Names in an old ZIP that is not in Unicode can look wrong. A choice of the letters is not there yet.
+- Names in an old archive that is not in Unicode are read when they are Hebrew. In other languages they can look wrong.
 - ZST cannot be opened: the engine for Android does not know it yet.
 - Repair saves what is whole. Bytes that are lost cannot be brought back, because a ZIP has no recovery data.
 - The size "after" compressing is a guess until the work is done.
@@ -151,4 +152,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.3.1 | Benchmark in the place of the speed test | The same |
 | 0.4.0 | Previews and app icons in the list, opening files from an archive, Open with, updates at a known hour, a smaller app | The same |
 | 0.4.1 | Safe from archives that are made to do harm | The same |
+| 0.4.2 | Hebrew names in old archives | The same |
 | 1.0.0 | Google Play and GitHub | Approved and published |

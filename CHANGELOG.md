@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.2
+
+- Hebrew names in old ZIP files are shown right, and the files get the right names.
+
 ## 0.4.1
 
 - Safer: an archive that is made to fill the phone is stopped, also when it lies about its size. The app asks before anything becomes huge, and 100 MB always stay free.

@@ -147,14 +147,16 @@ class Archives(
 
     private fun IInArchive.entries(fallback: String): List<Entry> {
         if (numberOfItems > MOST_FILES) throw Problem.TooMany()
-        return List(numberOfItems) { at ->
+        val stored = List(numberOfItems) { (getProperty(it, PropID.PATH) as? String).orEmpty().ifEmpty { fallback } }
+        return OldLetters.repaired(stored).mapIndexed { at, path ->
             Entry(
                 at,
-                (getProperty(at, PropID.PATH) as? String).orEmpty().ifEmpty { fallback },
+                path,
                 getProperty(at, PropID.IS_FOLDER) == true,
                 (getProperty(at, PropID.SIZE) as? Number)?.toLong()?.let(::sane),
                 (getProperty(at, PropID.LAST_MODIFICATION_TIME) as? Date)?.time,
                 getProperty(at, PropID.ENCRYPTED) == true,
+                stored[at],
             )
         }
     }
