@@ -28,8 +28,13 @@ fun KindIcon(
     Kind.MOVIE -> FileIcon(kind, KindColors.movie, isOnCover)
     Kind.MUSIC -> FileIcon(kind, KindColors.music, isOnCover)
     Kind.PDF -> FileIcon(kind, KindColors.pdf, isOnCover)
+    Kind.WORDS -> FileIcon(kind, KindColors.words, isOnCover)
+    Kind.TABLE -> FileIcon(kind, KindColors.table, isOnCover)
+    Kind.SLIDES -> FileIcon(kind, KindColors.slides, isOnCover)
+    Kind.BOOK -> FileIcon(kind, KindColors.book, isOnCover)
+    Kind.CODE -> FileIcon(kind, KindColors.code, isOnCover)
     Kind.APP -> FileIcon(kind, KindColors.app, isOnCover)
-    Kind.OTHER -> FileIcon(kind, KindColors.other, isOnCover)
+    Kind.TEXT, Kind.OTHER -> FileIcon(kind, KindColors.other, isOnCover)
 }
 
 @Composable

@@ -21,7 +21,6 @@ import com.cleanzip.app.view.FilmTime
 import com.cleanzip.app.view.ViewActions
 import com.cleanzip.app.view.ViewFoot
 import com.cleanzip.app.view.ViewScreen
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
 import java.io.File
 
@@ -33,16 +32,14 @@ class ViewPicturesTest(
 
     private val faces =
         object : Faces {
-            override val version = MutableStateFlow(0)
-
             override fun known(
                 name: String,
-                file: File?,
+                file: File,
             ) = Face(Scene.opened.pictures[items.indexOfFirst { it.file == file } % 4].picture, true)
 
             override suspend fun find(
                 name: String,
-                file: File?,
+                file: File,
             ) = known(name, file)
         }
 

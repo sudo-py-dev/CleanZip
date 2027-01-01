@@ -10,6 +10,7 @@ import com.cleanzip.app.Scene.opened
 import com.cleanzip.app.Scene.state
 import com.cleanzip.app.Scene.way
 import com.cleanzip.app.desk.Coming
+import com.cleanzip.app.desk.canBeShown
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.inside.InsideScreen
@@ -24,11 +25,10 @@ import com.cleanzip.app.opening.OpenersScreen
 import com.cleanzip.app.opening.Remembered
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
 import java.io.File
 
-/** Files with the icons of their apps, and the question which app opens them. */
+/** Files with the icons of their kinds, and the question which app opens them. */
 class OpeningPicturesTest(
     look: Look,
 ) : Pictures(look) {
@@ -48,29 +48,14 @@ class OpeningPicturesTest(
 
     private val faces =
         object : Faces {
-            override val version = MutableStateFlow(0)
-
             override fun known(
                 name: String,
-                file: File?,
-            ): Face? =
-                when (Kind.of(name)) {
-                    Kind.PICTURE, Kind.MOVIE ->
-                        if (file ==
-                            null
-                        ) {
-                            Face(apps[1].icon, false)
-                        } else {
-                            Face(opened.pictures[name.length % 4].picture, true)
-                        }
-                    Kind.PDF -> Face(apps[0].icon, false)
-                    Kind.OTHER -> Face(apps[2].icon, false).takeIf { name.endsWith("txt") }
-                    else -> null
-                }
+                file: File,
+            ): Face? = Face(opened.pictures[name.length % 4].picture, true).takeIf { Kind.of(name).canBeShown }
 
             override suspend fun find(
                 name: String,
-                file: File?,
+                file: File,
             ) = known(name, file)
         }
 
@@ -78,6 +63,14 @@ class OpeningPicturesTest(
     private fun Folder() = CompositionLocalProvider(LocalFaces provides faces) { FoldersScreen(way, state, actions) }
 
     @Test fun faces() = draw("faces") { Folder() }
+
+    @Test fun kinds() =
+        draw("kinds") {
+            val names =
+                "Letter.docx Money.xlsx Talk.pptx" +
+                    " Novel.epub Plan.pdf Notes.txt site.html Song.mp3 Game.apk x.q2"
+            FoldersScreen(way, state.copy(items = names.split(' ').map { Scene.item(it, 6_000_000) }), actions)
+        }
 
     @Test fun facesChosen() =
         draw("faces-chosen") {

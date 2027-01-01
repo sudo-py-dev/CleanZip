@@ -38,6 +38,12 @@ enum class Kind(
         ),
     ),
     PDF(R.drawable.ic_pdf, setOf("pdf")),
+    WORDS(R.drawable.ic_words, setOf("doc", "docx", "docm", "dot", "dotx", "odt", "ott", "rtf", "pages")),
+    TABLE(R.drawable.ic_table, setOf("xls", "xlsx", "xlsm", "xltx", "ods", "csv", "tsv", "numbers")),
+    SLIDES(R.drawable.ic_slides, setOf("ppt", "pptx", "pptm", "ppsx", "odp", "key")),
+    BOOK(R.drawable.ic_book, setOf("epub", "mobi", "azw3", "fb2", "djvu")),
+    TEXT(R.drawable.ic_file),
+    CODE(R.drawable.ic_code),
     APP(R.drawable.ic_android, setOf("apk", "apks", "xapk", "apkm")),
     OTHER(R.drawable.ic_file),
     ;
@@ -48,9 +54,11 @@ enum class Kind(
             return when {
                 Names.isArchive(name) -> ARCHIVE
                 Names.isPicture(name) -> PICTURE
-                else -> entries.firstOrNull { ending in it.endings } ?: OTHER
+                else -> entries.firstOrNull { ending in it.endings } ?: textOf(name) ?: OTHER
             }
         }
+
+        private fun textOf(name: String) = TextKind.of(name)?.let { if (it.isCode) CODE else TEXT }
 
         /** The name first. Where that can mean more than one thing, the first bytes of the file. */
         fun of(file: File): Kind {
@@ -61,7 +69,7 @@ enum class Kind(
         /** Looks into every file whose name says nothing. That takes a moment. */
         fun within(file: File): Kind {
             val byName = of(file.name)
-            val isStrange = byName == OTHER && TextKind.of(file.name) == null && !Stuffing.isDocument(file.name)
+            val isStrange = byName == OTHER && !Stuffing.isDocument(file.name)
             return if (isStrange && Heads.isArchive(file)) ARCHIVE else byName
         }
     }

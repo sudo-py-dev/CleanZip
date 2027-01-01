@@ -15,7 +15,7 @@
 - PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.
 - In a PDF: come closer with two fingers, dark paper, print, links, passwords, and one page as a picture. Search and copy text on Android 15, and on Android 12 to 14 with the newest updates. It goes on where you stopped.
 - The bar shows the name of the open folder. The path at the bottom is gone, so there is more room for your files.
-- In the list, a file that opens inside the app has the icon of this app. Every other file has the icon of an app that can open it, also when you never chose one.
+- Each kind of file has its own icon and color in the list: PDF, Word, tables, slides, books, text, code and more, in the place of the icon of an app.
 - An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.
 
 ## 0.7.0

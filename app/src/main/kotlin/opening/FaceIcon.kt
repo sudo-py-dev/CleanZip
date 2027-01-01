@@ -21,7 +21,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.R
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.ui.KindIcon
@@ -36,11 +35,10 @@ import java.io.File
 @Composable
 internal fun faceOf(
     name: String,
-    file: File?,
+    file: File,
 ): Face? {
     val faces = LocalFaces.current ?: return null
-    val version by faces.version.collectAsStateWithLifecycle()
-    val face by produceState(faces.known(name, file), name, file, version) { value = faces.find(name, file) }
+    val face by produceState(faces.known(name, file), name, file) { value = faces.find(name, file) }
     return face
 }
 

@@ -36,7 +36,7 @@ What comes next is in [PLAN.md](PLAN.md).
 ## What it does now
 
 - **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO, DEB, RPM and CPIO, also locked and split ones, and files that are an archive under another name, such as Notes.skill. A touch opens an archive like a folder, with its size now and when extracted.
-- **Shows your files.** Photos and videos as small previews, other files with the icon of the app that opens them.
+- **Shows your files.** Photos and videos as small previews, other files with the icon and color of their kind.
 - **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
 - **Extracts** everything, or only the files you choose, into a new folder beside the archive or another place. Several archives at once, too.
 - **Never writes over a file without asking.** Replace, skip or keep both, for one file or for all. You can also decide it before.

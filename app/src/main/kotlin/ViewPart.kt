@@ -16,8 +16,8 @@ import com.cleanzip.app.desk.Shown
 import com.cleanzip.app.desk.canBeShown
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.TextKind
 import com.cleanzip.app.opening.endingOf
-import com.cleanzip.app.opening.opensHere
 import com.cleanzip.app.tools.RenameDialog
 import com.cleanzip.app.view.ViewActions
 import com.cleanzip.app.view.ViewScreen
@@ -25,7 +25,8 @@ import java.io.File
 
 /** Photos, videos, texts and PDF files open here, unless the person chose an app for them. */
 internal fun CleanFolderApp.isOurs(file: File) =
-    opensHere(file.name) && endingOf(file.name) !in settings.state.value.openers
+    (Kind.of(file.name).let { it.canBeShown || it == Kind.PDF } || TextKind.of(file.name) != null) &&
+        endingOf(file.name) !in settings.state.value.openers
 
 internal fun CleanFolderApp.open(
     context: Context,

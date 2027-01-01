@@ -30,7 +30,6 @@ import com.cleanzip.app.files.Kind
 import com.cleanzip.app.live.rises
 import com.cleanzip.app.opening.Face
 import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.RowCheck
@@ -103,16 +102,14 @@ fun NodeRow(
     ) { ComingBox(boxes) { Mark(node, isChosen, opened, onChoose.takeUnless { isTurned }) } }
 }
 
-/** The first photos of an archive are read already. Of all others the app is known. */
+/** The first photos of an archive are read already. */
 @Composable
 private fun nodeFace(
     node: Node,
     opened: Opened,
 ): Face? {
-    if (node.kind == Kind.FOLDER || node.kind == Kind.ARCHIVE) return null
-    val app = faceOf(node.name, null)
-    val shot = opened.pictures.find { it.index == node.files.first() }
-    return remember(shot, app) { shot?.let { Face(it.picture, isPreview = true) } ?: app }
+    val shot = opened.pictures.find { it.index == node.files.firstOrNull() && node.kind != Kind.FOLDER } ?: return null
+    return remember(shot) { Face(shot.picture, isPreview = true) }
 }
 
 /** The line fills while its files come out. */

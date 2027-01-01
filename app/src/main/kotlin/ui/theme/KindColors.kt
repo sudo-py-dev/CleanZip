@@ -9,6 +9,11 @@ object KindColors {
     val movie = Color(0xFF8A63E8)
     val music = Color(0xFFD07A1F)
     val pdf = Color(0xFFD6484F)
+    val words = Color(0xFF2F74DE)
+    val table = Color(0xFF1E8E4E)
+    val slides = Color(0xFFDB6232)
+    val book = Color(0xFFA06A3C)
+    val code = Color(0xFF1E93A6)
     val app = Color(0xFF4F9A3C)
     val archive = Color(0xFF3F5FEA)
 

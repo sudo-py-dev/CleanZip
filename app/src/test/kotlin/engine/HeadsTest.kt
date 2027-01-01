@@ -33,8 +33,8 @@ class HeadsTest {
         assertEquals(Kind.ARCHIVE, Kind.within(file("strange.q1", zip)))
         assertEquals(Kind.ARCHIVE, Kind.within(file("strange", zip)))
         assertEquals(Kind.OTHER, Kind.within(file("strange.q2", byteArrayOf(1, 2, 3))))
-        assertEquals(Kind.OTHER, Kind.within(file("Letter.docx", zip)))
-        assertEquals(Kind.OTHER, Kind.within(file("Book.epub", zip)))
+        assertEquals(Kind.WORDS, Kind.within(file("Letter.docx", zip)))
+        assertEquals(Kind.BOOK, Kind.within(file("Book.epub", zip)))
         assertEquals(Kind.APP, Kind.within(file("App.apk", zip)))
     }
 

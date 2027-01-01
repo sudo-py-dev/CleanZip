@@ -34,7 +34,6 @@ fun AppRoot(desk: Desk) {
     var isAllowed by remember { mutableStateOf(context.canUseFiles()) } // why: Android does not tell when it changes
     LifecycleResumeEffect(Unit) {
         isAllowed = context.canUseFiles()
-        app.faces.lookAgain() // an app can be new, or gone
         if (isAllowed) desk.refresh()
         onPauseOrDispose { }
     }

@@ -29,9 +29,6 @@ import com.cleanzip.app.settings.SettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -51,15 +48,9 @@ class CleanFolderApp : Application() {
     private val viewed by lazy { Viewed(cacheDir.resolve("viewed"), archives, halves) }
     private val apps by lazy { PhoneApps(this) }
 
-    val faces by lazy { PhoneFaces(this, apps, { settings.state.value.openers }) }
+    val faces by lazy { PhoneFaces(this) }
 
-    val openings by lazy {
-        scope.launch {
-            val chosen = settings.state.map { it.openers }.distinctUntilChanged()
-            chosen.drop(1).collect { faces.lookAgain() }
-        }
-        Openings(apps, settings, { desk }, scope)
-    }
+    val openings by lazy { Openings(apps, settings, { desk }, scope) }
     private val halves by lazy { Halves(filesDir.resolve("halves")) }
 
     private val drafts by lazy { Drafts(filesDir.resolve("drafts")) }
