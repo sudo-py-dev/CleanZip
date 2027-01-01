@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.toSize
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.atEdge
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.pinches
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -113,7 +112,6 @@ private fun CellLine(
     Modifier
         .fillMaxWidth()
         .background(MaterialTheme.colorScheme.surfaceContainer)
-        .lineBelow()
         .padding(horizontal = Space.l),
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,

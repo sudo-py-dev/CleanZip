@@ -48,7 +48,7 @@ internal fun FaceIcon(
     kind: Kind,
     face: Face?,
 ) = Crossfade(face, animationSpec = Motion.calm(), label = "face") { now ->
-    Box(Modifier.size(Size.badge), Alignment.Center) {
+    Box(Modifier.size(Size.lead), Alignment.CenterStart) {
         when {
             now == null -> KindIcon(kind)
             now.isPreview -> Preview(now.picture, isMovie = kind == Kind.MOVIE)
@@ -64,7 +64,7 @@ internal fun AppIcon(icon: Bitmap) = Image(remember(icon) { icon.asImageBitmap()
 private fun Preview(
     picture: Bitmap,
     isMovie: Boolean,
-) = Box(Modifier.size(Size.badge).clip(RoundedCornerShape(Corner.preview)), Alignment.Center) {
+) = Box(Modifier.size(Size.lead).clip(RoundedCornerShape(Corner.preview)), Alignment.Center) {
     val shown = remember(picture) { picture.asImageBitmap() }
     Image(shown, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
     if (isMovie) {

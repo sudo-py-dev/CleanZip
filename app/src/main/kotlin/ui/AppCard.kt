@@ -1,28 +1,41 @@
 package com.cleanzip.app.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import com.cleanzip.app.ui.theme.Size
+import androidx.compose.ui.draw.clip
+import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Space
 
-/** Things that belong together, from edge to edge, with a line under them. */
+/** Things that belong together. */
 @Composable
 fun AppCard(content: @Composable ColumnScope.() -> Unit) =
-    Column(Modifier.fillMaxWidth().lineBelow().padding(Space.l), Arrangement.spacedBy(Space.m), content = content)
+    Column(Modifier.fillMaxWidth().padding(Space.l, Space.m), Arrangement.spacedBy(Space.m), content = content)
 
+/** A quiet line of text between other lines. */
 @Composable
-fun Modifier.lineBelow(): Modifier {
-    val color = MaterialTheme.colorScheme.outlineVariant
-    return drawBehind {
-        val at = size.height - Size.line.toPx() / 2
-        drawLine(color, Offset(0f, at), Offset(size.width, at), Size.line.toPx())
-    }
-}
+fun Hint(
+    text: String,
+    modifier: Modifier = Modifier,
+) = Text(
+    text,
+    modifier.fillMaxWidth().padding(Space.l, Space.s),
+    MaterialTheme.colorScheme.onSurfaceVariant,
+    style = MaterialTheme.typography.bodyMedium,
+)
+
+/** The one soft card on top of a page: what it is about, and how big that is. */
+@Composable
+fun Modifier.softCard() =
+    fillMaxWidth()
+        .padding(Space.l, Space.s)
+        .clip(RoundedCornerShape(Corner.card))
+        .background(MaterialTheme.colorScheme.surfaceContainer)

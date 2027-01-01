@@ -36,8 +36,6 @@ import androidx.compose.ui.unit.toSize
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Measured
 import com.cleanzip.app.engine.Benchmark
-import com.cleanzip.app.live.barPath
-import com.cleanzip.app.ui.theme.KindColors
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
 import kotlin.math.PI
@@ -51,14 +49,14 @@ import kotlin.math.sin
 /** From 0 to 1. */
 internal val Measured.part get() = rays.size / Benchmark.RAYS.toFloat()
 
-/** The bar grows down over the page. What is in it has its full size from the beginning. */
+/** The card grows down over the page. What is in it has its full size from the beginning. */
 @Composable
 internal fun Modifier.opens(
     high: Dp,
     open: State<Float>,
 ): Modifier {
-    val color = MaterialTheme.colorScheme.primary
-    return drawBehind { drawPath(barPath(open.value, size, this), color) }.layout { inner, limits ->
+    val color = MaterialTheme.colorScheme.surfaceContainer
+    return drawBehind { drawRect(color) }.clipToBounds().layout { inner, limits ->
         val whole = high.roundToPx()
         val placed = inner.measure(Constraints.fixed(limits.maxWidth, whole))
         val now = (whole * open.value.coerceAtLeast(0f)).roundToInt()
@@ -72,7 +70,7 @@ internal fun Modifier.opensSideways(
     wide: Dp,
     open: State<Float>,
 ): Modifier {
-    val color = MaterialTheme.colorScheme.primary
+    val color = MaterialTheme.colorScheme.surfaceContainer
     return drawBehind { drawRect(color) }.clipToBounds().layout { inner, limits ->
         val whole = wide.roundToPx()
         val placed = inner.measure(Constraints.fixed(whole, limits.maxHeight))
@@ -109,14 +107,14 @@ internal fun Print(
         Text(
             stringResource(it),
             Modifier.fillMaxWidth(),
-            MaterialTheme.colorScheme.onPrimary,
+            MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleSmall,
         )
     }
 }
 
-/** Each ray is one moment that was measured: the faster it was, the longer. White for compressing, green for extracting. */
+/** Each ray is one moment that was measured: the faster it was, the longer. Blue for compressing, green for extracting. */
 @Composable
 private fun Rays(
     measured: Measured,
@@ -130,7 +128,7 @@ private fun Rays(
     val isNew = count < before[0]
     SideEffect { before[0] = count }
     val shown = animateFloatAsState(count, if (isNew) Motion.calm() else Motion.glide(), label = "rays")
-    val white = MaterialTheme.colorScheme.onPrimary
+    val (blue, green, rest) = MaterialTheme.colorScheme.run { Triple(secondary, tertiary, outline) }
     Canvas(modifier) {
         val whole = size.minDimension / 2
         val from = whole * (DIAL + GAP)
@@ -140,11 +138,11 @@ private fun Rays(
             val out = (shown.value - n).coerceIn(0f, 1f)
             // The newest ones stand out a little, like a hand of a clock
             val lead = if (measured.isRunning) (1 - abs(shown.value - n - 1) / 2).coerceAtLeast(0f) * LEAD else 0f
-            val color = if (n < Benchmark.RAYS / 2) white else KindColors.onBar
+            val color = if (n < Benchmark.RAYS / 2) blue else green
             val angle = ((n + 0.5f) / Benchmark.RAYS * 2 * PI - PI / 2).toFloat()
             val way = Offset(cos(angle), sin(angle))
             val dot = way * from
-            drawLine(white.copy(alpha = REST), center + dot, center + dot * DOT, line, StrokeCap.Round)
+            drawLine(rest.copy(alpha = REST), center + dot, center + dot * DOT, line, StrokeCap.Round)
             if (out == 0f) return@repeat
             val end = from + most * min(lengths[n] + lead, 1f) * out
             drawLine(color, center + dot, center + way * end, line, StrokeCap.Round)

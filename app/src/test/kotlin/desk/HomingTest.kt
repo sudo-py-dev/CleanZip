@@ -67,7 +67,7 @@ class HomingTest : OnDesk() {
     fun `Clean phone begins with this count`() {
         file("DCIM/a.jpg")
         look { it.sight != null }
-        desk.filling.open(isCleaning = true)
+        desk.filling.open()
         assertTrue(checkNotNull(desk.filling.state.value).fill.isDone)
     }
 

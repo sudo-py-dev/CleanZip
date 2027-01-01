@@ -6,17 +6,14 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.Scene.actions
 import com.cleanzip.app.Scene.download
 import com.cleanzip.app.Scene.opened
@@ -41,16 +38,10 @@ import com.cleanzip.app.extract.ExtractActions
 import com.cleanzip.app.extract.ExtractScreen
 import com.cleanzip.app.extract.Goal
 import com.cleanzip.app.extract.Load
-import com.cleanzip.app.files.Space
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.MoreActions
 import com.cleanzip.app.folders.MoreLines
-import com.cleanzip.app.folders.Side
-import com.cleanzip.app.folders.SideActions
-import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.folders.WithSide
 import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.tools.BenchmarkScreen
 import com.cleanzip.app.tools.FactsSheet
@@ -79,7 +70,7 @@ class ToolsPicturesTest(
         }
     }
 
-    @Test fun more() = menu("more", Usable())
+    @Test fun more() = menu("more", Usable(canMakeFolder = true, isFavorite = false, canRefresh = true))
 
     @Test fun moreZip() = menu("more-zip", Usable(true, true, true, true))
 
@@ -97,30 +88,11 @@ class ToolsPicturesTest(
             RenameDialog(trip, {}, {})
         }
 
-    private fun side(
-        name: String,
-        vararg folders: String,
-    ) = draw(name) {
-        val space = Space(422_000_000_000, 478_000_000_000)
-        val places = folders.map { download.resolve(it) to Way(it, "", above = way.path) }
-        val storages =
-            listOf(
-                Storage(download, stringResource(R.string.phone), false, space),
-                Storage(download, stringResource(R.string.memory_card), true, Space(9_000_000_000, 64_000_000_000)),
-            )
-        val side = Side(storages, "3 items \u00B7 1.2 GB", "56 GB free", places.take(2), way, places)
-        WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions()) { FoldersScreen(way, state, actions) }
-    }
-
-    @Test fun side() = side("side", "Work", LONG, "Trip.rar")
-
     @Test fun longNames() =
         draw("long-names") {
             val item = Scene.item(LONG, 1)
             FoldersScreen(way, state.copy(items = listOf(item), fresh = Fresh(listOf(item.file), trip)), actions)
         }
-
-    @Test fun sideEmpty() = side("side-empty")
 
     private fun extract(
         name: String,

@@ -19,7 +19,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
@@ -134,7 +133,7 @@ class AppTest {
                 .writeBytes(ByteArray(9))
         }
         find("Photos")
-        shows("1 file")
+        shows("1 file \u00B7 9\u00A0bytes")
         assertEquals(
             "sea.jpg",
             here()
@@ -199,7 +198,7 @@ class AppTest {
         shows(text)
         compose
             .onAllNodes(has(text))
-            .onFirst() // the menu on the side has the same words, out of sight
+            .onFirst()
             .performScrollTo()
             .performClick()
     }
@@ -488,7 +487,7 @@ class AppTest {
         press("Always for .txt files")
         compose
             .onAllNodes(has("Writer"))
-            .onFirst() // the menu on the side has the same words, out of sight
+            .onFirst()
             .performScrollTo()
             .performClick()
         assertEquals("com.example.writer", opened().component?.packageName)
@@ -563,8 +562,15 @@ class AppTest {
         assertNull(of(Intent.ACTION_MAIN, "content://chat.app/1"))
     }
 
+    /** They are on the main screen. */
     private fun settings() {
+        home()
         more("Settings")
+    }
+
+    private fun home() {
+        back()
+        shows("Recent")
     }
 
     @Test
@@ -604,18 +610,20 @@ class AppTest {
         compose.onAllNodes(has(name)).onLast().performTouchInput { longClick() }
     }
 
-    private fun touch(name: String) = compose.onNodeWithContentDescription(name).performClick()
+    /** An icon, or a tool or a button with its word. */
+    private fun touch(name: String) =
+        compose.onAllNodes(hasContentDescription(name) or has(name)).onLast().performClick()
 
     @Test
     fun `the three dots lead to the settings, and Back out of each screen again`() {
         begin { it.resolve("a.txt").writeText("x") }
         shows("a.txt")
         settings()
-        touch("About")
+        find("About")
         press("Licenses")
         press("unRAR")
         shows("unRAR")
-        listOf("7-Zip-JBinding", "Source code", "Send feedback", "a.txt").forEach {
+        listOf("7-Zip-JBinding", "Source code", "Send feedback", "Clean phone").forEach {
             back()
             shows(it)
         }
@@ -644,6 +652,7 @@ class AppTest {
         press("Theme")
         press("Dark")
         touch("Back")
+        press("Downloads")
         hold("a.txt")
         touch("Compress")
         shows("a.7z")
@@ -676,7 +685,6 @@ class AppTest {
         press("Trip.zip")
         shows("b.txt")
         compose.onNode(has("a39.txt")).assertDoesNotExist() // a page of its own
-        compose.onNode(hasText("ZIP", substring = true) and hasText("2 files", substring = true)).assertIsDisplayed()
         val out = { size: String ->
             val said =
                 SemanticsMatcher("$size when extracted") { node ->
@@ -744,12 +752,22 @@ class AppTest {
         shows("Trip.zip")
         compose.onNodeWithContentDescription("Delete").assertDoesNotExist() // nothing is chosen
         touch("More")
-        shows("Jobs")
-        listOf("Search", "Test", "Repair", "Convert", "Rename", "Open with", "Send", "Info").forEach {
+        listOf("New folder", "Add to favorites", "Refresh").forEach { shows(it) }
+        listOf(
+            "Search",
+            "Jobs",
+            "Settings",
+            "Test",
+            "Repair",
+            "Convert",
+            "Rename",
+            "Open with",
+            "Send",
+            "Info",
+        ).forEach {
             compose.onNodeWithText(it).assertDoesNotExist()
         }
-        press("Jobs")
-        touch("Back")
+        press("Refresh")
         press("Trip.zip")
         shows("a.txt")
         touch("More")
@@ -763,15 +781,17 @@ class AppTest {
         press("Work")
         press("Deep")
         shows("Deep")
-        touch("Menu")
-        press("Add this folder") // the menu stays, and shows it
-        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.start() }
-        compose.onNode(has("Deep")).performScrollTo().performClick()
-        compose.waitUntil(10_000) {
-            (app as CleanFolderApp)
-                .desk.state.value.folder
-                ?.name == "Deep"
-        }
+        more("Add to favorites")
+        back()
+        shows("Deep")
+        back()
+        shows("Work")
+        home()
+        find("Deep")
+        compose.waitUntil(10_000) { here().folder?.name == "Deep" }
+        more("Remove from favorites")
+        home()
+        compose.onNode(has("Deep")).assertDoesNotExist()
     }
 
     @Test
@@ -798,8 +818,8 @@ class AppTest {
         press("Delete")
         shows("1 item is in the bin now.")
         assertEquals(listOf("b.txt"), download.list()?.asList())
-        touch("Menu")
-        press("Bin")
+        home()
+        find("Bin")
         shows("7 days left")
         hold("a.txt")
         press("Put back 1")
@@ -872,36 +892,47 @@ class AppTest {
     }
 
     @Test
-    fun `what fills the phone opens a line, deletes from it, and Back leads to the folder`() {
+    fun `a kind of file opens on the page Clean phone, and what is deleted there is then in the bin`() {
         begin {
             it.resolve("a.mp4").writeBytes(ByteArray(3_000))
             it.resolve("b.txt").writeBytes(ByteArray(2_000))
         }
         shows("a.mp4")
-        touch("Menu")
-        press("What fills the phone")
-        press("Videos")
+        clean()
+        down("Videos")
         shows("a.mp4")
         hold("a.mp4")
         press("Delete 1, 3\u00A0KB")
         press("Move to the bin")
         shows("1 item is in the bin now.")
-        press("Bin") // it opens the bin, and Back leads here again
-        shows("a.mp4")
-        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        press("Documents")
+        down("Empty") // the bin can go now
+        shows("Delete a.mp4?")
+        back()
+        down("Documents")
         shows("b.txt")
-        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        shows("Download")
+        home()
+    }
+
+    private fun clean() {
+        home()
+        find("Clean phone")
+        shows("can be free again")
+    }
+
+    /** On a list that draws only what is seen. */
+    private fun down(text: String) {
+        compose.waitUntil(10_000) { compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().size == 1 }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(has(text))
+        press(text)
     }
 
     @Test
     fun `an empty folder is a leftover, and goes for good`() {
         val old = arrayOfNulls<File>(1)
         begin { old[0] = it.resolve("Old app").apply { mkdir() }.apply { setLastModified(1_000_000) } }
-        touch("Menu")
-        press("Clean phone")
-        find("Leftovers")
+        shows("Old app")
+        clean()
+        down("Leftovers")
         press("Tick all")
         press("Delete 1")
         press("Delete for good")
@@ -917,7 +948,7 @@ class AppTest {
         assertEquals(0, boxes())
         hold("a.txt")
         shows("1 chosen")
-        compose.onNodeWithContentDescription("Delete").assertIsDisplayed()
+        compose.onNode(has("Delete")).assertIsDisplayed()
         compose.onNodeWithContentDescription("Search").assertDoesNotExist()
         assertEquals(2, boxes())
         press("b.txt")
@@ -929,29 +960,31 @@ class AppTest {
     }
 
     @Test
-    fun `a tool is only in the bar when it has something to work on`() {
+    fun `a tool is only there when it has something to work on`() {
         begin {
             it.resolve("b.txt").writeText("x")
             it.zip("Trip.zip", "a.txt" to ByteArray(9))
         }
         val none = { names: List<String> ->
-            names.forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+            names.forEach { compose.onNode(hasContentDescription(it) or has(it)).assertDoesNotExist() }
         }
         shows("b.txt")
         none(listOf("Compress", "Add", "Extract", "Copy", "Move", "Delete"))
         hold("b.txt")
         shows("1 chosen")
-        compose.onNodeWithContentDescription("Compress").assertIsDisplayed()
+        compose.onNode(has("Compress")).assertIsDisplayed()
         none(listOf("Extract", "Search")) // nothing there can be extracted
         touch("Stop choosing")
         shows("Download")
         hold("Trip.zip")
-        compose.onNodeWithContentDescription("Extract").assertIsDisplayed()
+        compose.onNode(has("Extract")).assertIsDisplayed()
         touch("Stop choosing")
         shows("Download")
         press("Trip.zip")
         shows("a.txt")
-        listOf("Add", "Extract", "Search").forEach { compose.onNodeWithContentDescription(it).assertIsDisplayed() }
+        listOf("Add", "Extract", "Search").forEach {
+            compose.onNode(hasContentDescription(it) or has(it)).assertIsDisplayed()
+        }
         none(listOf("Delete"))
     }
 
@@ -972,14 +1005,17 @@ class AppTest {
     }
 
     @Test
-    fun `the side menu leads back to where a person was`() {
+    fun `the history leads back to where a person was`() {
         begin { it.resolve("Work").apply { mkdirs() }.zip("Trip.zip", "a.txt" to ByteArray(9)) }
         press("Work")
         press("Trip.zip")
         shows("a.txt")
-        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.start() }
-        shows("Download")
-        touch("Menu")
+        back()
+        shows("Trip.zip")
+        back()
+        shows("Work")
+        home()
+        more("History")
         press("Trip.zip")
         shows("Trip.zip")
         shows("a.txt")
@@ -987,9 +1023,8 @@ class AppTest {
 
     @Test
     fun `the benchmark goes on when the phone turns, and Stop brings the button home`() {
-        begin { }
-        touch("More")
-        press("Benchmark")
+        begin(isHome = true) { }
+        more("Benchmark")
         press("Start")
         shows("Compressing")
         compose.activityRule.scenario.recreate()

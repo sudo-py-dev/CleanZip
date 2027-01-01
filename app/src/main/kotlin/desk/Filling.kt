@@ -35,19 +35,13 @@ class Filling internal constructor(
     private var last: Filled? = null // why: the page is full at once when it is opened again
 
     /** Who comes back sees the last count at once, and it is counted again behind it. */
-    fun open(isCleaning: Boolean = false) {
+    fun open() {
         now.update { it.rested() }
         if (shown.value == null) shown.value = last?.takeIf { it.storages == folders.storages() }
         if (shown.value == null) {
-            shown.value =
-                folders
-                    .storages()
-                    .firstOrNull()
-                    ?.let(::empty)
-                    ?.copy(isCleaning = isCleaning)
+            shown.value = folders.storages().firstOrNull()?.let(::empty)
             return again(isNew = true)
         }
-        shown.update { if (it?.isCleaning == isCleaning) it else it?.copy(open = null, isCleaning = isCleaning) }
         again()
     }
 
@@ -56,7 +50,7 @@ class Filling internal constructor(
     /** From the start, as the first time. */
     fun show(storage: File) {
         comparing?.cancel()
-        shown.update { empty(storage).copy(isCleaning = it?.isCleaning == true) }
+        shown.value = empty(storage)
         again(isNew = true)
     }
 
@@ -102,7 +96,7 @@ class Filling internal constructor(
         counting?.cancel()
         comparing?.cancel()
         val whole = shown.value?.takeIf { it.fill.isDone && it.isPhone }
-        if (whole != null) last = whole.copy(open = null, chosen = emptySet(), part = null, isCleaning = false)
+        if (whole != null) last = whole.copy(open = null, chosen = emptySet(), part = null)
         shown.value = null
     }
 
@@ -113,7 +107,7 @@ class Filling internal constructor(
     }
 
     private fun compareIfOpen(filled: Filled) {
-        if (!filled.isCleaning || filled.part != null) return
+        if (filled.part != null) return
         // What was compared before is not read once more
         if (filled.twins == null || filled.unknown.isNotEmpty()) compare(filled.unknown)
     }

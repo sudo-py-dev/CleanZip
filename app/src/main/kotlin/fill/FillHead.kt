@@ -1,19 +1,19 @@
 package com.cleanzip.app.fill
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -22,67 +22,58 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Filled
-import com.cleanzip.app.folders.usedText
+import com.cleanzip.app.home.gliding
 import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
+import com.cleanzip.app.ui.softCard
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import java.io.File
 
-/** How full it is, and with what: the same colors as the lines below. */
+/** How much can go, and how full the phone is, with the colors of the lines below. */
 @Composable
 internal fun FillHead(
     filled: Filled,
     shares: List<Share>,
     onStorage: (File) -> Unit,
-) = Column(
-    Modifier
-        .fillMaxWidth()
-        .background(MaterialTheme.colorScheme.surfaceContainer)
-        .lineBelow()
-        .padding(Space.l),
-    Arrangement.spacedBy(Space.m),
 ) {
     if (filled.storages.size > 1) {
-        val phone = stringResource(R.string.phone)
-        val card = stringResource(R.string.memory_card)
-        Chips(
-            filled.storages.mapIndexed { at, it ->
-                it to
-                    if (at ==
-                        0
-                    ) {
-                        phone
-                    } else {
-                        card
-                    }
-            },
-            filled.fill.storage,
-            onStorage,
-        )
+        val names = listOf(stringResource(R.string.phone), stringResource(R.string.memory_card))
+        Box(Modifier.padding(Space.l, Space.s)) {
+            val all = filled.storages.mapIndexed { at, it -> it to names[at.coerceAtMost(1)] }
+            Chips(all, filled.fill.storage, onStorage)
+        }
     }
-    FullBar(filled, shares)
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.softCard().padding(Space.l), Arrangement.spacedBy(Space.s)) {
+        Column {
+            val isKnown = filled.fill.isDone || filled.free > 0
+            val big = if (isKnown) gliding(filled.free) else "\u2026"
+            Text(big, color = colors.secondary, style = MaterialTheme.typography.headlineLarge)
+            val about = stringResource(R.string.can_be_free)
+            Text(about, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        }
+        val space = filled.fill.space ?: return@Column
+        FullBar(space.all, shares)
+        FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+            listOf(
+                stringResource(R.string.used_of, sizeText(space.used), sizeText(space.all)),
+                stringResource(R.string.is_free, sizeText(space.all - space.used)),
+            ).forEach { Text(it, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
+        }
+    }
 }
 
 @Composable
-internal fun FullBar(
-    filled: Filled,
+private fun FullBar(
+    all: Long,
     shares: List<Share>,
 ) {
-    val space = filled.fill.space ?: return
-    FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
-        Text(usedText(space), style = MaterialTheme.typography.titleMedium)
-        val free = stringResource(R.string.is_free, sizeText(space.all - space.used))
-        Text(free, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-    }
-    val bar = shares.filterNot { it.isAgain }
-    val parts = bar.map { it.color to gliding((it.size ?: 0).toFloat() / space.all) }
+    val parts = shares.map { it.color to gliding((it.size ?: 0).toFloat() / all) }
     val empty = MaterialTheme.colorScheme.surfaceVariant
-    Column(
-        Modifier.fillMaxWidth().height(Size.fillBar).clip(RoundedCornerShape(Corner.preview)).drawBehind {
+    Spacer(
+        Modifier.fillMaxWidth().height(Size.fillBar).clip(CircleShape).drawBehind {
             drawRect(empty)
             var from = 0f // why: each part begins where the one before it ends
             parts.forEach { (color, part) ->
@@ -92,7 +83,7 @@ internal fun FullBar(
                 from += wide
             }
         },
-    ) {}
+    )
 }
 
 /** It can become smaller too, when something was deleted. */

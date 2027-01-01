@@ -56,8 +56,8 @@ internal fun SaveButton(
         Modifier.heightIn(min = Size.touchMin).padding(vertical = Space.xs),
         enabled = !written.isSaving,
         shape = ControlShape,
-        color = colors.onPrimary,
-        contentColor = colors.primary,
+        color = colors.primary,
+        contentColor = colors.onPrimary,
     ) {
         Row(
             Modifier.padding(horizontal = Space.m),

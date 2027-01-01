@@ -87,13 +87,14 @@ private fun Recent(
     onPress,
     modifier.width(Size.recentWide),
     shape = RoundedCornerShape(Corner.card),
-    color = MaterialTheme.colorScheme.surfaceContainer,
+    color = MaterialTheme.colorScheme.background,
 ) {
     Column {
-        BigFace(item, Modifier.fillMaxWidth().height(Size.recentHigh))
+        val shape = RoundedCornerShape(Corner.card)
+        BigFace(item, Modifier.fillMaxWidth().height(Size.recentHigh).clip(shape))
         Text(
             together(item.file.name),
-            Modifier.padding(Space.s),
+            Modifier.padding(vertical = Space.xs),
             overflow = TextOverflow.MiddleEllipsis,
             maxLines = 1,
             style = MaterialTheme.typography.bodyMedium,
@@ -113,7 +114,7 @@ internal fun BigFace(
         value = faces?.find(name, item.file, isBig = true)
     }
     Crossfade(face, modifier, Motion.calm(), "face") { now ->
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer), Alignment.Center) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer), Alignment.Center) {
             when {
                 now == null -> KindIcon(item.kind)
                 now.isPreview -> {
@@ -129,6 +130,6 @@ internal fun BigFace(
 
 @Composable
 private fun PlayMark() =
-    Box(Modifier.size(Size.file).clip(CircleShape).background(KindColors.shade), Alignment.Center) {
+    Box(Modifier.size(Size.lead).clip(CircleShape).background(KindColors.shade), Alignment.Center) {
         Icon(painterResource(R.drawable.ic_play), null, Modifier.size(Size.iconSmall), KindColors.onShade)
     }

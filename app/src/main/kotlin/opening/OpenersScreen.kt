@@ -16,7 +16,6 @@ import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
@@ -41,7 +40,7 @@ fun OpenersScreen(
         items(all, key = { it.ending }) { one ->
             val name = ".${one.ending}"
             val remove = stringResource(R.string.remove, together(name))
-            val row = Modifier.animateItem(placementSpec = Motion.open()).lineBelow()
+            val row = Modifier.animateItem(placementSpec = Motion.open())
             ThingRow(
                 { if (one.app == null) KindIcon(Kind.of(name)) else AppIcon(one.app.icon) },
                 name,

@@ -44,17 +44,17 @@ private class Palette(
 
 private val Light =
     Palette(
-        background = Color(0xFFF4F6FB),
-        card = Color(0xFFFFFFFF),
+        background = Color(0xFFFFFFFF),
+        card = Color(0xFFF2F5FC),
         text = Color(0xFF141A2E),
         quietText = Color(0xFF5A6380),
         main = Color(0xFF2747D9),
         tint = Color(0xFF2747D9),
-        soft = Color(0xFFE1E7FA),
+        soft = Color(0xFFE6ECFD),
         waiting = Color(0xFF5F6E9E),
         done = Color(0xFF0B7A50),
         doneSoft = Color(0xFFD5F0E3),
-        line = Color(0xFFDDE2EF),
+        line = Color(0xFFE2E7F3),
         error = Color(0xFFA3162B),
     )
 

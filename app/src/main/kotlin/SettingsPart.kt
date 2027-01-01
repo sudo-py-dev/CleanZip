@@ -49,7 +49,6 @@ private enum class Room(
 ) {
     SETTINGS(null),
     EXTRACTING(SETTINGS),
-    HELP(SETTINGS),
     PASSWORDS(SETTINGS),
     OPENERS(SETTINGS),
     NEWS(SETTINGS),
@@ -84,7 +83,6 @@ internal fun SettingsPart(onLeave: () -> Unit) {
                 Room.PASSWORDS -> PasswordsPart(onBack)
                 Room.OPENERS -> OpenersPart(onBack)
                 Room.EXTRACTING -> TheExtracting(onBack)
-                Room.HELP -> HelpScreen(onBack)
                 Room.NEWS -> NewsScreen(onBack)
                 Room.ABOUT -> {
                     val actions =
@@ -138,7 +136,6 @@ private fun TheSettings(
             onNews = { onRoom(Room.NEWS) },
             onFeedback = { onLink("$REPOSITORY/issues/new/choose") },
             onAbout = { onRoom(Room.ABOUT) },
-            onHelp = { onRoom(Room.HELP) },
             onBack = onBack,
         )
     val language = context.chosenLanguage(settings.language)

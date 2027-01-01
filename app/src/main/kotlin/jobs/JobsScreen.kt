@@ -23,7 +23,6 @@ import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.SmoothBar
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
@@ -53,7 +52,7 @@ fun JobsScreen(
     } else {
         LazyColumn(modifier) {
             items(jobs, key = { it.id }) { job ->
-                JobRow(job, actions, Modifier.animateItem(placementSpec = Motion.open()).lineBelow())
+                JobRow(job, actions, Modifier.animateItem(placementSpec = Motion.open()))
             }
         }
     }

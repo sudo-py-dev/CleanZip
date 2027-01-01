@@ -27,14 +27,14 @@ class FoldersTest {
     }
 
     @Test
-    fun `folders first, then files, without hidden ones`() {
+    fun `files first, then folders, without hidden ones`() {
         phone.resolve("Work").mkdir()
         phone.resolve("Work/a").mkdir()
         listOf("b.zip", "a10.jpg", "a9.jpg", ".hidden").forEach { phone.resolve(it).writeText("1234") }
         val items = folders.counted(checkNotNull(folders.list(phone)))
-        assertEquals(listOf("Work", "a9.jpg", "a10.jpg", "b.zip"), items.map { it.file.name })
-        assertEquals(listOf(Kind.FOLDER, Kind.PICTURE, Kind.PICTURE, Kind.ARCHIVE), items.map { it.kind })
-        assertEquals(listOf(1L, 4L, 4L, 4L), items.map { it.amount })
+        assertEquals(listOf("a9.jpg", "a10.jpg", "b.zip", "Work"), items.map { it.file.name })
+        assertEquals(listOf(Kind.PICTURE, Kind.PICTURE, Kind.ARCHIVE, Kind.FOLDER), items.map { it.kind })
+        assertEquals(listOf(4L, 4L, 4L, 1L), items.map { it.amount })
     }
 
     @Test
@@ -67,16 +67,16 @@ class FoldersTest {
     }
 
     @Test
-    fun `the order that a person chose, with folders first`() {
+    fun `the order that a person chose, with files first`() {
         phone.resolve("Work").mkdir()
         listOf("b.zip" to 3, "a.jpg" to 1, ".c.jpg" to 2).forEach { (name, size) ->
             phone.resolve(name).apply { writeText("x".repeat(size)) }.setLastModified(9_000_000L - size * 1_000_000)
         }
 
         fun names(look: Look) = Folders(look = { look }) { listOf(phone) }.list(phone)?.map { it.file.name }
-        assertEquals(listOf("Work", "a.jpg", "b.zip"), names(Look(SortBy.NAME)))
-        assertEquals(listOf("Work", "b.zip", ".c.jpg", "a.jpg"), names(Look(SortBy.BIGGEST, hasHidden = true)))
-        assertEquals(listOf("Work", "a.jpg", ".c.jpg", "b.zip"), names(Look(SortBy.NEWEST, hasHidden = true)))
-        assertEquals("Work", names(Look(SortBy.KIND))?.first())
+        assertEquals(listOf("a.jpg", "b.zip", "Work"), names(Look(SortBy.NAME)))
+        assertEquals(listOf("b.zip", ".c.jpg", "a.jpg", "Work"), names(Look(SortBy.BIGGEST, hasHidden = true)))
+        assertEquals(listOf("a.jpg", ".c.jpg", "b.zip", "Work"), names(Look(SortBy.NEWEST, hasHidden = true)))
+        assertEquals("Work", names(Look(SortBy.KIND))?.last())
     }
 }

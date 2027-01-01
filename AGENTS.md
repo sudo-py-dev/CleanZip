@@ -18,7 +18,7 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanFolderApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. Track is the way from the main screen and back. HomePart, Files, SidePart, ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, PdfPart, OfficePart, FillPart,
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Track is the way from the main screen and back. HomePart, Files, Dots (what the three dots do and when), ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, PdfPart, OfficePart, FillPart,
                             SearchPart, OpenPart (Openings decides and remembers), OpenersPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives and Writer writes them (a TAR.GZ in two steps), Originals deletes what was compressed, Halves removes what was not finished, Changer adds and deletes, Remover deletes
@@ -35,10 +35,10 @@ app/src/main/kotlin/
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
                             Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Homing the main screen, Filling what fills the phone and what can go (Clearing: the cache), Answering a question of an archive, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, Reading the open PDF and the slides, Studying the open Word or Excel file, Choosing files in an archive, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
-  home/                     the main screen: Tiles for each kind, RecentFiles, and the lines to Clean phone and the places. Groups has the name and icon of a Group
-  folders/                  the list of files. Wall shows photos and videos beside each other. TrayPart and its Pile, for what comes along. SideMenu, and MoreMenu for the three dots
+  home/                     the main screen: HomeBar with the search and the three dots, Tiles for each kind, RecentFiles, and the lines to Clean phone and the places. HistoryScreen is where a person was. Groups has the name and icon of a Group
+  folders/                  the list of files. FilesBar is the top of it and of an open archive, Foot what is below: the tools, the work, or what comes next. Wall shows photos and videos beside each other. TrayPart and its Pile, for what comes along. MoreMenu for the three dots
   bin/                      the page of the bin
-  fill/                     the page of what fills the phone: a Share is one line, which opens with its files. CleanScreen is the page of what can go, with Cards (Can: what each is about), AppsScreen the page of all apps (AppRows)
+  fill/                     CleanScreen is the page Clean phone: FillHead on top, Cans what can go, and a Share for each kind that fills the phone. A line opens with its files. AppsScreen the page of all apps (AppRows)
   names/                    the page with one name for many files
   view/                     photos and videos on the whole screen: Zoom, Film plays a video, Shots are the small pictures below
   write/                    the text editor. Script is the text with undo, Signs the buttons above the keyboard, Tint and MarkdownTint the colors,
@@ -51,18 +51,17 @@ app/src/main/kotlin/
                             Press puts each of them on paper, Pressing gives it to the printer
   opening/                  which app opens a file. FileType knows what it is, Apps asks Android, Opener decides, OpenSheet asks.
                             Faces has the preview or the icon of each file
-  live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work
   extract/                  the page before files come out
-  inside/                   Tree sorts an archive into folders. InsideScreen shows them, ArchiveHead the two sizes on top, NodeRow one line
+  inside/                   Tree sorts an archive into folders. InsideScreen shows them, ArchiveHead the card with its sizes, NodeRow one line
   compress/                 what the chosen files become. Draft is what was chosen until now
   tools/                    the sheets and screens of the three dots: info, a new name or folder, and the benchmark: Dial flies, Print has the rays, Told the result
   passwords/                the saved ones. Vault closes them, Unlock asks for the finger
-  jobs/                     the list of jobs, the strip above the button, and the notification with its service
+  jobs/                     the list of jobs, JobButton which fills while one runs, and the notification with its service
   quick/                    the long press on the icon, and the live notification
   settings/                 what a person chose (Settings, kept by SettingsStore), SavedHome the last count of the main screen, Settings, About, History, and what can be read there: news, privacy, licenses
   access/                   the access to the files
   crash/                    the screen after a crash, in a process of its own. Crashes keeps the last report for About
-  ui/                       parts used by two screens or more, and theme/. Stage and Arrive bring in a page, Ask is every question
+  ui/                       parts used by two screens or more, and theme/. Stage and Arrive bring in a page, Ask is every question, ToolRow the tools at the bottom
 app/src/github/             updates inside the app, with the internet. app/src/play/ has the same functions, empty
 ```
 

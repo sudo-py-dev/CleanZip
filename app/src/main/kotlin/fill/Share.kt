@@ -1,7 +1,6 @@
 package com.cleanzip.app.fill
 
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -9,7 +8,6 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.FillLine
 import com.cleanzip.app.desk.Filled
-import com.cleanzip.app.files.Fill
 import com.cleanzip.app.files.Stuffing
 import com.cleanzip.app.ui.theme.KindColors
 
@@ -22,10 +20,8 @@ internal class Share(
     val size: Long?,
     /** Null: it does not open. */
     val line: FillLine? = null,
+    /** It can go, so it stands there, and here only in the bar. */
     val isBin: Boolean = false,
-    /** Its files are in another line too, so it is not in the bar. */
-    val isAgain: Boolean = false,
-    @param:StringRes val about: Int? = null,
 )
 
 /** The biggest first, as soon as all is counted. Until then each keeps its place. */
@@ -35,7 +31,6 @@ internal fun sharesOf(filled: Filled): List<Share> {
     val names = Stuffing.entries.associateWith { stringResource(it.text) }
     val hidden = stringResource(if (filled.isPhone) R.string.apps_and_android else R.string.not_shown)
     val bin = stringResource(R.string.bin)
-    val huge = stringResource(R.string.big_files)
     return remember(fill, filled.apps, names, hidden) {
         val kinds =
             Stuffing.entries.mapNotNull {
@@ -56,23 +51,9 @@ internal fun sharesOf(filled: Filled): List<Share> {
                 },
                 Share(bin, R.drawable.ic_delete, KindColors.bin, fill.bin, isBin = true).takeIf { fill.bin > 0 },
             )
-        val all = if (fill.isDone) (kinds + rest).sortedByDescending { it.size } else kinds
-        all + listOfNotNull(big(fill, huge).takeIf { fill.huge.isNotEmpty() })
+        if (fill.isDone) (kinds + rest).sortedByDescending { it.size } else kinds
     }
 }
-
-private fun big(
-    fill: Fill,
-    name: String,
-) = Share(
-    name,
-    R.drawable.ic_top,
-    Color.Unspecified,
-    fill.huge.sumOf { it.amount ?: 0 },
-    FillLine.Huge,
-    isAgain = true,
-    about = R.string.big_files_about,
-)
 
 private val Stuffing.text get() =
     when (this) {

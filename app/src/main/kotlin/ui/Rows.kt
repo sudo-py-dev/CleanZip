@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
@@ -44,26 +46,28 @@ fun Group(
     title: String,
     end: (@Composable () -> Unit)? = null,
     rows: @Composable ColumnScope.() -> Unit,
-) = Column(Modifier.fillMaxWidth().lineBelow().padding(vertical = Space.s)) {
-    Row(
-        Modifier.heightIn(min = Size.touchMin).padding(start = Space.l, end = Space.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            title,
-            Modifier.weight(1f).semantics { heading() },
-            color = MaterialTheme.colorScheme.secondary,
-            style = MaterialTheme.typography.titleSmall,
-        )
-        end?.invoke()
-    }
+) = Column(Modifier.fillMaxWidth().padding(vertical = Space.xs)) {
+    Part(title, end)
     rows()
+}
+
+/** The name of what stands below it. [end] ends where the page does. */
+@Composable
+fun Part(
+    title: String,
+    end: (@Composable () -> Unit)? = null,
+) = Row(
+    Modifier.fillMaxWidth().heightIn(min = Size.touchMin).padding(horizontal = Space.l),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    end?.invoke()
 }
 
 /** The same without a name. */
 @Composable
 fun RowsCard(rows: @Composable ColumnScope.() -> Unit) =
-    Column(Modifier.fillMaxWidth().lineBelow().padding(vertical = Space.s), content = rows)
+    Column(Modifier.fillMaxWidth().padding(vertical = Space.xs), content = rows)
 
 /** A whole row to press. [value] is what is chosen now. [end] says where it leads: into the app, or out of it. */
 @Composable
@@ -115,11 +119,11 @@ private fun Pressed(
 ) = Surface(onClick, modifier.fillMaxWidth(), color = Color.Transparent) {
     Row(
         Modifier.heightIn(min = Size.rowSmall).padding(horizontal = Space.l, vertical = Space.s),
-        Arrangement.spacedBy(Space.l),
+        Arrangement.spacedBy(Space.m),
         Alignment.CenterVertically,
     ) {
         val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-        Icon(painterResource(icon), null, Modifier.size(Size.icon), MaterialTheme.colorScheme.secondary)
+        Box(Modifier.width(Size.lead)) { PlainIcon(icon, MaterialTheme.colorScheme.secondary) }
         Column(Modifier.weight(1f), content = texts)
         if (control != null) control() else Icon(painterResource(end), null, Modifier.size(Size.iconSmall), quiet)
     }

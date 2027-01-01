@@ -40,12 +40,12 @@ class SettingsPicturesTest(
             SettingsScreen(Settings(), SettingsActions(), passwords = 2) { UpdateSettings {} }
         }
 
-    /** The menu turns into the arrow while the page comes from the side, and back again. */
+    /** The page comes a little from the side, and goes back again. */
     @Test
     fun intoSettings() {
         var isIn by mutableStateOf(false) // why: the test goes on to the next page
         draw("way-0") {
-            Stage(isIn, if (isIn) 1 else 0, hasMenu = !isIn) {
+            Stage(isIn, if (isIn) 1 else 0) {
                 if (isIn) {
                     SettingsScreen(Settings(), SettingsActions(), passwords = 2)
                 } else {

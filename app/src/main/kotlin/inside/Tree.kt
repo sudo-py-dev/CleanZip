@@ -16,13 +16,6 @@ class Node(
     val isFolder: Boolean,
 ) {
     val kind = if (isFolder) Kind.FOLDER else Kind.of(name)
-
-    /** How much of it is out when the work has [reached] this number. The files come out in that order. */
-    fun partDone(reached: Int): Float {
-        if (files.isEmpty()) return 1f
-        val at = files.binarySearch(reached)
-        return (if (at >= 0) at else -at - 1) / files.size.toFloat()
-    }
 }
 
 /** An archive is only a long list. People think in folders, and some archives do not even name them. */
@@ -53,7 +46,7 @@ object Tree {
             inside
                 .groupBy { it.second.first() }
                 .flatMap { (step, all) -> below(step, if (path.isEmpty()) step else "$path/$step", all) }
-                .sortedWith(compareBy<Node> { !it.isFolder }.then(compareBy(Natural) { it.name }))
+                .sortedWith(compareBy<Node> { it.isFolder }.then(compareBy(Natural) { it.name }))
         val files = children.flatMap { it.files.asList() }.toIntArray().also { it.sort() }
         return Node(name, path, children, files, children.sumOf { it.size }, isFolder = true)
     }

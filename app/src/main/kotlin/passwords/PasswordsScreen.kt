@@ -13,7 +13,6 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.NameRow
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
 import com.cleanzip.app.ui.together
@@ -44,7 +43,7 @@ fun PasswordsScreen(
                     stringResource(R.string.touch_to_show)
                 }
             val end = @Composable { IconAction(R.drawable.ic_delete, remove) { onRemove(name) } }
-            val row = Modifier.animateItem(placementSpec = Motion.open()).lineBelow()
+            val row = Modifier.animateItem(placementSpec = Motion.open())
             NameRow(R.drawable.ic_archive, name, end, row, value = value) { onShow(name) }
         }
         item {

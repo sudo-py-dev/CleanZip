@@ -28,7 +28,6 @@ import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.RowInk
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.rowInk
 import com.cleanzip.app.ui.theme.Space
 
@@ -70,7 +69,7 @@ fun NamesScreen(
         LazyColumn(modifier) {
             item {
                 Column(
-                    Modifier.fillMaxWidth().lineBelow().padding(Space.l),
+                    Modifier.fillMaxWidth().padding(Space.l),
                     Arrangement.spacedBy(Space.m),
                 ) {
                     LineField(
@@ -115,7 +114,7 @@ private fun NameRow(
         { FaceIcon(kind, face) },
         name.to.name,
         if (problem == null) old else textOf(problem),
-        modifier.lineBelow(),
+        modifier,
         if (problem == null) rowInk() else RowInk(error, error),
     )
 }

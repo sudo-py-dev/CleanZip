@@ -57,6 +57,8 @@
     <string name="size_extracted">אחרי חילוץ</string>
     <string name="it_fits">יש מקום, %1$s פנויים</string>
     <string name="does_not_fit">אין מספיק מקום, רק %1$s פנויים</string>
+    <string name="free">פנוי</string>
+    <string name="only_free">פנוי, לא מספיק</string>
     <string name="choose_name">בחירה של %1$s</string>
     <string name="extract">חילוץ</string>
     <string name="open_folder">פתיחת התיקייה</string>
@@ -323,7 +325,8 @@
     </plurals>
     <string name="rename">שינוי שם</string>
     <string name="favorites">מועדפים</string>
-    <string name="no_favorites">תיקיות שנמצאות בשימוש תכוף. נגיעה אחת פותחת אותן.</string>
+    <string name="add_favorite">הוספה למועדפים</string>
+    <string name="no_favorite">הסרה מהמועדפים</string>
     <string name="benchmark">מבחן ביצועים</string>
     <string name="benchmark_about">יוצר ארכיון בזיכרון ומפרק אותו, שוב ושוב במשך כמה שניות. שום קובץ לא נכתב.</string>
     <string name="benchmark_failed">זה לא הצליח הפעם. כדאי לסגור אפליקציות אחרות ולנסות שוב.</string>
@@ -371,20 +374,14 @@
 
     <!-- The bar, the menus, and the page before files come out -->
     <string name="percent">%1$d%%</string>
-    <string name="menu">תפריט</string>
     <string name="done">סיום</string>
     <string name="add">הוספה</string>
-    <string name="up">למעלה</string>
-    <string name="top">להתחלה</string>
     <string name="refresh">רענון</string>
     <string name="help">עזרה</string>
     <string name="used_of">%1$s מתוך %2$s בשימוש</string>
     <string name="send">שליחה</string>
     <string name="hide">הסתרה</string>
-    <string name="show">הצגה</string>
     <string name="places">מקומות</string>
-    <string name="change_favorites">שינוי המועדפים</string>
-    <string name="add_this_folder">הוספת התיקייה הזאת</string>
     <string name="history">היסטוריה</string>
     <string name="no_history">כאן מופיעות התיקיות והארכיונים שפתחת.</string>
     <string name="tick_first">מחזיקים אצבע על קובץ כדי לבחור אותו</string>
@@ -440,9 +437,9 @@
     <string name="help_open_about">נגיעה בו ברשימה. הוא נפתח כמו תיקייה. למעלה רואים כמה הוא שוקל עכשיו וכמה אחרי חילוץ. חזרה סוגרת אותו.</string>
     <string name="help_extract_about">לארכיון הפתוח, או לארכיונים שסימנת. סימון קבצים בפנים מוציא רק אותם.</string>
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
-    <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>
-    <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם עבודות, מבחן ביצועים והגדרות.</string>
-    <string name="help_menu_about">המסך הראשי, הטלפון וכרטיס הזיכרון, הפח, ניקוי הטלפון, מה תופס מקום, התיקיות המועדפות, והמקומות האחרונים.</string>
+    <string name="help_delete_about">מוחק את מה שבחרת, אחרי שאלה. קבצים של הטלפון מחכים בפח, במסך הראשי. מתוך ארכיון הם נמחקים מיד.</string>
+    <string name="help_more_about">בתיקייה: תיקייה חדשה, מועדפים, שינוי שם, שליחה. בארכיון: בדיקה, תיקון, המרה ומידע. במסך הראשי: עבודות, היסטוריה, מבחן ביצועים והגדרות.</string>
+    <string name="help_favorites_about">פותחים תיקייה, נוגעים בשלוש הנקודות ומוסיפים אותה. אחר כך היא נמצאת במסך הראשי.</string>
     <plurals name="are_chosen">
         <item quantity="one">אחד מסומן</item>
         <item quantity="two">שניים מסומנים</item>
@@ -694,7 +691,7 @@
     <string name="apps">אפליקציות</string>
     <string name="clean_phone">ניקוי הטלפון</string>
     <string name="can_be_free">אפשר לפנות</string>
-    <string name="main_screen">המסך הראשי</string>
+    <string name="can_go">אפשר למחוק</string>
     <string name="remove_app">הסרה</string>
     <string name="nothing_here">אין קבצים כאלה בטלפון.</string>
     <string name="no_recent">הקבצים החדשים יופיעו כאן.</string>

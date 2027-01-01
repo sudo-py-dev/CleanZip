@@ -26,9 +26,8 @@ import com.cleanzip.app.files.Kind
 import com.cleanzip.app.fill.AppActions
 import com.cleanzip.app.fill.CleanScreen
 import com.cleanzip.app.fill.FillActions
-import com.cleanzip.app.fill.FillScreen
 
-/** Connects the two pages about the room on the phone with the desk: what fills it, and what can go. */
+/** Connects the page about the room on the phone with the desk: what can go, and what fills it. */
 @Composable
 internal fun FillPart(
     desk: Desk,
@@ -39,14 +38,8 @@ internal fun FillPart(
     val app = context.applicationContext as CleanFolderApp
     val filling = desk.filling
     val state by filling.state.collectAsStateWithLifecycle()
-    val isCleaning = track.now == Screen.CLEAN
-    LaunchedEffect(isCleaning) { filling.open(isCleaning) }
-    SideEffect { Place.screen = if (isCleaning) "clean" else "fill" }
-    val close = {
-        // From one to the other nothing is counted anew
-        track.back()
-        if (!track.isOn(Screen.FILL) && !track.isOn(Screen.CLEAN)) filling.leave()
-    }
+    LaunchedEffect(Unit) { filling.open() }
+    SideEffect { Place.screen = "clean" }
     val leaveFor = {
         track.toFolders(null)
         filling.leave()
@@ -57,7 +50,8 @@ internal fun FillPart(
                 ?.chosen
                 .isNullOrEmpty()
         ) {
-            close()
+            track.back()
+            filling.leave()
         } else {
             filling.chooseNone()
         }
@@ -99,18 +93,14 @@ internal fun FillPart(
                 }
             },
             onStorage = filling::show,
-            onBin = { track.go(Screen.BIN) },
             onDelete = filling::delete,
             onAgain = { filling.show(filled.fill.storage) },
             onCache = clearCache,
             onEmptyBin = { desk.binning.empty(filled.fill.storage, filling::again) },
             forApps = forApps,
-            onOther = { track.go(if (isCleaning) Screen.FILL else Screen.CLEAN) },
             onBack = leave,
         )
-    // The count begins in a moment, and then it is about this page
-    if (filled.isCleaning != isCleaning) return
-    if (isCleaning) CleanScreen(filled, notice, actions) else FillScreen(filled, notice, actions)
+    CleanScreen(filled, notice, actions)
 }
 
 /** What can be done with an app is done by Android. */

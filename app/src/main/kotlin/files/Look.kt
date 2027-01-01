@@ -3,7 +3,7 @@ package com.cleanzip.app.files
 import com.cleanzip.app.engine.Bin
 import java.io.File
 
-/** Folders come first in each. */
+/** Files come first in each, and folders below them. */
 enum class SortBy { NAME, NEWEST, BIGGEST, KIND }
 
 /** How a folder is shown. */
@@ -13,13 +13,13 @@ data class Look(
 ) {
     internal val order: Comparator<Item>
         get() {
-            val folders = compareBy<Item> { !it.isFolder }
+            val files = compareBy<Item> { it.isFolder }
             val names = compareBy<Item, String>(Natural) { it.file.name }
             return when (sort) {
-                SortBy.NAME -> folders
-                SortBy.NEWEST -> folders.thenByDescending { it.time }
-                SortBy.BIGGEST -> folders.thenByDescending { if (it.isFolder) 0 else it.amount }
-                SortBy.KIND -> folders.thenBy { it.kind }.thenBy { it.file.extension.lowercase() }
+                SortBy.NAME -> files
+                SortBy.NEWEST -> files.thenByDescending { it.time }
+                SortBy.BIGGEST -> files.thenByDescending { if (it.isFolder) 0 else it.amount }
+                SortBy.KIND -> files.thenBy { it.kind }.thenBy { it.file.extension.lowercase() }
             }.then(names)
         }
 

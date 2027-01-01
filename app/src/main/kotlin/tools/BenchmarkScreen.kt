@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -30,10 +29,9 @@ import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.rememberFeel
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
 
 /**
- * How fast this phone is. The bar opens, and the button flies up into it and becomes a dial. Each moment that is
+ * How fast this phone is. A card opens, and the button goes up into it and becomes a dial. Each moment that is
  * measured leaves a ray around it, so every phone gets a print of its own.
  */
 @Composable
@@ -66,16 +64,14 @@ fun BenchmarkScreen(
                 if (high < Size.roomyMiddle && wide > high) {
                     Row(Modifier.fillMaxSize()) {
                         Box(Modifier.opensSideways(wide / 2, open)) { print() }
-                        // The edge of the bar hangs a little over what is under it
-                        Scrolling(Modifier.weight(1f).padding(top = Space.m), told)
+                        Scrolling(Modifier.weight(1f), told)
                     }
                 } else {
                     Column(Modifier.fillMaxSize()) {
                         Box(
                             Modifier.fillMaxWidth().opens(minOf(high * PRINT_PART, wide, Size.printMax), open),
                         ) { print() }
-                        // The edge of the bar hangs a little over what is under it
-                        Scrolling(Modifier.weight(1f).padding(top = Space.m), told)
+                        Scrolling(Modifier.weight(1f), told)
                     }
                 }
             }

@@ -16,7 +16,6 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.SearchField
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -51,7 +50,7 @@ internal fun FindBar(
     onClose: () -> Unit,
     /** Otherwise more can come. */
     isDone: Boolean = true,
-) = Column(Modifier.fillMaxWidth().lineBelow().padding(Space.xs, Space.s)) {
+) = Column(Modifier.fillMaxWidth().padding(Space.xs, Space.s)) {
     Box(Modifier.padding(horizontal = Space.m)) {
         SearchField(word, stringResource(R.string.search_word), onType = onWord)
     }

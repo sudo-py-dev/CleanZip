@@ -19,12 +19,11 @@ import com.cleanzip.app.fill.AppActions
 import com.cleanzip.app.fill.AppsScreen
 import com.cleanzip.app.fill.CleanScreen
 import com.cleanzip.app.fill.FillActions
-import com.cleanzip.app.fill.FillScreen
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
 import org.junit.Test
 
-/** What fills the phone, closed, open, and while it is counted. */
+/** Clean phone, closed, open, and while it is counted. */
 class FillPicturesTest(
     look: Look,
 ) : Pictures(look) {
@@ -84,13 +83,6 @@ class FillPicturesTest(
     private val closed = Filled(fill, listOf(phone))
     private val doubles = closed.copy(open = FillLine.Doubles)
 
-    private fun draw(
-        name: String,
-        filled: Filled,
-    ) = draw(name) { FillScreen(filled, null, FillActions(onCache = {})) }
-
-    @Test fun closed() = draw("fill", closed)
-
     private fun clean(
         name: String,
         filled: Filled,
@@ -107,20 +99,20 @@ class FillPicturesTest(
 
     @Test fun hiddenApps() = draw("apps-allow") { AppsScreen(apps.map { it.copy(size = null) }, AppActions()) {} }
 
-    @Test fun apps() = draw("fill-apps", closed.copy(open = FillLine.Apps, apps = apps))
+    @Test fun apps() = clean("fill-apps", closed.copy(open = FillLine.Apps, apps = apps))
 
-    @Test fun allow() = draw("fill-allow", closed.copy(open = FillLine.Apps))
+    @Test fun allow() = clean("fill-allow", closed.copy(open = FillLine.Apps))
 
     @Test fun freed() = clean("clean-freed", closed.copy(twins = twins), Notice.Freed(3_390_000_000))
 
     @Test fun open() =
-        draw(
+        clean(
             "fill-open",
             closed.copy(open = FillLine.Of(Stuffing.MOVIES), chosen = setOf(movies[0].file)),
         )
 
     @Test fun counting() =
-        draw(
+        clean(
             "fill-counting",
             closed.copy(
                 fill = fill.copy(files = 12_500, isDone = false, huge = emptyList()),

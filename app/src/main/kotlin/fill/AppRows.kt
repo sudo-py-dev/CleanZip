@@ -1,7 +1,6 @@
 package com.cleanzip.app.fill
 
 import android.graphics.Bitmap
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,7 +27,6 @@ import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.SideButton
 import com.cleanzip.app.ui.SoftButton
 import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.KindColors
 import com.cleanzip.app.ui.theme.Space
@@ -62,8 +60,6 @@ private fun Allow(
 ) = Column(
     modifier
         .fillMaxWidth()
-        .background(MaterialTheme.colorScheme.surfaceContainer)
-        .lineBelow()
         .padding(Space.l),
     Arrangement.spacedBy(Space.m),
 ) {
@@ -86,8 +82,6 @@ private fun AppRow(
         app.name,
         app.size?.let { stringResource(R.string.app_sizes, sizeText(it), sizeText(app.cache)) },
         modifier
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .lineBelow()
             .clickable { actions.onApp(app.id) },
         end =
             if (app.canGo) {

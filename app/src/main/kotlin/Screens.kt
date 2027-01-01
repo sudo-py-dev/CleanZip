@@ -23,7 +23,6 @@ import com.cleanzip.app.engine.Amount
 import com.cleanzip.app.engine.sizeOf
 import com.cleanzip.app.jobs.JobsActions
 import com.cleanzip.app.jobs.JobsScreen
-import com.cleanzip.app.live.Live
 import com.cleanzip.app.ui.Stage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -63,7 +62,6 @@ internal fun Screens(desk: Desk) {
         desk.filling.leave()
         app.jump.value = null
     }
-    val live = remember { Live() }
     val toFolders = { track.toFolders() }
     val back = track::back
     TakeLink(desk) {
@@ -99,12 +97,10 @@ internal fun Screens(desk: Desk) {
     val places = rememberSaveableStateHolder()
     LaunchedEffect(found == null) { if (found == null) places.removeState(SEARCH) }
     LaunchedEffect(stage) {
-        if (!track.isOn(Screen.FILL)) places.removeState(Screen.FILL.name)
         if (!track.isOn(Screen.CLEAN)) places.removeState(Screen.CLEAN.name)
     }
     val depth = listOf(Screen.HOME.name, Screen.FOLDERS.name).indexOf(stage).let { if (it < 0) DEEP else it }
-    val hasMenu = stage == Screen.HOME.name || (stage == Screen.FOLDERS.name && state.group == null)
-    Stage(stage, depth, hasMenu) {
+    Stage(stage, depth) {
         when {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
             shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
@@ -140,7 +136,8 @@ internal fun Screens(desk: Desk) {
             screen == Screen.CONVERT -> ConvertPart(desk, state, back) { toFolders().also { askForNotes() } }
             screen == Screen.BIN -> BinPart(desk, state.notice, back)
             screen == Screen.APPS -> AppsPart(desk, back)
-            screen == Screen.FILL || screen == Screen.CLEAN ->
+            screen == Screen.HISTORY -> HistoryPart(desk, track)
+            screen == Screen.CLEAN ->
                 places.SaveableStateProvider(stage) { FillPart(desk, state.notice, track) }
             screen == Screen.BENCHMARK -> BenchmarkPart(desk, back)
             screen == Screen.SETTINGS || screen == Screen.HELP -> {
@@ -157,7 +154,7 @@ internal fun Screens(desk: Desk) {
             screen == Screen.FOLDERS ->
                 places.SaveableStateProvider(
                     stage,
-                ) { Files(desk, state, askForNotes, live, track) }
+                ) { Files(desk, state, askForNotes, track) }
             else -> {
                 places.SaveableStateProvider(stage) { HomePart(desk, state, track) }
                 if (state.question == null) {

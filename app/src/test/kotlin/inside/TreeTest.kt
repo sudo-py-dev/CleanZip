@@ -20,14 +20,14 @@ fun contents(
 
 class TreeTest {
     @Test
-    fun `folders come first, numbers count as people do, sizes add up`() {
+    fun `files come first, numbers count as people do, sizes add up`() {
         val root = Tree.of(contents("b.txt", "part10.txt", "part2.txt", "z/a.txt", "z/y/c.txt"))
-        assertEquals(listOf("z", "b.txt", "part2.txt", "part10.txt"), root.children.map { it.name })
+        assertEquals(listOf("b.txt", "part2.txt", "part10.txt", "z"), root.children.map { it.name })
         assertEquals(50L, root.size)
         assertEquals(
             listOf(3, 4),
             root.children
-                .first()
+                .last()
                 .files
                 .asList(),
         )
@@ -36,16 +36,15 @@ class TreeTest {
     @Test
     fun `empty folders are there too`() {
         val root = Tree.of(contents("a/", "a/b/", "c.txt"))
-        assertEquals("a", root.children.first().name)
+        assertEquals("a", root.children.last().name)
         assertEquals(
             "a/b",
             root.children
-                .first()
+                .last()
                 .children
                 .single()
                 .path,
         )
-        assertEquals(1f, root.children.first().partDone(0))
     }
 
     @Test
@@ -67,12 +66,6 @@ class TreeTest {
     fun `two files with one name are both there`() {
         assertEquals(2, Tree.of(contents("a.txt", "a.txt")).children.size)
         assertEquals(2, Tree.of(contents("a", "a/b.txt")).children.size)
-    }
-
-    @Test
-    fun `how much of a folder is out`() {
-        val folder = Tree.of(contents("a/1", "b", "a/2", "a/3", "a/4")).children.first()
-        assertEquals(listOf(0f, 0.25f, 0.25f, 0.5f, 1f), listOf(0, 1, 2, 3, 5).map(folder::partDone))
     }
 
     @Test

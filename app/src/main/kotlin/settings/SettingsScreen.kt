@@ -14,7 +14,6 @@ import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.BuildConfig
 import com.cleanzip.app.R
 import com.cleanzip.app.ui.Group
-import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.theme.Appearance
@@ -31,7 +30,6 @@ class SettingsActions(
     val onNews: () -> Unit = {},
     val onFeedback: () -> Unit = {},
     val onAbout: () -> Unit = {},
-    val onHelp: () -> Unit = {},
     val onBack: () -> Unit = {},
 )
 
@@ -47,10 +45,6 @@ fun SettingsScreen(
 ) = Page(
     stringResource(R.string.settings),
     onBack = actions.onBack,
-    end = {
-        IconAction(R.drawable.ic_info, stringResource(R.string.about), onClick = actions.onAbout)
-        IconAction(R.drawable.ic_help, stringResource(R.string.help), onClick = actions.onHelp)
-    },
 ) { modifier ->
     var asked by rememberSaveable { mutableStateOf<Asked?>(null) } // why: Compose keeps the open question in here
     val ask = { what: Asked -> { asked = what } }

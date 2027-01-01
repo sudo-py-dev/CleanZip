@@ -7,14 +7,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -34,6 +32,7 @@ import com.cleanzip.app.ui.Beside
 import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.ComesUp
 import com.cleanzip.app.ui.ComingBox
+import com.cleanzip.app.ui.Hint
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.MainButton
 import com.cleanzip.app.ui.Message
@@ -41,11 +40,9 @@ import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.boxesOf
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.softError
 
 class BinActions(
@@ -86,7 +83,7 @@ fun BinScreen(
     val isChoosing = bin.chosen.isNotEmpty()
     val boxes = boxesOf(isChoosing)
     LazyColumn(modifier) {
-        item { WaitRow(Modifier.animateItem()) }
+        item { Hint(pluralStringResource(R.plurals.bin_waits, Bin.DAYS, Bin.DAYS), Modifier.animateItem()) }
         items(items, key = { it.file.path }) { binned ->
             val turn = { actions.onTurn(binned) }
             val isChosen = binned.file in bin.chosen
@@ -124,22 +121,6 @@ private fun Both(
 }
 
 @Composable
-private fun WaitRow(modifier: Modifier) =
-    ThingRow(
-        {
-            Icon(
-                painterResource(R.drawable.ic_schedule),
-                null,
-                Modifier.size(Size.icon),
-                MaterialTheme.colorScheme.secondary,
-            )
-        },
-        pluralStringResource(R.plurals.bin_waits, Bin.DAYS, Bin.DAYS),
-        null,
-        modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow(),
-    )
-
-@Composable
 private fun BinRow(
     binned: Binned,
     isChosen: Boolean,
@@ -169,7 +150,6 @@ private fun BinRow(
         "${sizeText(binned.size)} \u00B7 $from",
         modifier
             .background(if (isChosen) colors.secondaryContainer else colors.background)
-            .lineBelow()
             .then(touch),
         under = { if (isBig) days() },
     ) {

@@ -19,10 +19,10 @@ object Space {
 object Corner {
     val picture = 4.dp
     val preview = 6.dp
-    val card = 8.dp
+    val card = 14.dp
 
     /** Buttons and fields. */
-    val control = 10.dp
+    val control = 12.dp
     val sheet = 16.dp
 }
 
@@ -33,15 +33,8 @@ object Size {
     val mainButton = 56.dp
     val bar = 56.dp
 
-    /** A round tool in the open bar, and the ring that it becomes. */
-    val tool = 56.dp
-    val ring = 112.dp
-
-    /** From this height on there is room for the open bar. */
+    /** From this height on there is room for the big icon of a question. */
     val roomy = 520.dp
-
-    /** Below this width the title does not fit beside the tools. */
-    val narrow = 360.dp
 
     /** A page between its bar and its button that is lower has no room for a picture above its text. */
     val roomyMiddle = 320.dp
@@ -55,13 +48,14 @@ object Size {
     val iconSmall = 20.dp
     val icon = 24.dp
     val badge = 40.dp
-    val file = 32.dp
+
+    /** The start of each line: a small picture fills it, and an icon begins where it begins. */
+    val lead = 32.dp
+    val kind = 28.dp
 
     /** The icon of another app, and the mark on a film. */
-    val app = 36.dp
-    val play = 20.dp
-    val mark = 18.dp
-    val check = 22.dp
+    val app = 32.dp
+    val play = 18.dp
     val logo = 72.dp
 
     /** A small picture below the big one, and the one that is shown. */
@@ -79,15 +73,14 @@ object Size {
     val cellLine = 112.dp
 
     /** A new file on the main screen, and a picture in the wall of them. */
-    val recentWide = 136.dp
-    val recentHigh = 104.dp
+    val recentWide = 128.dp
+    val recentHigh = 84.dp
     val wallMin = 104.dp
 
-    /** On a card of Clean phone. */
-    val face = 56.dp
+    /** The icon of each kind of file on the main screen. */
+    val tile = 52.dp
 
     val contentMax = 640.dp
-    val side = 312.dp
     val menu = 232.dp
 }
 
@@ -98,12 +91,8 @@ object Motion {
     /** A line goes to its new place in the list. */
     fun <T> open() = spring<T>(dampingRatio = 0.78f, stiffness = 220f)
 
-    /** The bar opens, and all that is in it goes to its place. */
+    /** The dial of the benchmark goes to its place. */
     fun <T> scene() = spring<T>(dampingRatio = 0.72f, stiffness = 130f)
-
-    /** A file on its way out of the ring, and how long the check mark stays. */
-    const val STREAM_MILLIS = 2_600
-    const val DONE_MILLIS = 1_600L
 
     /** What is done sooner needs no window. */
     const val PATIENCE_MILLIS = 400L

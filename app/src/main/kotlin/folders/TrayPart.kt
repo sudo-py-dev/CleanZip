@@ -3,7 +3,6 @@ package com.cleanzip.app.folders
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -30,13 +29,11 @@ import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.Tray
 import com.cleanzip.app.desk.canPut
 import com.cleanzip.app.desk.trayJob
-import com.cleanzip.app.jobs.howFar
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.OnCircle
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.popsIn
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
@@ -55,7 +52,8 @@ class TrayActions(
 internal fun ColumnScope.TrayPart(
     state: DeskState,
     actions: TrayActions,
-    onStop: (Job) -> Unit,
+    /** The button of its work, while it runs. */
+    working: @Composable (Job) -> Unit,
 ) {
     val tray = state.tray
     var last by remember { mutableStateOf(state) } // why: what was in it is still seen while it goes down
@@ -64,7 +62,7 @@ internal fun ColumnScope.TrayPart(
         tray != null,
         enter = expandVertically(Motion.soft(), Alignment.Top),
         exit = shrinkVertically(Motion.calm(), Alignment.Top),
-    ) { last.tray?.let { InTray(it, last, actions, onStop) } }
+    ) { last.tray?.let { InTray(it, last, actions, working) } }
 }
 
 @Composable
@@ -72,12 +70,13 @@ private fun InTray(
     tray: Tray,
     state: DeskState,
     actions: TrayActions,
-    onStop: (Job) -> Unit,
-) = Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
+    working: @Composable (Job) -> Unit,
+) = Column {
     val job = state.trayJob
-    val isDone = job != null && !job.isOpen
+    if (job?.isOpen == true) return@Column Buttons { working(job) }
+    val isDone = job != null
     Row(
-        Modifier.fillMaxWidth().lineBelow().padding(Space.l, Space.s, Space.xs, Space.s),
+        Modifier.fillMaxWidth().padding(Space.l, Space.s, Space.xs, Space.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isDone) {
@@ -87,9 +86,9 @@ private fun InTray(
         }
         Column(Modifier.weight(1f).padding(horizontal = Space.m).semantics { liveRegion = LiveRegionMode.Polite }) {
             Text(titleOf(tray, job), style = MaterialTheme.typography.titleMedium)
-            aboutOf(tray, job)?.let {
+            tray.weight?.let {
                 Text(
-                    it,
+                    sizeText(it),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -97,14 +96,10 @@ private fun InTray(
                 )
             }
         }
-        if (job == null ||
-            isDone
-        ) {
-            val text = if (isDone) R.string.hide else R.string.cancel
-            IconAction(R.drawable.ic_close, stringResource(text), onClick = actions.onLeave)
-        }
+        val text = if (isDone) R.string.hide else R.string.cancel
+        IconAction(R.drawable.ic_close, stringResource(text), onClick = actions.onLeave)
     }
-    nextFor(tray, state, job, actions, onStop)?.let { Buttons { WorkButton(it) } }
+    nextFor(tray, state, job, actions)?.let { Buttons { WorkButton(it) } }
 }
 
 @Composable
@@ -115,7 +110,6 @@ private fun titleOf(
     val count = tray.files.size
     return when {
         job == null -> pluralStringResource(R.plurals.items, count, count)
-        job.isOpen -> stringResource(if (tray.isMove) R.string.work_move else R.string.work_copy)
         else -> {
             val folder =
                 job.file.parentFile
@@ -127,31 +121,14 @@ private fun titleOf(
 }
 
 @Composable
-private fun aboutOf(
-    tray: Tray,
-    job: Job?,
-): String? =
-    when {
-        job?.isOpen == true -> howFar(job.work)
-        else -> tray.weight?.let { sizeText(it) }
-    }
-
-@Composable
 private fun nextFor(
     tray: Tray,
     state: DeskState,
     job: Job?,
     actions: TrayActions,
-    onStop: (Job) -> Unit,
 ): ButtonJob? {
     val icon = if (tray.isMove) R.drawable.ic_move else R.drawable.ic_copy
     return when {
-        job?.isOpen == true ->
-            ButtonJob(
-                stringResource(R.string.stop),
-                R.drawable.ic_stop,
-                job.work.part,
-            ) { onStop(job) }
         job != null ->
             ButtonJob(
                 stringResource(R.string.undo),

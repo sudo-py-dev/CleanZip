@@ -36,10 +36,10 @@ class FillingTest : OnDesk() {
             }
         }
 
-    private fun open(isCleaning: Boolean = false) = desk.filling.open(isCleaning).also { wait { it.fill.isDone } }
+    private fun open() = desk.filling.open().also { wait { it.fill.isDone } }
 
     private fun openDoubles(): Filled {
-        open(isCleaning = true)
+        open()
         desk.filling.turn(FillLine.Doubles)
         return wait { it.twins != null }
     }
@@ -146,22 +146,9 @@ class FillingTest : OnDesk() {
     }
 
     @Test
-    fun `from one page to the other nothing stays open, and nothing is counted anew`() {
-        val movie = file("a.mp4")
-        open()
-        desk.filling.turn(FillLine.Of(Stuffing.MOVIES))
-        desk.filling.tick(movie)
-        desk.filling.open(isCleaning = true)
-        val now = wait { it.isCleaning }
-        assertNull(now.open)
-        assertEquals(emptyList<Any>(), now.ticked)
-        assertTrue(now.fill.isDone)
-    }
-
-    @Test
     fun `double files that come later are found too, and the ones from before are not compared once more`() {
         listOf("a.jpg", "b.jpg").forEach { file(it) }
-        open(isCleaning = true)
+        open()
         assertEquals(1, wait { it.twins != null }.twins?.size)
         listOf("c.mp4", "d.mp4").forEach { name -> download.resolve(name).writeBytes(ByteArray(300_000) { 2 }) }
         desk.filling.again()
@@ -177,7 +164,7 @@ class FillingTest : OnDesk() {
         file("mine (1).apk", old + 1)
         file("other.apk", old, fill = 2)
         installed.apks += listOf("mine.apk", "mine (1).apk")
-        open(isCleaning = true)
+        open()
         val filled = wait { it.twins != null }
         val installers = filled.fill.spare.getValue(Spare.INSTALLERS)
         assertEquals(setOf("mine.apk", "mine (1).apk"), installers.map { it.file.name }.toSet())

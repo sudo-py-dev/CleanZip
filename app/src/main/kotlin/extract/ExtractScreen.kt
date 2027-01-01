@@ -1,13 +1,14 @@
 package com.cleanzip.app.extract
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
@@ -38,8 +39,8 @@ import com.cleanzip.app.ui.RadioRow
 import com.cleanzip.app.ui.SideButton
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.softCard
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -118,7 +119,7 @@ private fun What(load: Load) {
         { KindIcon(Kind.ARCHIVE) },
         if (count == 1) load.name else pluralStringResource(R.plurals.archives, count, count),
         fact,
-        Modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow(),
+        Modifier.softCard(),
     )
 }
 
@@ -129,11 +130,11 @@ private fun Where(
     onBrowse: () -> Unit,
 ) = Row(
     Modifier.fillMaxWidth().heightIn(min = Size.rowSmall).padding(horizontal = Space.l),
-    Arrangement.spacedBy(Space.l),
+    Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
     val colors = MaterialTheme.colorScheme
-    PlainIcon(R.drawable.ic_folder_open, colors.secondary)
+    Box(Modifier.width(Size.lead)) { PlainIcon(R.drawable.ic_folder_open, colors.secondary) }
     Column(Modifier.weight(1f)) {
         val style = MaterialTheme.typography.bodyLarge
         if (goal.path == null) Text(stringResource(R.string.ask_place), style = style)

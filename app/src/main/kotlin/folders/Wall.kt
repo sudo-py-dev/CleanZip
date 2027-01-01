@@ -34,18 +34,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.files.Group
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.home.BigFace
-import com.cleanzip.app.home.color
 import com.cleanzip.app.home.icon
-import com.cleanzip.app.live.rises
 import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.PlainIcon
+import com.cleanzip.app.ui.Hint
 import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -54,18 +48,9 @@ import java.util.Locale
 
 /** How many files of this kind there are, and how big they are together. */
 @Composable
-internal fun GroupRow(
-    group: Group,
-    items: List<Item>,
-    onPickAll: () -> Unit,
-) {
+internal fun Amount(items: List<Item>) {
     val size = remember(items) { items.sumOf { it.amount ?: 0 } }
-    ThingRow(
-        { PlainIcon(group.icon, group.color) },
-        pluralStringResource(R.plurals.files, items.size, items.size),
-        sizeText(size),
-        Modifier.lineBelow(),
-    ) { IconAction(R.drawable.ic_select_all, stringResource(R.string.choose_all), onClick = onPickAll) }
+    Hint("${pluralStringResource(R.plurals.files, items.size, items.size)} \u00B7 ${sizeText(size)}")
 }
 
 /** Pictures beside each other, a part for each month. */
@@ -105,8 +90,7 @@ private fun Month(time: Long) {
     Text(
         name.toString(),
         Modifier.padding(Space.l, Space.m, Space.l, Space.s).semantics { heading() },
-        MaterialTheme.colorScheme.secondary,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.titleMedium,
     )
 }
 
@@ -133,7 +117,7 @@ private fun Picture(
         val chosen = boxes.value.takeIf { isPicked } ?: 0f
         BigFace(
             item,
-            Modifier.fillMaxSize().rises(item.file.path, item.kind, isPicked).graphicsLayer {
+            Modifier.fillMaxSize().graphicsLayer {
                 scaleX = 1 - chosen * SMALLER
                 scaleY = scaleX
             },
@@ -141,7 +125,7 @@ private fun Picture(
         ComingBox(boxes) {
             Box(contentAlignment = Alignment.Center) {
                 // A dark photo would hide the lines of the box
-                Box(Modifier.size(Size.icon).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape))
+                Box(Modifier.size(Size.icon).background(MaterialTheme.colorScheme.background, CircleShape))
                 RowCheck(ToggleableState(isPicked), choose)
             }
         }

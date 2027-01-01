@@ -18,9 +18,9 @@ internal enum class Screen {
     BENCHMARK,
     SETTINGS,
     HELP,
+    HISTORY,
     BIN,
     NAMES,
-    FILL,
     CLEAN,
     APPS,
 }

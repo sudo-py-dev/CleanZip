@@ -1,9 +1,14 @@
 package com.cleanzip.app
 
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.rememberDrawerState
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Home
@@ -15,14 +20,14 @@ import com.cleanzip.app.files.Sight
 import com.cleanzip.app.files.Space
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.FoldersScreen
-import com.cleanzip.app.folders.Side
-import com.cleanzip.app.folders.SideActions
-import com.cleanzip.app.folders.Storage
 import com.cleanzip.app.folders.Way
-import com.cleanzip.app.folders.WithSide
 import com.cleanzip.app.home.Around
+import com.cleanzip.app.home.HistoryScreen
 import com.cleanzip.app.home.HomeActions
+import com.cleanzip.app.home.HomeMenu
 import com.cleanzip.app.home.HomeScreen
+import com.cleanzip.app.home.MenuLines
+import com.cleanzip.app.home.Storage
 import com.cleanzip.app.opening.Face
 import com.cleanzip.app.opening.Faces
 import com.cleanzip.app.opening.LocalFaces
@@ -92,13 +97,20 @@ class HomePicturesTest(
 
     @Test fun empty() = draw("home-empty", Home(Sight(), apps = 3), Notice.NoApp, hasMore = false)
 
-    @Test fun side() =
-        draw("home-side") {
-            val side = Side(around().storages, "3 items \u00B7 1.2 GB", "56 GB free")
-            WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions(onUp = null, onTop = null)) {
-                HomeScreen(home, around(), null, HomeActions())
+    @Test fun more() =
+        draw("home-more") {
+            Surface(Modifier.safeDrawingPadding(), color = MaterialTheme.colorScheme.surfaceContainer) {
+                Column(Modifier.width(IntrinsicSize.Max)) { MenuLines(HomeMenu(onHistory = {})) { { } } }
             }
         }
+
+    @Test fun history() =
+        draw("history") {
+            val all = listOf("Work", "Trip.rar", "Photos of the summer holiday").map { Scene.download.resolve(it) }
+            HistoryScreen(all.map { it to Way(it.name, "", above = Scene.way.path) }, {}, {})
+        }
+
+    @Test fun noHistory() = draw("history-empty") { HistoryScreen(emptyList(), {}, {}) }
 
     private fun group(
         name: String,

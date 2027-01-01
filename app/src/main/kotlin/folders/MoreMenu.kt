@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -35,8 +34,9 @@ class MoreActions(
     val onInfo: () -> Unit = {},
     val onSearch: () -> Unit = {},
     val onJobs: () -> Unit = {},
-    val onBenchmark: () -> Unit = {},
-    val onSettings: () -> Unit = {},
+    /** In or out of the favorites. */
+    val onFavorite: () -> Unit = {},
+    val onRefresh: () -> Unit = {},
 )
 
 /** What can be done with the open archive, or with what is chosen. The rest is not in the menu. */
@@ -50,9 +50,10 @@ class Usable(
     val canSend: Boolean = false,
     /** One file is chosen, on the phone or in the archive. */
     val canOpenWith: Boolean = false,
-) {
-    val hasAny get() = canMakeFolder || hasArchive || canRepair || canRename || canSend || canOpenWith
-}
+    /** Null: what is open cannot be one. */
+    val isFavorite: Boolean? = null,
+    val canRefresh: Boolean = false,
+)
 
 /** The three dots, and what comes down from them. */
 @Composable
@@ -92,13 +93,12 @@ internal fun MoreLines(
     onSearch: (() -> Unit)?,
     then: (() -> Unit) -> () -> Unit = { it },
 ) {
-    // These never change their place
     if (onSearch != null) MenuLine(R.drawable.ic_search, R.string.search, then(onSearch))
-    MenuLine(R.drawable.ic_checklist, R.string.jobs, then(actions.onJobs))
-    MenuLine(R.drawable.ic_speed, R.string.benchmark, then(actions.onBenchmark))
-    MenuLine(R.drawable.ic_settings, R.string.settings, then(actions.onSettings))
-    if (usable.hasAny) HorizontalDivider()
     if (usable.canMakeFolder) MenuLine(R.drawable.ic_folder_new, R.string.new_folder, then(actions.onNewFolder))
+    usable.isFavorite?.let {
+        MenuLine(R.drawable.ic_star, if (it) R.string.no_favorite else R.string.add_favorite, then(actions.onFavorite))
+    }
+    if (usable.canRefresh) MenuLine(R.drawable.ic_refresh, R.string.refresh, then(actions.onRefresh))
     if (usable.hasArchive) MenuLine(R.drawable.ic_verified, R.string.test, then(actions.onTest))
     if (usable.canRepair) MenuLine(R.drawable.ic_heal, R.string.repair, then(actions.onRepair))
     if (usable.hasArchive) MenuLine(R.drawable.ic_convert, R.string.convert, then(actions.onConvert))

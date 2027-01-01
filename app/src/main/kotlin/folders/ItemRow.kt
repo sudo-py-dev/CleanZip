@@ -2,7 +2,6 @@ package com.cleanzip.app.folders
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -18,7 +17,6 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
-import com.cleanzip.app.live.rises
 import com.cleanzip.app.opening.FaceIcon
 import com.cleanzip.app.opening.faceOf
 import com.cleanzip.app.settings.Listing
@@ -26,7 +24,6 @@ import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.dateText
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
 
 /** What a person wants to see of each file. */
@@ -69,14 +66,10 @@ internal fun ItemRow(
         }
     val box = @Composable { RowCheck(isPicked, choose, pick.takeUnless { isTurned }) }
     ThingRow(
-        {
-            Box(
-                Modifier.rises(item.file.path, item.kind, isPicked == ToggleableState.On, face),
-            ) { FaceIcon(item.kind, face) }
-        },
+        { FaceIcon(item.kind, face) },
         name,
         factOf(item),
-        tint.lineBelow().then(touch),
+        tint.then(touch),
         ink,
         end = if (pick == null) null else ({ ComingBox(boxes, box) }),
     )

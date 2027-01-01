@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/home.png" width="240" alt="The main screen: search, newest files, a tile for each kind, and Clean phone">
   <img src="docs/screenshots/opened.png" width="240" alt="An open archive, with its size now and when extracted">
-  <img src="docs/screenshots/working.png" width="240" alt="The ring that shows how far the work is">
-  <img src="docs/screenshots/chosen.png" width="240" alt="Two files are chosen, and the bar is open with its tools">
+  <img src="docs/screenshots/working.png" width="240" alt="The button fills while an archive is made, with Stop beside it">
+  <img src="docs/screenshots/chosen.png" width="240" alt="Two files are chosen, and the tools are at the bottom">
   <img src="docs/screenshots/compress.png" width="240" alt="Making an archive: its name, kind, strength and password">
   <img src="docs/screenshots/inside.png" width="240" alt="Choosing files in an archive, in dark mode">
 </p>
@@ -49,12 +50,11 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Reads PDF:** all pages below each other, with zoom, search, links, passwords, dark paper, copying text, printing, and a page as a picture. It goes on where you stopped. The PDF reader is the one of Android itself.
 - **Reads Word, Excel and PowerPoint:** DOCX, XLSX, PPTX, OpenDocument, RTF, and the old DOC, XLS and PPT (of an old DOC and PPT only the text), with search, copying, dark paper and printing. The files are never changed, nothing in them runs, and nothing is loaded from the internet. The readers are written for this app and are in `office/`.
 - **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
-- **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
-- **Cleans the phone:** a card for each thing that can go, and you decide one by one: the cache of all apps, the bin, double files, installers you do not need any more, empty folders, broken downloads and old files.
+- **Cleans the phone,** all on one page. First what can go, and you decide one by one: the cache of all apps, the bin, double files (compared byte by byte, and one of each always stays), installers you do not need any more, empty folders, broken downloads, old and big files. Below it how much each kind of file takes.
 - **Shows all your apps,** the biggest first, with a button to remove one.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
-- **Shows what it does.** Hold a file and the bar opens. It becomes a ring that fills while your files come out.
+- **Shows what it does.** Hold a file, and the tools come up near your thumb. While your files come out the button fills evenly, with Stop beside it.
 - **Opens from other apps,** such as a chat or a mail.
 - **Remembers passwords,** if you want: encrypted on the phone, opened with your finger, your face or the PIN of the phone.
 - **Works in the background.** Jobs run one after the other, and a notification shows how far it is.

@@ -15,7 +15,7 @@ fun wayTo(folder: File?): Way {
     val app = stringResource(R.string.app_name)
     if (folders.isGuest(folder)) {
         val from = stringResource(R.string.from_other_app)
-        return Way(from, from, from)
+        return Way(from, from)
     }
     val storage = folder?.let(folders::storageOf) ?: return Way(app, stringResource(R.string.storages))
     val first = stringResource(if (folders.isMain(storage)) R.string.phone else R.string.memory_card)
@@ -25,5 +25,5 @@ fun wayTo(folder: File?): Way {
             .split('/')
             .filter { it.isNotEmpty() }
     val all = listOf(first) + steps
-    return Way(all.last(), wayText(all), first, wayText(all.dropLast(1)).ifEmpty { null })
+    return Way(all.last(), wayText(all), wayText(all.dropLast(1)).ifEmpty { null })
 }

@@ -16,41 +16,34 @@ import com.cleanzip.app.ui.theme.Size
 
 /** Each kind has its own color, so a list is read without its words. */
 @Composable
-fun KindIcon(
-    kind: Kind,
-    /** On the cobalt cover of an open archive. */
-    isOnCover: Boolean = false,
-) = when (kind) {
-    Kind.FOLDER -> Drawn(R.drawable.thing_folder)
-    Kind.ARCHIVE -> Drawn(if (isOnCover) R.drawable.thing_archive_open else R.drawable.thing_archive)
-    Kind.PHONE, Kind.CARD -> PlainIcon(kind.icon, MaterialTheme.colorScheme.secondary)
-    Kind.PICTURE -> FileIcon(kind, KindColors.picture, isOnCover)
-    Kind.MOVIE -> FileIcon(kind, KindColors.movie, isOnCover)
-    Kind.MUSIC -> FileIcon(kind, KindColors.music, isOnCover)
-    Kind.PDF -> FileIcon(kind, KindColors.pdf, isOnCover)
-    Kind.WORDS -> FileIcon(kind, KindColors.words, isOnCover)
-    Kind.TABLE -> FileIcon(kind, KindColors.table, isOnCover)
-    Kind.SLIDES -> FileIcon(kind, KindColors.slides, isOnCover)
-    Kind.BOOK -> FileIcon(kind, KindColors.book, isOnCover)
-    Kind.CODE -> FileIcon(kind, KindColors.code, isOnCover)
-    Kind.APP -> FileIcon(kind, KindColors.app, isOnCover)
-    Kind.TEXT, Kind.OTHER -> FileIcon(kind, KindColors.other, isOnCover)
-}
+fun KindIcon(kind: Kind) =
+    when (kind) {
+        Kind.FOLDER -> Drawn(R.drawable.thing_folder)
+        Kind.ARCHIVE -> Drawn(R.drawable.thing_archive)
+        Kind.PHONE, Kind.CARD -> PlainIcon(kind.icon, MaterialTheme.colorScheme.secondary)
+        Kind.PICTURE -> FileIcon(kind, KindColors.picture)
+        Kind.MOVIE -> FileIcon(kind, KindColors.movie)
+        Kind.MUSIC -> FileIcon(kind, KindColors.music)
+        Kind.PDF -> FileIcon(kind, KindColors.pdf)
+        Kind.WORDS -> FileIcon(kind, KindColors.words)
+        Kind.TABLE -> FileIcon(kind, KindColors.table)
+        Kind.SLIDES -> FileIcon(kind, KindColors.slides)
+        Kind.BOOK -> FileIcon(kind, KindColors.book)
+        Kind.CODE -> FileIcon(kind, KindColors.code)
+        Kind.APP -> FileIcon(kind, KindColors.app)
+        Kind.TEXT, Kind.OTHER -> FileIcon(kind, KindColors.other)
+    }
 
 @Composable
 private fun Drawn(
     @DrawableRes picture: Int,
-) = Image(painterResource(picture), null, Modifier.size(Size.badge))
+) = Image(painterResource(picture), null, Modifier.size(Size.kind))
 
 @Composable
 private fun FileIcon(
     kind: Kind,
     color: Color,
-    isOnCover: Boolean,
-) {
-    val shown = if (isOnCover) MaterialTheme.colorScheme.onPrimary else color
-    Icon(painterResource(kind.icon), null, Modifier.size(Size.file), shown)
-}
+) = Icon(painterResource(kind.icon), null, Modifier.size(Size.kind), color)
 
 /** One that is no file. */
 @Composable

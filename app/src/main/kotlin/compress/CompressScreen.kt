@@ -1,7 +1,6 @@
 package com.cleanzip.app.compress
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -32,9 +31,9 @@ import com.cleanzip.app.ui.PasswordField
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.TickRow
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.softCard
 import com.cleanzip.app.ui.theme.Space
 
 /** What the chosen files become, or an archive of another kind. The top says it, and everything below changes it. */
@@ -72,7 +71,7 @@ private fun Result(
         { KindIcon(Kind.ARCHIVE) },
         target.name,
         stuff.size?.let { sizeText(it) },
-        Modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow(),
+        Modifier.softCard(),
         under = {
             Quiet(stringResource(R.string.from_folder, count, short(stuff.from)))
             if (target.name != draft.fullName()) Quiet(stringResource(R.string.name_exists))

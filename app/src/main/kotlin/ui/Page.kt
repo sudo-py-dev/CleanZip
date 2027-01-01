@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -42,7 +43,7 @@ import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
 /**
- * A screen: a cobalt bar from edge to edge, a middle that can scroll by itself, and what is always near the thumb.
+ * A screen: a bar, a middle that can scroll by itself, and what is always near the thumb.
  * [bottom] is for buttons. [foot] is for lines that reach the edges, in its place.
  */
 @Composable
@@ -78,7 +79,7 @@ fun Page(
         content(most.fillMaxSize())
     }
     if (under == null) return@Column
-    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+    Surface(color = MaterialTheme.colorScheme.background) {
         // Makes room for what comes, and never jumps
         val grows = Modifier.fillMaxWidth().animateContentSize(Motion.calm()).aboveBars()
         Column(if (foot == null) grows.risesUp() else grows, content = under)
@@ -121,11 +122,12 @@ internal fun PageBar(
 
 /** With big text the title has its own line under the icons, or no word of it could be read. */
 @Composable
-private fun Bar(
+internal fun Bar(
     title: String,
     start: (@Composable () -> Unit)?,
     end: (@Composable RowScope.() -> Unit)?,
-) = Surface(color = MaterialTheme.colorScheme.primary) {
+    color: Color = MaterialTheme.colorScheme.background,
+) = Surface(color = color) {
     val top = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
     Column(Modifier.fillMaxWidth().windowInsetsPadding(top)) {
         val isLower = end != null && LocalDensity.current.fontScale >= BIG_TEXT
@@ -157,16 +159,15 @@ private fun Bar(
 }
 
 @Composable
-internal fun BarTitle(
+private fun BarTitle(
     title: String,
     modifier: Modifier,
-    lines: Int = 2,
 ) = Text(
     title,
     modifier.semantics { heading() },
     autoSize = TextAutoSize.StepBased(SMALLEST, MaterialTheme.typography.titleLarge.fontSize, 1.sp),
     overflow = TextOverflow.Ellipsis,
-    maxLines = lines,
+    maxLines = 2,
     style = MaterialTheme.typography.titleLarge,
 )
 

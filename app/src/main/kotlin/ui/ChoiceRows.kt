@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -74,10 +74,10 @@ private fun WithMark(
     mark: @Composable () -> Unit,
 ) = Row(
     modifier.fillMaxWidth().heightIn(min = Size.touchMin).padding(inset, Space.s),
-    Arrangement.spacedBy(Space.l),
+    Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
-    Box(Modifier.size(Size.icon), Alignment.Center) { mark() }
+    Box(Modifier.width(Size.lead)) { mark() }
     Column(Modifier.weight(1f)) {
         Text(text, style = MaterialTheme.typography.bodyLarge)
         if (about != null) {

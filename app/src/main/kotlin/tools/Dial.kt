@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 /** Below this the button is at home, and the dial is not there. */
 internal const val LEAVES = 0.02f
 
-/** The button on its way up: at the [button] it still looks like it, at the [place] it is round, white and counts. */
+/** The button on its way up: at the [button] it still looks like it, at the [place] it is round, light and counts. */
 @Composable
 internal fun Dial(
     measured: Measured,
@@ -69,7 +69,7 @@ internal fun Dial(
                 val far = open.value.coerceIn(0f, 1f)
                 val round = lerp(Corner.control.toPx(), size.minDimension / 2, far)
                 drawRoundRect(
-                    lerp(colors.primary, colors.onPrimary, (far * 1.6f - 0.5f).coerceIn(0f, 1f)),
+                    lerp(colors.primary, colors.background, (far * 1.6f - 0.5f).coerceIn(0f, 1f)),
                     cornerRadius = CornerRadius(round),
                 )
             }.graphicsLayer { alpha = (open.value * 3 - 2).coerceIn(0f, 1f) }
@@ -80,7 +80,7 @@ internal fun Dial(
         Text(
             numberText(number, isWhole = speed != null),
             Modifier.weight(3f, fill = false),
-            colors.primary,
+            colors.secondary,
             autoSize =
                 TextAutoSize.StepBased(
                     (SMALLEST / scale).sp,
@@ -97,7 +97,7 @@ internal fun Dial(
         ) {
             Text(
                 stringResource(it),
-                color = colors.primary,
+                color = colors.secondary,
                 autoSize =
                     TextAutoSize.StepBased(
                         (SMALLEST / scale).sp,

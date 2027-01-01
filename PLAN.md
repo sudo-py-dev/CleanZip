@@ -4,7 +4,7 @@ A free archive app for Android that opens, extracts and makes archives with WinR
 **Will not do:** make or change `.rar` files, add RAR recovery records or repair RAR (license), make `.exe` archives, show ads, send files anywhere.
 
 ## One use, from start to end
-You open CleanFolder. The main screen shows your newest files as pictures, a tile for each kind of file, and how much you can free. You tap Downloads, and there is Trip.rar. You tap it. It opens like a folder, and two bars on top show how big it is now and how big it becomes. You hold one file and touch another: the bar at the top opens like a drawer, their icons fly up into it, and the tools swing down as round buttons. You press Extract, and the page with the options opens. You press Extract there. The button has become a ring that fills evenly while files fall out of it, with Stop beside it. A check mark, the bar closes, and the new folder Trip opens.
+You open CleanFolder. The main screen shows your newest files as pictures, a tile for each kind of file, and how much you can free. You tap Downloads, and there is Trip.rar. You tap it. It opens like a folder, and a card on top shows how big it is now, how big it becomes, and how much is free. You press Extract at the bottom, and the page with the options opens. You press Extract there. The button fills evenly, with Stop beside it. Then it says Open folder. Back in a folder you hold one file and touch another: the tools slide in at the bottom, in one straight row, near your thumb.
 
 ## When this happens, the app does that
 | When | Then | Test |
@@ -16,8 +16,10 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | "Keep broken files" is ticked | What could be read stays, and it says how many are broken. It never takes the place of a good file | yes |
 | "Without folders" is ticked | All files side by side. Two with one name both stay | yes |
 | An archive is touched (0.7.0) | It opens as a page of its own, like a folder. Back lets go of what is chosen, and then closes it. The list is still where it was | `AppTest` |
-| It is bigger than the free space (0.7.0) | The line on top says so in red, with how much is free | The picture `opened-full` |
-| Nothing is chosen (0.7.0) | The bar has only Search and the three dots. Compress, Extract, Copy, Move and Delete come when a file is chosen, and Search is in the three dots then. With an open archive Add and Extract are there too | `AppTest` |
+| It is bigger than the free space (0.7.0) | The card on top says how much is free in red | The picture `opened-full` |
+| Nothing is chosen (0.8.0) | The bar has the arrow back, Search and the three dots, and nothing is at the bottom. In an open archive Add is in the bar too, and Extract at the bottom | `AppTest` |
+| Files are chosen (0.8.0) | The bar gets a soft color and says how many, with the cross, "choose all" and the three dots. Compress, Copy, Move and Delete come up at the bottom, and Extract when only archives are chosen | `AppTest` |
+| A folder is opened (0.8.0) | Files first, and below them the folders. The same in an archive. The order that a person chose holds in each of the two | `FoldersTest`, `TreeTest` |
 | A file, folder or archive is held (0.7.0) | It is chosen, and only now all lines have a box. A touch chooses more. Without a chosen file the boxes are gone. The same in the bin and in what fills the phone | `AppTest` |
 | A file with this name exists | Asks Replace, Skip or Keep both, with "the same for all". Work waits, a notification says so | yes |
 | Stop at 64% | Finished files stay, the half-written one is removed | yes |
@@ -101,10 +103,9 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Android does not allow it to install yet | The sheet says why and opens the switch. Once it is on, the update begins by itself, also when Android closed the app in between | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
 | Theme or language is changed | It is there at once, and nothing that was open is lost | yes |
-| Folders and archives are opened | The last ones are in the side menu, until the history is cleared or turned off | yes |
-| A file is ticked | The bar opens. The last tick away, or the cross, closes it | yes |
-| Something else is touched while the ring runs, or Hide | The bar closes, and the work goes on in one line at the bottom | yes |
-| The phone lies sideways | The bar stays a bar, because the list needs the room. Work is shown at the bottom | yes |
+| Folders and archives are opened | The last ones are in History, in the three dots of the main screen, until it is cleared or turned off | yes |
+| A folder is a favorite (0.8.0) | In its three dots: "Add to favorites", and then "Remove from favorites". It is on the main screen | `AppTest` |
+| The work runs (0.8.0) | One button at the bottom fills evenly, in every folder and on the main screen, with Stop beside it. A touch on it shows all jobs | yes |
 | Leaving the app while it works | It goes on, with an even bar and Stop in the notification | yes |
 | Move or Copy is pressed (0.7.0, down to "What fills the phone") | The ticked files lie in a tray at the bottom, and it comes along into every folder. Nothing is moved until "Move here" or "Copy here" is pressed | `CarryingTest`, `AppTest`, `TrayPicturesTest` |
 | Android closes the app while the tray is full | The tray is there again. A file that is gone by then is named, the others go | `CarryingTest`, `MoverTest` |
@@ -139,29 +140,28 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Recent files (0.8.0) | The newest files of the phone and the card, as pictures or with the icon of their kind. Hidden folders are left out | `SeenTest`, `HomingTest` |
 | A tile is touched (0.8.0) | Downloads opens its folder. Photos, Videos, Music, Documents and Archives show all such files wherever they are, the newest first, with every tool of the file list. Photos and videos are a wall of pictures, by month | `GatherTest`, `DeskTest`, `AppTest`, `HomePicturesTest` |
 | Back (0.8.0) | From where the person came in, it leads to the main screen, and from there out of the app | `AppTest` |
-| Clean phone (0.8.0) | One card for each thing that can go, with its size and its own button. It opens in its place, and nothing goes without a tick or a question. The big number counts only what is safe | `FillingTest`, `FillPicturesTest` |
+| Clean phone (0.8.0) | One page. First what can go, one line for each thing with its size and its own button, then what fills the phone. A line opens in its place, and nothing goes without a tick or a question. The big number counts only what is safe | `FillingTest`, `FillPicturesTest` |
 | New double files since the last look (0.8.0) | Only the new ones are compared | `FillingTest` |
 | Apps (0.8.0) | All apps with their icon, and their size once the person allowed it. Remove asks Android, which asks the person. Apps of the phone itself have no Remove | `HomingTest`, `HomePicturesTest` |
 
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Main screen (0.8.0) | Search on top, recent files, a tile for each kind of file, Apps and Bin, Clean phone, favorites, phone and card | Clean phone |
-| Clean phone (0.8.0) | How much can go, how full the phone is, and a card for each thing | One on each card, then Delete |
-| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the name of the folder in the bar, and no path below (0.8.0); an archive opens like a folder | Extract |
-| Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
+| Main screen (0.8.0) | Search on top with the three dots: jobs, history, benchmark, settings, help. Recent files, an even grid with each kind of file, Apps and Bin, Clean phone, favorites, phone and card | Clean phone |
+| Clean phone (0.8.0) | How much can go and how full the phone is, then "Can go" and "What fills the phone" | One on each line, then Delete with what it frees |
+| Folders | The name, Search and the three dots: new folder, favorites, refresh. Files, then folders, without lines between them | none, or the tools for what is chosen |
+| History (0.8.0) | The folders and archives that were opened last | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
-| Inside an archive | On top: two bars, how big it is now and when extracted, its kind, how many files, and if there is room. Then its files and folders as in every folder, search, choosing | Extract |
+| Inside an archive | A card on top: how big it is now and when extracted, and how much is free. Then its files and folders as in every folder, search, choosing | Extract |
 | Compress | Name, ZIP / 7z / TAR / TAR.GZ / TAR.XZ, level, password, split, more | Compress |
 | Jobs | Running, waiting, done | Stop |
 | Tray (0.7.0) | At the bottom of Folders: the files, how many and how big, the cross | Move here or Copy here, then Stop, then Undo |
-| Bin (0.7.0) | From the side menu: each file, where it was, the days left, a box | Put back, and Delete beside it |
+| Bin (0.7.0) | From the main screen: each file, where it was, the days left, a box | Put back, and Delete beside it |
 | New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
 | Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
 | PDF (0.8.0) | All pages below each other, as wide as the screen. At the side the number of the page, as a handle to pull. In the bar search and the three dots: dark paper, send, print, open with, and this page as a picture | Read |
 | Word and Excel (0.8.0) | Word: the text as wide as the screen. Excel: the chosen cell on top, the table, the sheets below. In the bar search and the three dots: dark paper, send, print, open with | Read |
-| What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files. From 0.8.0 on a line leads to Clean phone | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
 | Settings | Theme, language, order and look of the file list, apps that open files, extracting, the first kind of archive, passwords, updates, what is new, feedback | none |
@@ -189,26 +189,27 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 
 ## Look
 From: "A with 1", chosen 2026-12-31 (`docs/design/winrar-list.png`, `winrar-menus.png`, `winrar-settings.png`), after WinRAR for Android
-Style: flat, lines from edge to edge, a cobalt bar with small icons, square corners; light and dark
-Its own thing: the bar at the top that opens, swallows the files and becomes the ring
-An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and the bar of the extracted size grows out of the size now. What is chosen changes it. Before that the archive opened inside the list
-Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
-Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
+Style: "A. White and quiet", chosen 2027-01-01 (`docs/design/redesign.png`). White pages and a white bar, no lines between files, blue only for what can be pressed. Every icon starts on one line, and every name on another one. Dark the same way
+Before 0.8.0: a cobalt bar, lines from edge to edge, and a menu on the side
+Its own thing: the one button at the bottom that fills evenly, whatever the work is
+An open archive: opens exactly like a folder, with one card on top. What is chosen changes its size
+Motion: "Light and short", chosen 2027-01-01. The tools slide in from below, the button fills. No icons that fly, and no ring. Before that the bar opened like a drawer (`docs/design/living-bar.png`)
+Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the arrow turns into the cross, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
 PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
 
-Main screen: "A. Search and tiles", and Clean phone: "A. Cards", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. The app always opens on it. With favorites, apps, the bin, and a safe folder
+Main screen: "A. Search and tiles", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. Clean phone had cards and a second page beside it, and is one page with lines since the new look. The app always opens on it. With favorites, apps, the bin, and a safe folder
 Word, Excel and PowerPoint: "A. Fits your phone", chosen 2027-01-01 (`docs/design/office.png`), with all four extras: copy, dark paper, print, bigger and smaller
 "You can free" was one line that opens in what fills the phone (`docs/design/free.png`). Since the main screen it is the page Clean phone
-Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
+Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the card is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
 Icons in the list: photos and films as a small preview, every other file with the icon and color of its own kind (0.8.0). Before that it was the icon of the app that opens it; changed by the user on 2027-01-01
-Copy and move: "A. The tray", chosen 2026-12-31 (`docs/design/tray.png`). One number leads it: how far the tray is up. The files fly from their lines into it, and from it into the new folder
-Bin, new names, big view, side menu, and "C. Lines that open" for what fills the phone: chosen 2026-12-31 (`docs/design/explorer.png`)
+Copy and move: "A. The tray", chosen 2026-12-31 (`docs/design/tray.png`). One number leads it: how far the tray is up
+Bin, new names, big view, and "C. Lines that open" for what fills the phone: chosen 2026-12-31 (`docs/design/explorer.png`)
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)
 | Color | Light | Dark |
 |---|---|---|
-| Background | #F4F6FB | #0F1220 |
-| Card | #FFFFFF | #1B2136 |
+| Background | #FFFFFF | #0F1220 |
+| Card | #F2F5FC | #1B2136 |
 | Text | #141A2E | #E8EBF7 |
 | Second text | #5A6380 | #A7B0CE |
 | Main | #2747D9 | #3452E1, icons #AFC0FF |
@@ -256,5 +257,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
 | 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
-| 0.8.0 | Reads and writes what AnyRead does, in steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read. Then, chosen 2027-01-01: 4. the main screen, Clean phone and Apps, 5. a safe folder that opens only with the finger or a password | The same |
+| 0.8.0 | Reads and writes what AnyRead does, in steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read. Then, chosen 2027-01-01: 4. the main screen, Clean phone and Apps, and the new white look for all pages, 5. a safe folder that opens only with the finger or a password | The same |
 | 1.0.0 | Google Play too | Approved and published |

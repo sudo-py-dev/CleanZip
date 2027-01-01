@@ -42,8 +42,6 @@ data class Filled(
     val part: Float? = null,
     /** Null: the person did not allow to see it. */
     val apps: List<AppUse>? = null,
-    /** The page is about what can go. Otherwise about what is there. */
-    val isCleaning: Boolean = false,
 ) {
     /** The apps are on the phone, not on a card. */
     val isPhone get() = fill.storage == storages.firstOrNull()

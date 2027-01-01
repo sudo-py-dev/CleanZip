@@ -25,8 +25,8 @@ import java.io.File
 internal object Scene {
     val download = File("/phone/Download")
     val trip = download.resolve("Trip.rar")
-    val way = Way("Download", wayText(listOf("Phone", "Download")), "Phone", wayText(listOf("Phone")))
-    val actions = FoldersActions(onUp = {})
+    val way = Way("Download", wayText(listOf("Phone", "Download")), wayText(listOf("Phone")))
+    val actions = FoldersActions()
 
     fun item(
         name: String,
@@ -36,14 +36,14 @@ internal object Scene {
 
     val items =
         listOf(
-            item("Music", 38, Kind.FOLDER),
-            item("Work", 12, Kind.FOLDER),
             item("Beach.mp4", 1_200_000_000),
             item("Invoices.zip", 4_000_000),
             item("Notes for the summer holiday with the whole family.txt", 8_000),
             item("Plan.pdf", 2_000_000),
             item("Sunset.jpg", 6_000_000),
             item("Trip.rar", 310_000_000),
+            item("Music", 38, Kind.FOLDER),
+            item("Work", 12, Kind.FOLDER),
         )
 
     private fun entry(

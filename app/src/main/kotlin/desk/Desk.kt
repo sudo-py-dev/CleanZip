@@ -130,9 +130,6 @@ class Desk(
         go(folders.start())
     }
 
-    /** The start of the phone or the card. */
-    fun top() = now.value.folder?.let { go(folders.storageOf(it)) }
-
     /** An archive that lies in a folder of the phone. Another app only pointed at it. */
     fun show(
         archive: File,

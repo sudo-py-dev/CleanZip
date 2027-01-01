@@ -12,7 +12,12 @@
 - Files such as Notes.skill open as an archive too: the first bytes of a file decide, not only its name. Also new: DEB, RPM, CPIO, CB7, CBT, GEM and CRATE.
 - A new main screen: search on top, your newest files as pictures, a tile for each kind of file, your favorite folders, the phone and its card. The setting for the first folder is gone.
 - Photos and videos from everywhere as a wall of pictures, a part for each month. Hold one to choose it.
-- Clean phone: a card with its size and its own button for each thing that can go: the cache of all apps, the bin, double files, installers of apps that you have already, and leftovers such as empty folders and broken downloads. Old downloads and old big files are there too, and you decide one by one.
+- A new look: white and quiet, no lines and no blue bar. All icons and names stand on one line, and the tools come up at the bottom, near your thumb.
+- Files come first in a folder, and folders below them.
+- The side menu is gone. All is on the main screen: settings, jobs, history, benchmark and help are in its three dots. A folder becomes a favorite in its own three dots.
+- While work runs, its button fills evenly, with Stop beside it. Nothing flies any more.
+- An open archive has one small card: how big it is now, how big it becomes, and how much is free.
+- Clean phone is one page: first what can go, and below it what fills the phone. It has its size and its own button for each thing that can go: the cache of all apps, the bin, double files, installers of apps that you have already, and leftovers such as empty folders and broken downloads. Old downloads and old big files are there too, and you decide one by one.
 - All your apps on one page, the biggest first, with a button to remove one. Android asks you before.
 - If you want, you also see how big each app and its cache is. Android asks you to allow that first.
 - PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.

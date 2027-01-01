@@ -1,36 +1,58 @@
 package com.cleanzip.app.fill
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.FillLine
 import com.cleanzip.app.desk.Filled
 import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.home.gliding
+import com.cleanzip.app.desk.NoticeLine
+import com.cleanzip.app.files.Fill
+import com.cleanzip.app.files.Item
+import com.cleanzip.app.ui.ButtonJob
+import com.cleanzip.app.ui.Buttons
+import com.cleanzip.app.ui.ComesUp
+import com.cleanzip.app.ui.Hint
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
+import com.cleanzip.app.ui.Part
 import com.cleanzip.app.ui.PressRow
+import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.boxesOf
-import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
+import java.io.File
 
-/** What can go, a card for each thing. It opens in its place, and nothing goes by itself. */
+class FillActions(
+    val onTurn: (FillLine) -> Unit = {},
+    val onTick: (File) -> Unit = {},
+    val onTickAll: () -> Unit = {},
+    /** A touch on a file, to look at it before it goes. */
+    val onLook: (Item) -> Unit = {},
+    val onStorage: (File) -> Unit = {},
+    val onDelete: () -> Unit = {},
+    val onAgain: () -> Unit = {},
+    /** Null: this Android has no way to clear the cache of all apps. */
+    val onCache: (() -> Unit)? = null,
+    val onEmptyBin: () -> Unit = {},
+    val forApps: AppActions = AppActions(),
+    val onBack: () -> Unit = {},
+)
+
+/** First what can go, and below it what fills the phone. A line opens in its place, and nothing goes by itself. */
 @Composable
 fun CleanScreen(
     filled: Filled,
@@ -44,23 +66,42 @@ fun CleanScreen(
 ) { modifier ->
     val list = rememberLazyListState()
     val boxes = boxesOf(filled.chosen.isNotEmpty())
-    val cards = cardsOf(filled, actions)
-    LaunchedEffect(filled.open) {
-        val at = cards.indexOfFirst { it.line != null && it.line == filled.open }
-        if (at >= 0) list.showFrom(at + 1)
+    val open = filled.open
+    val lines = linesOf(filled, actions)
+    val shares = sharesOf(filled)
+    val kinds = shares.filterNot { it.isBin }
+    LaunchedEffect(open) {
+        if (open == null) return@LaunchedEffect
+        val can = lines.indexOfFirst { it.line == open }
+        val kind = kinds.indexOfFirst { it.line == open }
+        if (can >= 0) list.showFrom(can + 2)
+        if (kind >= 0) list.showFrom(kind + 2 + if (lines.isEmpty()) 0 else lines.size + 1)
     }
     LazyColumn(modifier, list) {
-        item("head") { CleanHead(filled, actions) }
-        cards.forEach { card ->
-            item(card.key) { CardOf(card, card.line != null && card.line == filled.open, Modifier.animateItem()) }
-            if (card.line != null && card.line == filled.open) inCard(card.line, filled, actions, boxes)
+        item("head") { FillHead(filled, shares, actions.onStorage) }
+        if (lines.isNotEmpty()) item("can go") { Part(stringResource(R.string.can_go)) }
+        lines.forEach { line ->
+            item("can ${line.key}") { CanRow(line, line.line != null && line.line == open, Modifier.animateItem()) }
+            if (line.line != null && line.line == open) behind(line.line, filled, actions, boxes)
         }
-        if (!filled.fill.isDone) item("counting") { Counting(filled.fill.files) }
+        item("fills") { Part(stringResource(R.string.fill)) }
+        kinds.forEach { share ->
+            val isOpen = share.line != null && share.line == open
+            val onPress = share.line?.let { { actions.onTurn(it) } }
+            item("kind ${share.name}") {
+                ShareRow(share, isOpen, onPress, Modifier.animateItem(placementSpec = Motion.open()))
+            }
+            if (isOpen && share.line == FillLine.Apps) apps(filled.apps, actions.forApps)
+            if (isOpen && share.line != FillLine.Apps) files(filled, actions, boxes)
+        }
+        if (!filled.fill.isDone) {
+            item("counting") { Hint(pluralStringResource(R.plurals.counting, filled.fill.files, filled.fill.files)) }
+        }
         item("end") { Spacer(Modifier.height(Space.l)) }
     }
 }
 
-private fun LazyListScope.inCard(
+private fun LazyListScope.behind(
     line: FillLine,
     filled: Filled,
     actions: FillActions,
@@ -70,31 +111,48 @@ private fun LazyListScope.inCard(
     if ((line as? FillLine.Can)?.spare?.isSafe == true) {
         item("tick all") {
             val title = stringResource(R.string.tick_all)
-            val place = Modifier.lineBelow().animateItem()
-            PressRow(R.drawable.ic_select_all, title, place, control = {}, onClick = actions.onTickAll)
+            PressRow(R.drawable.ic_select_all, title, Modifier.animateItem(), control = {}, onClick = actions.onTickAll)
         }
     }
     files(filled, actions, boxes)
 }
 
-/** The big number, and below it how full the phone is. That leads to what it is full of. */
+/** What was told, and the button for what is ticked. */
 @Composable
-private fun CleanHead(
+private fun ColumnScope.FillFoot(
+    filled: Filled,
+    notice: Notice?,
+    onDelete: () -> Unit,
+) {
+    if (notice != null) Buttons { NoticeLine(notice) }
+    ComesUp(filled.ticked.ifEmpty { null }) { ticked ->
+        val size = ticked.sumOf { it.amount ?: 0 }
+        val text =
+            if (size > 0) {
+                stringResource(R.string.delete_size, ticked.size, sizeText(size))
+            } else {
+                stringResource(R.string.delete_count, ticked.size)
+            }
+        Buttons { WorkButton(ButtonJob(text, R.drawable.ic_delete, onPress = onDelete)) }
+    }
+}
+
+/** What opens low on the page comes up, or its files would be under the edge. */
+private suspend fun LazyListState.showFrom(at: Int) {
+    val line = layoutInfo.visibleItemsInfo.find { it.index == at }
+    val half = (layoutInfo.viewportStartOffset + layoutInfo.viewportEndOffset) / 2
+    if (line == null || line.offset < 0 || line.offset > half) animateScrollToItem(at)
+}
+
+private fun LazyListScope.files(
     filled: Filled,
     actions: FillActions,
-) = Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainer).lineBelow()) {
-    Column(Modifier.fillMaxWidth().padding(Space.l, Space.l, Space.l, Space.none)) {
-        Text(
-            gliding(filled.free),
-            color = MaterialTheme.colorScheme.secondary,
-            style = MaterialTheme.typography.headlineLarge,
-        )
-        Text(
-            stringResource(R.string.can_be_free),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyLarge,
-        )
+    boxes: State<Float>,
+) {
+    items(filled.items, key = { it.file.path }) {
+        FileRow(it, it.file in filled.chosen, actions, boxes, filled.chosen.isNotEmpty(), Modifier.animateItem())
     }
-    val storages = Modifier.fillMaxWidth().clickable(onClick = actions.onOther).padding(Space.l)
-    Column(storages, Arrangement.spacedBy(Space.m)) { FullBar(filled, sharesOf(filled)) }
+    if (filled.items.size >= Fill.MOST && filled.open is FillLine.Of) {
+        item("most") { Hint(stringResource(R.string.only_biggest)) }
+    }
 }

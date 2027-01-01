@@ -29,7 +29,6 @@ import com.cleanzip.app.R
 import com.cleanzip.app.desk.Measured
 import com.cleanzip.app.engine.Speed
 import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.numberText
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Motion
@@ -112,7 +111,6 @@ private fun Result(
                 alpha = now.coerceIn(0f, 1f)
                 translationY = (1 - now) * Size.badge.toPx()
             }.fillMaxWidth()
-            .lineBelow()
             .heightIn(min = Size.row)
             .padding(horizontal = Space.l, vertical = Space.s),
         Arrangement.spacedBy(Space.l),

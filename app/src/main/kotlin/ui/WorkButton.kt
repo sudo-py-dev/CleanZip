@@ -12,6 +12,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -33,6 +34,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Size
@@ -44,6 +46,8 @@ class ButtonJob(
     @param:DrawableRes val icon: Int,
     val part: Float? = null,
     val isOn: Boolean = true,
+    /** Under the [text], how far it is. */
+    val about: String? = null,
     /** What a long press does, in words, and the press. */
     val held: Pair<String, () -> Unit>? = null,
     val onPress: () -> Unit,
@@ -95,13 +99,28 @@ fun WorkButton(
 @Composable
 private fun Words(job: ButtonJob) =
     Row(
-        Modifier.padding(horizontal = Space.l, vertical = Space.m),
+        Modifier
+            .then(if (job.about == null) Modifier else Modifier.fillMaxWidth())
+            .padding(horizontal = Space.l, vertical = if (job.about == null) Space.m else Space.s),
         Arrangement.spacedBy(Space.s),
         Alignment.CenterVertically,
     ) {
         val ink = MaterialTheme.colorScheme.onPrimary
         Icon(painterResource(job.icon), null, Modifier.size(Size.icon), ink)
-        Text(job.text, color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Column {
+            Text(
+                job.text,
+                color = ink,
+                maxLines = if (job.about == null) Int.MAX_VALUE else 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+            if (job.about != null) {
+                val style = MaterialTheme.typography.bodySmall
+                Text(job.about, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis, style = style)
+            }
+        }
     }
 
 private const val SMALL = 0.8f

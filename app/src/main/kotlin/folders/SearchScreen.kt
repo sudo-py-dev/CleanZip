@@ -25,7 +25,6 @@ import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.SearchField
 import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
 
@@ -51,7 +50,7 @@ fun SearchScreen(
     isWide = true,
 ) { modifier ->
     Column(modifier) {
-        val top = Modifier.fillMaxWidth().lineBelow().padding(Space.l, Space.s)
+        val top = Modifier.fillMaxWidth().padding(Space.l, Space.s)
         Column(top, Arrangement.spacedBy(Space.s)) {
             SearchField(found.text, onType = actions.onType)
             if (found.folder != null) {
@@ -88,6 +87,6 @@ private fun FoundRow(
     { FaceIcon(item.kind, if (item.hasFace) faceOf(item.file.name, item.file) else null) },
     item.file.name,
     factOf(item),
-    modifier.lineBelow().clickable(onClick = onClick),
+    modifier.clickable(onClick = onClick),
     under = { PlaceOf(wayTo(item.file.parentFile).path) },
 )

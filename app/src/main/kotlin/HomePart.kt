@@ -1,26 +1,32 @@
 package com.cleanzip.app
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.Space
+import com.cleanzip.app.files.spaceOf
 import com.cleanzip.app.fill.AppsScreen
 import com.cleanzip.app.folders.wayTo
 import com.cleanzip.app.home.Around
+import com.cleanzip.app.home.HistoryScreen
 import com.cleanzip.app.home.HomeActions
+import com.cleanzip.app.home.HomeMenu
 import com.cleanzip.app.home.HomeScreen
-import com.cleanzip.app.jobs.JobStrip
-import kotlinx.coroutines.launch
+import com.cleanzip.app.home.Storage
+import com.cleanzip.app.jobs.JobButton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /** Connects the main screen with the phone. Every folder and file that it shows is one touch away. */
@@ -42,12 +48,7 @@ internal fun HomePart(
         onPauseOrDispose {}
     }
     SideEffect { Place.screen = "home" }
-    val drawer = rememberDrawerState(DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-    val open = { place: File ->
-        if (place.isFile) desk.show(place) else desk.go(place)
-        track.toFolders(from = if (place.isFile) place.parentFile else place)
-    }
+    val open = { place: File -> desk.goTo(place, track) }
     val around =
         Around(
             storagesOf(app, home),
@@ -59,7 +60,6 @@ internal fun HomePart(
         )
     val actions =
         HomeActions(
-            onSide = { scope.launch { drawer.open() } },
             onSearch = { desk.finding.begin(null) },
             onItem = {
                 if (it.kind == Kind.ARCHIVE) {
@@ -77,23 +77,77 @@ internal fun HomePart(
             onBin = { track.go(Screen.BIN) },
             onClean = { track.go(Screen.CLEAN) },
             onFolder = open,
+            menu =
+                HomeMenu(
+                    onJobs = { track.go(Screen.JOBS) },
+                    onHistory = { track.go(Screen.HISTORY) }.takeIf { settings.listing.hasHistory },
+                    onBenchmark = { track.go(Screen.BENCHMARK) },
+                    onSettings = { track.go(Screen.SETTINGS) },
+                    onHelp = { track.go(Screen.HELP) },
+                ),
         )
-    SidePart(drawer, desk, null, open, track) {
-        HomeScreen(
-            home,
-            around,
-            state.notice,
-            actions,
-            state.nextJob?.let { job ->
-                {
-                    JobStrip(
-                        job,
-                        state.jobs.count { it.isOpen } - 1,
-                        { track.go(Screen.JOBS) },
-                    ) { desk.jobs.stop(job.id) }
-                }
-            },
-        )
+    HomeScreen(
+        home,
+        around,
+        state.notice,
+        actions,
+        state.nextJob?.let { job ->
+            {
+                JobButton(
+                    job,
+                    state.jobs.count { it.isOpen } - 1,
+                    { track.go(Screen.JOBS) },
+                ) { desk.jobs.stop(job.id) }
+            }
+        },
+    )
+}
+
+/** A folder or an archive of the phone. Back leads out of it to the main screen. */
+private fun Desk.goTo(
+    place: File,
+    track: Track,
+) {
+    if (place.isFile) show(place) else go(place)
+    track.toFolders(from = if (place.isFile) place.parentFile else place)
+}
+
+/** What was deleted meanwhile leads nowhere, so it is not shown. */
+@Composable
+internal fun HistoryPart(
+    desk: Desk,
+    track: Track,
+) {
+    val app = LocalContext.current.applicationContext as CleanFolderApp
+    val kept by app.history.places.collectAsStateWithLifecycle()
+    val places by produceState<List<File>?>(null, kept) {
+        value = withContext(Dispatchers.IO) { kept.filter { it.exists() } }
+    }
+    SideEffect { Place.screen = "history" }
+    BackHandler(onBack = track::back)
+    HistoryScreen(places?.map { it to wayTo(it) }, { desk.goTo(it, track) }, track::back)
+}
+
+/** It is counted anew for each [time] that the files were counted. */
+@Composable
+private fun storagesOf(
+    app: CleanFolderApp,
+    time: Any,
+): List<Storage> {
+    val phone = stringResource(R.string.phone)
+    val card = stringResource(R.string.memory_card)
+    val all by produceState(emptyList<Pair<Item, Space?>>(), time) {
+        value =
+            withContext(Dispatchers.IO) {
+                app.folders
+                    .list(null)
+                    .orEmpty()
+                    .map { it to spaceOf(it.file) }
+            }
+    }
+    return all.map { (item, space) ->
+        val isCard = item.kind == Kind.CARD
+        Storage(item.file, if (isCard) card else phone, isCard, space)
     }
 }
 

@@ -51,7 +51,7 @@ fun ThingRow(
     Arrangement.spacedBy(Space.m),
     Alignment.CenterVertically,
 ) {
-    Box(Modifier.size(Size.badge), Alignment.Center) { icon() }
+    Box(Modifier.size(Size.lead), Alignment.CenterStart) { icon() }
     Column(Modifier.weight(1f)) {
         NameLine(name, ink.text)
         if (!fact.isNullOrEmpty()) {

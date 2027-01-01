@@ -1,12 +1,8 @@
 package com.cleanzip.app.folders
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
@@ -16,10 +12,7 @@ import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.home.icon
 import com.cleanzip.app.inside.Node
-import com.cleanzip.app.live.Live
-import com.cleanzip.app.live.LocalLive
 import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.LateLoading
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
@@ -46,20 +39,14 @@ class FoldersActions(
     /** What was chosen goes into the archive that was open. */
     val onPut: () -> Unit = {},
     val onStopJob: (Job) -> Unit = {},
-    /** The menu on the side. */
-    val onSide: () -> Unit = {},
     val more: MoreActions = MoreActions(),
-    /** Null at the top, where nothing is above. */
-    val onUp: (() -> Unit)? = null,
-    /** In the place of the menu. Null: the menu is there. */
-    val onBack: (() -> Unit)? = null,
+    val onBack: () -> Unit = {},
 )
 
 /** The way to the open folder, as people call it. [name] is its last part, and [above] is the way without it. */
 class Way(
     val name: String,
     val path: String,
-    val storage: String? = null,
     val above: String? = null,
 )
 
@@ -69,52 +56,23 @@ fun FoldersScreen(
     state: DeskState,
     actions: FoldersActions,
     usable: Usable = Usable(),
-    live: Live = remember { Live() },
     /** Where the person is in the list. */
     list: LazyListState = rememberLazyListState(),
-) = CompositionLocalProvider(LocalLive provides live) {
-    // At the top the first line says where it is
-    val title =
-        titleOf(
-            state,
-            if (actions.onUp == null &&
-                state.group == null
-            ) {
-                stringResource(R.string.app_name)
-            } else {
-                short(way.name)
-            },
-        )
+) {
+    val title = titleOf(state, short(way.name))
     Page(
         title,
-        // Who chooses files for an archive has one thing to do
-        start = {
-            IconAction(
-                R.drawable.ic_close,
-                stringResource(R.string.leave_choosing),
-                onClick = actions.onLeavePicking,
-            )
-        },
-        bar =
-            if (state.adding == null) {
-                { FilesBar(title, live, state, actions, usable, onBack = actions.onBack) }
-            } else {
-                null
-            },
-        foot = { Foot(state, actions, live) },
+        bar = { FilesBar(title, state, actions, usable, actions.onBack, actions.onPickAll) },
+        foot = { Foot(state, actions) },
         isWide = true,
     ) { modifier ->
         val items = state.items
-        if (!items.isNullOrEmpty()) return@Page Items(inOrder(items, state), way, state, actions, list, modifier)
-        Column(modifier) {
-            if (state.folder != null) UpRow(way, state, actions)
-            val rest = Modifier.weight(1f)
-            if (items == null) {
-                Centered(rest) { LateLoading(stringResource(R.string.reading)) }
-            } else {
-                val text = if (state.group == null) R.string.empty_folder else R.string.nothing_here
-                Message(state.group?.icon ?: R.drawable.ic_folder, stringResource(text), rest)
-            }
+        if (!items.isNullOrEmpty()) return@Page Items(inOrder(items, state), state, actions, list, modifier)
+        if (items == null) {
+            Centered(modifier) { LateLoading(stringResource(R.string.reading)) }
+        } else {
+            val text = if (state.group == null) R.string.empty_folder else R.string.nothing_here
+            Message(state.group?.icon ?: R.drawable.ic_folder, stringResource(text), modifier)
         }
     }
 }

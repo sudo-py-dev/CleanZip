@@ -39,7 +39,7 @@ fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     val nodes = onAllNodes(hasClickAction()).fetchSemanticsNodes().filterNot { it.config.any(::isLink) }
     val pressed = nodes.map { Thing(it, page) }
     // The round tools stand on a curve on purpose, and what covers the page is no part of it
-    val all = pressed.filterNot { it.isRound || it.covers(page) }
+    val all = pressed.filterNot { it.covers(page) }
     // What is in a line that is only half in sight is not judged either
     val things = all.filter { one -> one.isWhole && all.none { !it.isWhole && it.holds(one) } }
     val texts = onAllNodes(HAS_TEXT, useUnmergedTree = true).fetchSemanticsNodes()
@@ -106,7 +106,6 @@ private class Thing(
             abs(it.width - node.size.width) < 1 &&
                 abs(it.height - node.size.height) < 1
         }
-    val isRound = node.size.width == node.size.height && abs(node.size.width - Size.tool.value * dp) < 1
     val isTiny = minOf(node.size.width, node.size.height) < Size.choice.value * dp - 1
 
     fun covers(page: Rect) = node.boundsInRoot.height >= page.height

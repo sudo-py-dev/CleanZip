@@ -24,9 +24,6 @@ object KindColors {
     val rest = Color(0xFFB08968)
     val bin = Color(0xFF9AA3B8)
 
-    /** On the cobalt bar, in both themes. */
-    val onBar = Color(0xFF7BDCB0)
-
     /** Under the play mark, on any picture. */
     val shade = Color(0xB3000000)
     val onShade = Color.White

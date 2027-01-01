@@ -64,11 +64,11 @@ class WorkPicturesTest(
             FoldersScreen(way, state.copy(picked = picked), actions)
         }
 
-    /** Files rise into the bar, the tools become the ring, and the ring goes again. */
+    /** The tools come up, the button fills, and what was made is shown. */
     @Test
     fun motion() {
         var now by mutableStateOf(state) // why: the test goes on to the next moment
-        draw("bar-0") { FoldersScreen(way, now, actions) }
+        draw("foot-0") { FoldersScreen(way, now, actions) }
 
         fun next(
             name: String,
@@ -78,23 +78,18 @@ class WorkPicturesTest(
                 now = state
                 Snapshot.sendApplyNotifications()
             }
-            moments("bar-$name")
+            moments("foot-$name")
         }
-        val two = setOf(download.resolve("Invoices.zip"), trip)
         val job = Job(1, JobKind.EXTRACT, trip, Work(402_000_000, 0.55f, 9, 14))
-        next("1-choose", state.copy(picked = two))
+        next("1-choose", state.copy(picked = setOf(download.resolve("Invoices.zip"), trip)))
         next("2-work", state.copy(jobs = listOf(job)))
-        next(
-            "3-done",
-            after.copy(jobs = listOf(job.copy(ending = Ending.Done(listOf(download.resolve("Trip")), 12, 9)))),
-        )
-        next("4-shut", after)
+        next("3-done", after)
     }
 
-    @Test fun ring() = draw("ring") { FoldersScreen(way, state.copy(jobs = listOf(making, waiting)), actions) }
+    @Test fun work() = draw("work") { FoldersScreen(way, state.copy(jobs = listOf(making, waiting)), actions) }
 
     @Test fun besides() =
-        draw("strip") {
+        draw("work-inside") {
             InsideScreen(
                 Scene.inside.start,
                 state.copy(opened = opened, jobs = listOf(making, waiting)),

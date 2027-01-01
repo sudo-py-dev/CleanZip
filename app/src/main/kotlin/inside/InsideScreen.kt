@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -25,12 +23,9 @@ import com.cleanzip.app.folders.FilesBar
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.Foot
 import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.live.Live
-import com.cleanzip.app.live.LocalLive
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.SearchField
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.roomBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
@@ -44,7 +39,6 @@ fun InsideScreen(
     state: DeskState,
     actions: FoldersActions,
     usable: Usable = Usable(),
-    live: Live = remember { Live() },
     onBack: () -> Unit,
 ) {
     val opened = state.opened ?: return
@@ -52,40 +46,40 @@ fun InsideScreen(
     var text by rememberSaveable { mutableStateOf<String?>(null) } // why: what is written stays over a turn
     val leave = { text = null }
     BackHandler(text != null, leave)
-    CompositionLocalProvider(LocalLive provides live) {
-        Page(
-            titleOf(node, opened, isSearching = text != null),
-            bar = {
-                val title = titleOf(node, opened, isSearching = text != null)
-                FilesBar(title, live, state, actions, usable, { text = "" }, if (text != null) leave else onBack)
-            },
-            foot = { Foot(state, actions, live) },
-            isWide = true,
-        ) { modifier ->
-            Column(modifier) {
-                val written = text
-                if (written != null) {
-                    Box(Modifier.lineBelow().padding(Space.l, Space.s)) { SearchField(written) { text = it } }
-                    InsideResults(inside.root, written, opened, actions, leave, Modifier.weight(1f))
-                    return@Column
-                }
-                if (node.children.isEmpty()) {
-                    Message(R.drawable.ic_folder, stringResource(R.string.empty_folder), Modifier.weight(1f))
-                } else {
-                    // It stays out of the list, or the bar would grow again each time it comes back into sight
-                    val growth = growthOf(inside, opened.chosen)
-                    val head = @Composable { ArchiveHead(opened, inside, state.space, growth::value) }
-                    Nodes(
-                        node.children,
-                        opened,
-                        actions,
-                        Modifier.weight(1f),
-                        head.takeIf {
-                            node.path ==
-                                inside.start.path
-                        },
-                    )
-                }
+    val title = titleOf(node, opened, isSearching = text != null)
+    Page(
+        title,
+        bar = {
+            if (text != null) {
+                FilesBar(title, state, actions, usable, leave, onAll = null, onSearch = null)
+            } else {
+                FilesBar(title, state, actions, usable, onBack, { actions.onChoose(node) }) { text = "" }
+            }
+        },
+        foot = { Foot(state, actions) },
+        isWide = true,
+    ) { modifier ->
+        Column(modifier) {
+            val written = text
+            if (written != null) {
+                Box(Modifier.padding(Space.l, Space.s)) { SearchField(written) { text = it } }
+                InsideResults(inside.root, written, opened, actions, leave, Modifier.weight(1f))
+                return@Column
+            }
+            if (node.children.isEmpty()) {
+                Message(R.drawable.ic_folder, stringResource(R.string.empty_folder), Modifier.weight(1f))
+            } else {
+                val head = @Composable { ArchiveHead(opened, inside, state.space) }
+                Nodes(
+                    node.children,
+                    opened,
+                    actions,
+                    Modifier.weight(1f),
+                    head.takeIf {
+                        node.path ==
+                            inside.start.path
+                    },
+                )
             }
         }
     }

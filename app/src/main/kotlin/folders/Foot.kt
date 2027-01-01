@@ -1,51 +1,67 @@
 package com.cleanzip.app.folders
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
+import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.jobs.JobStrip
-import com.cleanzip.app.live.Live
-import com.cleanzip.app.live.Stage
-import com.cleanzip.app.live.stage
+import com.cleanzip.app.jobs.JobButton
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Buttons
+import com.cleanzip.app.ui.ComesUp
+import com.cleanzip.app.ui.Tool
+import com.cleanzip.app.ui.ToolRow
 import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Space
 
-/** Below the list: what happened, what runs, and what comes next. */
+/** Below the list: what happened, and then one thing. The tools, the work that runs, or what comes next. */
 @Composable
 internal fun ColumnScope.Foot(
     state: DeskState,
     actions: FoldersActions,
-    live: Live,
 ) {
-    state.notice?.let { Said(it) }
-    // Only what the bar does not show
-    state.nextJob?.takeIf { live.stage(state) != Stage.WORKING && it.id != state.tray?.job }?.let { job ->
-        val waiting = state.jobs.count { it.isOpen } - 1
-        JobStrip(job, waiting, actions.more.onJobs) { actions.onStopJob(job) }
+    state.notice?.let { Buttons { NoticeLine(it) } }
+    val tools = toolsFor(state, actions)
+    ComesUp(tools) { ToolRow(it) }
+    TrayPart(state, actions.tray) { JobNow(it, state, actions) }
+    val job = state.nextJob?.takeIf { it.id != state.tray?.job }
+    when {
+        tools != null -> Unit
+        job != null -> Buttons { JobNow(job, state, actions) }
+        state.tray == null -> nextFor(state, actions)?.let { Buttons { WorkButton(it) } }
     }
-    TrayPart(state, actions.tray, actions.onStopJob)
-    if (state.tray == null) nextFor(state, actions)?.let { Buttons { WorkButton(it) } }
 }
 
 @Composable
-private fun Said(notice: Notice) =
-    Box(Modifier.fillMaxWidth().lineBelow().padding(Space.l, Space.m), Alignment.Center) { NoticeLine(notice) }
+private fun JobNow(
+    job: Job,
+    state: DeskState,
+    actions: FoldersActions,
+) = JobButton(job, state.jobs.count { it.isOpen } - 1, actions.more.onJobs) { actions.onStopJob(job) }
 
-/** Only when one thing is clearly next: the files for an archive, or what was just made. */
+/** Null: nothing is chosen, or it is chosen for something else. */
+@Composable
+private fun toolsFor(
+    state: DeskState,
+    actions: FoldersActions,
+): List<Tool>? {
+    if (state.ticked == 0 || state.adding != null) return null
+    val extract = Tool(R.drawable.ic_extract, stringResource(R.string.extract), actions.onExtract)
+    val delete = Tool(R.drawable.ic_delete, stringResource(R.string.delete), actions.onDelete)
+    if (state.opened != null) return listOfNotNull(extract, delete.takeUnless { state.isGuest })
+    return listOfNotNull(
+        extract.takeIf { state.pickedArchives.size == state.ticked },
+        Tool(R.drawable.ic_compress, stringResource(R.string.compress), actions.onAdd),
+        Tool(R.drawable.ic_copy, stringResource(R.string.copy)) { actions.onTake(false) },
+        Tool(R.drawable.ic_move, stringResource(R.string.move)) { actions.onTake(true) },
+        delete,
+    )
+}
+
+/** Only when one thing is clearly next: the files for an archive, what was just made, or what is in an archive. */
 @Composable
 private fun nextFor(
     state: DeskState,
@@ -74,6 +90,8 @@ private fun nextFor(
                 R.drawable.ic_share,
                 onPress = actions.onFresh,
             )
+        state.opened?.inside != null ->
+            ButtonJob(stringResource(R.string.extract), R.drawable.ic_extract, onPress = actions.onExtract)
         else -> null
     }
 }
