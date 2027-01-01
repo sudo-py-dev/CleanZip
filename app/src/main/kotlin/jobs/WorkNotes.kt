@@ -1,4 +1,4 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import android.annotation.SuppressLint
 import android.app.Notification
@@ -8,14 +8,14 @@ import android.content.Intent
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.cleanzip.app.Jumps
-import com.cleanzip.app.MainActivity
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Ending
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.quick.LiveWork
-import com.cleanzip.app.quick.jumpIntent
-import com.cleanzip.app.ui.short
+import com.cleanfolder.app.Jumps
+import com.cleanfolder.app.MainActivity
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Ending
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.quick.LiveWork
+import com.cleanfolder.app.quick.jumpIntent
+import com.cleanfolder.app.ui.short
 import java.text.NumberFormat
 
 /** What is told outside of the app: the work with its Stop, a question that waits, and how it ended. */

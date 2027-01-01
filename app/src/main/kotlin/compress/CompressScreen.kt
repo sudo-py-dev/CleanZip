@@ -1,4 +1,4 @@
-package com.cleanzip.app.compress
+package com.cleanfolder.app.compress
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -16,25 +16,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Level
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.ui.AppCard
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.LineField
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PasswordField
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.softCard
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Level
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.ui.AppCard
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Chips
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.LineField
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PasswordField
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.TickRow
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.softCard
+import com.cleanfolder.app.ui.theme.Space
 
 /** What the chosen files become, or an archive of another kind. The top says it, and everything below changes it. */
 @Composable

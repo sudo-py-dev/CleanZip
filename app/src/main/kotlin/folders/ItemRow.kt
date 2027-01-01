@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -12,19 +12,19 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.isCarrying
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.settings.Listing
-import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.dateText
-import com.cleanzip.app.ui.sizeText
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.isCarrying
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.settings.Listing
+import com.cleanfolder.app.ui.ComingBox
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.dateText
+import com.cleanfolder.app.ui.sizeText
 
 /** What a person wants to see of each file. */
 val LocalListing = staticCompositionLocalOf { Listing() }

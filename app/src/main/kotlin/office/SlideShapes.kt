@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Turns the shapes of one layer into things with a place on the slide. */
 internal class SlideShapes(

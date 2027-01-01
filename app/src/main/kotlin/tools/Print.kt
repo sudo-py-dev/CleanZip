@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
@@ -33,11 +33,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.toSize
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Measured
-import com.cleanzip.app.engine.Benchmark
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Measured
+import com.cleanfolder.app.engine.Benchmark
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos

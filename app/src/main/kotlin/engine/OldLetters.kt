@@ -1,4 +1,4 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 /**
  * Names from before Unicode do not say in which letters they are. The engine keeps each byte that it cannot read as a

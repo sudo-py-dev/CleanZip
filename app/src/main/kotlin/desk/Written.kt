@@ -1,9 +1,9 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Origin
-import com.cleanzip.app.engine.Paper
-import com.cleanzip.app.files.TextKind
-import com.cleanzip.app.write.Script
+import com.cleanfolder.app.engine.Origin
+import com.cleanfolder.app.engine.Paper
+import com.cleanfolder.app.files.TextKind
+import com.cleanfolder.app.write.Script
 import java.io.File
 
 /** Where a text goes when it is saved. */

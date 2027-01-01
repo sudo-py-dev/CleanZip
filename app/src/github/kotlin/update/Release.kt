@@ -1,4 +1,4 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import org.json.JSONException
 import org.json.JSONObject

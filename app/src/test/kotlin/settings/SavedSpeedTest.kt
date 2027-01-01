@@ -1,7 +1,7 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.Context
-import com.cleanzip.app.engine.Speed
+import com.cleanfolder.app.engine.Speed
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

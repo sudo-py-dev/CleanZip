@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import android.text.InputType
 import android.view.inputmethod.EditorInfo

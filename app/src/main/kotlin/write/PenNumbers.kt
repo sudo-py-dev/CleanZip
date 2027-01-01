@@ -1,12 +1,12 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.text.Layout
 import android.view.View
 import androidx.compose.ui.graphics.toArgb
-import com.cleanzip.app.settings.TextLook
-import com.cleanzip.app.ui.theme.InkColors
+import com.cleanfolder.app.settings.TextLook
+import com.cleanfolder.app.ui.theme.InkColors
 
 /** What [Pen] looks like. */
 data class PenLook(

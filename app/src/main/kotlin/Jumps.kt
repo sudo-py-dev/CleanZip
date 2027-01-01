@@ -1,6 +1,6 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
-import com.cleanzip.app.quick.Jump
+import com.cleanfolder.app.quick.Jump
 
 /** What a long press on the icon offers. The notification leads to [JOBS] too. */
 object Jumps {

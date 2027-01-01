@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
@@ -22,8 +22,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.theme.Space
 
 /** One page of the PDF. It is there at once as an empty paper, then as a whole, then sharp where the person looks. */
 @Composable

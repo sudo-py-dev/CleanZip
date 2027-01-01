@@ -1,6 +1,6 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
-import com.cleanzip.app.engine.zip
+import com.cleanfolder.app.engine.zip
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule

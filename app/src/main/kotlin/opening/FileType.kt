@@ -1,7 +1,7 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.webkit.MimeTypeMap
-import com.cleanzip.app.engine.Heads
+import com.cleanfolder.app.engine.Heads
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.CharBuffer

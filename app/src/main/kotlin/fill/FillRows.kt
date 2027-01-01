@@ -1,4 +1,4 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -25,25 +25,25 @@ import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.folders.wayTo
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.PlaceOf
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.SmoothBar
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.dateText
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.folders.wayTo
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.ComingBox
+import com.cleanfolder.app.ui.PlaceOf
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.SmoothBar
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.dateText
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** One kind of file, and how much of the phone it takes. */
 @Composable

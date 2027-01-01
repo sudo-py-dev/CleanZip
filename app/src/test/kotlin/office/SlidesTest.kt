@@ -1,8 +1,8 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Offset
-import com.cleanzip.app.pdf.Edge
+import com.cleanfolder.app.pdf.Edge
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull

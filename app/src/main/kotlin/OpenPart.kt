@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,20 +10,20 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.desk.Coming
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.canBeShown
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.office.OfficeFiles
-import com.cleanzip.app.opening.OpenActions
-import com.cleanzip.app.opening.OpenSheet
-import com.cleanzip.app.ui.Ask
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.SmoothBar
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.desk.Coming
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.canBeShown
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.office.OfficeFiles
+import com.cleanfolder.app.opening.OpenActions
+import com.cleanfolder.app.opening.OpenSheet
+import com.cleanfolder.app.ui.Ask
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.SmoothBar
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.delay
 
 /** The question with which app, and a file that comes out of an archive to be opened. */

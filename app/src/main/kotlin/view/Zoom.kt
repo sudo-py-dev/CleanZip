@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown

@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -23,22 +23,22 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.Tray
-import com.cleanzip.app.desk.canPut
-import com.cleanzip.app.desk.trayJob
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.OnCircle
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.popsIn
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.Tray
+import com.cleanfolder.app.desk.canPut
+import com.cleanfolder.app.desk.trayJob
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.OnCircle
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.popsIn
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
 
 /** What a person can do with the files that come along. */
 class TrayActions(

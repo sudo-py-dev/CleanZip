@@ -1,6 +1,6 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.inside.Node
+import com.cleanfolder.app.inside.Node
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Which files of the open archive are chosen. */

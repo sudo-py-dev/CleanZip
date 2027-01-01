@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.Intent
 import android.provider.Settings
@@ -12,15 +12,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.tryToOpen
-import com.cleanzip.app.update.Release
-import com.cleanzip.app.update.UpdateActions
-import com.cleanzip.app.update.UpdateInstaller
-import com.cleanzip.app.update.UpdateJob
-import com.cleanzip.app.update.UpdateRows
-import com.cleanzip.app.update.UpdateSheet
-import com.cleanzip.app.update.Updates
-import com.cleanzip.app.update.download
+import com.cleanfolder.app.access.tryToOpen
+import com.cleanfolder.app.update.Release
+import com.cleanfolder.app.update.UpdateActions
+import com.cleanfolder.app.update.UpdateInstaller
+import com.cleanfolder.app.update.UpdateJob
+import com.cleanfolder.app.update.UpdateRows
+import com.cleanfolder.app.update.UpdateSheet
+import com.cleanfolder.app.update.Updates
+import com.cleanfolder.app.update.download
 
 /** A question over the first screen, only when a new version is there. */
 @Composable

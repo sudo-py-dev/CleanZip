@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Kept
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Natural
+import com.cleanfolder.app.engine.Kept
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Natural
 import java.io.File
 
 /** What the page of the safe folder shows. */

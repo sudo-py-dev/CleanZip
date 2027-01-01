@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import android.graphics.pdf.PdfDocument
 import android.os.Bundle

@@ -1,4 +1,4 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,12 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.folders.DotsMenu
-import com.cleanzip.app.folders.MenuLine
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.folders.DotsMenu
+import com.cleanfolder.app.folders.MenuLine
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** What is in the three dots of the main screen, and nowhere else. */
 class HomeMenu(

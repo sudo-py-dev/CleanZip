@@ -1,4 +1,4 @@
-package com.cleanzip.app.safe
+package com.cleanfolder.app.safe
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -15,15 +15,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.BigIcon
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.MainButton
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.softCard
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.BigIcon
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.MainButton
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.TickRow
+import com.cleanfolder.app.ui.softCard
+import com.cleanfolder.app.ui.theme.Space
 
 private const val GROUPS_IN_LINE = 3
 

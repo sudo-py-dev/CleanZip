@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.lazy.LazyListState
@@ -12,22 +12,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.folders.FoldersActions
-import com.cleanzip.app.folders.FoldersScreen
-import com.cleanzip.app.folders.LocalListing
-import com.cleanzip.app.folders.TrayActions
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.folders.wayTo
-import com.cleanzip.app.home.text
-import com.cleanzip.app.inside.InsideScreen
-import com.cleanzip.app.inside.Node
-import com.cleanzip.app.inside.Tree
-import com.cleanzip.app.settings.ExtractTo
-import com.cleanzip.app.ui.Stage
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.folders.FoldersActions
+import com.cleanfolder.app.folders.FoldersScreen
+import com.cleanfolder.app.folders.LocalListing
+import com.cleanfolder.app.folders.TrayActions
+import com.cleanfolder.app.folders.Way
+import com.cleanfolder.app.folders.wayTo
+import com.cleanfolder.app.home.text
+import com.cleanfolder.app.inside.InsideScreen
+import com.cleanfolder.app.inside.Node
+import com.cleanfolder.app.inside.Tree
+import com.cleanfolder.app.settings.ExtractTo
+import com.cleanfolder.app.ui.Stage
 
 /** The folders, and the archive that is open in them. */
 @Composable

@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -33,9 +33,9 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** Choose one of a few short words, equally wide. [inLine] of them side by side, and with big text two. */
 @Composable

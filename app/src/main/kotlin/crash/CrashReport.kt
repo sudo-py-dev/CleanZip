@@ -1,7 +1,7 @@
-package com.cleanzip.app.crash
+package com.cleanfolder.app.crash
 
 import android.os.Build
-import com.cleanzip.app.BuildConfig
+import com.cleanfolder.app.BuildConfig
 
 private const val LINES = 8
 private const val MOST_CAUSES = 10

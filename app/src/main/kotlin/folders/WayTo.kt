@@ -1,11 +1,11 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.CleanFolderApp
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.wayText
+import com.cleanfolder.app.CleanFolderApp
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.wayText
 import java.io.File
 
 /** /Phone/Download/Trip, and not /storage/emulated/0/Download/Trip. */

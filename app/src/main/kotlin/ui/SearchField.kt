@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
-import com.cleanzip.app.R
+import com.cleanfolder.app.R
 
 /** The keyboard is there at once, unless something is already written. */
 @Composable

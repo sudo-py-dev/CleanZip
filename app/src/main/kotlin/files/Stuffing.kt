@@ -1,6 +1,6 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
-import com.cleanzip.app.engine.Names
+import com.cleanfolder.app.engine.Names
 
 /** What a storage is full of. */
 enum class Stuffing {

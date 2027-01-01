@@ -1,4 +1,4 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
@@ -17,15 +17,15 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.BuildConfig
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.Group
-import com.cleanzip.app.ui.Logo
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.BuildConfig
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.Group
+import com.cleanfolder.app.ui.Logo
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 
 class AboutActions(
     val onSource: () -> Unit = {},

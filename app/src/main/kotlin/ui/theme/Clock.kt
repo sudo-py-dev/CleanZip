@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui.theme
+package com.cleanfolder.app.ui.theme
 
 import android.app.Activity
 import androidx.activity.compose.LocalActivity

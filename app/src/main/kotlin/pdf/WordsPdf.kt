@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import android.annotation.SuppressLint
 import android.graphics.Bitmap

@@ -1,4 +1,4 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
 /** Whatever file is open goes, and the page behind it is there again. */
 fun Desk.closeViews() {

@@ -1,4 +1,4 @@
-package com.cleanzip.app.crash
+package com.cleanfolder.app.crash
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

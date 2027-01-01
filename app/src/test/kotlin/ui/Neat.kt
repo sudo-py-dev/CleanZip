@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
@@ -16,8 +16,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import kotlin.math.abs
 
 private const val BARS_PX = 96

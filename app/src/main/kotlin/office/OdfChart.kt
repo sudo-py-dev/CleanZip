@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Reads a chart of LibreOffice. It has its numbers with it, as a small table. */
 internal object OdfChart {

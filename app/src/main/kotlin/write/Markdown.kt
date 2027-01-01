@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 /** A piece of a Markdown page. [line] is where it begins in the text, counted from 0. */
 sealed interface Block {

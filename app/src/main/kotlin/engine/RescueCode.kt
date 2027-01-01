@@ -1,4 +1,4 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 /** Opens the safe folder when the password is forgotten. A person writes it on paper. */
 object RescueCode {

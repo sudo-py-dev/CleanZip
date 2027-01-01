@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import android.content.res.Resources
 import android.text.format.DateFormat
@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import com.cleanzip.app.R
+import com.cleanfolder.app.R
 import java.text.NumberFormat
 
 private const val THOUSAND = 1_000.0

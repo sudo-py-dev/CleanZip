@@ -1,18 +1,18 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Names
-import com.cleanzip.app.engine.isOneFile
-import com.cleanzip.app.folders.MoreActions
-import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.inside.Node
-import com.cleanzip.app.inside.Tree
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Names
+import com.cleanfolder.app.engine.isOneFile
+import com.cleanfolder.app.folders.MoreActions
+import com.cleanfolder.app.folders.Usable
+import com.cleanfolder.app.inside.Node
+import com.cleanfolder.app.inside.Tree
 import java.io.File
 
 /** The open archive, or the one thing that is chosen. */

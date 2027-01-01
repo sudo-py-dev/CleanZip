@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -35,10 +35,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.write.OnItsSide
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.write.OnItsSide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

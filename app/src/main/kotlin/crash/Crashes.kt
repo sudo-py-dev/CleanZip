@@ -1,4 +1,4 @@
-package com.cleanzip.app.crash
+package com.cleanfolder.app.crash
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -7,8 +7,8 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.edit
 import androidx.core.net.toUri
-import com.cleanzip.app.R
-import com.cleanzip.app.settings.REPOSITORY
+import com.cleanfolder.app.R
+import com.cleanfolder.app.settings.REPOSITORY
 
 private const val LAST = "last"
 

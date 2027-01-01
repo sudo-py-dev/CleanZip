@@ -1,4 +1,4 @@
-package com.cleanzip.app.safe
+package com.cleanfolder.app.safe
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,21 +24,21 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Guarded
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.engine.SafeLock
-import com.cleanzip.app.ui.BigIcon
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.LineField
-import com.cleanzip.app.ui.MainButton
-import com.cleanzip.app.ui.OnCircle
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PasswordField
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Guarded
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.engine.SafeLock
+import com.cleanfolder.app.ui.BigIcon
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.LineField
+import com.cleanfolder.app.ui.MainButton
+import com.cleanfolder.app.ui.OnCircle
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PasswordField
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.theme.Space
 
 class LockActions(
     val onUnlock: (String) -> Unit = {},

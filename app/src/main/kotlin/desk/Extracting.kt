@@ -1,10 +1,10 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Extractor
-import com.cleanzip.app.engine.Manner
-import com.cleanzip.app.engine.Names
-import com.cleanzip.app.engine.Order
-import com.cleanzip.app.engine.Outcome
+import com.cleanfolder.app.engine.Extractor
+import com.cleanfolder.app.engine.Manner
+import com.cleanfolder.app.engine.Names
+import com.cleanfolder.app.engine.Order
+import com.cleanfolder.app.engine.Outcome
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File

@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -13,8 +13,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
 
 /** The arrow and the cross are three lines, each from x, y to x, y in a square of 24. They run from one icon into the next. */
 enum class Lines(

@@ -1,13 +1,13 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.cleanzip.app.desk.Home
-import com.cleanzip.app.desk.KeptHome
-import com.cleanzip.app.files.Group
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Sight
+import com.cleanfolder.app.desk.Home
+import com.cleanfolder.app.desk.KeptHome
+import com.cleanfolder.app.files.Group
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Sight
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

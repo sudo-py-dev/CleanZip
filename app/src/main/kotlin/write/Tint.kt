@@ -1,6 +1,6 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
-import com.cleanzip.app.files.TextKind
+import com.cleanfolder.app.files.TextKind
 
 /** What a piece of the text is, which gives it its color. */
 enum class Ink { WORD, STRING, NUMBER, REMARK }

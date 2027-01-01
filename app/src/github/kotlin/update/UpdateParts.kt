@@ -1,21 +1,21 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.settings.REPOSITORY
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.SwitchRow
-import com.cleanzip.app.ui.dateText
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.settings.REPOSITORY
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.SwitchRow
+import com.cleanfolder.app.ui.dateText
+import com.cleanfolder.app.ui.together
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
 /** Always a file of our own page. The page and the file keep the first name of the app, or older versions find no update. */
-val Release.download get() = "$REPOSITORY/releases/download/v$version/CleanZip.apk"
+val Release.download get() = "$REPOSITORY/releases/download/v$version/CleanFolder.apk"
 
 /** The first rows of "Support" in Settings. */
 @Composable

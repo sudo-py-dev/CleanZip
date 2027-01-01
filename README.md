@@ -24,7 +24,7 @@
 
 ## Download
 
-**[Download CleanFolder](https://github.com/sudo-py-dev/CleanZip/releases/latest/download/CleanZip.apk)** (4 MB), or see it on [the website](https://sudopydev.vercel.app/tool/cleanzip). Open the file on your phone, and Android asks if it may install it. Later versions come inside the app. It was called CleanZip before, and the file still has that name.
+**[Download CleanFolder](https://github.com/sudo-py-dev/CleanZip/releases/latest/download/CleanFolder.apk)** (4 MB), or see it on [the website](https://sudopydev.vercel.app/tool/cleanzip). Open the file on your phone, and Android asks if it may install it. Later versions come inside the app.
 
 Every version is signed with the same key. The SHA-256 of its certificate:
 

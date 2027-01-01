@@ -1,4 +1,4 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
@@ -34,19 +34,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.AppIcon
-import com.cleanzip.app.opening.Face
-import com.cleanzip.app.opening.LocalFaces
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.AppIcon
+import com.cleanfolder.app.opening.Face
+import com.cleanfolder.app.opening.LocalFaces
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 
 /** As pictures, and the others with the icon of their kind. */
 @Composable

@@ -1,4 +1,4 @@
-package com.cleanzip.app.compress
+package com.cleanfolder.app.compress
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -6,7 +6,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import com.cleanzip.app.engine.Format
+import com.cleanfolder.app.engine.Format
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 import android.app.AppOpsManager
 import android.app.usage.StorageStatsManager

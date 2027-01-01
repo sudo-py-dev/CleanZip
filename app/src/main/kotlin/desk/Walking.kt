@@ -1,9 +1,9 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Safe
-import com.cleanzip.app.engine.SafeKey
-import com.cleanzip.app.engine.Viewed
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Safe
+import com.cleanfolder.app.engine.SafeKey
+import com.cleanfolder.app.engine.Viewed
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

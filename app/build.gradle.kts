@@ -8,11 +8,11 @@ plugins {
 val languages = listOf("en", "iw")
 
 android {
-    namespace = "com.cleanzip.app"
+    namespace = "com.cleanfolder.app"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId = "com.cleanzip.app"
+        applicationId = "com.cleanfolder.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 14

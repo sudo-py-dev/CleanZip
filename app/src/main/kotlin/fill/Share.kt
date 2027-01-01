@@ -1,15 +1,15 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.FillLine
-import com.cleanzip.app.desk.Filled
-import com.cleanzip.app.files.Stuffing
-import com.cleanzip.app.ui.theme.KindColors
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.FillLine
+import com.cleanfolder.app.desk.Filled
+import com.cleanfolder.app.files.Stuffing
+import com.cleanfolder.app.ui.theme.KindColors
 
 /** One line, and one color in the bar at the top. */
 internal class Share(

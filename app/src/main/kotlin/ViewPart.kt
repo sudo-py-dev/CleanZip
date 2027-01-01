@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.Context
 import androidx.activity.compose.BackHandler
@@ -9,19 +9,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Shown
-import com.cleanzip.app.desk.canBeShown
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.TextKind
-import com.cleanzip.app.office.OfficeFiles
-import com.cleanzip.app.opening.endingOf
-import com.cleanzip.app.tools.RenameDialog
-import com.cleanzip.app.view.ViewActions
-import com.cleanzip.app.view.ViewScreen
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Shown
+import com.cleanfolder.app.desk.canBeShown
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.TextKind
+import com.cleanfolder.app.office.OfficeFiles
+import com.cleanfolder.app.opening.endingOf
+import com.cleanfolder.app.tools.RenameDialog
+import com.cleanfolder.app.view.ViewActions
+import com.cleanfolder.app.view.ViewScreen
 import java.io.File
 
 /** What is out of the safe folder goes to no other app. */

@@ -1,11 +1,11 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Facts
-import com.cleanzip.app.engine.Made
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.engine.Watcher
-import com.cleanzip.app.engine.facts
+import com.cleanfolder.app.engine.Facts
+import com.cleanfolder.app.engine.Made
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.engine.Watcher
+import com.cleanfolder.app.engine.facts
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

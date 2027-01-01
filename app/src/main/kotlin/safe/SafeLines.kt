@@ -1,4 +1,4 @@
-package com.cleanzip.app.safe
+package com.cleanfolder.app.safe
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -24,23 +24,23 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Guarded
-import com.cleanzip.app.desk.SafeLine
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.PlaceOf
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.boxesOf
-import com.cleanzip.app.ui.dateText
-import com.cleanzip.app.ui.roomBelow
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.softCard
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Guarded
+import com.cleanfolder.app.desk.SafeLine
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.ui.ComingBox
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.PlaceOf
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.boxesOf
+import com.cleanfolder.app.ui.dateText
+import com.cleanfolder.app.ui.roomBelow
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.softCard
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 @Composable
 internal fun Lines(

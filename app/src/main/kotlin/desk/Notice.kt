@@ -1,6 +1,6 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Problem
+import com.cleanfolder.app.engine.Problem
 
 /** One line for the person, until the next touch. */
 sealed interface Notice {

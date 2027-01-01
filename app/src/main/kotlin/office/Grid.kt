@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** One sheet. Rows and columns begin at 0. All sizes are in dots, of which an inch has 96, as on a screen of a phone. */
 class Grid(

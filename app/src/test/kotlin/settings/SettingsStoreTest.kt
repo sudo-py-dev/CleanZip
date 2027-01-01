@@ -1,13 +1,13 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.Context
 import androidx.core.content.edit
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Manner
-import com.cleanzip.app.files.Look
-import com.cleanzip.app.files.SortBy
-import com.cleanzip.app.ui.theme.Appearance
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Manner
+import com.cleanfolder.app.files.Look
+import com.cleanfolder.app.files.SortBy
+import com.cleanfolder.app.ui.theme.Appearance
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

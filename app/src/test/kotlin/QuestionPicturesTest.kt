@@ -1,11 +1,11 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
-import com.cleanzip.app.crash.CrashScreen
-import com.cleanzip.app.desk.Question
-import com.cleanzip.app.desk.QuestionActions
-import com.cleanzip.app.desk.QuestionDialog
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.crash.CrashScreen
+import com.cleanfolder.app.desk.Question
+import com.cleanfolder.app.desk.QuestionActions
+import com.cleanfolder.app.desk.QuestionDialog
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** The dialogs, and the screen after a crash. */

@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 /** Files that belong together, wherever they are on the phone. */
 enum class Group(

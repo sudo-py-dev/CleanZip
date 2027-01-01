@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
@@ -10,7 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
-import com.cleanzip.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Motion
 
 /** The boxes of a list are only there while a person chooses. One value for all lines, so they come together. */
 @Composable

@@ -1,10 +1,10 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.Borrowed
-import com.cleanzip.app.engine.Names
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.inside.Tree
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.engine.Borrowed
+import com.cleanfolder.app.engine.Names
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.inside.Tree
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope

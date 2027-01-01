@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -28,12 +28,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Read
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.QuietRoom
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.write.FindBar
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Read
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.QuietRoom
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.write.FindBar
 
 class PdfActions(
     /** The person is on another page now. */

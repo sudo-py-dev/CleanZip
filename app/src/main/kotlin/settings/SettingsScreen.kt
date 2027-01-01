@@ -1,4 +1,4 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -11,13 +11,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.BuildConfig
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.Group
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.theme.Appearance
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.BuildConfig
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.Group
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.theme.Appearance
+import com.cleanfolder.app.ui.together
 
 class SettingsActions(
     val onChange: ((Settings) -> Settings) -> Unit = {},

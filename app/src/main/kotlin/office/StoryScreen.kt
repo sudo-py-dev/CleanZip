@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -8,9 +8,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Study
-import com.cleanzip.app.settings.TextLook
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Study
+import com.cleanfolder.app.settings.TextLook
 
 /** How big the letters are. It is kept when the fingers are gone. */
 internal class Nearer(

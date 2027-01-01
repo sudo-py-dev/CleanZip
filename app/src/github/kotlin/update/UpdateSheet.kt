@@ -1,4 +1,4 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,13 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.BuildConfig
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.Logo
-import com.cleanzip.app.ui.NewPoint
-import com.cleanzip.app.ui.Sheet
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.BuildConfig
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.Logo
+import com.cleanfolder.app.ui.NewPoint
+import com.cleanfolder.app.ui.Sheet
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 class UpdateActions(
     val onUpdate: () -> Unit = {},

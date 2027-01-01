@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -9,18 +9,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Shown
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.opening.Face
-import com.cleanzip.app.opening.Faces
-import com.cleanzip.app.opening.LocalFaces
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
-import com.cleanzip.app.view.FilmTime
-import com.cleanzip.app.view.ViewActions
-import com.cleanzip.app.view.ViewFoot
-import com.cleanzip.app.view.ViewScreen
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Shown
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.opening.Face
+import com.cleanfolder.app.opening.Faces
+import com.cleanfolder.app.opening.LocalFaces
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
+import com.cleanfolder.app.view.FilmTime
+import com.cleanfolder.app.view.ViewActions
+import com.cleanfolder.app.view.ViewFoot
+import com.cleanfolder.app.view.ViewScreen
 import org.junit.Test
 import java.io.File
 

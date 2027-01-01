@@ -1,4 +1,4 @@
-package com.cleanzip.app.crash
+package com.cleanfolder.app.crash
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -20,15 +20,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.AppCard
-import com.cleanzip.app.ui.Beside
-import com.cleanzip.app.ui.MainButton
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.SideButton
-import com.cleanzip.app.ui.rememberFeel
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.AppCard
+import com.cleanfolder.app.ui.Beside
+import com.cleanfolder.app.ui.MainButton
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.SideButton
+import com.cleanfolder.app.ui.rememberFeel
 
 /** Says what happened, and shows the whole report before anybody gets it. */
 @Composable

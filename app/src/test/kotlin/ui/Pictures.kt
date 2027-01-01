@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
@@ -10,8 +10,8 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
-import com.cleanzip.app.ui.theme.AppTheme
-import com.cleanzip.app.ui.theme.Appearance
+import com.cleanfolder.app.ui.theme.AppTheme
+import com.cleanfolder.app.ui.theme.Appearance
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.runner.RunWith

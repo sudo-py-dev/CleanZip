@@ -1,4 +1,4 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

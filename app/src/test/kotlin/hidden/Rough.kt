@@ -1,4 +1,4 @@
-package com.cleanzip.app.hidden
+package com.cleanfolder.app.hidden
 
 import android.os.Bundle
 import android.os.Parcel

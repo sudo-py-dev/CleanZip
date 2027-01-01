@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import org.xmlpull.v1.XmlPullParser
 import java.io.IOException

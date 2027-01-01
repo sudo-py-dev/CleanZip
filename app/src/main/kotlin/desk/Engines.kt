@@ -1,13 +1,13 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.Changer
-import com.cleanzip.app.engine.Compressor
-import com.cleanzip.app.engine.Converter
-import com.cleanzip.app.engine.Extractor
-import com.cleanzip.app.engine.Halves
-import com.cleanzip.app.engine.Mender
-import com.cleanzip.app.engine.Tester
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.engine.Changer
+import com.cleanfolder.app.engine.Compressor
+import com.cleanfolder.app.engine.Converter
+import com.cleanfolder.app.engine.Extractor
+import com.cleanfolder.app.engine.Halves
+import com.cleanfolder.app.engine.Mender
+import com.cleanfolder.app.engine.Tester
 
 /** What the tools work with. */
 internal class Engines(

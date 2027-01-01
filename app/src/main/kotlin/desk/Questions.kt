@@ -1,4 +1,4 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -18,17 +18,17 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Bin
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.ui.Ask
-import com.cleanzip.app.ui.PasswordField
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.engine.Answer
+import com.cleanfolder.app.engine.Bin
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.ui.Ask
+import com.cleanfolder.app.ui.PasswordField
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.TickRow
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Space
 
 class QuestionActions(
     /** What was typed, and if it is to be kept. */

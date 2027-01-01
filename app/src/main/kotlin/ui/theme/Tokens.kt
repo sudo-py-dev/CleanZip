@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui.theme
+package com.cleanfolder.app.ui.theme
 
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.dp

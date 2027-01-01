@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 /**
  * Only each second, fourth or eighth dot of a picture is read, so that the shorter side is still about [side]. A made-up

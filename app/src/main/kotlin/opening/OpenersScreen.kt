@@ -1,4 +1,4 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
@@ -9,16 +9,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 
 /** The apps that always open files with an ending. [app] is null when it is not on the phone any more. */
 class Remembered(

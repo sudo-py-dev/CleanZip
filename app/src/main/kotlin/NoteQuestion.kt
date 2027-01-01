@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.content.Context

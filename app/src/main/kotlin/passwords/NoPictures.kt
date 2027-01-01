@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import androidx.activity.compose.LocalActivity

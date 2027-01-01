@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Bin
-import com.cleanzip.app.engine.Binned
-import com.cleanzip.app.engine.Watcher
+import com.cleanfolder.app.engine.Bin
+import com.cleanfolder.app.engine.Binned
+import com.cleanfolder.app.engine.Watcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

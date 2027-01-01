@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.app.KeyguardManager
 import android.content.Context
@@ -13,7 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
+import com.cleanfolder.app.R
 import javax.crypto.Cipher
 
 /** Finger, face, or the PIN of the phone. After a cancel nothing happens. */

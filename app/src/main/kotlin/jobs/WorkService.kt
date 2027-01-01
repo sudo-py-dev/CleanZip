@@ -1,4 +1,4 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import android.app.ActivityManager
 import android.app.Service
@@ -8,10 +8,10 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.PowerManager
 import androidx.core.app.ServiceCompat
-import com.cleanzip.app.CleanFolderApp
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.Jobs
-import com.cleanzip.app.settings.inChosenLanguage
+import com.cleanfolder.app.CleanFolderApp
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.Jobs
+import com.cleanfolder.app.settings.inChosenLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow

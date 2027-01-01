@@ -1,4 +1,4 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -20,15 +20,15 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Filled
-import com.cleanzip.app.home.gliding
-import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.softCard
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Filled
+import com.cleanfolder.app.home.gliding
+import com.cleanfolder.app.ui.Chips
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.softCard
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import java.io.File
 
 /** How much can go, and how full the phone is, with the colors of the lines below. */

@@ -1,4 +1,4 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -6,12 +6,12 @@ import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Filled
-import com.cleanzip.app.files.Twins
-import com.cleanzip.app.ui.Hint
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.sizeText
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Filled
+import com.cleanfolder.app.files.Twins
+import com.cleanfolder.app.ui.Hint
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.sizeText
 
 internal fun LazyListScope.doubles(
     filled: Filled,

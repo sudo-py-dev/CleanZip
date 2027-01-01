@@ -1,9 +1,9 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.LruCache
-import com.cleanzip.app.files.stepFor
+import com.cleanfolder.app.files.stepFor
 
 /** The pictures of an open file, as sharp as a screen needs them. The last ones stay in the memory. */
 class OfficePictures(

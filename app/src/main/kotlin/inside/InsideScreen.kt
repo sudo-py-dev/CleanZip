@@ -1,4 +1,4 @@
-package com.cleanzip.app.inside
+package com.cleanfolder.app.inside
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -15,20 +15,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.files.Wanted
-import com.cleanzip.app.folders.FilesBar
-import com.cleanzip.app.folders.FoldersActions
-import com.cleanzip.app.folders.Foot
-import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.SearchField
-import com.cleanzip.app.ui.roomBelow
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Opened
+import com.cleanfolder.app.files.Wanted
+import com.cleanfolder.app.folders.FilesBar
+import com.cleanfolder.app.folders.FoldersActions
+import com.cleanfolder.app.folders.Foot
+import com.cleanfolder.app.folders.Usable
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.roomBelow
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

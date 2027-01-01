@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -7,8 +7,8 @@ import android.security.keystore.KeyProperties
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.core.content.edit
-import com.cleanzip.app.engine.SEAL
-import com.cleanzip.app.engine.SafeKey
+import com.cleanfolder.app.engine.SEAL
+import com.cleanfolder.app.engine.SafeKey
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.ProviderException

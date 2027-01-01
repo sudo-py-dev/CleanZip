@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.Composable
@@ -13,8 +13,8 @@ import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.delay
 
 /** A page on its way in. One number leads all that is on it. */

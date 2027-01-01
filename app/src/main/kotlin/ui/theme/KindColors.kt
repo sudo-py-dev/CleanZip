@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui.theme
+package com.cleanfolder.app.ui.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color

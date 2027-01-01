@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** How letters and lines look in a Word file: what the file says for all, for a style, and for these words alone. */
 class WordStyles(

@@ -1,8 +1,8 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.cleanzip.app.R
+import com.cleanfolder.app.R
 
 /** A button above the keyboard. [icon] is null when the button shows what it writes. */
 enum class Sign(

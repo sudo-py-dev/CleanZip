@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** The pictures inside a file, which are read only when a person comes to them. */
 fun interface Shots {

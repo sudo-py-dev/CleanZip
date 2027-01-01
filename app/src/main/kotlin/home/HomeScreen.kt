@@ -1,4 +1,4 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -15,20 +15,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Home
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.files.Group
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.NameRow
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.Part
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Home
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.files.Group
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.folders.Way
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.NameRow
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.Part
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import java.io.File
 
 /** The places that are not counted with the files. */

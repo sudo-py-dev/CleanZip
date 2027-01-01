@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -25,8 +25,8 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.write.isAddress
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.write.isAddress
 
 /** One place in a text where the word stands. */
 internal class StoryHit(

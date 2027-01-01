@@ -1,4 +1,4 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 /** How files come out. The usual way asks, keeps the folders, and leaves broken files out. */
 data class Manner(

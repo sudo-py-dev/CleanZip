@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** What is in a file of Word, Excel or PowerPoint, as a person sees it. It is only read. */
 sealed interface Office

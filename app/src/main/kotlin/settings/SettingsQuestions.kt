@@ -1,15 +1,15 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.files.SortBy
-import com.cleanzip.app.ui.ChoiceDialog
-import com.cleanzip.app.ui.Tick
-import com.cleanzip.app.ui.TicksDialog
-import com.cleanzip.app.ui.theme.Appearance
+import com.cleanfolder.app.R
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.files.SortBy
+import com.cleanfolder.app.ui.ChoiceDialog
+import com.cleanfolder.app.ui.Tick
+import com.cleanfolder.app.ui.TicksDialog
+import com.cleanfolder.app.ui.theme.Appearance
 
 internal enum class Asked { THEME, LANGUAGE, SORT, SHOWS, FORMAT }
 

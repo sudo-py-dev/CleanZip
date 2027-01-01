@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,8 +11,8 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
-import com.cleanzip.app.ui.theme.AppTheme
-import com.cleanzip.app.ui.theme.Appearance
+import com.cleanfolder.app.ui.theme.AppTheme
+import com.cleanfolder.app.ui.theme.Appearance
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

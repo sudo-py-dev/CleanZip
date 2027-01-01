@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -8,11 +8,11 @@ import android.util.LruCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import com.cleanzip.app.pdf.Chosen
-import com.cleanzip.app.pdf.Edge
-import com.cleanzip.app.pdf.Pdf
-import com.cleanzip.app.pdf.PdfLink
-import com.cleanzip.app.write.findAll
+import com.cleanfolder.app.pdf.Chosen
+import com.cleanfolder.app.pdf.Edge
+import com.cleanfolder.app.pdf.Pdf
+import com.cleanfolder.app.pdf.PdfLink
+import com.cleanfolder.app.write.findAll
 
 /** Slides in the place of the pages of a PDF, so everything that a person knows from there works here too. */
 class SlidesPdf(

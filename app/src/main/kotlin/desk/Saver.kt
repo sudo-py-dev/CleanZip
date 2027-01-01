@@ -1,11 +1,11 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Origin
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Stamp
-import com.cleanzip.app.engine.Texts
-import com.cleanzip.app.engine.Viewed
-import com.cleanzip.app.files.Folders
+import com.cleanfolder.app.engine.Origin
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Stamp
+import com.cleanfolder.app.engine.Texts
+import com.cleanfolder.app.engine.Viewed
+import com.cleanfolder.app.files.Folders
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume

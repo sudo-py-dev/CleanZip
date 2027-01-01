@@ -1,15 +1,15 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.Borrowed
-import com.cleanzip.app.engine.Drafts
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Halves
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.engine.Viewed
-import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.engine.Borrowed
+import com.cleanfolder.app.engine.Drafts
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Halves
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.engine.Viewed
+import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

@@ -1,14 +1,14 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
-import com.cleanzip.app.Scene.download
-import com.cleanzip.app.engine.NewName
-import com.cleanzip.app.engine.Numbering
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.names.NamesScreen
-import com.cleanzip.app.names.Naming
-import com.cleanzip.app.names.NamingActions
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.Scene.download
+import com.cleanfolder.app.engine.NewName
+import com.cleanfolder.app.engine.Numbering
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.names.NamesScreen
+import com.cleanfolder.app.names.Naming
+import com.cleanfolder.app.names.NamingActions
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** One name for many files. */

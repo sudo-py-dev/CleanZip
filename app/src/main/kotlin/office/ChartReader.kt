@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Reads the numbers of a chart that were saved with it. */
 internal class ChartReader(

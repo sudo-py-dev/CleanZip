@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.write.Span
-import com.cleanzip.app.write.tick
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.write.Span
+import com.cleanfolder.app.write.tick
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

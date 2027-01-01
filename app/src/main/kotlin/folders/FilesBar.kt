@@ -1,18 +1,18 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.isCarrying
-import com.cleanzip.app.ui.Bar
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.LineIcon
-import com.cleanzip.app.ui.Lines
-import com.cleanzip.app.ui.theme.Motion
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.isCarrying
+import com.cleanfolder.app.ui.Bar
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.LineIcon
+import com.cleanfolder.app.ui.Lines
+import com.cleanfolder.app.ui.theme.Motion
 
 /** The bar of a folder and of an archive. While files are chosen it has a soft color, and the cross lets go of them. */
 @Composable

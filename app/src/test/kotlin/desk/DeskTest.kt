@@ -1,12 +1,12 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Lent
-import com.cleanzip.app.engine.PASSWORD
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.sample
-import com.cleanzip.app.engine.zip
+import com.cleanfolder.app.engine.Answer
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.engine.Lent
+import com.cleanfolder.app.engine.PASSWORD
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.sample
+import com.cleanfolder.app.engine.zip
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

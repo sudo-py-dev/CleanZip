@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.content.SharedPreferences
 import androidx.core.content.edit

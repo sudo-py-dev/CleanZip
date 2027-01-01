@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 import java.io.IOException
 import java.nio.file.FileVisitResult

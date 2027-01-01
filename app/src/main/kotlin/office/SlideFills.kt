@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Colors, pictures and lines of the things on a slide. */
 internal class SlideFills(

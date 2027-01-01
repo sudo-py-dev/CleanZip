@@ -1,4 +1,4 @@
-package com.cleanzip.app.hidden
+package com.cleanfolder.app.hidden
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

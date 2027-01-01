@@ -1,13 +1,13 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.files.AppUse
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.LateLoading
-import com.cleanzip.app.ui.Page
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.AppUse
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.LateLoading
+import com.cleanfolder.app.ui.Page
 
 /** All apps, the biggest first. */
 @Composable

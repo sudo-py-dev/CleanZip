@@ -1,7 +1,7 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.TextKind
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.TextKind
 import java.io.File
 import java.io.IOException
 

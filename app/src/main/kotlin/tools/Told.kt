@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.MutableTransitionState
@@ -25,16 +25,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Measured
-import com.cleanzip.app.engine.Speed
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.numberText
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Measured
+import com.cleanfolder.app.engine.Speed
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.numberText
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

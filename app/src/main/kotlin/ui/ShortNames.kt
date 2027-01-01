@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 /**
  * The name of a file or folder inside a sentence, a button or a way. A long one keeps its beginning and its end, where

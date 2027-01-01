@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box
@@ -18,10 +18,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Size
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Size
 
 class MoreActions(
     val onNewFolder: () -> Unit = {},

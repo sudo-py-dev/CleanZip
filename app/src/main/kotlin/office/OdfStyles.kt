@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** How things look in an OpenDocument file. What one style does not say, the one that it is made from does. */
 class OdfStyles(

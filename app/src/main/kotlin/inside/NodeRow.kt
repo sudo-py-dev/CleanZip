@@ -1,4 +1,4 @@
-package com.cleanzip.app.inside
+package com.cleanfolder.app.inside
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -13,17 +13,17 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.Face
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.PlaceOf
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.boxesOf
-import com.cleanzip.app.ui.sizeText
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Opened
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Face
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.ui.ComingBox
+import com.cleanfolder.app.ui.PlaceOf
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.boxesOf
+import com.cleanfolder.app.ui.sizeText
 
 /** A touch opens a file or a folder, and a long press chooses it. From then on a touch on a file is enough. */
 @Composable

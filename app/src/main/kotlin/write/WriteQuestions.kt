@@ -1,17 +1,17 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Doubt
-import com.cleanzip.app.desk.Goal
-import com.cleanzip.app.desk.Written
-import com.cleanzip.app.ui.Ask
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.short
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Doubt
+import com.cleanfolder.app.desk.Goal
+import com.cleanfolder.app.desk.Written
+import com.cleanfolder.app.ui.Ask
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.short
 
 class DoubtActions(
     val onGo: () -> Unit = {},

@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
@@ -7,15 +7,15 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Found
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.folders.LocalListing
-import com.cleanzip.app.folders.SearchActions
-import com.cleanzip.app.folders.SearchScreen
-import com.cleanzip.app.folders.wayTo
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Found
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.folders.LocalListing
+import com.cleanfolder.app.folders.SearchActions
+import com.cleanfolder.app.folders.SearchScreen
+import com.cleanfolder.app.folders.wayTo
 import java.io.File
 
 /** Connects the search with the desk. A folder or an archive that was found is shown in its place. */

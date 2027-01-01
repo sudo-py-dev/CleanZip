@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
@@ -8,20 +8,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.bin.BinActions
-import com.cleanzip.app.bin.BinScreen
-import com.cleanzip.app.compress.CompressScreen
-import com.cleanzip.app.compress.rememberDraft
-import com.cleanzip.app.compress.stuffOf
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.engine.Facts
-import com.cleanzip.app.tools.BenchmarkScreen
-import com.cleanzip.app.tools.FactsSheet
-import com.cleanzip.app.tools.FolderDialog
-import com.cleanzip.app.tools.RenameDialog
+import com.cleanfolder.app.bin.BinActions
+import com.cleanfolder.app.bin.BinScreen
+import com.cleanfolder.app.compress.CompressScreen
+import com.cleanfolder.app.compress.rememberDraft
+import com.cleanfolder.app.compress.stuffOf
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.engine.Facts
+import com.cleanfolder.app.tools.BenchmarkScreen
+import com.cleanfolder.app.tools.FactsSheet
+import com.cleanfolder.app.tools.FolderDialog
+import com.cleanfolder.app.tools.RenameDialog
 
 /** What lies over the folders. */
 internal enum class Over { INFO, RENAME, FOLDER }

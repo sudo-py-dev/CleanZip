@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Cuts an RTF into its pieces: groups, orders, letters and bytes. */
 internal class RtfScan(

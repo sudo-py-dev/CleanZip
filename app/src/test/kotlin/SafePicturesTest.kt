@@ -1,17 +1,17 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.desk.Guarded
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.engine.Kept
-import com.cleanzip.app.safe.CodeScreen
-import com.cleanzip.app.safe.LockActions
-import com.cleanzip.app.safe.LockScreen
-import com.cleanzip.app.safe.NewPasswordScreen
-import com.cleanzip.app.safe.SafeActions
-import com.cleanzip.app.safe.SafeScreen
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.desk.Guarded
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.engine.Kept
+import com.cleanfolder.app.safe.CodeScreen
+import com.cleanfolder.app.safe.LockActions
+import com.cleanfolder.app.safe.LockScreen
+import com.cleanfolder.app.safe.NewPasswordScreen
+import com.cleanfolder.app.safe.SafeActions
+import com.cleanfolder.app.safe.SafeScreen
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** The safe folder: made, locked and open. */

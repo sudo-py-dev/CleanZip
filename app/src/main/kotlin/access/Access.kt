@@ -1,4 +1,4 @@
-package com.cleanzip.app.access
+package com.cleanfolder.app.access
 
 import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
 import android.content.ActivityNotFoundException

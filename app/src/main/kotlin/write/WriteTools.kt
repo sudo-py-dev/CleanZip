@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
@@ -28,17 +28,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Written
-import com.cleanzip.app.folders.DotsMenu
-import com.cleanzip.app.folders.MenuLine
-import com.cleanzip.app.settings.TextLook
-import com.cleanzip.app.ui.ChangingIcon
-import com.cleanzip.app.ui.ControlShape
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Written
+import com.cleanfolder.app.folders.DotsMenu
+import com.cleanfolder.app.folders.MenuLine
+import com.cleanfolder.app.settings.TextLook
+import com.cleanfolder.app.ui.ChangingIcon
+import com.cleanfolder.app.ui.ControlShape
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** Comes when something can be saved, and goes when it is. */
 @Composable

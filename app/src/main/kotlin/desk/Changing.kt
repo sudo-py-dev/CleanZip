@@ -1,12 +1,12 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Change
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Names
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.engine.SafeName
-import com.cleanzip.app.engine.rename
+import com.cleanfolder.app.engine.Change
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Names
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.engine.SafeName
+import com.cleanfolder.app.engine.rename
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File

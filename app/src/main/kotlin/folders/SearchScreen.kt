@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,23 +10,23 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Found
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.LateLoading
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PlaceOf
-import com.cleanzip.app.ui.SearchField
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Found
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.Chips
+import com.cleanfolder.app.ui.LateLoading
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PlaceOf
+import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.theme.Space
 
 class SearchActions(
     val onType: (String) -> Unit = {},

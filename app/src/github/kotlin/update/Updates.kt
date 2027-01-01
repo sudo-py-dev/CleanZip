@@ -1,9 +1,9 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.cleanzip.app.BuildConfig
+import com.cleanfolder.app.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope

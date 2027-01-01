@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,16 +13,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.textOf
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.ending
-import com.cleanzip.app.engine.problemWith
-import com.cleanzip.app.ui.Ask
-import com.cleanzip.app.ui.ControlShape
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.fieldColors
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.textOf
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.ending
+import com.cleanfolder.app.engine.problemWith
+import com.cleanfolder.app.ui.Ask
+import com.cleanfolder.app.ui.ControlShape
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.fieldColors
+import com.cleanfolder.app.ui.together
 import java.io.File
 
 /** The ending stays, because it says what kind of archive it is. */

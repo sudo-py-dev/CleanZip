@@ -1,4 +1,4 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.graphics.Bitmap
 import org.junit.Assert.assertEquals

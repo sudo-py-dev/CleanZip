@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Eyes
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Speed
+import com.cleanfolder.app.engine.Eyes
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Speed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

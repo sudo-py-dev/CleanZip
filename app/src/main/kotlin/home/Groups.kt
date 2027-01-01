@@ -1,8 +1,8 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Group
-import com.cleanzip.app.ui.theme.KindColors
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Group
+import com.cleanfolder.app.ui.theme.KindColors
 
 /** What a [Group] is called, and its sign. */
 val Group.text get() =

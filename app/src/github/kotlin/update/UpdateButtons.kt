@@ -1,4 +1,4 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,13 +12,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.Beside
-import com.cleanzip.app.ui.MainButton
-import com.cleanzip.app.ui.QuietButton
-import com.cleanzip.app.ui.SmoothBar
-import com.cleanzip.app.ui.gliding
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.Beside
+import com.cleanfolder.app.ui.MainButton
+import com.cleanfolder.app.ui.QuietButton
+import com.cleanfolder.app.ui.SmoothBar
+import com.cleanfolder.app.ui.gliding
+import com.cleanfolder.app.ui.theme.Space
 import kotlin.math.roundToInt
 
 /** What can be done in each state of the sheet. */

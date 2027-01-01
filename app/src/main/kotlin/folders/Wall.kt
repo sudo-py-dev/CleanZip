@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
@@ -32,18 +32,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.home.BigFace
-import com.cleanzip.app.home.icon
-import com.cleanzip.app.ui.ComingBox
-import com.cleanzip.app.ui.Hint
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.home.BigFace
+import com.cleanfolder.app.home.icon
+import com.cleanfolder.app.ui.ComingBox
+import com.cleanfolder.app.ui.Hint
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import java.util.Calendar
 import java.util.Locale
 

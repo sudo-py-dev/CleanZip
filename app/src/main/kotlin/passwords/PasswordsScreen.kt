@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -8,14 +8,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.NameRow
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.NameRow
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 
 /** One password that is on the screen. [text] is null when the phone cannot open it any more. */
 class Shown(

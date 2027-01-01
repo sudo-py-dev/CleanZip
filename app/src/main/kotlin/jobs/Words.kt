@@ -1,4 +1,4 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import android.content.res.Resources
 import androidx.annotation.DrawableRes
@@ -6,13 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.JobKind
-import com.cleanzip.app.desk.Work
-import com.cleanzip.app.ui.gliding
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.JobKind
+import com.cleanfolder.app.desk.Work
+import com.cleanfolder.app.ui.gliding
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
 
 /** The number runs together with the bar. */
 @Composable

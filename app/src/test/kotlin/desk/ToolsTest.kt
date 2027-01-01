@@ -1,14 +1,14 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Bench
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Lent
-import com.cleanzip.app.engine.PASSWORD
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.engine.damage
-import com.cleanzip.app.engine.sample
-import com.cleanzip.app.engine.zip
+import com.cleanfolder.app.engine.Bench
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Lent
+import com.cleanfolder.app.engine.PASSWORD
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.engine.damage
+import com.cleanfolder.app.engine.sample
+import com.cleanfolder.app.engine.zip
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,7 +43,7 @@ class ToolsTest : OnDesk() {
         desk.choosing.turn(inside.root.files().first { it.name == name })
     }
 
-    private fun com.cleanzip.app.inside.Node.files(): List<com.cleanzip.app.inside.Node> =
+    private fun com.cleanfolder.app.inside.Node.files(): List<com.cleanfolder.app.inside.Node> =
         if (children.isEmpty()) listOf(this) else children.flatMap { it.files() }
 
     private fun names() =

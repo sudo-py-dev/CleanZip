@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.content.Context
 import org.junit.Assert.assertEquals

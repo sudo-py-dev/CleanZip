@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -7,9 +7,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import com.cleanzip.app.ui.RowInk
-import com.cleanzip.app.ui.rowInk
-import com.cleanzip.app.ui.theme.Motion
+import com.cleanfolder.app.ui.RowInk
+import com.cleanfolder.app.ui.rowInk
+import com.cleanfolder.app.ui.theme.Motion
 
 /** What was just made is green, until the next touch. */
 @Composable

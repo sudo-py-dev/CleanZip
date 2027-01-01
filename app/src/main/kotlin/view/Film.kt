@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest

@@ -5,18 +5,21 @@
     android:viewportHeight="108">
     <group
         android:pivotX="54"
-        android:pivotY="54"
-        android:scaleX="0.8"
-        android:scaleY="0.8">
+        android:pivotY="52.5"
+        android:scaleX="0.86"
+        android:scaleY="0.86"
+        android:translateY="1.5">
+        <path
+            android:fillColor="#FF7A6B"
+            android:pathData="M37 49V33a4 4 0 0 1 4-4H67a4 4 0 0 1 4 4V49z" />
+        <path
+            android:fillColor="#FFC94D"
+            android:pathData="M33.5 55V39a4 4 0 0 1 4-4H70.5a4 4 0 0 1 4 4V55z" />
+        <path
+            android:fillColor="#4FD1A5"
+            android:pathData="M30 59V45a4 4 0 0 1 4-4H74a4 4 0 0 1 4 4V59z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M25 37a5 5 0 0 1 5-5h16l7 7h25a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H30a5 5 0 0 1-5-5z" />
-        <path
-            android:fillColor="#2747D9"
-            android:pathData="M51.1,40h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M54.7,43.6h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M51.1,47.2h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M54.7,50.8h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M51.1,54.4h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M54.7,58h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z M51.1,61.6h2.2a0.7,0.7 0,0 1,0.7 0.7v0.832a0.7,0.7 0,0 1,-0.7 0.7h-2.2a0.7,0.7 0,0 1,-0.7 -0.7v-0.832a0.7,0.7 0,0 1,0.7 -0.7z" />
-        <path
-            android:fillColor="#2747D9"
-            android:fillType="evenOdd"
-            android:pathData="M49 64h10l2 5v4a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-4z M53,69h2a1,1 0,0 1,1 1v2a1,1 0,0 1,-1 1h-2a1,1 0,0 1,-1 -1v-2a1,1 0,0 1,1 -1z" />
+            android:pathData="M25 53.5a5.5 5.5 0 0 1 5.5-6h15a6 6 0 0 1 4.2 1.7l2.1 2a6 6 0 0 0 4.2 1.7H77.5a5.5 5.5 0 0 1 5.5 6l-1.3 14a6 6 0 0 1-6 5.5H32.3a6 6 0 0 1-6-5.5z" />
     </group>
 </vector>

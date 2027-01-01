@@ -1,9 +1,9 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 import androidx.annotation.DrawableRes
-import com.cleanzip.app.R
-import com.cleanzip.app.engine.Heads
-import com.cleanzip.app.engine.Names
+import com.cleanfolder.app.R
+import com.cleanfolder.app.engine.Heads
+import com.cleanfolder.app.engine.Names
 import java.io.File
 
 /** What a file is, as far as its name says. */

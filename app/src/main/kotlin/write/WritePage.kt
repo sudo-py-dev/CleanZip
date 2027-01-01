@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -12,10 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
-import com.cleanzip.app.desk.Written
-import com.cleanzip.app.settings.TextLook
-import com.cleanzip.app.ui.theme.LocalInk
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.desk.Written
+import com.cleanfolder.app.settings.TextLook
+import com.cleanfolder.app.ui.theme.LocalInk
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext

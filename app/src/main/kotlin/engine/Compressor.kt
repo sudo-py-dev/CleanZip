@@ -1,4 +1,4 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 import net.sf.sevenzipjbinding.ArchiveFormat
 import java.io.File

@@ -1,7 +1,7 @@
 // why: it reads one number, and only on Android 8. A library for that would make the app bigger
 @file:SuppressLint("ExifInterface")
 
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -15,9 +15,9 @@ import android.media.ExifInterface
 import android.media.MediaMetadataRetriever
 import android.os.Build
 import androidx.core.graphics.scale
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.MOST_DOTS
-import com.cleanzip.app.files.stepFor
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.MOST_DOTS
+import com.cleanfolder.app.files.stepFor
 import java.io.File
 import java.io.IOException
 

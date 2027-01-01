@@ -1,17 +1,17 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.SafeLine
-import com.cleanzip.app.desk.canBeShown
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.office.OfficeFiles
-import com.cleanzip.app.passwords.NoPictures
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.SafeLine
+import com.cleanfolder.app.desk.canBeShown
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.office.OfficeFiles
+import com.cleanfolder.app.passwords.NoPictures
 import java.io.File
 
 /** Locks the safe folder as soon as the person is somewhere else, also in another app. */

@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable

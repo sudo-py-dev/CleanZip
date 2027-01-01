@@ -1,9 +1,9 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Borrowed
-import com.cleanzip.app.engine.Lent
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.files.Folders
+import com.cleanfolder.app.engine.Borrowed
+import com.cleanfolder.app.engine.Lent
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.files.Folders
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

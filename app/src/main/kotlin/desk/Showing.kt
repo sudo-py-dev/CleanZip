@@ -1,7 +1,7 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

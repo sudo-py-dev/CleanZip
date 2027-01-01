@@ -1,7 +1,7 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
-import com.cleanzip.app.engine.Bin
-import com.cleanzip.app.engine.Safe
+import com.cleanfolder.app.engine.Bin
+import com.cleanfolder.app.engine.Safe
 import java.io.File
 
 /** Files come first in each, and folders below them. */

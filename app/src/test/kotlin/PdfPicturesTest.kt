@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.TouchInjectionScope
@@ -12,14 +12,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Read
-import com.cleanzip.app.pdf.FakePdf
-import com.cleanzip.app.pdf.Leaves
-import com.cleanzip.app.pdf.PdfActions
-import com.cleanzip.app.pdf.PdfScreen
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Read
+import com.cleanfolder.app.pdf.FakePdf
+import com.cleanfolder.app.pdf.Leaves
+import com.cleanfolder.app.pdf.PdfActions
+import com.cleanfolder.app.pdf.PdfScreen
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
 import org.robolectric.RuntimeEnvironment

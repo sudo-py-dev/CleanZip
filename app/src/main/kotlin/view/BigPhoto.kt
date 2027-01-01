@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Animatable
@@ -18,13 +18,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.Detail
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.opening.movingOf
-import com.cleanzip.app.opening.previewOf
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Detail
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.opening.movingOf
+import com.cleanfolder.app.opening.previewOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

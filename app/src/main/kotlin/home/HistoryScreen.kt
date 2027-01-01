@@ -1,16 +1,16 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.NameRow
-import com.cleanzip.app.ui.Page
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.folders.Way
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.NameRow
+import com.cleanfolder.app.ui.Page
 import java.io.File
 
 /** Where the person was last, the newest first. */

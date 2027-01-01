@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -19,13 +19,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.fill.AppActions
-import com.cleanzip.app.fill.CleanScreen
-import com.cleanzip.app.fill.FillActions
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.fill.AppActions
+import com.cleanfolder.app.fill.CleanScreen
+import com.cleanfolder.app.fill.FillActions
 
 /** Connects the page about the room on the phone with the desk: what can go, and what fills it. */
 @Composable

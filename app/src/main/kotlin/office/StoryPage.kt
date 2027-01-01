@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,11 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.pinches
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.write.findAll
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.pinches
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.write.findAll
 import kotlin.math.roundToInt
 
 /** A text as wide as the screen. Two fingers make its letters bigger and smaller, and the lines find their new place. */

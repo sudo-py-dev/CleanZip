@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.office.Book
-import com.cleanzip.app.office.OfficeSamples
-import com.cleanzip.app.office.Story
+import com.cleanfolder.app.office.Book
+import com.cleanfolder.app.office.OfficeSamples
+import com.cleanfolder.app.office.Story
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

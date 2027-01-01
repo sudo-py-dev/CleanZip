@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -30,13 +30,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Study
-import com.cleanzip.app.settings.TextLook
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.write.findAll
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Study
+import com.cleanfolder.app.settings.TextLook
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.write.findAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

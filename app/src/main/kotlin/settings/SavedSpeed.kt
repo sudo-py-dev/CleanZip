@@ -1,9 +1,9 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.cleanzip.app.desk.LastSpeed
-import com.cleanzip.app.engine.Speed
+import com.cleanfolder.app.desk.LastSpeed
+import com.cleanfolder.app.engine.Speed
 
 /** How fast this phone was in the last benchmark. */
 class SavedSpeed(

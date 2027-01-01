@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Rows of an RTF. They only say where each cell ends, so a wide one is seen when all rows are there. */
 internal class RtfTable {

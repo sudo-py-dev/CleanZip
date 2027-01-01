@@ -1,13 +1,13 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
 import android.graphics.Bitmap
-import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.files.Group
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Space
-import com.cleanzip.app.inside.Node
+import com.cleanfolder.app.engine.Answer
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.files.Group
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Space
+import com.cleanfolder.app.inside.Node
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File

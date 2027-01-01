@@ -1,7 +1,7 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Watcher
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Watcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope

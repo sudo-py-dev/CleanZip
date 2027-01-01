@@ -1,6 +1,6 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
-import com.cleanzip.app.files.TextKind
+import com.cleanfolder.app.files.TextKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

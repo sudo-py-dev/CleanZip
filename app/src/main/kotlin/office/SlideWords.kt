@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** The words of a shape. What they do not say themselves, their shape says, then the layout, and then the master. */
 internal class SlideWords(

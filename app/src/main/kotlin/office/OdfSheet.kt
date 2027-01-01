@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** One sheet of an ODS. The same cells beside each other are only once in the file, with their number. */
 internal class OdfSheet(

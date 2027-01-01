@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Reads the words of an OpenDocument file, in a text, on a slide or in a cell. */
 class OdfText(

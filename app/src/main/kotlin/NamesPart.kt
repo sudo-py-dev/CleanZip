@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
@@ -9,13 +9,13 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.engine.Numbering
-import com.cleanzip.app.engine.newNames
-import com.cleanzip.app.names.NamesScreen
-import com.cleanzip.app.names.Naming
-import com.cleanzip.app.names.NamingActions
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.engine.Numbering
+import com.cleanfolder.app.engine.newNames
+import com.cleanfolder.app.names.NamesScreen
+import com.cleanfolder.app.names.Naming
+import com.cleanfolder.app.names.NamingActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

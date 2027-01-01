@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -13,20 +13,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.browse
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Question
-import com.cleanzip.app.desk.QuestionActions
-import com.cleanzip.app.desk.QuestionDialog
-import com.cleanzip.app.desk.Read
-import com.cleanzip.app.office.Pressing
-import com.cleanzip.app.pdf.PdfActions
-import com.cleanzip.app.pdf.PdfScreen
-import com.cleanzip.app.pdf.Printing
-import com.cleanzip.app.write.LinkDialog
-import com.cleanzip.app.write.isAddress
+import com.cleanfolder.app.access.browse
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Question
+import com.cleanfolder.app.desk.QuestionActions
+import com.cleanfolder.app.desk.QuestionDialog
+import com.cleanfolder.app.desk.Read
+import com.cleanfolder.app.office.Pressing
+import com.cleanfolder.app.pdf.PdfActions
+import com.cleanfolder.app.pdf.PdfScreen
+import com.cleanfolder.app.pdf.Printing
+import com.cleanfolder.app.write.LinkDialog
+import com.cleanfolder.app.write.isAddress
 
 /** Connects the PDF that is open with the desk, with Android's printer and with other apps. */
 @Composable

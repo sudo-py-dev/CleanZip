@@ -1,26 +1,26 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
-import com.cleanzip.app.Scene.actions
-import com.cleanzip.app.Scene.after
-import com.cleanzip.app.Scene.inside
-import com.cleanzip.app.Scene.opened
-import com.cleanzip.app.Scene.state
-import com.cleanzip.app.Scene.way
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.desk.Work
-import com.cleanzip.app.files.Space
-import com.cleanzip.app.folders.FoldersScreen
-import com.cleanzip.app.inside.InsideScreen
-import com.cleanzip.app.inside.Tree
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.Scene.actions
+import com.cleanfolder.app.Scene.after
+import com.cleanfolder.app.Scene.inside
+import com.cleanfolder.app.Scene.opened
+import com.cleanfolder.app.Scene.state
+import com.cleanfolder.app.Scene.way
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Opened
+import com.cleanfolder.app.desk.Work
+import com.cleanfolder.app.files.Space
+import com.cleanfolder.app.folders.FoldersScreen
+import com.cleanfolder.app.inside.InsideScreen
+import com.cleanfolder.app.inside.Tree
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** The archive, which opens like a folder. */

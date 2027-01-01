@@ -2,6 +2,7 @@
 
 ## 0.8.0
 
+- A new icon: an open folder with your files in color. For Android this is a new app, so remove the old one yourself.
 - Text files open inside the app, and you can change them: notes, code, JSON, XML, CSV, logs, Markdown and HTML.
 - Two pages: one to write, with line numbers and colors, and one to read clean. The eye turns between them.
 - A row above the keyboard: undo, redo, bold, lists, boxes and links, or the signs that code needs.

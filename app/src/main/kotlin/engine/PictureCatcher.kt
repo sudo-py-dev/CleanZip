@@ -1,8 +1,8 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import com.cleanzip.app.files.stepFor
+import com.cleanfolder.app.files.stepFor
 import net.sf.sevenzipjbinding.ExtractAskMode
 import net.sf.sevenzipjbinding.ExtractOperationResult
 import net.sf.sevenzipjbinding.IArchiveExtractCallback

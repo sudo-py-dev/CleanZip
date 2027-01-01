@@ -1,6 +1,6 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
-import com.cleanzip.app.engine.hasNext
+import com.cleanfolder.app.engine.hasNext
 import java.io.DataInputStream
 import java.io.File
 import java.io.IOException

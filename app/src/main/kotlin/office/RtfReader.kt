@@ -1,11 +1,11 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
-import com.cleanzip.app.office.RtfOrders.CHARSETS
-import com.cleanzip.app.office.RtfOrders.Goal
-import com.cleanzip.app.office.RtfOrders.SHIFTS
-import com.cleanzip.app.office.RtfOrders.SIGNS
-import com.cleanzip.app.office.RtfOrders.goals
-import com.cleanzip.app.office.RtfOrders.lettersOf
+import com.cleanfolder.app.office.RtfOrders.CHARSETS
+import com.cleanfolder.app.office.RtfOrders.Goal
+import com.cleanfolder.app.office.RtfOrders.SHIFTS
+import com.cleanfolder.app.office.RtfOrders.SIGNS
+import com.cleanfolder.app.office.RtfOrders.goals
+import com.cleanfolder.app.office.RtfOrders.lettersOf
 import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
 

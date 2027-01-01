@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Measured
-import com.cleanzip.app.ui.numberText
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Measured
+import com.cleanfolder.app.ui.numberText
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Space
 import kotlin.math.roundToInt
 
 /** Below this the button is at home, and the dial is not there. */

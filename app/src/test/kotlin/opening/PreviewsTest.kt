@@ -1,9 +1,9 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.content.Context
 import android.graphics.Bitmap
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.stepFor
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.stepFor
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

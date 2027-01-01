@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -9,7 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.theme.Space
 
 /** What a finger does on a page. All places are in the points of that page, if nothing else is said. */
 internal class LeafTouch(

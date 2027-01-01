@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -37,12 +37,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.toSize
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.atEdge
-import com.cleanzip.app.ui.pinches
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.atEdge
+import com.cleanfolder.app.ui.pinches
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** One cell where the word stands. */
 internal data class GridHit(

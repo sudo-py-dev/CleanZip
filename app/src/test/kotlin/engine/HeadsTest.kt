@@ -1,7 +1,7 @@
-package com.cleanzip.app.engine
+package com.cleanfolder.app.engine
 
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Stuffing
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Stuffing
 import net.sf.sevenzipjbinding.ArchiveFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

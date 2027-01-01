@@ -1,8 +1,8 @@
-package com.cleanzip.app.compress
+package com.cleanfolder.app.compress
 
-import com.cleanzip.app.engine.Amount
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Names
+import com.cleanfolder.app.engine.Amount
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.engine.Names
 import java.io.File
 
 /** What goes into a new archive. */

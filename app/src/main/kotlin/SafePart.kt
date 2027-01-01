@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
@@ -13,19 +13,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Guarded
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.passwords.rememberFinger
-import com.cleanzip.app.safe.CodeScreen
-import com.cleanzip.app.safe.LockActions
-import com.cleanzip.app.safe.LockScreen
-import com.cleanzip.app.safe.NewPasswordScreen
-import com.cleanzip.app.safe.SafeActions
-import com.cleanzip.app.safe.SafeScreen
-import com.cleanzip.app.ui.Stage
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Guarded
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.passwords.rememberFinger
+import com.cleanfolder.app.safe.CodeScreen
+import com.cleanfolder.app.safe.LockActions
+import com.cleanfolder.app.safe.LockScreen
+import com.cleanfolder.app.safe.NewPasswordScreen
+import com.cleanfolder.app.safe.SafeActions
+import com.cleanfolder.app.safe.SafeScreen
+import com.cleanfolder.app.ui.Stage
 
 /** The safe folder: made, locked, or open. */
 @Composable

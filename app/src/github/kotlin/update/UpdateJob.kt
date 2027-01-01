@@ -1,4 +1,4 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.PendingIntent
@@ -14,8 +14,8 @@ import android.os.Build
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.cleanzip.app.MainActivity
-import com.cleanzip.app.R
+import com.cleanfolder.app.MainActivity
+import com.cleanfolder.app.R
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch

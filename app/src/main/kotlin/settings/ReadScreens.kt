@@ -1,4 +1,4 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -24,16 +24,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.AppCard
-import com.cleanzip.app.ui.EnglishText
-import com.cleanzip.app.ui.NewPoint
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.RowsCard
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.AppCard
+import com.cleanfolder.app.ui.EnglishText
+import com.cleanfolder.app.ui.NewPoint
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.RowsCard
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 
 private val Between = Arrangement.spacedBy(Space.m)
 private val Around = PaddingValues(Space.l)

@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Puts the words of an RTF into lines, and the lines into tables. */
 internal class RtfPage {

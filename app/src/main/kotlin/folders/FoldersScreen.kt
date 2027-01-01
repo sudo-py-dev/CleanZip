@@ -1,22 +1,22 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.isCarrying
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.home.icon
-import com.cleanzip.app.inside.Node
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.LateLoading
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.short
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.isCarrying
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.home.icon
+import com.cleanfolder.app.inside.Node
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.LateLoading
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.short
 
 /** What a person can press here. */
 class FoldersActions(

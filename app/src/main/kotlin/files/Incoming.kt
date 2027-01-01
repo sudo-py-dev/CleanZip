@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 import android.content.Context
 import android.content.Intent
@@ -7,7 +7,7 @@ import android.provider.OpenableColumns
 import android.system.ErrnoException
 import android.system.Os
 import androidx.core.content.IntentCompat
-import com.cleanzip.app.engine.Lent
+import com.cleanfolder.app.engine.Lent
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException

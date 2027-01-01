@@ -1,15 +1,15 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.opening.OpenActions
-import com.cleanzip.app.opening.OpenSheet
-import com.cleanzip.app.opening.OpenerApp
-import com.cleanzip.app.opening.OpenersScreen
-import com.cleanzip.app.opening.Remembered
+import com.cleanfolder.app.opening.OpenActions
+import com.cleanfolder.app.opening.OpenSheet
+import com.cleanfolder.app.opening.OpenerApp
+import com.cleanfolder.app.opening.OpenersScreen
+import com.cleanfolder.app.opening.Remembered
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

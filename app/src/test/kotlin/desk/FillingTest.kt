@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.files.AppUse
-import com.cleanzip.app.files.Spare
-import com.cleanzip.app.files.Stuffing
+import com.cleanfolder.app.files.AppUse
+import com.cleanfolder.app.files.Spare
+import com.cleanfolder.app.files.Stuffing
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

@@ -1,16 +1,16 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
 import android.os.Looper
-import com.cleanzip.app.CleanFolderApp
-import com.cleanzip.app.desk.Ending
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.JobKind
-import com.cleanzip.app.desk.Work
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Watcher
+import com.cleanfolder.app.CleanFolderApp
+import com.cleanfolder.app.desk.Ending
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.JobKind
+import com.cleanfolder.app.desk.Work
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Watcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

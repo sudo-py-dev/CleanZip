@@ -1,9 +1,9 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Fresh
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Fresh
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.File

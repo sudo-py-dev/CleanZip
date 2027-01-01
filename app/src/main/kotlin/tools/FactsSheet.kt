@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,16 +19,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.R
-import com.cleanzip.app.engine.Facts
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.Sheet
-import com.cleanzip.app.ui.popsIn
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.engine.Facts
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.Sheet
+import com.cleanfolder.app.ui.popsIn
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 import java.text.NumberFormat
 
 /** All that is known about the archive with this [name]. */

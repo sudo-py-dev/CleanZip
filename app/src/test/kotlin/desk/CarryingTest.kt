@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Problem
+import com.cleanfolder.app.engine.Answer
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.engine.Problem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

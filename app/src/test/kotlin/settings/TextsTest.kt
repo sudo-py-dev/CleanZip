@@ -1,6 +1,6 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
-import com.cleanzip.app.BuildConfig
+import com.cleanfolder.app.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

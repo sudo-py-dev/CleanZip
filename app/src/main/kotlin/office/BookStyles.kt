@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** How cells look in an Excel file, and how their numbers are written. */
 class BookStyles(

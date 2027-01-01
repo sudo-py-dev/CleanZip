@@ -61,8 +61,8 @@ jobs:
           tools=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -name '[0-9]*' | grep -vi rc | sort -V | tail -1)
           "$tools/zipalign" -P 16 -f 4 unsigned.apk aligned.apk
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.p12" --ks-type PKCS12 --ks-key-alias release \
-            --ks-pass env:KEY_PASSWORD --out CleanZip.apk aligned.apk
-          found=$("$tools/apksigner" verify --print-certs CleanZip.apk | sed -nE 's/.*certificate SHA-256 digest: ([0-9a-f]+)$/\1/p' | head -1)
+            --ks-pass env:KEY_PASSWORD --out CleanFolder.apk aligned.apk
+          found=$("$tools/apksigner" verify --print-certs CleanFolder.apk | sed -nE 's/.*certificate SHA-256 digest: ([0-9a-f]+)$/\1/p' | head -1)
           if [ -z "$KNOWN" ] || [ "$found" != "$KNOWN" ]; then echo "This is not the known key: $found"; exit 1; fi
       - name: Make a draft, which the owner tries and then publishes
         env:
@@ -70,5 +70,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          gh release create "v$VERSION" CleanZip.apk mapping.txt --draft --target "$GITHUB_SHA" \
+          gh release create "v$VERSION" CleanFolder.apk mapping.txt --draft --target "$GITHUB_SHA" \
             --title "CleanFolder $VERSION" --notes-file notes.md

@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,10 +37,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.cleanzip.app.ui.RowCheck
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.RowCheck
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** A Markdown text without its signs. [top] is the line where it begins. */
 @Composable

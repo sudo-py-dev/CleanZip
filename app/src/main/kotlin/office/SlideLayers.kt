@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** A slide lies on its layout, and that lies on its master. What one does not say, the next one does. */
 internal class SlideLayers(

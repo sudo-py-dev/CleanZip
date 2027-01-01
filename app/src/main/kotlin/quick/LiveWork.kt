@@ -1,4 +1,4 @@
-package com.cleanzip.app.quick
+package com.cleanfolder.app.quick
 
 import android.app.Notification
 import android.app.PendingIntent

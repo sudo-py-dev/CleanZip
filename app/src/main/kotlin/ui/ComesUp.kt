@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import com.cleanzip.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Motion
 
 /** The foot of a page that is there only while there is something to do. Null: it goes down, with its last words. */
 @Composable

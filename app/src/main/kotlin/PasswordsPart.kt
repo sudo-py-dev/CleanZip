@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,13 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.QuestionActions
-import com.cleanzip.app.passwords.NoPictures
-import com.cleanzip.app.passwords.PasswordsScreen
-import com.cleanzip.app.passwords.Shown
-import com.cleanzip.app.passwords.hasLock
-import com.cleanzip.app.passwords.rememberUnlock
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.QuestionActions
+import com.cleanfolder.app.passwords.NoPictures
+import com.cleanfolder.app.passwords.PasswordsScreen
+import com.cleanfolder.app.passwords.Shown
+import com.cleanfolder.app.passwords.hasLock
+import com.cleanfolder.app.passwords.rememberUnlock
 import java.io.File
 
 /** The answers to a question. The password of the open archive can be a saved one. */

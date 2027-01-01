@@ -1,4 +1,4 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.LocalIndication
@@ -28,16 +28,16 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.sp
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Home
-import com.cleanzip.app.files.Group
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.givesWay
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Home
+import com.cleanfolder.app.files.Group
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.givesWay
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 private class Tile(
     val name: String,

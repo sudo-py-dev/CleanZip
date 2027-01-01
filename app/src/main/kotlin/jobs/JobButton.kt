@@ -1,4 +1,4 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -13,13 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.ControlShape
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.ControlShape
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** The work that runs: the button of it fills, and Stop stands beside it. A touch on it shows all jobs. */
 @Composable

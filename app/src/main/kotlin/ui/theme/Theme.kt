@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui.theme
+package com.cleanfolder.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.cleanzip.app.R
+import com.cleanfolder.app.R
 
 enum class Appearance { SYSTEM, LIGHT, DARK }
 

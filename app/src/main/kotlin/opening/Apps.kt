@@ -1,4 +1,4 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.content.ComponentName
 import android.content.Context

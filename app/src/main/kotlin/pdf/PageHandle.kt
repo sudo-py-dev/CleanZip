@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -30,11 +30,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.IntOffset
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.rememberFeel
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.rememberFeel
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import kotlin.math.roundToInt
 
 /** The number of the page, at the side. Pull it, and the pages fly by. */

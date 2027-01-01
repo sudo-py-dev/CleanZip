@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

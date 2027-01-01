@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.PictureCatcher
-import com.cleanzip.app.engine.Problem
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.engine.PictureCatcher
+import com.cleanfolder.app.engine.Problem
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive

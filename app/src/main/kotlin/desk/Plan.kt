@@ -1,8 +1,8 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Archives
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Problem
+import com.cleanfolder.app.engine.Archives
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.engine.Problem
 import java.io.File
 
 /** What is to be extracted. Without [chosen] everything. */

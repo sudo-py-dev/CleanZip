@@ -1,4 +1,4 @@
-package com.cleanzip.app.tools
+package com.cleanfolder.app.tools
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
@@ -21,14 +21,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Measured
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.rememberFeel
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Measured
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.rememberFeel
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
 
 /**
  * How fast this phone is. A card opens, and the button goes up into it and becomes a dial. Each moment that is

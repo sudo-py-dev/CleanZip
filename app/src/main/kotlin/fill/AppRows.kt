@@ -1,4 +1,4 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.clickable
@@ -17,19 +17,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.files.AppUse
-import com.cleanzip.app.opening.AppIcon
-import com.cleanzip.app.opening.iconOf
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.SideButton
-import com.cleanzip.app.ui.SoftButton
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.AppUse
+import com.cleanfolder.app.opening.AppIcon
+import com.cleanfolder.app.opening.iconOf
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.SideButton
+import com.cleanfolder.app.ui.SoftButton
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

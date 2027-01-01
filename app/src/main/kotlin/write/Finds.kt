@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 /** Where [word] stands in [text]. Big and small letters are the same. After [MOST_FOUND] nobody counts on. */
 internal fun findAll(

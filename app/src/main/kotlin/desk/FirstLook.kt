@@ -1,12 +1,12 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Drafts
-import com.cleanzip.app.engine.Origin
-import com.cleanzip.app.engine.Stamp
-import com.cleanzip.app.engine.Texts
-import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.TextKind
-import com.cleanzip.app.write.Script
+import com.cleanfolder.app.engine.Drafts
+import com.cleanfolder.app.engine.Origin
+import com.cleanfolder.app.engine.Stamp
+import com.cleanfolder.app.engine.Texts
+import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.TextKind
+import com.cleanfolder.app.write.Script
 import java.io.File
 
 /** How a text is when it opens: what is in the file, or what was written the last time and not saved. */

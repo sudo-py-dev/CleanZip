@@ -1,10 +1,10 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.PASSWORD
-import com.cleanzip.app.engine.sample
-import com.cleanzip.app.engine.zip
-import com.cleanzip.app.inside.Node
-import com.cleanzip.app.inside.Tree
+import com.cleanfolder.app.engine.PASSWORD
+import com.cleanfolder.app.engine.sample
+import com.cleanfolder.app.engine.zip
+import com.cleanfolder.app.inside.Node
+import com.cleanfolder.app.inside.Tree
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

@@ -1,4 +1,4 @@
-package com.cleanzip.app.home
+package com.cleanfolder.app.home
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
@@ -22,17 +22,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.givesWay
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.givesWay
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import java.io.File
-import com.cleanzip.app.files.Space as Room
+import com.cleanfolder.app.files.Space as Room
 
 /** A size that is counted again goes there smoothly. */
 @Composable

@@ -1,10 +1,10 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Passed
-import com.cleanzip.app.engine.Remover
-import com.cleanzip.app.engine.Safe
-import com.cleanzip.app.engine.SafeKey
-import com.cleanzip.app.engine.Watcher
+import com.cleanfolder.app.engine.Passed
+import com.cleanfolder.app.engine.Remover
+import com.cleanfolder.app.engine.Safe
+import com.cleanfolder.app.engine.SafeKey
+import com.cleanfolder.app.engine.Watcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File

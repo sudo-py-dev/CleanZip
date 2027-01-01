@@ -1,10 +1,10 @@
-package com.cleanzip.app.inside
+package com.cleanfolder.app.inside
 
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Entry
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Natural
-import com.cleanzip.app.files.Wanted
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.engine.Entry
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Natural
+import com.cleanfolder.app.files.Wanted
 
 /** A file or folder inside an archive. [files] are the numbers of all files in it, from low to high. */
 class Node(

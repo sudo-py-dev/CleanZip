@@ -1,9 +1,9 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Answer
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Watcher
+import com.cleanfolder.app.engine.Answer
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Watcher
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,6 +1,6 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
-import com.cleanzip.app.office.OfficeFiles
+import com.cleanfolder.app.office.OfficeFiles
 import java.io.File
 
 /** What comes after a touch on a file. */

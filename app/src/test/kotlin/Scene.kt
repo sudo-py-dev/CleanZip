@@ -1,24 +1,24 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Fresh
-import com.cleanzip.app.desk.Inside
-import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.desk.Shot
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Entry
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.files.Space
-import com.cleanzip.app.folders.FoldersActions
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.inside.Tree
-import com.cleanzip.app.ui.wayText
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Fresh
+import com.cleanfolder.app.desk.Inside
+import com.cleanfolder.app.desk.Opened
+import com.cleanfolder.app.desk.Shot
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.engine.Entry
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.files.Space
+import com.cleanfolder.app.folders.FoldersActions
+import com.cleanfolder.app.folders.Way
+import com.cleanfolder.app.inside.Tree
+import com.cleanfolder.app.ui.wayText
 import java.io.File
 
 /** A folder with made-up files, and an archive in it, for all pictures. */

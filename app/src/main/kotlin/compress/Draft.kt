@@ -1,4 +1,4 @@
-package com.cleanzip.app.compress
+package com.cleanfolder.app.compress
 
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -11,10 +11,10 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.KeyboardType
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Level
-import com.cleanzip.app.engine.Recipe
-import com.cleanzip.app.engine.SafeName
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Level
+import com.cleanfolder.app.engine.Recipe
+import com.cleanfolder.app.engine.SafeName
 import java.io.File
 
 internal const val WHOLE = 0L

@@ -1,4 +1,4 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
@@ -24,14 +24,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.NameLine
-import com.cleanzip.app.ui.PlainIcon
-import com.cleanzip.app.ui.Sheet
-import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.together
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.NameLine
+import com.cleanfolder.app.ui.PlainIcon
+import com.cleanfolder.app.ui.Sheet
+import com.cleanfolder.app.ui.TickRow
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.ui.together
 import java.io.File
 
 /** With which app does a file open? */

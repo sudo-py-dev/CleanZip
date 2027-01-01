@@ -1,4 +1,4 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.graphics.Bitmap
 import androidx.compose.animation.Crossfade
@@ -21,14 +21,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 import java.io.File
 
 /** Null until it is found. It is looked for only while the line is on the screen. */

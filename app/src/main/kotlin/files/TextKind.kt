@@ -1,4 +1,4 @@
-package com.cleanzip.app.files
+package com.cleanfolder.app.files
 
 /** What a text is, as far as its name says. */
 enum class TextKind(

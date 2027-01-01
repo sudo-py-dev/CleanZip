@@ -1,7 +1,7 @@
-package com.cleanzip.app.inside
+package com.cleanfolder.app.inside
 
-import com.cleanzip.app.engine.Contents
-import com.cleanzip.app.engine.Entry
+import com.cleanfolder.app.engine.Contents
+import com.cleanfolder.app.engine.Entry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

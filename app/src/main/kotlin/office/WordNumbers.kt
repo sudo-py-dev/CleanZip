@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** Counts the lines of the lists in a Word file, because the file has no numbers in it, only how to count. */
 class WordNumbers(

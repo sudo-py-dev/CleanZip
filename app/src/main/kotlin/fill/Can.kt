@@ -1,11 +1,11 @@
-package com.cleanzip.app.fill
+package com.cleanfolder.app.fill
 
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.FillLine
-import com.cleanzip.app.files.Spare
-import com.cleanzip.app.ui.theme.KindColors
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.FillLine
+import com.cleanfolder.app.files.Spare
+import com.cleanfolder.app.ui.theme.KindColors
 
 /** What can go and has files to look at. */
 internal enum class Can(

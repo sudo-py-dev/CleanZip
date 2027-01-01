@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -23,14 +23,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Shown
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.ui.popsIn
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.QuietRoom
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Shown
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.ui.popsIn
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.QuietRoom
+import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.launch
 
 class ViewActions(

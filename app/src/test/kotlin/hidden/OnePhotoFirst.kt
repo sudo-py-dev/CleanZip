@@ -1,4 +1,4 @@
-package com.cleanzip.app.hidden
+package com.cleanfolder.app.hidden
 
 import android.graphics.ImageDecoder
 import java.io.File

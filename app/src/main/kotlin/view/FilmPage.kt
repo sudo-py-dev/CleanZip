@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import android.text.format.DateUtils
 import androidx.activity.compose.LocalActivity
@@ -47,17 +47,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.cleanzip.app.R
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.Detail
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.ChangingIcon
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.SideButton
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Detail
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.ChangingIcon
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.SideButton
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** The first picture of a video, and the video itself in its place. Null: another page is looked at. */
 @Composable

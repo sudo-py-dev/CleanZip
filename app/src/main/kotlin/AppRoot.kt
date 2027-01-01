@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.Manifest.permission.READ_EXTERNAL_STORAGE
 import android.Manifest.permission.WRITE_EXTERNAL_STORAGE
@@ -17,14 +17,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.AccessScreen
-import com.cleanzip.app.access.asksInSettings
-import com.cleanzip.app.access.canUseFiles
-import com.cleanzip.app.access.openAccessPage
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.opening.LocalFaces
+import com.cleanfolder.app.access.AccessScreen
+import com.cleanfolder.app.access.asksInSettings
+import com.cleanfolder.app.access.canUseFiles
+import com.cleanfolder.app.access.openAccessPage
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.opening.LocalFaces
 
 /** Connects the screens with the app and with Android. */
 @Composable

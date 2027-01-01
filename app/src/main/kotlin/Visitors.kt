@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.MaterialTheme
@@ -11,16 +11,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.canUseFiles
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Coming
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.files.incoming
-import com.cleanzip.app.ui.BigIcon
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Centered
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.WorkButton
+import com.cleanfolder.app.access.canUseFiles
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Coming
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.files.incoming
+import com.cleanfolder.app.ui.BigIcon
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Centered
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.WorkButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

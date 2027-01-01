@@ -1,7 +1,7 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Arrived
-import com.cleanzip.app.engine.Problem
+import com.cleanfolder.app.engine.Arrived
+import com.cleanfolder.app.engine.Problem
 import java.io.File
 
 enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE, MOVE, COPY, HIDE, UNHIDE }

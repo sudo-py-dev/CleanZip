@@ -1,9 +1,9 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Wanted
-import com.cleanzip.app.files.find
+import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Wanted
+import com.cleanfolder.app.files.find
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope

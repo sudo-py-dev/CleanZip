@@ -1,4 +1,4 @@
-package com.cleanzip.app.names
+package com.cleanfolder.app.names
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,24 +12,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.textOf
-import com.cleanzip.app.engine.NewName
-import com.cleanzip.app.engine.Numbering
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.Chips
-import com.cleanzip.app.ui.ComesUp
-import com.cleanzip.app.ui.LineField
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.RowInk
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.rowInk
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.textOf
+import com.cleanfolder.app.engine.NewName
+import com.cleanfolder.app.engine.Numbering
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.Chips
+import com.cleanfolder.app.ui.ComesUp
+import com.cleanfolder.app.ui.LineField
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.RowInk
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.rowInk
+import com.cleanfolder.app.ui.theme.Space
 
 /** What was typed and chosen until now, and the names that come out of it. */
 class Naming(

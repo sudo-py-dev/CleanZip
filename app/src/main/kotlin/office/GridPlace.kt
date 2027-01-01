@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import androidx.compose.foundation.gestures.Scrollable2DState
 import androidx.compose.runtime.getValue

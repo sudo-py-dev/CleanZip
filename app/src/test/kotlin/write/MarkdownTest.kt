@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

@@ -1,10 +1,10 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import android.text.Spanned
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
 import androidx.compose.ui.graphics.toArgb
-import com.cleanzip.app.ui.theme.InkColors
+import com.cleanfolder.app.ui.theme.InkColors
 
 /** Where a word was found, and which one is shown now. */
 data class Found(

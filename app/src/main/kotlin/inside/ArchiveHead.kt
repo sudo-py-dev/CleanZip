@@ -1,4 +1,4 @@
-package com.cleanzip.app.inside
+package com.cleanfolder.app.inside
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,17 +19,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Inside
-import com.cleanzip.app.desk.Opened
-import com.cleanzip.app.home.gliding
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.softCard
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.files.Space as Room
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Inside
+import com.cleanfolder.app.desk.Opened
+import com.cleanfolder.app.home.gliding
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.softCard
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
+import com.cleanfolder.app.files.Space as Room
 
 /** What comes out of the archive now: all of it, or what is chosen. */
 internal fun Inside.sizeOut(chosen: Set<Int>) =

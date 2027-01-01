@@ -1,4 +1,4 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

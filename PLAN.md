@@ -234,8 +234,8 @@ Privacy: Balanced. Finished: Strict. How much: Everything, tidy. Look and motion
 Not as usual: not asked
 
 ## Decided
-App id `com.cleanzip.app`, for ever. The app was called CleanZip until 0.5.1. The page on GitHub and the file `CleanZip.apk` keep that name, because older versions look for the update there. Public repository, straight to `main`. The main screen first (before 0.8.0 the folders). GitHub and Google Play. Updates inside the app only in the GitHub version, as a sheet from below (A). Name CleanFolder.
-Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Settings, About and the dark look as in `docs/design/`. Quick things: long press on the icon (Open an archive, Compress files, Jobs) and a live notification with Stop.
+App id `com.cleanfolder.app`, chosen 2027-01-01, and for ever from the first release with it (0.8.0). Until then it was `com.cleanzip.app`, and the app was called CleanZip until 0.5.1. Nobody else had it, so nothing moves from the old one: it is another app for Android. The page on GitHub is still called CleanZip, the file is `CleanFolder.apk`. Public repository, straight to `main`. The main screen first (before 0.8.0 the folders). GitHub and Google Play. Updates inside the app only in the GitHub version, as a sheet from below (A). Name CleanFolder.
+Icon: "B. Open folder", chosen 2027-01-01 (`docs/design/icon.svg`, `docs/design/icons.png`): a white folder on cobalt, with a red, a yellow and a green file behind its front. Before 0.8.0 it was a folder with a zipper. Settings, About and the dark look as in `docs/design/`. Quick things: long press on the icon (Open an archive, Compress files, Jobs) and a live notification with Stop.
 
 ## Decided for you
 - I decide alone: Normal. English and Hebrew. Android 8 and newer, phones and tablets. MIT license.
@@ -272,6 +272,6 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.5.0 | The first public version, on GitHub | Tried on a real phone and published |
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
-| 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
+| 0.7.0 | (Never published by itself: it comes with 0.8.0) A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
 | 0.8.0 | Reads and writes what AnyRead does, in steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read. Then, chosen 2027-01-01: 4. the main screen, Clean phone and Apps, and the new white look for all pages, 5. a safe folder that opens only with the finger, an own password or its rescue code | The same |
 | 1.0.0 | Google Play too | Approved and published |

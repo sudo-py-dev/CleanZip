@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size

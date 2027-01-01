@@ -1,4 +1,4 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.app.Activity
 import android.app.LocaleManager
@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
-import com.cleanzip.app.BuildConfig
+import com.cleanfolder.app.BuildConfig
 import java.util.Locale
 
 /** Every language of the app, from the list in app/build.gradle.kts. */

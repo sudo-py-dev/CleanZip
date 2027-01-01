@@ -1,9 +1,9 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
-import com.cleanzip.app.engine.Format
-import com.cleanzip.app.engine.Manner
-import com.cleanzip.app.files.Look
-import com.cleanzip.app.ui.theme.Appearance
+import com.cleanfolder.app.engine.Format
+import com.cleanfolder.app.engine.Manner
+import com.cleanfolder.app.files.Look
+import com.cleanfolder.app.ui.theme.Appearance
 
 enum class ExtractTo { BESIDE, SAME, ASK }
 

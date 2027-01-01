@@ -1,4 +1,4 @@
-package com.cleanzip.app.jobs
+package com.cleanfolder.app.jobs
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
@@ -11,23 +11,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Ending
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.textOf
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.ChangingIcon
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.SmoothBar
-import com.cleanzip.app.ui.ThingRow
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Ending
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.textOf
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.ChangingIcon
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.SmoothBar
+import com.cleanfolder.app.ui.ThingRow
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 class JobsActions(
     /** Shows what was made. */

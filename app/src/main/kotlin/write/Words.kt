@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 /** Some words of a Markdown text that look the same. */
 data class Words(

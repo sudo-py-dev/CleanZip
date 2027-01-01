@@ -1,16 +1,16 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
-import com.cleanzip.app.Scene.download
-import com.cleanzip.app.bin.BinActions
-import com.cleanzip.app.bin.BinScreen
-import com.cleanzip.app.desk.InBin
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Question
-import com.cleanzip.app.desk.QuestionActions
-import com.cleanzip.app.desk.QuestionDialog
-import com.cleanzip.app.engine.Binned
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.Scene.download
+import com.cleanfolder.app.bin.BinActions
+import com.cleanfolder.app.bin.BinScreen
+import com.cleanfolder.app.desk.InBin
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Question
+import com.cleanfolder.app.desk.QuestionActions
+import com.cleanfolder.app.desk.QuestionDialog
+import com.cleanfolder.app.engine.Binned
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** The bin, with and without something in it. */

@@ -1,4 +1,4 @@
-package com.cleanzip.app.safe
+package com.cleanfolder.app.safe
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -13,24 +13,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Guarded
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.desk.SafeLine
-import com.cleanzip.app.files.Wanted
-import com.cleanzip.app.folders.DotsMenu
-import com.cleanzip.app.folders.MenuLine
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.ComesUp
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.Message
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.SearchField
-import com.cleanzip.app.ui.Tool
-import com.cleanzip.app.ui.ToolRow
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Guarded
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.desk.SafeLine
+import com.cleanfolder.app.files.Wanted
+import com.cleanfolder.app.folders.DotsMenu
+import com.cleanfolder.app.folders.MenuLine
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.ComesUp
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.Message
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.Tool
+import com.cleanfolder.app.ui.ToolRow
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.theme.Space
 
 class SafeActions(
     /** Files of the phone are chosen for it. */

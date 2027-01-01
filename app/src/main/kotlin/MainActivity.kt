@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.Context
 import android.content.Intent
@@ -9,11 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.files.linkIn
-import com.cleanzip.app.quick.jumpFrom
-import com.cleanzip.app.quick.showJumps
-import com.cleanzip.app.settings.inChosenLanguage
-import com.cleanzip.app.ui.theme.AppTheme
+import com.cleanfolder.app.files.linkIn
+import com.cleanfolder.app.quick.jumpFrom
+import com.cleanfolder.app.quick.showJumps
+import com.cleanfolder.app.settings.inChosenLanguage
+import com.cleanfolder.app.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
     private val app get() = application as CleanFolderApp

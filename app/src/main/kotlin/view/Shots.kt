@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -31,14 +31,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.ui.KindIcon
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.ui.KindIcon
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** All of the folder in a row. The one that is shown grows, and is always in the middle. */
 @Composable

@@ -1,4 +1,4 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -7,12 +7,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.ui.boxesOf
-import com.cleanzip.app.ui.roomBelow
-import com.cleanzip.app.ui.theme.Motion
-import com.cleanzip.app.ui.theme.Size
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.ui.boxesOf
+import com.cleanfolder.app.ui.roomBelow
+import com.cleanfolder.app.ui.theme.Motion
+import com.cleanfolder.app.ui.theme.Size
 
 @Composable
 internal fun Items(

@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State

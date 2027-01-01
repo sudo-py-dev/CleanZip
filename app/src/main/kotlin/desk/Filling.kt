@@ -1,13 +1,13 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.files.Fill
-import com.cleanzip.app.files.Folders
-import com.cleanzip.app.files.Installed
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.files.Spare
-import com.cleanzip.app.files.Twins
-import com.cleanzip.app.files.fillOf
-import com.cleanzip.app.files.twinsOf
+import com.cleanfolder.app.files.Fill
+import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.Installed
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.files.Spare
+import com.cleanfolder.app.files.Twins
+import com.cleanfolder.app.files.fillOf
+import com.cleanfolder.app.files.twinsOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

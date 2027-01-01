@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -36,22 +36,22 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.textOf
-import com.cleanzip.app.files.Item
-import com.cleanzip.app.folders.DotsMenu
-import com.cleanzip.app.folders.MenuLine
-import com.cleanzip.app.ui.BIG_TEXT
-import com.cleanzip.app.ui.LineIcon
-import com.cleanzip.app.ui.Lines
-import com.cleanzip.app.ui.givesWay
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.sizeText
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.KindColors
-import com.cleanzip.app.ui.theme.Size
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.textOf
+import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.folders.DotsMenu
+import com.cleanfolder.app.folders.MenuLine
+import com.cleanfolder.app.ui.BIG_TEXT
+import com.cleanfolder.app.ui.LineIcon
+import com.cleanfolder.app.ui.Lines
+import com.cleanfolder.app.ui.givesWay
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.sizeText
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.KindColors
+import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.theme.Space
 
 /** The name can be read on any picture, because it gets dark behind it. */
 @Composable

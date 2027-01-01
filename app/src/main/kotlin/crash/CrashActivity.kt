@@ -1,4 +1,4 @@
-package com.cleanzip.app.crash
+package com.cleanfolder.app.crash
 
 import android.content.Context
 import android.content.Intent
@@ -6,10 +6,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.cleanzip.app.MainActivity
-import com.cleanzip.app.settings.SettingsStore
-import com.cleanzip.app.settings.inChosenLanguage
-import com.cleanzip.app.ui.theme.AppTheme
+import com.cleanfolder.app.MainActivity
+import com.cleanfolder.app.settings.SettingsStore
+import com.cleanfolder.app.settings.inChosenLanguage
+import com.cleanfolder.app.ui.theme.AppTheme
 
 private const val REPORT = "report"
 private const val NEW_START = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

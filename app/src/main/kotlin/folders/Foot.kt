@@ -1,21 +1,21 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.DeskState
-import com.cleanzip.app.desk.Job
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.jobs.JobButton
-import com.cleanzip.app.ui.ButtonJob
-import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.ComesUp
-import com.cleanzip.app.ui.Tool
-import com.cleanzip.app.ui.ToolRow
-import com.cleanzip.app.ui.WorkButton
-import com.cleanzip.app.ui.short
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.DeskState
+import com.cleanfolder.app.desk.Job
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.jobs.JobButton
+import com.cleanfolder.app.ui.ButtonJob
+import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.ComesUp
+import com.cleanfolder.app.ui.Tool
+import com.cleanfolder.app.ui.ToolRow
+import com.cleanfolder.app.ui.WorkButton
+import com.cleanfolder.app.ui.short
 
 /** Below the list: what happened, and then one thing. The tools, the work that runs, or what comes next. */
 @Composable

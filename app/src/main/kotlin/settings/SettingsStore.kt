@@ -1,11 +1,11 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.cleanzip.app.engine.Choice
-import com.cleanzip.app.engine.Manner
-import com.cleanzip.app.files.Look
+import com.cleanfolder.app.engine.Choice
+import com.cleanfolder.app.engine.Manner
+import com.cleanfolder.app.files.Look
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

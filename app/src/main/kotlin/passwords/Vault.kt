@@ -1,4 +1,4 @@
-package com.cleanzip.app.passwords
+package com.cleanfolder.app.passwords
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties

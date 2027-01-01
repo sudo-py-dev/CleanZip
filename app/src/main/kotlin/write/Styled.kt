@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable

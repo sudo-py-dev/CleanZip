@@ -1,11 +1,11 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** The sheet in each of its states, and its rows in Settings. */

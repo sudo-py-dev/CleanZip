@@ -1,27 +1,27 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import com.cleanzip.app.Scene.actions
-import com.cleanzip.app.Scene.after
-import com.cleanzip.app.Scene.items
-import com.cleanzip.app.Scene.state
-import com.cleanzip.app.Scene.way
-import com.cleanzip.app.access.AccessScreen
-import com.cleanzip.app.desk.Coming
-import com.cleanzip.app.desk.Found
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.folders.FoldersScreen
-import com.cleanzip.app.folders.SearchActions
-import com.cleanzip.app.folders.SearchScreen
-import com.cleanzip.app.folders.Way
-import com.cleanzip.app.inside.InsideScreen
-import com.cleanzip.app.ui.Look
-import com.cleanzip.app.ui.Pictures
+import com.cleanfolder.app.Scene.actions
+import com.cleanfolder.app.Scene.after
+import com.cleanfolder.app.Scene.items
+import com.cleanfolder.app.Scene.state
+import com.cleanfolder.app.Scene.way
+import com.cleanfolder.app.access.AccessScreen
+import com.cleanfolder.app.desk.Coming
+import com.cleanfolder.app.desk.Found
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.folders.FoldersScreen
+import com.cleanfolder.app.folders.SearchActions
+import com.cleanfolder.app.folders.SearchScreen
+import com.cleanfolder.app.folders.Way
+import com.cleanfolder.app.inside.InsideScreen
+import com.cleanfolder.app.ui.Look
+import com.cleanfolder.app.ui.Pictures
 import org.junit.Test
 
 /** Every screen with made-up files. */

@@ -1,8 +1,8 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.cleanzip.app.desk.Marks
+import com.cleanfolder.app.desk.Marks
 import org.json.JSONArray
 import java.io.File
 

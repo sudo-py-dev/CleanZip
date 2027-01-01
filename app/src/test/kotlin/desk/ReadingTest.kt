@@ -1,7 +1,7 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
 import android.graphics.BitmapFactory
-import com.cleanzip.app.settings.SavedMarks
+import com.cleanfolder.app.settings.SavedMarks
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

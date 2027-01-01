@@ -1,14 +1,14 @@
-package com.cleanzip.app.folders
+package com.cleanfolder.app.folders
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.cleanzip.app.files.Kind
-import com.cleanzip.app.opening.FaceIcon
-import com.cleanzip.app.opening.faceOf
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.FaceIcon
+import com.cleanfolder.app.opening.faceOf
+import com.cleanfolder.app.ui.theme.Space
 import java.io.File
 
 /** The first files, one on the other like photos on a table. */

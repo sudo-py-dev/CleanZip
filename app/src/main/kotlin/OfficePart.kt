@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.print.PrintManager
 import androidx.activity.compose.LocalActivity
@@ -10,15 +10,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.browse
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Study
-import com.cleanzip.app.office.OfficeActions
-import com.cleanzip.app.office.OfficeScreen
-import com.cleanzip.app.office.Pressing
-import com.cleanzip.app.write.LinkDialog
+import com.cleanfolder.app.access.browse
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Study
+import com.cleanfolder.app.office.OfficeActions
+import com.cleanfolder.app.office.OfficeScreen
+import com.cleanfolder.app.office.Pressing
+import com.cleanfolder.app.write.LinkDialog
 
 /** Connects the Word or Excel file that is open with the desk, with Android's printer and with other apps. */
 @Composable

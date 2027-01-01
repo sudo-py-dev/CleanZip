@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.compose.foundation.gestures.scrollable2D
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,8 +8,8 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import com.cleanzip.app.ui.pinches
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.pinches
+import com.cleanfolder.app.ui.theme.Space
 
 /** The pages below each other. Two fingers bring them closer, and then one finger moves them to all sides. */
 @Composable

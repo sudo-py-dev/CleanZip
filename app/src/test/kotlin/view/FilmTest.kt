@@ -1,4 +1,4 @@
-package com.cleanzip.app.view
+package com.cleanfolder.app.view
 
 import android.graphics.SurfaceTexture
 import android.os.Looper

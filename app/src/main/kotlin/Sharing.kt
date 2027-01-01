@@ -1,12 +1,12 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
-import com.cleanzip.app.access.tryToOpen
-import com.cleanzip.app.opening.typeByName
+import com.cleanfolder.app.access.tryToOpen
+import com.cleanfolder.app.opening.typeByName
 import java.io.File
 
 /** This [app] shows the file. It may read this one file, and nothing else. False when it cannot. */

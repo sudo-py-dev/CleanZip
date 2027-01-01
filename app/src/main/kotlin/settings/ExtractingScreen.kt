@@ -1,4 +1,4 @@
-package com.cleanzip.app.settings
+package com.cleanfolder.app.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -10,13 +10,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.cleanzip.app.R
-import com.cleanzip.app.ui.Group
-import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PressRow
-import com.cleanzip.app.ui.RadioRow
-import com.cleanzip.app.ui.TickRow
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.ui.Group
+import com.cleanfolder.app.ui.Page
+import com.cleanfolder.app.ui.PressRow
+import com.cleanfolder.app.ui.RadioRow
+import com.cleanfolder.app.ui.TickRow
+import com.cleanfolder.app.ui.theme.Space
 
 class ExtractingActions(
     val onChange: (Extracting) -> Unit = {},

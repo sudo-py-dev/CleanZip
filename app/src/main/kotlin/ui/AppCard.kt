@@ -1,4 +1,4 @@
-package com.cleanzip.app.ui
+package com.cleanfolder.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,8 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import com.cleanzip.app.ui.theme.Corner
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.ui.theme.Corner
+import com.cleanfolder.app.ui.theme.Space
 
 /** Things that belong together. */
 @Composable

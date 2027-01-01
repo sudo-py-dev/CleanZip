@@ -1,4 +1,4 @@
-package com.cleanzip.app
+package com.cleanfolder.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -10,17 +10,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cleanzip.app.access.browse
-import com.cleanzip.app.crash.Place
-import com.cleanzip.app.desk.Desk
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.Written
-import com.cleanzip.app.write.DoubtActions
-import com.cleanzip.app.write.DoubtDialog
-import com.cleanzip.app.write.LinkDialog
-import com.cleanzip.app.write.WriteActions
-import com.cleanzip.app.write.WriteScreen
-import com.cleanzip.app.write.isAddress
+import com.cleanfolder.app.access.browse
+import com.cleanfolder.app.crash.Place
+import com.cleanfolder.app.desk.Desk
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.Written
+import com.cleanfolder.app.write.DoubtActions
+import com.cleanfolder.app.write.DoubtDialog
+import com.cleanfolder.app.write.LinkDialog
+import com.cleanfolder.app.write.WriteActions
+import com.cleanfolder.app.write.WriteScreen
+import com.cleanfolder.app.write.isAddress
 
 /** Connects the text that is open with the desk and with other apps. */
 @Composable

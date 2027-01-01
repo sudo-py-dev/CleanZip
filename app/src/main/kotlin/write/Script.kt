@@ -1,4 +1,4 @@
-package com.cleanzip.app.write
+package com.cleanfolder.app.write
 
 /** What is selected, or the place of the cursor when both are the same. */
 data class Span(

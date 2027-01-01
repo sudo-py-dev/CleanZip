@@ -1,4 +1,4 @@
-package com.cleanzip.app.pdf
+package com.cleanfolder.app.pdf
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,17 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.cleanzip.app.R
-import com.cleanzip.app.desk.Notice
-import com.cleanzip.app.desk.NoticeLine
-import com.cleanzip.app.desk.Read
-import com.cleanzip.app.folders.DotsMenu
-import com.cleanzip.app.folders.MenuLine
-import com.cleanzip.app.ui.IconAction
-import com.cleanzip.app.ui.PageBar
-import com.cleanzip.app.ui.SoftButton
-import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Space
+import com.cleanfolder.app.R
+import com.cleanfolder.app.desk.Notice
+import com.cleanfolder.app.desk.NoticeLine
+import com.cleanfolder.app.desk.Read
+import com.cleanfolder.app.folders.DotsMenu
+import com.cleanfolder.app.folders.MenuLine
+import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.PageBar
+import com.cleanfolder.app.ui.SoftButton
+import com.cleanfolder.app.ui.short
+import com.cleanfolder.app.ui.theme.Space
 
 @Composable
 internal fun PdfBar(

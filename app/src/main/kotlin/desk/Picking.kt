@@ -1,14 +1,14 @@
-package com.cleanzip.app.desk
+package com.cleanfolder.app.desk
 
-import com.cleanzip.app.engine.Bin
-import com.cleanzip.app.engine.Numbering
-import com.cleanzip.app.engine.Problem
-import com.cleanzip.app.engine.Removed
-import com.cleanzip.app.engine.Remover
-import com.cleanzip.app.engine.newFolder
-import com.cleanzip.app.engine.newNames
-import com.cleanzip.app.engine.rename
-import com.cleanzip.app.files.Item
+import com.cleanfolder.app.engine.Bin
+import com.cleanfolder.app.engine.Numbering
+import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.engine.Removed
+import com.cleanfolder.app.engine.Remover
+import com.cleanfolder.app.engine.newFolder
+import com.cleanfolder.app.engine.newNames
+import com.cleanfolder.app.engine.rename
+import com.cleanfolder.app.files.Item
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.cleanzip.app.engine.renameAll as giveAll
+import com.cleanfolder.app.engine.renameAll as giveAll
 
 /** Deletes what is chosen in the list, or gives it another name. */
 class Picking internal constructor(

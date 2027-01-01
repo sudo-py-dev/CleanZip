@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 /** The slides of a PowerPoint file. Each one is read when a person comes to it. All sizes are in points. */
 class Show(

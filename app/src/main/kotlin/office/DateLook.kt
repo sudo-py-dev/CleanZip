@@ -1,4 +1,4 @@
-package com.cleanzip.app.office
+package com.cleanfolder.app.office
 
 import java.time.LocalDate
 import java.time.LocalDateTime

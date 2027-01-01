@@ -1,4 +1,4 @@
-package com.cleanzip.app.update
+package com.cleanfolder.app.update
 
 import android.app.job.JobScheduler
 import android.content.Context

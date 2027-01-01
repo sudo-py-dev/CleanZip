@@ -1,10 +1,10 @@
-package com.cleanzip.app.opening
+package com.cleanfolder.app.opening
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.LruCache
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.cleanzip.app.files.Kind
+import com.cleanfolder.app.files.Kind
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
