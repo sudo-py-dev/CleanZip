@@ -33,12 +33,18 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.SavedAs ||
             notice is Notice.Restored ||
             notice is Notice.Freed ||
+            notice is Notice.OnlyWords ||
             (notice is Notice.Carried && notice.left == 0) ||
             (notice is Notice.PutBack && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
             (notice is Notice.Tested && notice.broken == 0)
     val colors = MaterialTheme.colorScheme
-    val isDone = isCalm && notice !is Notice.Stopped && notice !is Notice.Unfinished && notice !is Notice.Restored
+    val isDone =
+        isCalm &&
+            notice !is Notice.Stopped &&
+            notice !is Notice.Unfinished &&
+            notice !is Notice.Restored &&
+            notice !is Notice.OnlyWords
     val (icon, tint) =
         when {
             isDone -> R.drawable.ic_check to colors.tertiary
@@ -112,6 +118,8 @@ internal fun textOf(notice: Notice): String =
                 stringResource(R.string.cache_freed, sizeText(notice.bytes))
             }
         Notice.LockedPdf -> stringResource(R.string.locked_pdf)
+        Notice.LockedOffice -> stringResource(R.string.locked_office)
+        Notice.OnlyWords -> stringResource(R.string.only_words)
         Notice.TooMuch -> stringResource(R.string.too_much)
         Notice.CannotChange -> stringResource(R.string.cannot_change)
         Notice.WrongPlace -> stringResource(R.string.wrong_place)

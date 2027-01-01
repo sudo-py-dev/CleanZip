@@ -4,6 +4,9 @@ import com.cleanzip.app.engine.PagePictures
 import com.cleanzip.app.engine.Problem
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.office.Press
+import com.cleanzip.app.office.SlidePress
+import com.cleanzip.app.office.SlidesPdf
 import com.cleanzip.app.pdf.Leaves
 import com.cleanzip.app.pdf.Pdf
 import com.cleanzip.app.pdf.PdfLocked
@@ -48,6 +51,8 @@ class Read(
     val start: Int,
     /** It needed a password, so nobody else can print it. */
     val isLocked: Boolean,
+    /** These are slides, and Android cannot print them by itself. */
+    val press: Press? = null,
 )
 
 /** A PDF that waits for its password. */
@@ -103,14 +108,28 @@ class Reading internal constructor(
             }
     }
 
+    /** The slides of a PowerPoint file have the same page as a PDF. */
+    internal fun show(
+        file: File,
+        slides: SlidesPdf,
+    ) {
+        leave()
+        if (slides.show.isBare) say(Notice.OnlyWords)
+        now.value = Read(file, Leaves(slides, io), startOf(file, slides), isLocked = false, SlidePress(slides))
+    }
+
+    private fun startOf(
+        file: File,
+        pdf: Pdf,
+    ) = marks.find(file).coerceIn(0, pdf.pages - 1)
+
     private fun read(
         file: File,
         password: String?,
     ): Read {
         val pdf = pdfs(file, password)
         if (pdf.pages == 0) throw IOException().also { pdf.close() }
-        val start = marks.find(file).coerceIn(0, pdf.pages - 1)
-        return Read(file, Leaves(pdf, io), start, isLocked = password != null)
+        return Read(file, Leaves(pdf, io), startOf(file, pdf), isLocked = password != null)
     }
 
     fun unlock(password: String) = asked.value?.let { open(it.file, password, it.onNoPdf) }

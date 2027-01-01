@@ -40,7 +40,7 @@ class ToolsTest : OnDesk() {
                 desk.state.value.opened
                     ?.inside,
             )
-        desk.choose(inside.root.files().first { it.name == name })
+        desk.choosing.turn(inside.root.files().first { it.name == name })
     }
 
     private fun com.cleanzip.app.inside.Node.files(): List<com.cleanzip.app.inside.Node> =

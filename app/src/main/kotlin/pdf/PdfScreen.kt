@@ -134,7 +134,7 @@ fun PdfScreen(
                 )
             }
         }
-        Tools(choice.chosen != null || notice != null, Alignment.BottomCenter) {
+        Tools(choice.chosen != null || (notice != null && showsTools), Alignment.BottomCenter) {
             PdfFoot(choice.last, choice.chosen != null, notice, {
                 actions.onCopy(it)
                 choice.leave()

@@ -38,9 +38,15 @@ enum class Kind(
         ),
     ),
     PDF(R.drawable.ic_pdf, setOf("pdf")),
-    WORDS(R.drawable.ic_words, setOf("doc", "docx", "docm", "dot", "dotx", "odt", "ott", "rtf", "pages")),
-    TABLE(R.drawable.ic_table, setOf("xls", "xlsx", "xlsm", "xltx", "ods", "csv", "tsv", "numbers")),
-    SLIDES(R.drawable.ic_slides, setOf("ppt", "pptx", "pptm", "ppsx", "odp", "key")),
+    WORDS(R.drawable.ic_words, setOf("doc", "docx", "docm", "dot", "dotx", "dotm", "odt", "ott", "rtf", "pages")),
+    TABLE(
+        R.drawable.ic_table,
+        setOf("xls", "xlsx", "xlsm", "xlt", "xltx", "xltm", "ods", "ots", "csv", "tsv", "numbers"),
+    ),
+    SLIDES(
+        R.drawable.ic_slides,
+        setOf("ppt", "pptx", "pptm", "pps", "ppsx", "ppsm", "pot", "potx", "odp", "otp", "key"),
+    ),
     BOOK(R.drawable.ic_book, setOf("epub", "mobi", "azw3", "fb2", "djvu")),
     TEXT(R.drawable.ic_file),
     CODE(R.drawable.ic_code),

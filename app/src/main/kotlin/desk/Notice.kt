@@ -81,6 +81,12 @@ sealed interface Notice {
     /** Its password could not be asked for on this Android. */
     data object LockedPdf : Notice
 
+    /** A file of Word, Excel or PowerPoint with a password. Nobody here can open it. */
+    data object LockedOffice : Notice
+
+    /** Of an old PowerPoint file only the words are shown. */
+    data object OnlyWords : Notice
+
     /** What was written before the app ended is on the page again. */
     data object Restored : Notice
 

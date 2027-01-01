@@ -15,7 +15,6 @@ import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.files.NothingInstalled
-import com.cleanzip.app.inside.Node
 import com.cleanzip.app.pdf.Pdf
 import com.cleanzip.app.pdf.PhonePdf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -63,9 +62,11 @@ class Desk(
     val compressing = Compressing(now, jobs, Compressor(archives, halves), after::ended)
     val tools = Tools(now, jobs, opening, engines, after::ended)
     val viewing = Viewing(now, opening, viewed, scope, io, ::showFound)
+    val choosing = Choosing(now)
     val changing = Changing(now, jobs, opening, compressing, engines, ::show, after::ended)
     val writing = Writing(now, changing, Texts(halves), viewed, folders, drafts, scope, io, shelf::again)
     val reading = Reading(now, pdfs, marks, PagePictures(halves), viewed, folders, scope, io, shelf::again)
+    val studying = Studying(now, marks, viewed, scope, io, reading::show)
     private val bin = Bin(folders.storages)
     val picking = Picking(now, jobs, bin, after::ended, ::refresh, ::go, scope, io)
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
@@ -181,16 +182,6 @@ class Desk(
         if (now.value.opened?.inside == null) opening.close()
         visiting.leave()
     }
-
-    /** All files of [node] at once, or none of them. */
-    fun choose(node: Node) {
-        val opened = now.value.opened?.takeIf { it.work == null } ?: return
-        val files = node.files.toSet()
-        val chosen = if (opened.chosen.containsAll(files)) opened.chosen - files else opened.chosen + files
-        now.change(opened.item) { it.copy(chosen = chosen) }
-    }
-
-    fun chooseNone() = now.value.opened?.let { opened -> now.change(opened.item) { it.copy(chosen = emptySet()) } }
 
     /** What is chosen in the open archive, or the archives that are chosen in the list. */
     fun extract(course: Course = Course()) {

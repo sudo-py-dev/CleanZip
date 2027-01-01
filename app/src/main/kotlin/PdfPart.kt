@@ -21,6 +21,7 @@ import com.cleanzip.app.desk.Question
 import com.cleanzip.app.desk.QuestionActions
 import com.cleanzip.app.desk.QuestionDialog
 import com.cleanzip.app.desk.Read
+import com.cleanzip.app.office.Pressing
 import com.cleanzip.app.pdf.PdfActions
 import com.cleanzip.app.pdf.PdfScreen
 import com.cleanzip.app.pdf.Printing
@@ -56,7 +57,9 @@ internal fun PdfPart(
                 activity?.takeIf { !read.isLocked }?.let {
                     {
                         val printer = it.getSystemService(PrintManager::class.java)
-                        printer.print(read.file.name, Printing(read.file, read.leaves.count), null)
+                        val name = read.file.name
+                        val paper = read.press?.let { Pressing(name, it) } ?: Printing(read.file, read.leaves.count)
+                        printer.print(name, paper, null)
                     }
                 },
             onSend = { if (!context.send(listOf(read.file))) desk.say(Notice.NoApp) },
@@ -82,5 +85,5 @@ internal fun LockedPdf(desk: Desk) {
     QuestionDialog(Question.Password(file.wasWrong), actions)
 }
 
-private fun Context.keepText(text: String) =
+internal fun Context.keepText(text: String) =
     getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, text))

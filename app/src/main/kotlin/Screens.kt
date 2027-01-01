@@ -38,6 +38,7 @@ private const val SEARCH = "search"
 private const val VIEW = "view"
 private const val WRITE = "write"
 private const val READ = "read"
+private const val STUDY = "study"
 
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
@@ -58,6 +59,7 @@ internal fun Screens(desk: Desk) {
         desk.showing.leave()
         desk.writing.leave()
         desk.reading.leave()
+        desk.studying.leave()
         desk.filling.leave()
         app.jump.value = null
     }
@@ -67,6 +69,7 @@ internal fun Screens(desk: Desk) {
         desk.showing.leave()
         desk.writing.leave()
         desk.reading.leave()
+        desk.studying.leave()
         desk.filling.leave()
         toFolders()
     }
@@ -80,12 +83,14 @@ internal fun Screens(desk: Desk) {
     val shown by desk.showing.state.collectAsStateWithLifecycle()
     val written by desk.writing.state.collectAsStateWithLifecycle()
     val read by desk.reading.state.collectAsStateWithLifecycle()
+    val study by desk.studying.state.collectAsStateWithLifecycle()
     val stage =
         when {
             coming != null -> COMING
             shown != null -> VIEW
             written != null -> WRITE
             read != null -> READ
+            study != null -> STUDY
             screen == Screen.FOLDERS && found != null -> SEARCH
             else -> screen.name
         }
@@ -99,6 +104,7 @@ internal fun Screens(desk: Desk) {
             shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
             written != null -> written?.let { WritePart(desk, it, state.notice) }
             read != null -> read?.let { PdfPart(desk, it, state.notice) }
+            study != null -> study?.let { OfficePart(desk, it, state.notice) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
                 BackHandler(onBack = toFolders)

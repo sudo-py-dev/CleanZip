@@ -60,7 +60,7 @@ internal fun Files(
                 state.nextJob?.let { job -> live.hide(job.id) }
                 if (!desk.tap(it)) app.open(context, it, state.items.orEmpty(), !state.isGuest)
             },
-            onChoose = desk::choose,
+            onChoose = desk.choosing::turn,
             onInside = { inside = it.path },
             onView = { desk.viewing.open(it) },
             // New files come where the person looks
@@ -89,7 +89,7 @@ internal fun Files(
             },
             onPick = { desk.compressing.run { if (state.picked == null) begin(it.file) else turn(it.file) } },
             onPickAll = desk.compressing::turnAll,
-            onLeavePicking = { if (state.picked != null) desk.changing.leave() else desk.chooseNone() },
+            onLeavePicking = { if (state.picked != null) desk.changing.leave() else desk.choosing.none() },
             onPut = { desk.changing.add().also { askForNotes() } },
             onStopJob = { desk.jobs.stop(it.id) },
             onSide = { scope.launch { drawer.open() } },
@@ -108,7 +108,7 @@ internal fun Files(
                     val next = above(node.path, start = opened.inside.start)
                     when {
                         next != null -> inside = next
-                        state.ticked > 0 -> desk.chooseNone()
+                        state.ticked > 0 -> desk.choosing.none()
                         else -> desk.back()
                     }
                 }

@@ -1,5 +1,6 @@
 package com.cleanzip.app.opening
 
+import com.cleanzip.app.office.OfficeFiles
 import java.io.File
 
 /** What comes after a touch on a file. */
@@ -25,6 +26,9 @@ sealed interface Step {
     /** It can be read here. */
     data object Pdf : Step
 
+    /** A file of Word, Excel or PowerPoint, which can be read here. */
+    data object Office : Step
+
     /** An archive under a name that does not say so. */
     data object Archive : Step
 }
@@ -48,6 +52,7 @@ class Opener(
             if (own != null && apps.find(own) != null) return Step.Start(known, own)
         }
         if (!asks) {
+            if (type == null && OfficeFiles.knows(file.name)) return Step.Office
             types.forEach { each ->
                 if (each == TEXT) return Step.Text
                 if (each == PDF) return Step.Pdf

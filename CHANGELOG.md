@@ -14,6 +14,9 @@
 - If you want, you also see how big each app and its cache is. Android asks you to allow that first.
 - PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.
 - In a PDF: come closer with two fingers, dark paper, print, links, passwords, and one page as a picture. Search and copy text on Android 15, and on Android 12 to 14 with the newest updates. It goes on where you stopped.
+- Word, Excel and PowerPoint files open inside the app, only to read: DOCX, XLSX, PPTX, OpenDocument, RTF, and the old DOC, XLS and PPT.
+- Word is as wide as your screen, and two fingers make the letters bigger. Excel is a real table with its sheets below: touch a cell to read all of it, hold and pull to copy more of them. PowerPoint shows whole slides below each other.
+- All of them have search, copy, dark paper and print, which also makes a PDF. Nothing in them runs, and nothing comes from the internet.
 - The bar shows the name of the open folder. The path at the bottom is gone, so there is more room for your files.
 - Each kind of file has its own icon and color in the list: PDF, Word, tables, slides, books, text, code and more, in the place of the icon of an app.
 - An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.

@@ -598,6 +598,9 @@
     <string name="send_page">Send this page as a picture</string>
     <string name="is_searching">Searching…</string>
     <string name="locked_pdf">This PDF has a password. Android opens such files from version 12 on, with the newest updates. Another app may do it here.</string>
+    <string name="locked_office">This file has a password, and CleanFolder cannot open it. Another app may do it here.</string>
+    <string name="only_words">This is an old kind of file, so you see only its text.</string>
+    <string name="is_cut">It goes on, but this is all that fits. Another app shows the rest.</string>
     <string name="save_copy">Save a copy</string>
     <string name="long_lines">Do not wrap lines</string>
     <string name="wrap_lines">Wrap lines</string>

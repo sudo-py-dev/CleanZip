@@ -74,6 +74,16 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Dark paper | Dark pages and light letters, every color stays the color that it is. It is kept for all PDF files, and off at first | `PdfPicturesTest` |
 | Print | The print page of Android, with the file as it is. Not shown for one with a password | |
 | Page as a picture | A PNG with 216 dots in an inch beside the PDF, or beside its archive, with a number when the name is taken. Or it is sent, and then nothing comes into the folder | `ReadingTest` |
+| A Word file is touched: DOCX, DOCM, DOTX, ODT, OTT, RTF, DOC (0.8.0, down to "Print a Word, Excel or PowerPoint file") | It opens inside the app, only to read: the text as wide as the screen, with headings, lists, colors, links, tables and pictures, at the place where the person stopped. The file is never changed. "Open with" and the app chosen for always work as with a PDF | `WordTest`, `OldOfficeTest`, `StudyingTest`, `OfficePicturesTest` |
+| An Excel file is touched: XLSX, XLSM, XLTX, ODS, XLS | A real table: column letters, line numbers, what the file holds still stays still, and the sheets below. Numbers, money and dates look as in Excel. The values are the ones saved last, nothing is counted again. A touch shows the whole cell above | `BookTest`, `OldOfficeTest`, `OfficePicturesTest` |
+| A PowerPoint file is touched: PPTX, PPTM, PPSX, ODP, PPT | The page of the PDF, with a slide in the place of each page: zoom, the handle, search, copy and dark paper are the same. Bar, line and round charts are drawn from their saved numbers. Nothing moves | `SlidesTest`, `OfficePicturesTest` |
+| An old DOC or PPT | Only its text, and the page says so | `OldOfficeTest` |
+| A name lies, as a DOC that is an RTF inside | What is in the file decides | `OldOfficeTest` |
+| It is broken, locked with a password, or of a kind that nobody here reads (PAGES, KEY, NUMBERS) | It says so, and offers other apps | `StudyingTest` |
+| It is huge, or made to do harm | Every part has a limit, and a page that was cut says so. Nothing in it is ever run, and nothing is loaded from the internet | `WordTest`, `BookTest` |
+| Two fingers on it | Word: bigger and smaller letters. Excel: the whole table. PowerPoint: closer, as in a PDF | `OfficePicturesTest` |
+| Hold a word, or a cell | Word: choose and copy. Excel: a pull takes more cells, and they are copied as a table that Excel takes | `BookTest`, `OfficePicturesTest` |
+| Print a Word, Excel or PowerPoint file | The print page of Android, which also saves a PDF. Word goes on paper with its own page breaks by length, Excel the open sheet made to fit, PowerPoint one slide on each page | `PressTest` |
 | The eye or the pencil is pressed | The page turns: all signs with line numbers, or clean to read. The place stays about the same, and nothing that was written is lost | `WritingTest`, `WritePicturesTest` |
 | Save is pressed | The new text is written beside the old file, read back, and only then takes its place. The kind of letters and line ends stay as they were | `TextsTest` |
 | Another app changed the file meanwhile | Nothing is overwritten. It asks: save anyway, or save a copy | `TextsTest`, `WritingTest` |
@@ -140,6 +150,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
 | Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
 | PDF (0.8.0) | All pages below each other, as wide as the screen. At the side the number of the page, as a handle to pull. In the bar search and the three dots: dark paper, send, print, open with, and this page as a picture | Read |
+| Word and Excel (0.8.0) | Word: the text as wide as the screen. Excel: the chosen cell on top, the table, the sheets below. In the bar search and the three dots: dark paper, send, print, open with | Read |
 | What fills the phone (0.7.0) | From the side menu: a line for each kind that fills by its size and opens in its place, then big files. From 0.8.0 on "You can free" is the first line, with a button for each thing | Delete, with what it frees |
 | Tools (More) | Test, repair ZIP, convert, rename, send, info and comment, search, jobs, benchmark | One each |
 | Benchmark | The button flies up and becomes a dial, each moment measured leaves a ray. At the end points, how long 1 GB takes, and the last time | Start, then Stop, then Measure again |
@@ -173,6 +184,8 @@ An open archive: "C. Two bars", chosen 2026-12-31. It opens like a folder, and t
 Motion: "B. The bar opens", chosen 2026-12-31 (`docs/design/living-bar.png`). Two numbers lead all of it: how far the bar is open, and how far the ring has swallowed the tools
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the menu turns into the arrow, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
 PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
+
+Word, Excel and PowerPoint: "A. Fits your phone", chosen 2027-01-01 (`docs/design/office.png`), with all four extras: copy, dark paper, print, bigger and smaller
 "You can free" in what fills the phone: "A. One line that opens", chosen 2026-12-31 (`docs/design/free.png`)
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save

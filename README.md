@@ -46,6 +46,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Renames many files at once,** with a number or the date, and shows all new names before.
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
 - **Reads PDF:** all pages below each other, with zoom, search, links, passwords, dark paper, copying text, printing, and a page as a picture. It goes on where you stopped. The PDF reader is the one of Android itself.
+- **Reads Word, Excel and PowerPoint:** DOCX, XLSX, PPTX, OpenDocument, RTF, and the old DOC, XLS and PPT (of an old DOC and PPT only the text), with search, copying, dark paper and printing. The files are never changed, nothing in them runs, and nothing is loaded from the internet. The readers are written for this app and are in `office/`.
 - **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
 - **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
 - **Makes room:** the cache of all apps, the bin, installers you do not need any more, empty folders, broken downloads and old files.

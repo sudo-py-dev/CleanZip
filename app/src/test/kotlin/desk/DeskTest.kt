@@ -117,8 +117,8 @@ class DeskTest : OnDesk() {
                 desk.state.value.opened
                     ?.inside,
             ).start.children
-        nodes.forEach(desk::choose)
-        desk.choose(nodes.first())
+        nodes.forEach(desk.choosing::turn)
+        desk.choosing.turn(nodes.first())
         assertEquals(
             setOf(1),
             desk.state.value.opened

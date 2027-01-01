@@ -89,12 +89,21 @@ internal fun WriteMenu(
         val name = if (look.wraps) R.string.long_lines else R.string.wrap_lines
         MenuLine(R.drawable.ic_wrap, name, then { actions.onLook(look.copy(wraps = !look.wraps)) })
     }
-    // It stays open, because the right size takes some touches
+    SizeLine("${look.letters}", { actions.onLook(look.smaller()) }, { actions.onLook(look.bigger()) })
+}
+
+/** It stays open, because the right size takes some touches. */
+@Composable
+internal fun SizeLine(
+    size: String,
+    onSmaller: () -> Unit,
+    onBigger: () -> Unit,
+) {
     Row(Modifier.fillMaxWidth().padding(start = Space.m), verticalAlignment = Alignment.CenterVertically) {
         Icon(painterResource(R.drawable.ic_letters), null, tint = MaterialTheme.colorScheme.secondary)
-        Text("${look.letters}", Modifier.weight(1f).padding(start = Space.m))
-        IconAction(R.drawable.ic_remove, stringResource(R.string.smaller)) { actions.onLook(look.smaller()) }
-        IconAction(R.drawable.ic_add, stringResource(R.string.bigger)) { actions.onLook(look.bigger()) }
+        Text(size, Modifier.weight(1f).padding(start = Space.m))
+        IconAction(R.drawable.ic_remove, stringResource(R.string.smaller), onClick = onSmaller)
+        IconAction(R.drawable.ic_add, stringResource(R.string.bigger), onClick = onBigger)
     }
 }
 

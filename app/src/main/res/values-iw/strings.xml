@@ -635,6 +635,9 @@
     <string name="send_page">שליחת העמוד כתמונה</string>
     <string name="is_searching">מתבצע חיפוש…</string>
     <string name="locked_pdf">קובץ ה-PDF נעול בסיסמה. Android פותח קבצים כאלה מגרסה 12, עם העדכונים האחרונים. אולי אפליקציה אחרת תוכל לפתוח אותו כאן.</string>
+    <string name="locked_office">הקובץ נעול בסיסמה, ו-CleanFolder לא יכולה לפתוח אותו. אולי אפליקציה אחרת תוכל.</string>
+    <string name="only_words">זה סוג ישן של קובץ, ולכן רואים רק את הטקסט שלו.</string>
+    <string name="is_cut">יש עוד, אבל זה כל מה שנכנס. אפליקציה אחרת תראה את ההמשך.</string>
     <string name="save_copy">שמירת עותק</string>
     <string name="long_lines">בלי שבירת שורות</string>
     <string name="wrap_lines">שבירת שורות</string>

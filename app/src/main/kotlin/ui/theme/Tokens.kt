@@ -75,6 +75,9 @@ object Size {
     val medal = 88.dp
     val picture = 72.dp
 
+    /** What is in the chosen cell of a table. More than this moves. */
+    val cellLine = 112.dp
+
     val contentMax = 640.dp
     val side = 312.dp
     val menu = 232.dp

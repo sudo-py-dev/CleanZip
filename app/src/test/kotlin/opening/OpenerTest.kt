@@ -67,6 +67,16 @@ class OpenerTest {
     }
 
     @Test
+    fun `a file of an office opens here, and one of Apple does not`() {
+        val apps = Fake(emptyMap())
+        val of = { name: String ->
+            Opener(apps) { emptyMap() }.stepFor(folder.newFile(name), asks = false, type = null)
+        }
+        listOf("a.docx", "a.XLS", "a.odp", "a.rtf").forEach { assertEquals(it, Step.Office, of(it)) }
+        assertTrue(of("a.pages") != Step.Office && of("a.csv") == Step.Text)
+    }
+
+    @Test
     fun `an app that is gone is forgotten`() =
         assertEquals("a", (step(Fake(two, "a"), mapOf("abc" to "gone")) as Step.Start).app)
 
