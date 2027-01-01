@@ -136,7 +136,8 @@ private fun brokenText(node: SemanticsNode): String? {
     val hasEnd = layout.layoutInput.constraints.hasBoundedWidth
     val isWider =
         !slides && hasEnd && lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }
-    val isHigher = layout.getLineBottom(layout.lineCount - 1) > node.size.height + 1
+    val isPulled = SemanticsProperties.VerticalScrollAxisRange in node.config // the rest comes with a finger
+    val isHigher = !isPulled && layout.getLineBottom(layout.lineCount - 1) > node.size.height + 1
     val isInWord = { at: Int ->
         at in 1 until text.length &&
             text[at - 1].isLetterOrDigit() &&
