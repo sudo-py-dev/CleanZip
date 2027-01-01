@@ -38,7 +38,7 @@ fun ComposeContentTestRule.crooked(hasKeys: Boolean = false): List<String> {
     // A link is a word in its sentence, and stands where the sentence has it
     val nodes = onAllNodes(hasClickAction()).fetchSemanticsNodes().filterNot { it.config.any(::isLink) }
     val pressed = nodes.map { Thing(it, page) }
-    // The round tools stand on a curve on purpose, and what covers the page is no part of it
+    // What covers the page is no part of it
     val all = pressed.filterNot { it.covers(page) }
     // What is in a line that is only half in sight is not judged either
     val things = all.filter { one -> one.isWhole && all.none { !it.isWhole && it.holds(one) } }

@@ -149,7 +149,12 @@ internal fun Screens(desk: Desk) {
                 found?.let {
                     places.SaveableStateProvider(
                         SEARCH,
-                    ) { SearchPart(desk, it, state.notice) { track.toFolders(null) } }
+                    ) {
+                        SearchPart(desk, it, state.notice) { place ->
+                            // Back leads to where the search began
+                            if (screen == Screen.HOME) track.toFolders(place) else toFolders()
+                        }
+                    }
                 }
             screen == Screen.FOLDERS ->
                 places.SaveableStateProvider(

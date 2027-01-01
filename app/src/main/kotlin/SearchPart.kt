@@ -16,6 +16,7 @@ import com.cleanzip.app.folders.LocalListing
 import com.cleanzip.app.folders.SearchActions
 import com.cleanzip.app.folders.SearchScreen
 import com.cleanzip.app.folders.wayTo
+import java.io.File
 
 /** Connects the search with the desk. A folder or an archive that was found is shown in its place. */
 @Composable
@@ -24,22 +25,22 @@ internal fun SearchPart(
     found: Found,
     notice: Notice?,
     /** What was found is shown in its folder. */
-    onFolder: () -> Unit,
+    onFolder: (File) -> Unit,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     val finding = desk.finding
     SideEffect { Place.screen = "search" }
     BackHandler(onBack = finding::leave)
-    val show = {
+    val show = { folder: File? ->
         finding.leave()
-        onFolder()
+        if (folder != null) onFolder(folder)
     }
     val actions =
         SearchActions(finding::type, finding::everywhere, { item ->
             when {
-                item.isFolder -> desk.go(item.file).also { show() }
-                item.kind == Kind.ARCHIVE -> desk.show(item.file).also { show() }
+                item.isFolder -> desk.go(item.file).also { show(item.file) }
+                item.kind == Kind.ARCHIVE -> desk.show(item.file).also { show(item.file.parentFile) }
                 else -> app.open(context, item, found.items, canChange = true)
             }
         }, finding::leave)

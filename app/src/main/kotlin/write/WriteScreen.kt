@@ -28,7 +28,6 @@ import com.cleanzip.app.files.TextKind
 import com.cleanzip.app.settings.TextLook
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.Page
-import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Motion
 import com.cleanzip.app.ui.theme.Space
@@ -52,7 +51,6 @@ class WriteActions(
 @Composable
 fun WriteScreen(
     written: Written,
-    place: String,
     look: TextLook,
     notice: Notice?,
     actions: WriteActions,
@@ -97,7 +95,7 @@ fun WriteScreen(
             if (notice != null) Column(line) { NoticeLine(notice) }
             when {
                 !canWrite -> Text(stringResource(R.string.only_read), line)
-                written.isReading -> if (notice == null) PlaceOf(place, line)
+                written.isReading -> Unit
                 else -> SignRow(script, written.pulse, signs, actions.onTouched)
             }
         },

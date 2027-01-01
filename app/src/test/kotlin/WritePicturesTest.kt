@@ -12,7 +12,6 @@ import com.cleanzip.app.files.TextKind
 import com.cleanzip.app.settings.TextLook
 import com.cleanzip.app.ui.Look
 import com.cleanzip.app.ui.Pictures
-import com.cleanzip.app.ui.wayText
 import com.cleanzip.app.write.DoubtActions
 import com.cleanzip.app.write.DoubtDialog
 import com.cleanzip.app.write.FindBar
@@ -106,7 +105,6 @@ class WritePicturesTest(
         notice: Notice? = null,
     ) = WriteScreen(
         written,
-        wayText(listOf("Phone", "Download", written.goal.name)),
         TextLook(),
         notice,
         WriteActions(),

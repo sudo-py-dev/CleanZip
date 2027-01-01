@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +41,7 @@ import com.cleanzip.app.ui.ComingBox
 import com.cleanzip.app.ui.Hint
 import com.cleanzip.app.ui.RowCheck
 import com.cleanzip.app.ui.sizeText
+import com.cleanzip.app.ui.theme.Corner
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import java.util.Calendar
@@ -125,7 +126,7 @@ private fun Picture(
         ComingBox(boxes) {
             Box(contentAlignment = Alignment.Center) {
                 // A dark photo would hide the lines of the box
-                Box(Modifier.size(Size.icon).background(MaterialTheme.colorScheme.background, CircleShape))
+                Box(Modifier.size(Size.icon).background(MaterialTheme.colorScheme.background, BoxShape))
                 RowCheck(ToggleableState(isPicked), choose)
             }
         }
@@ -134,3 +135,5 @@ private fun Picture(
 
 private const val MONTHS = 12
 private const val SMALLER = 0.16f
+
+private val BoxShape = RoundedCornerShape(Corner.picture)

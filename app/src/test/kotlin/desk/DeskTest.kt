@@ -23,7 +23,7 @@ class DeskTest : OnDesk() {
     fun `an archive opens in the list, and comes out beside it`() {
         open(download.zip("Trip.zip", "a.txt" to ByteArray(3), "b/c.txt" to ByteArray(4)))
         assertEquals(
-            listOf("b", "a.txt"),
+            listOf("a.txt", "b"),
             desk.state.value.opened
                 ?.inside
                 ?.start

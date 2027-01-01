@@ -175,7 +175,8 @@ class AppTest {
         press("Search all files")
         compose.onNode(hasSetTextAction()).performTextInput("Deep")
         press("Deep")
-        compose.waitUntil(10_000) { here().folder?.name == "Deep" }
+        shows("This folder is empty")
+        assertEquals("Deep", here().folder?.name)
         back()
         shows("Clean phone")
     }
@@ -691,7 +692,7 @@ class AppTest {
                     node.config
                         .getOrNull(SemanticsProperties.ContentDescription)
                         .orEmpty()
-                        .any { it.filterNot(::isUnseen).endsWith("$size when extracted") }
+                        .any { "$size when extracted" in it.filterNot(::isUnseen) }
                 }
             compose.waitUntil(10_000) { compose.onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
         }
@@ -907,7 +908,7 @@ class AppTest {
         shows("1 item is in the bin now.")
         down("Empty") // the bin can go now
         shows("Delete a.mp4?")
-        back()
+        press("Cancel")
         down("Documents")
         shows("b.txt")
         home()

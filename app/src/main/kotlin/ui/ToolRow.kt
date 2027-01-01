@@ -6,14 +6,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
@@ -35,20 +34,25 @@ class Tool(
     val onPress: () -> Unit,
 )
 
-/** All tools in one straight line near the thumb, equally wide. */
+/** All tools in one straight line near the thumb, equally wide, and all words equally big. */
 @Composable
-fun ColumnScope.ToolRow(tools: List<Tool>) =
-    Row(
-        Modifier
-            .align(Alignment.CenterHorizontally)
-            .widthIn(max = Size.contentMax)
-            .fillMaxWidth()
-            .padding(Space.l, Space.xs),
-    ) { tools.forEach { OneTool(it, Modifier.weight(1f)) } }
+fun ToolRow(tools: List<Tool>) =
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        BoxWithConstraints(Modifier.widthIn(max = Size.contentMax).fillMaxWidth().padding(Space.l, Space.xs)) {
+            val style = MaterialTheme.typography.labelMedium
+            val measurer = rememberTextMeasurer()
+            val widest = tools.maxOf { measurer.measure(it.word, style, maxLines = 1).size.width }
+            val room = with(LocalDensity.current) { (maxWidth / tools.size - Space.xs * 2).toPx() }
+            val part = (room / widest).coerceAtMost(1f)
+            val fitting = style.copy(fontSize = style.fontSize * part, lineHeight = style.lineHeight * part)
+            Row { tools.forEach { OneTool(it, fitting, Modifier.weight(1f)) } }
+        }
+    }
 
 @Composable
 private fun OneTool(
     tool: Tool,
+    style: TextStyle,
     modifier: Modifier,
 ) {
     val touch = remember { MutableInteractionSource() }
@@ -58,25 +62,12 @@ private fun OneTool(
             .clip(ControlShape)
             .clickable(touch, LocalIndication.current, role = Role.Button, onClick = tool.onPress)
             .heightIn(min = Size.mainButton)
-            .padding(Space.hair, Space.xs),
+            .padding(vertical = Space.xs),
         Arrangement.spacedBy(Space.xs, Alignment.CenterVertically),
         Alignment.CenterHorizontally,
     ) {
         val color = MaterialTheme.colorScheme.secondary
         PlainIcon(tool.icon, color)
-        val style = MaterialTheme.typography.labelMedium
-        // A long word becomes smaller, and the icons still stand on one line
-        Box(Modifier.heightIn(min = with(LocalDensity.current) { style.lineHeight.toDp() }), Alignment.Center) {
-            Text(
-                tool.word,
-                color = color,
-                autoSize = TextAutoSize.StepBased(SMALLEST, style.fontSize, 1.sp),
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                style = style,
-            )
-        }
+        Text(tool.word, color = color, maxLines = 1, softWrap = false, style = style)
     }
 }
-
-private val SMALLEST = 9.sp
