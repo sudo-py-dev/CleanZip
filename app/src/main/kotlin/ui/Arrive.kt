@@ -21,7 +21,7 @@ import kotlinx.coroutines.delay
 class Arrival(
     /** Deeper in, so it comes from the end. The way back comes from the start. */
     val isDeeper: Boolean,
-    /** Between the first screen and another one the menu becomes the arrow, or the arrow the menu. */
+    /** Between a screen with the menu and one without it the menu becomes the arrow, or the arrow the menu. */
     val turnsMenu: Boolean,
 ) {
     val part = Animatable(0f)
@@ -33,6 +33,7 @@ private class Before<T>(
     // why: only to know from where the next page is reached
     var now: T,
     var depth: Int,
+    var hasMenu: Boolean?,
 )
 
 /**
@@ -44,22 +45,23 @@ fun <T> Stage(
     now: T,
     /** How many steps it is from the first page. */
     depth: Int,
-    /** The one with the menu. */
-    home: T? = null,
+    /** Otherwise it has an arrow back. Null: the page outside of this one knows. */
+    hasMenu: Boolean? = null,
     /** An empty page waits a moment for its lines, so both come as one. */
     isReady: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val outer = LocalArrival.current
-    val before = remember { Before(now, depth) }
+    val before = remember { Before(now, depth, hasMenu) }
     val arrival =
         remember(now) {
-            val turns = home != null && (now == home || before.now == home)
+            val turns = hasMenu != before.hasMenu
             if (before.now == now) null else Arrival(depth >= before.depth, turns)
         }
     SideEffect {
         before.now = now
         before.depth = depth
+        before.hasMenu = hasMenu
     }
     LaunchedEffect(arrival, isReady) {
         if (!isReady) delay(Motion.PATIENCE_MILLIS)

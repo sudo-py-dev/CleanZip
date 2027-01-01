@@ -25,10 +25,11 @@ interface Faces {
         file: File,
     ): Face?
 
-    /** Null: the kind of the file is all that can be shown. */
+    /** Null: the kind of the file is all that can be shown. [isBig]: for a picture that is more than an icon. */
     suspend fun find(
         name: String,
         file: File,
+        isBig: Boolean = false,
     ): Face?
 }
 
@@ -47,6 +48,15 @@ class PhoneFaces(
 
     private val previews = LruCache<String, Found>(MOST)
 
+    /** They need more room, so it is counted in bytes. */
+    private val bigs =
+        object : LruCache<String, Face>((Runtime.getRuntime().maxMemory() / PART_FOR_BIGS).toInt()) {
+            override fun sizeOf(
+                key: String,
+                face: Face,
+            ) = face.picture.byteCount
+        }
+
     override fun known(
         name: String,
         file: File,
@@ -55,17 +65,34 @@ class PhoneFaces(
     override suspend fun find(
         name: String,
         file: File,
+        isBig: Boolean,
     ): Face? =
         withContext(background) {
-            if (hasPreview(name)) previewOf(file, Kind.of(name)) else null
+            when {
+                !hasPreview(name) -> null
+                isBig -> bigOf(file, Kind.of(name))
+                else -> previewOf(file, Kind.of(name))
+            }
         }
+
+    private fun bigOf(
+        file: File,
+        kind: Kind,
+    ): Face? {
+        val stamp = stampOf(file)
+        bigs[stamp]?.let { return it }
+        val picture = context.previewOf(file, kind, Detail.TILE) ?: return null
+        return Face(picture, isPreview = kind != Kind.APP).also { bigs.put(stamp, it) }
+    }
+
+    private fun stampOf(file: File) = "${file.path} ${file.length()} ${file.lastModified()}"
 
     private fun previewOf(
         file: File,
         kind: Kind,
     ): Face? {
         val key = file.path
-        val stamp = "$key ${file.length()} ${file.lastModified()}"
+        val stamp = stampOf(file)
         // Something else can be there now under this name
         previews[stamp]?.let { return it.face }
         val picture = context.previewOf(file, kind)
@@ -78,5 +105,6 @@ class PhoneFaces(
     private companion object {
         const val AT_ONCE = 3
         const val MOST = 400
+        const val PART_FOR_BIGS = 10
     }
 }

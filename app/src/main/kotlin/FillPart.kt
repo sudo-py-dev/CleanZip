@@ -23,26 +23,33 @@ import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.fill.AppActions
+import com.cleanzip.app.fill.CleanScreen
 import com.cleanzip.app.fill.FillActions
 import com.cleanzip.app.fill.FillScreen
 
-/** Connects the page of what fills the phone with the desk. */
+/** Connects the two pages about the room on the phone with the desk: what fills it, and what can go. */
 @Composable
 internal fun FillPart(
     desk: Desk,
     notice: Notice?,
-    onBin: () -> Unit,
-    onBack: () -> Unit,
+    track: Track,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     val filling = desk.filling
     val state by filling.state.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { filling.open() }
-    SideEffect { Place.screen = "fill" }
+    val isCleaning = track.now == Screen.CLEAN
+    LaunchedEffect(isCleaning) { filling.open(isCleaning) }
+    SideEffect { Place.screen = if (isCleaning) "clean" else "fill" }
     val close = {
+        // From one to the other nothing is counted anew
+        track.back()
+        if (!track.isOn(Screen.FILL) && !track.isOn(Screen.CLEAN)) filling.leave()
+    }
+    val leaveFor = {
+        track.toFolders(null)
         filling.leave()
-        onBack()
     }
     val leave = {
         // As in the folders, Back first ends the choosing
@@ -56,22 +63,19 @@ internal fun FillPart(
         }
     }
     BackHandler(onBack = leave)
-    // Back from the page of Android where the person allows to see the apps, or where a cache was cleared
+    // Back from the page of Android where the person allows to see the apps, or where one was removed
     val isAway = remember { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         if (isAway.value) filling.again()
         isAway.value = false
         onPauseOrDispose {}
     }
-    val leaveTo = { intent: Intent ->
-        isAway.value = context.canStart(intent)
-        if (!isAway.value) desk.say(Notice.NoApp)
-    }
-    val cache = rememberLauncherForActivityResult(StartActivityForResult()) { filling.cleared() }
+    val forApps = appActions(desk) { isAway.value = true }
+    val cache = rememberLauncherForActivityResult(StartActivityForResult()) { desk.clearing.end() }
     val clearCache =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             {
-                filling.clearing()
+                desk.clearing.begin()
                 try {
                     cache.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE))
                 } catch (_: ActivityNotFoundException) {
@@ -89,22 +93,42 @@ internal fun FillPart(
             onTickAll = filling::tickAll,
             onLook = {
                 when (it.kind) {
-                    Kind.ARCHIVE -> desk.show(it.file).also { close() }
-                    Kind.FOLDER -> desk.go(it.file).also { close() }
+                    Kind.ARCHIVE -> desk.show(it.file).also { leaveFor() }
+                    Kind.FOLDER -> desk.go(it.file).also { leaveFor() }
                     else -> app.open(context, it, filled.items, canChange = true)
                 }
             },
             onStorage = filling::show,
-            onBin = onBin,
+            onBin = { track.go(Screen.BIN) },
             onDelete = filling::delete,
             onAgain = { filling.show(filled.fill.storage) },
             onCache = clearCache,
             onEmptyBin = { desk.binning.empty(filled.fill.storage, filling::again) },
-            onAllowApps = { leaveTo(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) },
-            onApp = { leaveTo(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$it".toUri())) },
+            forApps = forApps,
+            onOther = { track.go(if (isCleaning) Screen.FILL else Screen.CLEAN) },
             onBack = leave,
         )
-    FillScreen(filled, notice, actions)
+    // The count begins in a moment, and then it is about this page
+    if (filled.isCleaning != isCleaning) return
+    if (isCleaning) CleanScreen(filled, notice, actions) else FillScreen(filled, notice, actions)
+}
+
+/** What can be done with an app is done by Android. */
+@Composable
+internal fun appActions(
+    desk: Desk,
+    onLeft: () -> Unit = {},
+): AppActions {
+    val context = LocalContext.current
+    val go = { action: String, id: String? ->
+        val intent = Intent(action, id?.let { "package:$it".toUri() })
+        if (context.canStart(intent)) onLeft() else desk.say(Notice.NoApp)
+    }
+    return AppActions(
+        onApp = { go(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, it) },
+        onRemove = { go(Intent.ACTION_DELETE, it) },
+        onAllow = { go(Settings.ACTION_USAGE_ACCESS_SETTINGS, null) },
+    )
 }
 
 private fun Context.canStart(intent: Intent) =

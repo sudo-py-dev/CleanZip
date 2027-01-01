@@ -75,11 +75,11 @@ class ToolsTest : OnDesk() {
         open(download.sample("rar5-locked.rar"))
         desk.tools.test()
         until { it.question is Question.Password }
-        desk.unlock("wrong")
+        desk.answering.unlock("wrong")
         assertTrue(
             (until { (it.question as? Question.Password)?.wasWrong == true }.question as Question.Password).wasWrong,
         )
-        desk.unlock(PASSWORD)
+        desk.answering.unlock(PASSWORD)
         assertEquals(9, (until { it.notice != null }.notice as Notice.Tested).files)
     }
 
@@ -105,7 +105,7 @@ class ToolsTest : OnDesk() {
         val asked = desk.state.value.question as Question.Change
         assertEquals(1, asked.deletes)
         assertFalse(asked.isCopy)
-        desk.leaveQuestion()
+        desk.answering.leaveQuestion()
         assertEquals(2, names()?.size)
         desk.changing.delete()
         (desk.state.value.question as Question.Change).go()
@@ -252,7 +252,7 @@ class ToolsTest : OnDesk() {
     @Test
     fun `without a password an open copy of a locked archive is not made by surprise`() {
         open(download.sample("rar5-locked.rar"))
-        desk.unlock("\u05E1\u05D5\u05D3")
+        desk.answering.unlock("\u05E1\u05D5\u05D3")
         choose("smallfile1.bin")
         desk.changing.delete()
         (desk.state.value.question as Question.Change).go()
@@ -285,18 +285,18 @@ class ToolsTest : OnDesk() {
     fun `a password is kept only when that was ticked, and only once it is known to be right`() {
         tap(download.sample("rar5-hidden.rar"))
         until { it.question != null }
-        desk.unlock("wrong", keeps = true)
+        desk.answering.unlock("wrong", keeps = true)
         until { (it.question as? Question.Password)?.wasWrong == true }
-        desk.unlock(PASSWORD)
+        desk.answering.unlock(PASSWORD)
         until { it.opened?.inside != null }
         assertEquals(emptyList<Pair<String, String>>(), kept)
         open(download.sample("rar5-locked.rar"))
         desk.tools.test()
         until { it.question != null }
-        desk.unlock("wrong", keeps = true)
+        desk.answering.unlock("wrong", keeps = true)
         until { (it.question as? Question.Password)?.wasWrong == true }
         assertEquals(emptyList<Pair<String, String>>(), kept)
-        desk.unlock(PASSWORD, keeps = true)
+        desk.answering.unlock(PASSWORD, keeps = true)
         until { it.notice != null }
         assertEquals(listOf("rar5-locked.rar" to PASSWORD), kept)
     }

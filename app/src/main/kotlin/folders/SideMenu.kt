@@ -31,6 +31,7 @@ import com.cleanzip.app.R
 import com.cleanzip.app.ui.Group
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.PressRow
+import com.cleanzip.app.ui.RowsCard
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.launch
@@ -62,8 +63,13 @@ class SideActions(
     /** A folder or an archive. */
     val onGo: (File) -> Unit = {},
     val onRefresh: () -> Unit = {},
-    val onUp: () -> Unit = {},
-    val onTop: () -> Unit = {},
+    /** Null on the main screen, where nothing is above. */
+    val onUp: (() -> Unit)? = null,
+    val onTop: (() -> Unit)? = null,
+    /** To the main screen. Null: it is here. */
+    val onHome: (() -> Unit)? = null,
+    val onClean: () -> Unit = {},
+    val onSettings: () -> Unit = {},
     val onHelp: () -> Unit = {},
     val onBin: () -> Unit = {},
     val onFill: () -> Unit = {},
@@ -115,6 +121,14 @@ private fun Menu(
         val low = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Start)
         Column(Modifier.verticalScroll(rememberScrollState()).windowInsetsPadding(low)) {
             Group(stringResource(R.string.places)) {
+                actions.onHome?.let { home ->
+                    PressRow(
+                        R.drawable.ic_home,
+                        stringResource(R.string.main_screen),
+                        control = {},
+                        onClick = then(home),
+                    )
+                }
                 side.storages.forEach {
                     val icon = if (it.isCard) R.drawable.ic_sd_card else R.drawable.ic_phone
                     PressRow(
@@ -133,6 +147,12 @@ private fun Menu(
                     onClick = then(actions.onBin),
                 )
                 PressRow(
+                    R.drawable.ic_broom,
+                    stringResource(R.string.clean_phone),
+                    control = {},
+                    onClick = then(actions.onClean),
+                )
+                PressRow(
                     R.drawable.ic_fill,
                     stringResource(R.string.fill),
                     value = side.free,
@@ -142,6 +162,10 @@ private fun Menu(
             }
             Favorites(side, actions, go)
             if (side.history != null) Recent(side.history, go)
+            RowsCard {
+                val settings = stringResource(R.string.settings)
+                PressRow(R.drawable.ic_settings, settings, control = {}, onClick = then(actions.onSettings))
+            }
         }
     }
 }
@@ -162,8 +186,8 @@ private fun TopIcons(
         Alignment.CenterVertically,
     ) {
         Small(R.drawable.ic_refresh, R.string.refresh, then(actions.onRefresh))
-        Small(R.drawable.ic_up, R.string.up, then(actions.onUp))
-        Small(R.drawable.ic_top, R.string.top, then(actions.onTop))
+        actions.onUp?.let { Small(R.drawable.ic_up, R.string.up, then(it)) }
+        actions.onTop?.let { Small(R.drawable.ic_top, R.string.top, then(it)) }
         Small(R.drawable.ic_help, R.string.help, then(actions.onHelp))
     }
 }

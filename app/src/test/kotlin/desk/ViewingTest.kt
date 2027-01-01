@@ -44,7 +44,7 @@ class ViewingTest : OnDesk() {
             ).contents.files.first()
         desk.viewing.open(file(first.path))
         until { it.question is Question.Password }
-        desk.unlock(PASSWORD)
+        desk.answering.unlock(PASSWORD)
         until { it.view != null }
     }
 
@@ -53,7 +53,7 @@ class ViewingTest : OnDesk() {
         open(download.zip("big.zip", "a.txt" to ByteArray(12_000_000)))
         desk.viewing.open(file("a.txt"))
         assertTrue(until { it.question != null }.question is Question.Huge)
-        desk.allowHuge()
+        desk.answering.allowHuge()
         assertEquals(12_000_000L, until { it.view != null }.view?.file?.length())
     }
 

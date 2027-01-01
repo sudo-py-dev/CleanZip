@@ -3,6 +3,7 @@ package com.cleanzip.app.desk
 import android.graphics.Bitmap
 import com.cleanzip.app.engine.Answer
 import com.cleanzip.app.engine.Contents
+import com.cleanzip.app.files.Group
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.files.Space
@@ -13,7 +14,7 @@ import java.io.File
 
 /** Everything that the screens show. */
 data class DeskState(
-    /** Null: in front of all storages. */
+    /** Null: in front of all storages, or a [group] is shown. */
     val folder: File? = null,
     /** Null while it is read for the first time. */
     val items: List<Item>? = null,
@@ -39,6 +40,8 @@ data class DeskState(
     val adding: Adding? = null,
     /** What is copied or moved. */
     val tray: Tray? = null,
+    /** All files of one kind, in the place of a folder. */
+    val group: Group? = null,
 ) {
     /** The own question goes before the one of a job. */
     val question get() = asked ?: jobs.firstNotNullOfOrNull { it.asks }

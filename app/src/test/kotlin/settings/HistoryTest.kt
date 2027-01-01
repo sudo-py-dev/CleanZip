@@ -2,7 +2,6 @@ package com.cleanzip.app.settings
 
 import android.content.Context
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -28,6 +27,5 @@ class HistoryTest {
         History(saved).add(File("/a"))
         History(saved).clear()
         assertEquals(emptyList<File>(), History(saved).places.value)
-        assertNull(History(saved).last)
     }
 }

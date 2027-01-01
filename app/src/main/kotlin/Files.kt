@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
@@ -23,7 +24,9 @@ import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.FoldersScreen
 import com.cleanzip.app.folders.LocalListing
 import com.cleanzip.app.folders.TrayActions
+import com.cleanzip.app.folders.Way
 import com.cleanzip.app.folders.wayTo
+import com.cleanzip.app.home.text
 import com.cleanzip.app.inside.InsideScreen
 import com.cleanzip.app.inside.Node
 import com.cleanzip.app.inside.Tree
@@ -39,9 +42,10 @@ internal fun Files(
     state: DeskState,
     askForNotes: () -> Unit,
     live: Live,
-    onScreen: (Screen) -> Unit,
+    track: Track,
 ) {
     val context = LocalContext.current
+    val onScreen = track::go
     val app = context.applicationContext as CleanFolderApp
     val opened = state.opened
     // why: Compose keeps it over a turn of the phone. Null is the first page
@@ -49,10 +53,16 @@ internal fun Files(
     var over by rememberSaveable { mutableStateOf<Over?>(null) } // why: the same
     val node = opened?.inside?.let { all -> inside?.let { Tree.find(all.root, it) } ?: all.start }
     // Out of an archive, the list is still where it was
-    val list = rememberSaveable(state.folder, saver = LazyListState.Saver) { LazyListState() }
+    val list = rememberSaveable(state.folder, state.group, saver = LazyListState.Saver) { LazyListState() }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val canGoUp = remember(state.folder) { app.folders.canGoUp(state.folder) }
+    // Back leads out of the folder into which the main screen led, and not further up
+    val back: () -> Unit = {
+        val isQuiet = state.opened == null && state.picked == null && state.adding == null
+        val isEntry = isQuiet && state.folder != null && state.folder.path == track.entry
+        if (isEntry || !desk.back()) track.go(Screen.HOME)
+    }
     val actions =
         FoldersActions(
             onItem = {
@@ -64,17 +74,12 @@ internal fun Files(
             onInside = { inside = it.path },
             onView = { desk.viewing.open(it) },
             // New files come where the person looks
-            onAdd = {
-                desk.add(
-                    state,
-                    node?.path.orEmpty(),
-                ) { onScreen(Screen.COMPRESS) }
-            },
+            onAdd = { desk.add(state, node?.path.orEmpty()) { onScreen(Screen.COMPRESS) } },
             onExtract = rememberExtract(desk, state, askForNotes) { onScreen(Screen.EXTRACT) },
             onDelete = { desk.delete(state) },
             onTake = { isMove ->
                 live.takeOff()
-                desk.carrying.take(isMove)
+                desk.take(isMove)
             },
             tray =
                 TrayActions(
@@ -95,14 +100,15 @@ internal fun Files(
             onSide = { scope.launch { drawer.open() } },
             more = moreActions(desk, state, { over = it }, onScreen),
             onUp = if (canGoUp) desk::up else null,
+            onBack = if (state.group == null) null else back,
         )
     val settings by app.settings.state.collectAsStateWithLifecycle()
-    val way = wayTo(state.folder)
+    val way = state.group?.let { Way(stringResource(it.text), "") } ?: wayTo(state.folder)
     SideEffect { Place.screen = if (node != null) "inside" else "folders" }
     CompositionLocalProvider(LocalListing provides settings.listing) {
         // A folder inside of an archive is deeper than any folder of the phone
         val depth = stepsOf(state.folder?.path) + if (node == null) 0 else INSIDE + stepsOf(node.path)
-        Stage(state.folder to node?.path, depth, isReady = node != null || state.items != null) {
+        Stage(listOf(state.folder, state.group, node?.path), depth, isReady = node != null || state.items != null) {
             if (node != null) {
                 val up: () -> Unit = {
                     val next = above(node.path, start = opened.inside.start)
@@ -115,14 +121,13 @@ internal fun Files(
                 BackHandler(onBack = up)
                 InsideScreen(node, state, actions, usable(state), live, up)
             } else {
-                BackHandler(opened != null || state.picked != null || canGoUp) { desk.back() }
+                BackHandler(onBack = back)
                 SidePart(
                     drawer,
                     desk,
-                    state,
-                    { onScreen(Screen.HELP) },
-                    { onScreen(Screen.BIN) },
-                    { onScreen(Screen.FILL) },
+                    state.folder,
+                    { if (it.isFile) desk.show(it) else desk.go(it) },
+                    track,
                 ) {
                     FoldersScreen(way, state, actions, usable(state), live, list)
                 }

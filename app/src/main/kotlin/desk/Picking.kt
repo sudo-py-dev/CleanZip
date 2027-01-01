@@ -118,6 +118,8 @@ class Picking internal constructor(
                 val problem = new.exceptionOrNull()
                 when {
                     problem != null -> state.copy(notice = Notice.Failed(problem as? Problem ?: Problem.CannotWrite()))
+                    // There they are in many folders
+                    state.group != null -> state.rested().copy(picked = null)
                     // Who has walked on is not disturbed
                     state.folder == made.first().parentFile ->
                         state.rested().copy(picked = null, fresh = Fresh(made, made.first(), isFolder = false))

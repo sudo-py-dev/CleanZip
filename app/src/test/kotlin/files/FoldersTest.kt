@@ -79,14 +79,4 @@ class FoldersTest {
         assertEquals(listOf("Work", "a.jpg", ".c.jpg", "b.zip"), names(Look(SortBy.NEWEST, hasHidden = true)))
         assertEquals("Work", names(Look(SortBy.KIND))?.first())
     }
-
-    @Test
-    fun `the first folder is the one that was chosen, as long as it is there`() {
-        phone.resolve("Download").mkdir()
-        val work = phone.resolve("Work").apply { mkdir() }
-        val folders = Folders(first = { work }) { listOf(phone) }
-        assertEquals(work, folders.home())
-        work.delete()
-        assertEquals("Download", folders.home()?.name)
-    }
 }

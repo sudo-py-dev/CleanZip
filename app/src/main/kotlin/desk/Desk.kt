@@ -11,6 +11,7 @@ import com.cleanzip.app.engine.PagePictures
 import com.cleanzip.app.engine.Texts
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.Group
 import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
@@ -46,6 +47,7 @@ class Desk(
     private val traces: Traces = Traces(),
     lastSpeed: LastSpeed = Forgotten,
     keptTray: KeptTray = NoTray,
+    keptHome: KeptHome = NoHome,
     installed: Installed = NothingInstalled,
     pdfs: (File, String?) -> Pdf = PhonePdf::open,
     marks: Marks = NoMarks,
@@ -54,8 +56,9 @@ class Desk(
     val state: StateFlow<DeskState> = now.asStateFlow()
 
     private val shelf = Shelf(folders, now, scope, io, ::enter)
-    val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::read)
+    val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::again)
     private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits, ::remember)
+    val answering = Answering(now, opening, visiting)
     private val after = After(now, jobs, opening, visiting, shelf, ::showMade)
     private val engines = Engines(archives, halves)
     private val extracting = Extracting(now, jobs, engines, after::ended, folders::besides)
@@ -72,6 +75,8 @@ class Desk(
     val binning = Binning(now, jobs, bin, scope, io, after::ended)
     val carrying = Carrying(now, jobs, Mover(halves), keptTray, scope, io, after::ended)
     val filling = Filling(now, picking, folders, installed, scope, io)
+    val clearing = Clearing(now, folders, scope, io, filling::again)
+    val homing = Homing(folders, filling, installed, keptHome, scope, io)
     val showing = Showing(now, picking, carrying)
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
@@ -84,19 +89,33 @@ class Desk(
     }
 
     /** Where storage access was just given, or when the person comes back to the app. */
-    fun refresh() = if (now.value.folder == null) enter(folders.home()) else shelf.again()
+    fun refresh() = if (now.value.run { folder == null && group == null }) enter(folders.start()) else shelf.again()
 
     fun go(folder: File?) {
         now.update { it.rested() }
         enter(folder)
     }
 
+    /** All files of this kind, wherever they are. */
+    fun go(group: Group) {
+        now.update { it.rested() }
+        enter(null, group)
+    }
+
+    /** They want a folder next. In a list of files from everywhere there is none, so it begins on top of the phone. */
+    fun take(isMove: Boolean) {
+        carrying.take(isMove)
+        if (now.value.group != null) folders.storages().firstOrNull()?.let(::go)
+    }
+
     /** Nobody asked for it, so what is told stays: it can say what was not finished, or that a card was pulled out. */
-    private fun enter(folder: File?) {
+    private fun enter(
+        folder: File?,
+        group: Group? = null,
+    ) {
         opening.close()
-        now.update { it.copy(folder, items = null, picked = it.adding?.let { emptySet() }) }
-        shelf.read(folder)
-        if (folder != null && !folders.isGuest(folder)) traces.onFolder(folder)
+        now.update { it.copy(folder, items = null, picked = it.adding?.let { emptySet() }, group = group) }
+        shelf.again()
     }
 
     private fun remember(place: File) {
@@ -105,10 +124,10 @@ class Desk(
 
     fun up() = go(now.value.folder?.let(folders::parentOf))
 
-    /** The folder that the app begins with. */
-    fun home() {
+    /** Where most archives are. */
+    fun start() {
         compressing.leave()
-        go(folders.home())
+        go(folders.start())
     }
 
     /** The start of the phone or the card. */
@@ -164,34 +183,12 @@ class Desk(
 
     fun say(notice: Notice) = now.update { it.copy(notice = notice) }
 
-    /** The person typed it. It is tried at once. */
-    fun unlock(
-        typed: String,
-        keeps: Boolean = false,
-    ) {
-        opening.password = typed
-        now.ask(null)
-        val opened = now.value.opened ?: return
-        if (keeps) opening.keep(opened.item, typed)
-        opening.goOn(opened)
-    }
-
-    /** No password, no huge archive: back to the list. */
-    fun leaveQuestion() {
-        now.ask(null)
-        if (now.value.opened?.inside == null) opening.close()
-        visiting.leave()
-    }
-
     /** What is chosen in the open archive, or the archives that are chosen in the list. */
     fun extract(course: Course = Course()) {
         if (now.value.opened == null) return extracting.beginAll(now.value.pickedArchives, course)
         extracting.course = course
         begin()
     }
-
-    /** The person knows that it becomes huge. */
-    fun allowHuge() = now.ask(null).also { opening.allow() }
 
     private fun begin() {
         opening.again = ::begin

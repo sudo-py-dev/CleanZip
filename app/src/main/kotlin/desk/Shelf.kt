@@ -1,13 +1,16 @@
 package com.cleanzip.app.desk
 
 import com.cleanzip.app.files.Folders
+import com.cleanzip.app.files.Group
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.gather
 import com.cleanzip.app.files.spaceOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -22,11 +25,12 @@ internal class Shelf(
 ) {
     private var reading: Job? = null // why: a newer look at a folder makes the older one useless
 
-    /** The open folder once more, because something in it is new. */
-    fun again() = read(now.value.folder)
-
-    fun read(folder: File?) {
+    /** The open folder, also once more, because something in it is new. */
+    fun again() {
         reading?.cancel()
+        val folder = now.value.folder
+        val group = now.value.group
+        if (group != null) return gather(group)
         reading =
             scope.launch {
                 val items = withContext(io) { folders.list(folder) } ?: return@launch goToStart(folder)
@@ -37,14 +41,23 @@ internal class Shelf(
             }
     }
 
+    /** What was shown stays until there is something new. */
+    private fun gather(group: Group) {
+        reading =
+            scope.launch {
+                val items = withContext(io) { folders.gather(group) { !isActive } } ?: return@launch
+                now.update { if (it.group == group) it.copy(items = items, space = null) else it }
+            }
+    }
+
     private fun show(
         folder: File?,
         items: List<Item>,
-    ) = now.update { if (it.folder == folder) it.copy(items = items) else it }
+    ) = now.update { if (it.folder == folder && it.group == null) it.copy(items = items) else it }
 
     /** The folder was deleted meanwhile. */
     private fun goToStart(gone: File?) {
-        val start = folders.home()
+        val start = folders.start()
         if (start != gone) onGone(start) else show(gone, emptyList())
     }
 }

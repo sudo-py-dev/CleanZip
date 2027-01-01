@@ -45,7 +45,6 @@ class SettingsStore(
                 putBoolean(HIDDEN, look.hasHidden)
                 putBoolean(DATES, hasDates)
                 putBoolean(SIZES, hasSizes)
-                putString(FIRST, first.name)
                 putBoolean(HISTORY, hasHistory)
             }
         }
@@ -98,7 +97,6 @@ class SettingsStore(
             Look(one(SORT) ?: first.look.sort, saved.getBoolean(HIDDEN, first.look.hasHidden)),
             saved.getBoolean(DATES, first.hasDates),
             saved.getBoolean(SIZES, first.hasSizes),
-            one(FIRST) ?: first.first,
             saved.getBoolean(HISTORY, first.hasHistory),
         )
 
@@ -128,7 +126,6 @@ class SettingsStore(
         const val HIDDEN = "hidden"
         const val DATES = "dates"
         const val SIZES = "sizes"
-        const val FIRST = "firstFolder"
         const val HISTORY = "history"
     }
 }

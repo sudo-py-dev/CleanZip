@@ -36,10 +36,10 @@ class FillingTest : OnDesk() {
             }
         }
 
-    private fun open() = desk.filling.open().also { wait { it.fill.isDone } }
+    private fun open(isCleaning: Boolean = false) = desk.filling.open(isCleaning).also { wait { it.fill.isDone } }
 
     private fun openDoubles(): Filled {
-        open()
+        open(isCleaning = true)
         desk.filling.turn(FillLine.Doubles)
         return wait { it.twins != null }
     }
@@ -146,17 +146,28 @@ class FillingTest : OnDesk() {
     }
 
     @Test
-    fun `the free part closes with what is in it, and a line in it closes to the part`() {
-        file("a.mp4")
+    fun `from one page to the other nothing stays open, and nothing is counted anew`() {
+        val movie = file("a.mp4")
         open()
-        desk.filling.turn(FillLine.Free)
-        desk.filling.turn(FillLine.Doubles)
-        assertTrue(wait { it.open == FillLine.Doubles }.isFreeing)
-        desk.filling.turn(FillLine.Doubles)
-        assertEquals(FillLine.Free, wait { true }.open)
-        desk.filling.turn(FillLine.Doubles)
-        desk.filling.turn(FillLine.Free)
-        assertNull(wait { true }.open)
+        desk.filling.turn(FillLine.Of(Stuffing.MOVIES))
+        desk.filling.tick(movie)
+        desk.filling.open(isCleaning = true)
+        val now = wait { it.isCleaning }
+        assertNull(now.open)
+        assertEquals(emptyList<Any>(), now.ticked)
+        assertTrue(now.fill.isDone)
+    }
+
+    @Test
+    fun `double files that come later are found too, and the ones from before are not compared once more`() {
+        listOf("a.jpg", "b.jpg").forEach { file(it) }
+        open(isCleaning = true)
+        assertEquals(1, wait { it.twins != null }.twins?.size)
+        listOf("c.mp4", "d.mp4").forEach { name -> download.resolve(name).writeBytes(ByteArray(300_000) { 2 }) }
+        desk.filling.again()
+        val filled = wait { it.twins?.size == 2 }
+        assertEquals(listOf(300_000L, 200_000L), filled.twins?.map { it.waste })
+        assertEquals(4, filled.compared.size)
     }
 
     @Test
@@ -166,8 +177,7 @@ class FillingTest : OnDesk() {
         file("mine (1).apk", old + 1)
         file("other.apk", old, fill = 2)
         installed.apks += listOf("mine.apk", "mine (1).apk")
-        open()
-        desk.filling.turn(FillLine.Free)
+        open(isCleaning = true)
         val filled = wait { it.twins != null }
         val installers = filled.fill.spare.getValue(Spare.INSTALLERS)
         assertEquals(setOf("mine.apk", "mine (1).apk"), installers.map { it.file.name }.toSet())
@@ -209,8 +219,8 @@ class FillingTest : OnDesk() {
     @Test
     fun `after the cache is cleared it says how much came free`() {
         open()
-        desk.filling.clearing()
-        desk.filling.cleared()
+        desk.clearing.begin()
+        desk.clearing.end()
         assertNotNull(until { it.notice is Notice.Freed }.notice)
     }
 
@@ -235,7 +245,7 @@ class FillingTest : OnDesk() {
     fun `opened again, the last count is there at once`() {
         file("a.mp4")
         open()
-        desk.filling.turn(FillLine.Free)
+        desk.filling.turn(FillLine.Huge)
         desk.filling.leave()
         desk.filling.open()
         val first = checkNotNull(desk.filling.state.value)

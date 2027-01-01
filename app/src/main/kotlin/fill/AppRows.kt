@@ -16,14 +16,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
-import com.cleanzip.app.desk.Filled
 import com.cleanzip.app.files.AppUse
 import com.cleanzip.app.opening.AppIcon
 import com.cleanzip.app.opening.iconOf
+import com.cleanzip.app.ui.BIG_TEXT
+import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.PlainIcon
 import com.cleanzip.app.ui.SideButton
+import com.cleanzip.app.ui.SoftButton
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.sizeText
@@ -32,17 +35,24 @@ import com.cleanzip.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+class AppActions(
+    /** To the page of this app in Android. */
+    val onApp: (String) -> Unit = {},
+    /** Android asks the person, and removes it. */
+    val onRemove: (String) -> Unit = {},
+    /** To the page of Android where the person allows to see how big each app is. */
+    val onAllow: () -> Unit = {},
+)
+
 /** The apps by their size. Before the person allowed to see it, the offer to do so. */
 internal fun LazyListScope.apps(
-    filled: Filled,
-    actions: FillActions,
+    apps: List<AppUse>?,
+    actions: AppActions,
 ) {
-    val apps = filled.apps
-    if (apps == null) {
-        item("allow apps") { Allow(actions.onAllowApps, Modifier.animateItem()) }
-        return
+    if (apps == null || apps.any { it.size == null }) {
+        item("allow apps") { Allow(actions.onAllow, Modifier.animateItem()) }
     }
-    items(apps, key = { "app ${it.id}" }) { AppRow(it, actions.onApp, Modifier.animateItem()) }
+    items(apps.orEmpty(), key = { "app ${it.id}" }) { AppRow(it, actions, Modifier.animateItem()) }
 }
 
 @Composable
@@ -64,7 +74,7 @@ private fun Allow(
 @Composable
 private fun AppRow(
     app: AppUse,
-    onPress: (String) -> Unit,
+    actions: AppActions,
     modifier: Modifier,
 ) {
     val context = LocalContext.current
@@ -74,10 +84,25 @@ private fun AppRow(
     ThingRow(
         { icon?.let { AppIcon(it) } ?: PlainIcon(R.drawable.ic_android, KindColors.app) },
         app.name,
-        stringResource(R.string.app_sizes, sizeText(app.size), sizeText(app.cache)),
+        app.size?.let { stringResource(R.string.app_sizes, sizeText(it), sizeText(app.cache)) },
         modifier
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .lineBelow()
-            .clickable { onPress(app.id) },
+            .clickable { actions.onApp(app.id) },
+        end =
+            if (app.canGo) {
+                {
+                    val remove = stringResource(R.string.remove_app)
+                    val press = { actions.onRemove(app.id) }
+                    // Big letters need the room for the size
+                    if (LocalDensity.current.fontScale >= BIG_TEXT) {
+                        IconAction(R.drawable.ic_delete, remove, onClick = press)
+                    } else {
+                        SoftButton(remove, press, Modifier.padding(end = Space.l))
+                    }
+                }
+            } else {
+                null
+            },
     )
 }

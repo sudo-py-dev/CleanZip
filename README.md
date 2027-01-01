@@ -35,6 +35,7 @@ What comes next is in [PLAN.md](PLAN.md).
 
 ## What it does now
 
+- **Begins with what you need:** a search, your newest files as pictures, a tile for each kind of file, your favorite folders, and how much you can free.
 - **Opens** RAR, ZIP, 7z, TAR, GZ, XZ, BZ2, ZST, ISO, DEB, RPM and CPIO, also locked and split ones, and files that are an archive under another name, such as Notes.skill. A touch opens an archive like a folder, with its size now and when extracted.
 - **Shows your files.** Photos and videos as small previews, other files with the icon and color of their kind.
 - **Opens a file inside an archive** with a touch, without extracting the rest. You choose which app opens which files.
@@ -49,7 +50,8 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Reads Word, Excel and PowerPoint:** DOCX, XLSX, PPTX, OpenDocument, RTF, and the old DOC, XLS and PPT (of an old DOC and PPT only the text), with search, copying, dark paper and printing. The files are never changed, nothing in them runs, and nothing is loaded from the internet. The readers are written for this app and are in `office/`.
 - **Reads and writes text:** notes, code, JSON, XML, CSV, logs, Markdown and HTML, with colors, line numbers, undo and search, also inside a ZIP or 7z. Markdown and HTML have a clean page to read. A file changes only when you press Save.
 - **Shows what fills the phone:** how much each kind takes, the biggest files, and double files, compared byte by byte. One of each always stays.
-- **Makes room:** the cache of all apps, the bin, installers you do not need any more, empty folders, broken downloads and old files.
+- **Cleans the phone:** a card for each thing that can go, and you decide one by one: the cache of all apps, the bin, double files, installers you do not need any more, empty folders, broken downloads and old files.
+- **Shows all your apps,** the biggest first, with a button to remove one.
 - **Changes archives.** Adds and deletes files in a ZIP, 7z or TAR, and checks the new archive before it takes the place of the old one.
 - **Has the tools.** Test, convert, rename, info, repair a broken ZIP, search, sort, delete, favorite folders, history and a benchmark that draws the print of your phone.
 - **Shows what it does.** Hold a file and the bar opens. It becomes a ring that fills while your files come out.
@@ -76,6 +78,7 @@ Your files never leave your phone. CleanFolder uses the internet for one thing: 
 | Permission | Why |
 |---|---|
 | All files | To show your folders, and to put files beside their archive |
+| Remove apps | For the button Remove beside an app. Android asks you each time |
 | Notifications | To show long work with a Stop button. It works without it too |
 | Finger or face | To open a saved password. Android does the check, the app never sees your finger or face |
 | Internet, install updates | To look for a new version on GitHub and give it to Android, which asks you. Not in the version for Google Play |

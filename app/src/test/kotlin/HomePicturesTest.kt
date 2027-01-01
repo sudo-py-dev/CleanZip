@@ -1,0 +1,127 @@
+package com.cleanzip.app
+
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.res.stringResource
+import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.desk.Home
+import com.cleanzip.app.desk.Notice
+import com.cleanzip.app.files.Group
+import com.cleanzip.app.files.Item
+import com.cleanzip.app.files.Kind
+import com.cleanzip.app.files.Sight
+import com.cleanzip.app.files.Space
+import com.cleanzip.app.folders.FoldersActions
+import com.cleanzip.app.folders.FoldersScreen
+import com.cleanzip.app.folders.Side
+import com.cleanzip.app.folders.SideActions
+import com.cleanzip.app.folders.Storage
+import com.cleanzip.app.folders.Way
+import com.cleanzip.app.folders.WithSide
+import com.cleanzip.app.home.Around
+import com.cleanzip.app.home.HomeActions
+import com.cleanzip.app.home.HomeScreen
+import com.cleanzip.app.opening.Face
+import com.cleanzip.app.opening.Faces
+import com.cleanzip.app.opening.LocalFaces
+import com.cleanzip.app.ui.Look
+import com.cleanzip.app.ui.Pictures
+import org.junit.Test
+import java.io.File
+
+/** The main screen, and the lists of all files of one kind. */
+class HomePicturesTest(
+    look: Look,
+) : Pictures(look) {
+    private val faces =
+        object : Faces {
+            override fun known(
+                name: String,
+                file: File,
+            ) = null
+
+            override suspend fun find(
+                name: String,
+                file: File,
+                isBig: Boolean,
+            ) = when (Kind.of(name)) {
+                Kind.PICTURE, Kind.MOVIE -> Face(Scene.opened.pictures[name.length % 4].picture, true)
+                else -> null
+            }
+        }
+    private val recent = Scene.items.drop(2).reversed()
+    private val sizes =
+        mapOf(
+            Group.PICTURES to 96_000_000_000,
+            Group.MOVIES to 168_000_000_000,
+            Group.MUSIC to 21_000_000_000,
+            Group.DOCUMENTS to 3_200_000_000,
+            Group.ARCHIVES to 14_600_000_000,
+        )
+    private val home = Home(Sight(sizes, 9_400_000_000, recent), 9_100_000_000, 124, 38_000_000_000)
+
+    @Composable
+    private fun around(hasMore: Boolean = true): Around {
+        val space = Space(422_000_000_000, 478_000_000_000)
+        val card = Space(9_000_000_000, 64_000_000_000)
+        val phone = Storage(Scene.download, stringResource(R.string.phone), false, space)
+        if (!hasMore) return Around(listOf(phone))
+        return Around(
+            listOf(phone, Storage(Scene.download, stringResource(R.string.memory_card), true, card)),
+            listOf(Scene.download.resolve("Work") to Way("Work", "", above = Scene.way.path)),
+            1_200_000_000,
+        )
+    }
+
+    private fun draw(
+        name: String,
+        home: Home,
+        notice: Notice? = null,
+        hasMore: Boolean = true,
+    ) = draw(name) {
+        CompositionLocalProvider(LocalFaces provides faces) {
+            HomeScreen(home, around(hasMore), notice, HomeActions())
+        }
+    }
+
+    @Test fun home() = draw("home", home)
+
+    @Test fun first() = draw("home-first", Home(), hasMore = false)
+
+    @Test fun empty() = draw("home-empty", Home(Sight(), apps = 3), Notice.NoApp, hasMore = false)
+
+    @Test fun side() =
+        draw("home-side") {
+            val side = Side(around().storages, "3 items \u00B7 1.2 GB", "56 GB free")
+            WithSide(rememberDrawerState(DrawerValue.Open), side, SideActions(onUp = null, onTop = null)) {
+                HomeScreen(home, around(), null, HomeActions())
+            }
+        }
+
+    private fun group(
+        name: String,
+        group: Group,
+        items: List<Item>,
+        picked: Set<File>? = null,
+    ) = draw(name) {
+        val way = Way(stringResource(if (group == Group.PICTURES) R.string.photos else R.string.documents), "")
+        val state = DeskState(items = items, group = group, picked = picked)
+        CompositionLocalProvider(LocalFaces provides faces) { FoldersScreen(way, state, FoldersActions(onBack = {})) }
+    }
+
+    private val photos =
+        List(17) {
+            val month = 1_798_000_000_000 - it / 7 * 2_700_000_000L
+            Item(Scene.download.resolve("IMG_${"1".repeat(it % 5)}$it.jpg"), Kind.PICTURE, 4_200_000, month)
+        }
+
+    @Test fun photos() = group("group-photos", Group.PICTURES, photos)
+
+    @Test fun picked() = group("group-picked", Group.PICTURES, photos, setOf(photos[1].file, photos[8].file))
+
+    @Test fun documents() = group("group-documents", Group.DOCUMENTS, Scene.items.filter { it.kind == Kind.PDF })
+
+    @Test fun none() = group("group-none", Group.DOCUMENTS, emptyList())
+}

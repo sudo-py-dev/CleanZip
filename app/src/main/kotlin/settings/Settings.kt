@@ -7,8 +7,6 @@ import com.cleanzip.app.ui.theme.Appearance
 
 enum class ExtractTo { BESIDE, SAME, ASK }
 
-enum class FirstFolder { PHONE, DOWNLOAD, LAST }
-
 /** How archives are extracted when nobody says something else. */
 data class Extracting(
     val to: ExtractTo = ExtractTo.BESIDE,
@@ -27,7 +25,6 @@ data class Listing(
     val look: Look = Look(),
     val hasDates: Boolean = true,
     val hasSizes: Boolean = true,
-    val first: FirstFolder = FirstFolder.DOWNLOAD,
     /** The last folders and archives are in the side menu. */
     val hasHistory: Boolean = true,
 )

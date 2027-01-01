@@ -16,11 +16,6 @@ class History(
 
     fun add(place: File) = keep((listOf(place) + (now.value - place)).take(MOST))
 
-    /** The folder of the last visit. */
-    var last: File?
-        get() = saved.getString(LAST, null)?.let(::File)
-        set(folder) = saved.edit { putString(LAST, folder?.path) } // why: it is the store itself
-
     fun clear() = keep(emptyList())
 
     private fun keep(places: List<File>) {
@@ -37,7 +32,6 @@ class History(
             .map(::File)
 
     private companion object {
-        const val LAST = "last"
         const val PLACES = "places"
         const val MOST = 20
     }

@@ -62,6 +62,10 @@ abstract class OnDesk {
                 page: Int,
             ) = all.set(file, page)
         }
+    protected val keptHome =
+        object : KeptHome {
+            override var home: Home? = null // why: it is the store
+        }
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
@@ -78,6 +82,7 @@ abstract class OnDesk {
             scope,
             Dispatchers.IO,
             { archive, password -> kept += archive.name to password },
+            keptHome = keptHome,
             installed = installed,
             pdfs = { file, password -> pdfOf(file, password) },
             marks = marks,
@@ -110,9 +115,12 @@ abstract class OnDesk {
 /** The apps on the phone, and if the person allowed to see their size. */
 class SomeApps : Installed {
     var uses: List<AppUse>? = null // why: a test allows it later
+    var names = emptyList<String>() // why: a test has some
     val apks = HashSet<String>()
 
     override fun has(apk: File) = apk.name in apks
 
     override fun sizes() = uses
+
+    override fun apps() = uses ?: names.map { AppUse(it, it) }
 }

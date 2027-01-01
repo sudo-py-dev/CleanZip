@@ -11,7 +11,7 @@ import com.cleanzip.app.ui.Tick
 import com.cleanzip.app.ui.TicksDialog
 import com.cleanzip.app.ui.theme.Appearance
 
-internal enum class Asked { THEME, LANGUAGE, SORT, SHOWS, FIRST, FORMAT }
+internal enum class Asked { THEME, LANGUAGE, SORT, SHOWS, FORMAT }
 
 @Composable
 internal fun Question(
@@ -70,18 +70,6 @@ internal fun Question(
                 )
             TicksDialog(R.drawable.ic_list, stringResource(R.string.shows), ticks, onClose)
         }
-        Asked.FIRST -> {
-            val choices = FirstFolder.entries.map { it to stringResource(it.label) }
-            val choose = { first: FirstFolder -> change { it.copy(first = first) } }
-            ChoiceDialog(
-                R.drawable.ic_home,
-                stringResource(R.string.first_folder),
-                choices,
-                listing.first,
-                choose,
-                onClose,
-            )
-        }
         Asked.FORMAT -> {
             val choices = Format.entries.map { it to it.title }
             val choose = { format: Format -> actions.onChange { it.copy(format = format) } }
@@ -118,15 +106,6 @@ internal val SortBy.label
             SortBy.NEWEST -> R.string.by_newest
             SortBy.BIGGEST -> R.string.by_biggest
             SortBy.KIND -> R.string.by_kind
-        }
-
-@get:StringRes
-internal val FirstFolder.label
-    get() =
-        when (this) {
-            FirstFolder.PHONE -> R.string.phone
-            FirstFolder.DOWNLOAD -> R.string.download_folder
-            FirstFolder.LAST -> R.string.last_folder
         }
 
 @get:StringRes

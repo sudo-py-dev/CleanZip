@@ -5,10 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -31,8 +29,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-internal enum class Screen { FOLDERS, EXTRACT, COMPRESS, CONVERT, JOBS, BENCHMARK, SETTINGS, HELP, BIN, NAMES, FILL }
-
 private const val COMING = "coming"
 private const val SEARCH = "search"
 private const val VIEW = "view"
@@ -40,20 +36,24 @@ private const val WRITE = "write"
 private const val READ = "read"
 private const val STUDY = "study"
 
+/** All that is behind the main screen and the folders. */
+private const val DEEP = 2
+
 /** Goes from one screen to the other, and brings each press to the desk. */
 @Composable
 internal fun Screens(desk: Desk) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     val state by desk.state.collectAsStateWithLifecycle()
-    var screen by rememberSaveable { mutableStateOf(Screen.FOLDERS) } // why: Compose keeps it over a turn
+    val track = rememberTrack()
+    val screen = track.now
     val askForNotes = rememberNoteQuestion()
     val jump by app.jump.collectAsStateWithLifecycle()
     LaunchedEffect(jump) {
         when (jump ?: return@LaunchedEffect) {
-            Jumps.OPEN -> desk.home().also { screen = Screen.FOLDERS }
-            Jumps.COMPRESS -> desk.compressing.begin().also { screen = Screen.FOLDERS }
-            Jumps.JOBS -> screen = Screen.JOBS
+            Jumps.OPEN -> desk.start().also { track.toFolders(null) }
+            Jumps.COMPRESS -> desk.compressing.begin().also { track.toFolders(null) }
+            Jumps.JOBS -> track.go(Screen.JOBS)
         }
         desk.finding.leave()
         desk.showing.leave()
@@ -64,14 +64,15 @@ internal fun Screens(desk: Desk) {
         app.jump.value = null
     }
     val live = remember { Live() }
-    val toFolders = { screen = Screen.FOLDERS }
+    val toFolders = { track.toFolders() }
+    val back = track::back
     TakeLink(desk) {
         desk.showing.leave()
         desk.writing.leave()
         desk.reading.leave()
         desk.studying.leave()
         desk.filling.leave()
-        toFolders()
+        track.toFolders(null)
     }
     val picked = state.picked.orEmpty()
     // After Android closed the app nothing is chosen any more
@@ -91,14 +92,19 @@ internal fun Screens(desk: Desk) {
             written != null -> WRITE
             read != null -> READ
             study != null -> STUDY
-            screen == Screen.FOLDERS && found != null -> SEARCH
+            found != null && (screen == Screen.HOME || screen == Screen.FOLDERS) -> SEARCH
             else -> screen.name
         }
     // Who comes back finds the list where it was
     val places = rememberSaveableStateHolder()
     LaunchedEffect(found == null) { if (found == null) places.removeState(SEARCH) }
-    LaunchedEffect(stage) { if (stage == Screen.FOLDERS.name) places.removeState(Screen.FILL.name) }
-    Stage(stage, if (stage == Screen.FOLDERS.name) 0 else 1, home = Screen.FOLDERS.name) {
+    LaunchedEffect(stage) {
+        if (!track.isOn(Screen.FILL)) places.removeState(Screen.FILL.name)
+        if (!track.isOn(Screen.CLEAN)) places.removeState(Screen.CLEAN.name)
+    }
+    val depth = listOf(Screen.HOME.name, Screen.FOLDERS.name).indexOf(stage).let { if (it < 0) DEEP else it }
+    val hasMenu = stage == Screen.HOME.name || (stage == Screen.FOLDERS.name && state.group == null)
+    Stage(stage, depth, hasMenu) {
         when {
             coming != null -> ComingScreen(coming, desk.visiting::stop)
             shown != null -> shown?.let { ViewPart(desk, it, state.notice, toFolders) }
@@ -107,13 +113,13 @@ internal fun Screens(desk: Desk) {
             study != null -> study?.let { OfficePart(desk, it, state.notice) }
             screen == Screen.JOBS -> {
                 SideEffect { Place.screen = "jobs" }
-                BackHandler(onBack = toFolders)
+                BackHandler(onBack = back)
                 val actions =
                     JobsActions(
                         onOpen = { desk.showMade(it).also { toFolders() } },
                         onStop = { desk.jobs.stop(it.id) },
                         onClear = desk.jobs::forgetEnded,
-                        onBack = toFolders,
+                        onBack = back,
                     )
                 JobsScreen(state.jobs, actions)
             }
@@ -130,26 +136,30 @@ internal fun Screens(desk: Desk) {
                 }, rememberDraft(stuff, settings.format))
             }
             screen == Screen.NAMES && picked.isNotEmpty() -> NamesPart(desk, picked, toFolders)
-            screen == Screen.EXTRACT -> ExtractPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-            screen == Screen.CONVERT -> ConvertPart(desk, state, toFolders) { toFolders().also { askForNotes() } }
-            screen == Screen.BIN ->
-                // Who came from what fills the phone goes back there
-                BinPart(desk, state.notice) {
-                    screen = if (desk.filling.state.value == null) Screen.FOLDERS else Screen.FILL
-                }
-            screen == Screen.FILL ->
-                places.SaveableStateProvider(stage) {
-                    FillPart(desk, state.notice, { screen = Screen.BIN }, toFolders)
-                }
-            screen == Screen.BENCHMARK -> BenchmarkPart(desk, toFolders)
+            screen == Screen.EXTRACT -> ExtractPart(desk, state, back) { toFolders().also { askForNotes() } }
+            screen == Screen.CONVERT -> ConvertPart(desk, state, back) { toFolders().also { askForNotes() } }
+            screen == Screen.BIN -> BinPart(desk, state.notice, back)
+            screen == Screen.APPS -> AppsPart(desk, back)
+            screen == Screen.FILL || screen == Screen.CLEAN ->
+                places.SaveableStateProvider(stage) { FillPart(desk, state.notice, track) }
+            screen == Screen.BENCHMARK -> BenchmarkPart(desk, back)
             screen == Screen.SETTINGS || screen == Screen.HELP -> {
                 // Another order, or hidden files: the list is read again
-                val leave = { toFolders().also { desk.refresh() } }
+                val leave = { back().also { desk.refresh() } }
                 if (screen == Screen.HELP) HelpPart(leave) else SettingsPart(leave)
             }
-            found != null -> found?.let { places.SaveableStateProvider(SEARCH) { SearchPart(desk, it, state.notice) } }
+            found != null ->
+                found?.let {
+                    places.SaveableStateProvider(
+                        SEARCH,
+                    ) { SearchPart(desk, it, state.notice) { track.toFolders(null) } }
+                }
+            screen == Screen.FOLDERS ->
+                places.SaveableStateProvider(
+                    stage,
+                ) { Files(desk, state, askForNotes, live, track) }
             else -> {
-                places.SaveableStateProvider(stage) { Files(desk, state, askForNotes, live) { screen = it } }
+                places.SaveableStateProvider(stage) { HomePart(desk, state, track) }
                 if (state.question == null) {
                     UpdateNotice { if (!context.browse(it)) desk.say(Notice.NoApp) }
                 }

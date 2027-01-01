@@ -18,8 +18,6 @@ class Folders(
     /** A folder that holds only an archive from another app. */
     val isGuest: (File?) -> Boolean = { false },
     private val look: () -> Look = { Look() },
-    /** Where the app begins. Null, or a folder that is gone: at [start]. */
-    private val first: () -> File? = { null },
     /** The inner storage first, then memory cards. */
     val storages: () -> List<File>,
 ) {
@@ -38,13 +36,11 @@ class Folders(
     /** From one storage to the list of all, too, when there are more. */
     fun canGoUp(folder: File?) = folder != null && (parentOf(folder) != null || storages().size > 1)
 
+    /** Where a person lands who chose no folder. */
     fun start(): File? {
         val main = storages().firstOrNull() ?: return null
         return main.resolve("Download").takeIf { it.isDirectory } ?: main
     }
-
-    /** What the app shows first. */
-    fun home(): File? = first()?.takeIf { it.isDirectory } ?: start()
 
     /** Where the files of [archive] go. One from another app has nothing beside it. */
     fun besides(archive: File): File? = archive.parentFile?.let { if (isGuest(it)) start() else it }

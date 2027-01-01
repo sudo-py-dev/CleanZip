@@ -34,6 +34,7 @@ internal enum class Can(
         R.string.old_downloads_about,
     ),
     OLD(Spare.OLD, R.drawable.ic_clock_old, KindColors.movie, R.string.old_files, R.string.old_files_about),
+    HUGE(FillLine.Huge, null, R.drawable.ic_top, KindColors.pdf, R.string.big_files, R.string.big_files_about),
     ;
 
     constructor(spare: Spare, icon: Int, color: Color, title: Int, about: Int) :

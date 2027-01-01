@@ -10,7 +10,10 @@
 - A text inside a ZIP or 7z can be changed right there.
 - Hebrew texts from before Unicode are read right, and stay as they were when you save.
 - Files such as Notes.skill open as an archive too: the first bytes of a file decide, not only its name. Also new: DEB, RPM, CPIO, CB7, CBT, GEM and CRATE.
-- What fills the phone now says how much you can free, with a button for each thing: the cache of all apps, the bin, double files, installers of apps that you have already, and leftovers such as empty folders and broken downloads. Old downloads and old big files are there too, and you decide one by one.
+- A new main screen: search on top, your newest files as pictures, a tile for each kind of file, your favorite folders, the phone and its card. The setting for the first folder is gone.
+- Photos and videos from everywhere as a wall of pictures, a part for each month. Hold one to choose it.
+- Clean phone: a card with its size and its own button for each thing that can go: the cache of all apps, the bin, double files, installers of apps that you have already, and leftovers such as empty folders and broken downloads. Old downloads and old big files are there too, and you decide one by one.
+- All your apps on one page, the biggest first, with a button to remove one. Android asks you before.
 - If you want, you also see how big each app and its cache is. Android asks you to allow that first.
 - PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.
 - In a PDF: come closer with two fingers, dark paper, print, links, passwords, and one page as a picture. Search and copy text on Android 15, and on Android 12 to 14 with the newest updates. It goes on where you stopped.

@@ -88,7 +88,6 @@ private fun Files(
     ask: (Asked) -> () -> Unit,
 ) {
     val sort = stringResource(listing.look.sort.label)
-    val first = stringResource(listing.first.label)
     val shown =
         listOfNotNull(
             stringResource(R.string.dates).takeIf { listing.hasDates },
@@ -97,7 +96,6 @@ private fun Files(
         ).joinToString().ifEmpty { stringResource(R.string.only_names) }
     PressRow(R.drawable.ic_sort, stringResource(R.string.sort_files), value = sort, onClick = ask(Asked.SORT))
     PressRow(R.drawable.ic_list, stringResource(R.string.shows), value = shown, onClick = ask(Asked.SHOWS))
-    PressRow(R.drawable.ic_home, stringResource(R.string.first_folder), value = first, onClick = ask(Asked.FIRST))
 }
 
 @Composable

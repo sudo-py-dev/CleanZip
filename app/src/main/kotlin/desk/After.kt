@@ -41,6 +41,6 @@ internal class After(
             }
         }
         if (archive != null) opening.letGo(archive)
-        shelf.read(now.value.folder)
+        shelf.again()
     }
 }

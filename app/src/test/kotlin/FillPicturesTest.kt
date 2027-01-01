@@ -15,6 +15,9 @@ import com.cleanzip.app.files.Space
 import com.cleanzip.app.files.Spare
 import com.cleanzip.app.files.Stuffing
 import com.cleanzip.app.files.Twins
+import com.cleanzip.app.fill.AppActions
+import com.cleanzip.app.fill.AppsScreen
+import com.cleanzip.app.fill.CleanScreen
 import com.cleanzip.app.fill.FillActions
 import com.cleanzip.app.fill.FillScreen
 import com.cleanzip.app.ui.Look
@@ -69,8 +72,8 @@ class FillPicturesTest(
         )
     private val apps =
         listOf(
-            AppUse("a", "Messages and photos of the family", 6_200_000_000, 2_100_000_000),
-            AppUse("b", "Music", 3_900_000_000, 1_200_000_000),
+            AppUse("a", "Messages and photos of the family", 6_200_000_000, 2_100_000_000, canGo = true),
+            AppUse("b", "Music", 3_900_000_000, 1_200_000_000, canGo = true),
             AppUse("c", "Maps", 1_100_000_000, 90_000_000),
         )
     private val twins =
@@ -88,18 +91,27 @@ class FillPicturesTest(
 
     @Test fun closed() = draw("fill", closed)
 
-    @Test fun free() = draw("fill-free", closed.copy(open = FillLine.Free, twins = twins, apps = apps))
+    private fun clean(
+        name: String,
+        filled: Filled,
+        notice: Notice? = null,
+    ) = draw(name) { CleanScreen(filled, notice, FillActions(onCache = {})) }
 
-    @Test fun leftovers() = draw("fill-leftovers", closed.copy(open = FillLine.Can(Spare.LEFTOVERS), twins = twins))
+    @Test fun clean() = clean("clean", closed.copy(twins = twins, apps = apps))
+
+    @Test fun cleanCounting() = clean("clean-counting", Filled(Fill(phone, Space(1, 2), 12_500), listOf(phone)))
+
+    @Test fun leftovers() = clean("clean-leftovers", closed.copy(open = FillLine.Can(Spare.LEFTOVERS), twins = twins))
+
+    @Test fun allApps() = draw("apps") { AppsScreen(apps, AppActions()) {} }
+
+    @Test fun hiddenApps() = draw("apps-allow") { AppsScreen(apps.map { it.copy(size = null) }, AppActions()) {} }
 
     @Test fun apps() = draw("fill-apps", closed.copy(open = FillLine.Apps, apps = apps))
 
     @Test fun allow() = draw("fill-allow", closed.copy(open = FillLine.Apps))
 
-    @Test fun freed() =
-        draw(
-            "fill-freed",
-        ) { FillScreen(closed, Notice.Freed(3_390_000_000), FillActions(onCache = {})) }
+    @Test fun freed() = clean("clean-freed", closed.copy(twins = twins), Notice.Freed(3_390_000_000))
 
     @Test fun open() =
         draw(
@@ -116,9 +128,9 @@ class FillPicturesTest(
             ),
         )
 
-    @Test fun comparing() = draw("fill-comparing", doubles.copy(part = 0.4f))
+    @Test fun comparing() = clean("clean-comparing", doubles.copy(part = 0.4f))
 
-    @Test fun doubles() = draw("fill-doubles", doubles.copy(twins = twins, chosen = setOf(twins[0].items[1].file)))
+    @Test fun doubles() = clean("clean-doubles", doubles.copy(twins = twins, chosen = setOf(twins[0].items[1].file)))
 
     @Test fun question() =
         draw("fill-question") {

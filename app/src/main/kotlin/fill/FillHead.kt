@@ -64,7 +64,15 @@ internal fun FillHead(
             onStorage,
         )
     }
-    val space = filled.fill.space ?: return@Column
+    FullBar(filled, shares)
+}
+
+@Composable
+internal fun FullBar(
+    filled: Filled,
+    shares: List<Share>,
+) {
+    val space = filled.fill.space ?: return
     FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
         Text(usedText(space), style = MaterialTheme.typography.titleMedium)
         val free = stringResource(R.string.is_free, sizeText(space.all - space.used))

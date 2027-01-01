@@ -23,17 +23,23 @@ internal fun SearchPart(
     desk: Desk,
     found: Found,
     notice: Notice?,
+    /** What was found is shown in its folder. */
+    onFolder: () -> Unit,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     val finding = desk.finding
     SideEffect { Place.screen = "search" }
     BackHandler(onBack = finding::leave)
+    val show = {
+        finding.leave()
+        onFolder()
+    }
     val actions =
         SearchActions(finding::type, finding::everywhere, { item ->
             when {
-                item.isFolder -> desk.go(item.file).also { finding.leave() }
-                item.kind == Kind.ARCHIVE -> desk.show(item.file).also { finding.leave() }
+                item.isFolder -> desk.go(item.file).also { show() }
+                item.kind == Kind.ARCHIVE -> desk.show(item.file).also { show() }
                 else -> app.open(context, item, found.items, canChange = true)
             }
         }, finding::leave)

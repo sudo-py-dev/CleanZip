@@ -28,7 +28,7 @@ class Visiting internal constructor(
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val onCame: (File, String?) -> Unit,
-    private val onLeft: (File?) -> Unit,
+    private val onLeft: () -> Unit,
 ) {
     private var bringing: Coroutine? = null // why: a newer archive makes the one before it useless
 
@@ -91,8 +91,8 @@ class Visiting internal constructor(
             return onCame(archive, password)
         }
         val start = folders.start()
-        now.update { it.copy(folder = start, items = null) }
-        onLeft(start)
+        now.update { it.copy(folder = start, items = null, group = null) }
+        onLeft()
     }
 
     /** True when files of a lent archive are out. From now on they are the guests. */

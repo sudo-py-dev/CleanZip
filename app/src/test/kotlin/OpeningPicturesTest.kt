@@ -56,6 +56,7 @@ class OpeningPicturesTest(
             override suspend fun find(
                 name: String,
                 file: File,
+                isBig: Boolean,
             ) = known(name, file)
         }
 

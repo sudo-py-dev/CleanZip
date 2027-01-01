@@ -27,14 +27,14 @@ internal fun questionActions(
 ): QuestionActions {
     val context = LocalContext.current
     val passwords = (context.applicationContext as CleanFolderApp).passwords
-    val useSaved = rememberUnlock { archive?.let { passwords.open(it.name) }?.let { desk.unlock(it) } }
+    val useSaved = rememberUnlock { archive?.let { passwords.open(it.name) }?.let { desk.answering.unlock(it) } }
     return QuestionActions(
-        desk::unlock,
+        desk.answering::unlock,
         if (archive != null && passwords.has(archive)) useSaved else null,
         context.hasLock,
-        desk::allowHuge,
+        desk.answering::allowHuge,
         { desk.jobs.stopAsking() },
-        desk::leaveQuestion,
+        desk.answering::leaveQuestion,
     )
 }
 

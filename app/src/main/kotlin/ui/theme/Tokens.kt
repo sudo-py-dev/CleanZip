@@ -78,6 +78,14 @@ object Size {
     /** What is in the chosen cell of a table. More than this moves. */
     val cellLine = 112.dp
 
+    /** A new file on the main screen, and a picture in the wall of them. */
+    val recentWide = 136.dp
+    val recentHigh = 104.dp
+    val wallMin = 104.dp
+
+    /** On a card of Clean phone. */
+    val face = 56.dp
+
     val contentMax = 640.dp
     val side = 312.dp
     val menu = 232.dp

@@ -3,21 +3,19 @@ package com.cleanzip.app.desk
 import com.cleanzip.app.files.Fill
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Installed
+import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Spare
 import com.cleanzip.app.files.Twins
 import com.cleanzip.app.files.fillOf
-import com.cleanzip.app.files.spaceOf
 import com.cleanzip.app.files.twinsOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import kotlinx.coroutines.Job as Coroutine
 
@@ -35,36 +33,47 @@ class Filling internal constructor(
     private var counting: Coroutine? = null // why: a newer count makes the one before useless
     private var comparing: Coroutine? = null // why: the same
     private var last: Filled? = null // why: the page is full at once when it is opened again
-    private var freeBefore = 0L // why: Android does not say how much it cleared
 
     /** Who comes back sees the last count at once, and it is counted again behind it. */
-    fun open() {
+    fun open(isCleaning: Boolean = false) {
         now.update { it.rested() }
         if (shown.value == null) shown.value = last?.takeIf { it.storages == folders.storages() }
-        if (shown.value != null) again() else folders.storages().firstOrNull()?.let(::show)
+        if (shown.value == null) {
+            shown.value =
+                folders
+                    .storages()
+                    .firstOrNull()
+                    ?.let(::empty)
+                    ?.copy(isCleaning = isCleaning)
+            return again(isNew = true)
+        }
+        shown.update { if (it?.isCleaning == isCleaning) it else it?.copy(open = null, isCleaning = isCleaning) }
+        again()
     }
+
+    private fun empty(storage: File) = Filled(Fill(storage, space = null), folders.storages())
 
     /** From the start, as the first time. */
     fun show(storage: File) {
         comparing?.cancel()
-        shown.value = Filled(Fill(storage, space = null), folders.storages())
-        count(storage) { fill -> shown.update { it?.copy(fill = fill) } }
+        shown.update { empty(storage).copy(isCleaning = it?.isCleaning == true) }
+        again(isNew = true)
     }
 
     /** Something is different now: files were deleted, or the person allowed to see the apps. */
-    fun again() {
+    fun again(isNew: Boolean = false) {
         val storage = shown.value?.fill?.storage ?: return
+        if (isNew) return count(storage) { fill -> shown.update { it?.copy(fill = fill) } }
         scope.launch(io) { shown.update { it?.present() } }
         count(storage) {}
     }
 
-    private fun Filled.present(): Filled {
-        val there = twins?.map { all -> Twins(all.items.filter { it.file.exists() }) }?.filter { it.items.size > 1 }
-        return copy(
-            fill = fill.present(),
-            twins = there,
-            chosen = chosen.filterTo(HashSet()) { it.exists() },
-        )
+    /** The main screen counted the phone, so these pages begin with that. */
+    internal fun keep(fill: Fill): Filled {
+        val before = last?.present() ?: Filled(fill, folders.storages())
+        return before
+            .copy(fill = fill.withoutNeeded(), storages = folders.storages(), apps = installed.sizes())
+            .also { last = it }
     }
 
     private fun count(
@@ -92,40 +101,41 @@ class Filling internal constructor(
     fun leave() {
         counting?.cancel()
         comparing?.cancel()
-        last = shown.value?.takeIf { it.fill.isDone }?.copy(open = null, chosen = emptySet(), part = null)
+        val whole = shown.value?.takeIf { it.fill.isDone && it.isPhone }
+        if (whole != null) last = whole.copy(open = null, chosen = emptySet(), part = null, isCleaning = false)
         shown.value = null
     }
 
     /** One is open at a time. What was ticked in another one is forgotten, so nothing unseen is deleted. */
     fun turn(line: FillLine) {
         now.update { it.rested() }
-        shown.update { it?.copy(open = it.next(line), chosen = emptySet()) }
-        shown.value?.let(::compareIfOpen)
+        shown.update { it?.copy(open = line.takeIf { new -> new != it.open }, chosen = emptySet()) }
     }
-
-    /** A line in the free part closes to that part, and that part closes with all in it. */
-    private fun Filled.next(line: FillLine) =
-        when {
-            line == FillLine.Free && isFreeing -> null
-            line != open -> line
-            line is FillLine.InFree -> FillLine.Free
-            else -> null
-        }
 
     private fun compareIfOpen(filled: Filled) {
-        if (filled.isFreeing && filled.fill.isDone && filled.twins == null && filled.part == null) compare(filled.fill)
+        if (!filled.isCleaning || filled.part != null) return
+        // What was compared before is not read once more
+        if (filled.twins == null || filled.unknown.isNotEmpty()) compare(filled.unknown)
     }
 
-    private fun compare(fill: Fill) {
+    private fun compare(alike: List<List<Item>>) {
         shown.update { it?.copy(part = 0f) }
         comparing =
             scope.launch(io) {
-                val twins =
-                    twinsOf(fill.alike, { !isActive }) { part ->
+                val new =
+                    twinsOf(alike, { !isActive }) { part ->
                         if (isActive) shown.update { it?.copy(part = part) }
                     } ?: return@launch
-                shown.update { if (isActive) it?.copy(twins = twins, part = null) else it }
+                shown.update { if (isActive) it?.with(new, alike.flatten().toSet()) else it }
             }
+    }
+
+    private fun Filled.with(
+        new: List<Twins>,
+        items: Set<Item>,
+    ): Filled {
+        val old = twins.orEmpty().filter { same -> same.items.none { it in items } }
+        return copy(twins = (old + new).sortedByDescending { it.waste }, compared = compared + items, part = null)
     }
 
     fun chooseNone() = shown.update { it?.copy(chosen = emptySet()) }
@@ -159,32 +169,5 @@ class Filling internal constructor(
         picking.delete(items, canBeForGood = true, isSure = { filled.canGo(it) }, onEnd = ::again) {
             shown.update { it?.copy(chosen = emptySet()) }
         }
-    }
-
-    /** Android is asked to clear the cache of all apps. */
-    fun clearing() {
-        now.update { it.rested() }
-        freeBefore = freeNow()
-    }
-
-    /** It answered. The room is there a moment later. */
-    fun cleared() {
-        scope.launch {
-            delay(MOMENT)
-            val freed = withContext(io) { freeNow() } - freeBefore
-            now.update { it.copy(notice = Notice.Freed(freed.coerceAtLeast(0))) }
-            again()
-        }
-    }
-
-    private fun freeNow() =
-        folders
-            .storages()
-            .firstOrNull()
-            ?.let(::spaceOf)
-            ?.run { all - used } ?: 0
-
-    private companion object {
-        const val MOMENT = 1_000L
     }
 }

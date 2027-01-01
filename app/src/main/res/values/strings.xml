@@ -407,9 +407,6 @@
     <string name="sizes_of_files">Sizes</string>
     <string name="hidden_files">Hidden files</string>
     <string name="only_names">Only names</string>
-    <string name="first_folder">First folder</string>
-    <string name="download_folder">Download</string>
-    <string name="last_folder">The last one</string>
     <string name="extracting_page">Extracting</string>
     <string name="beside_archive">Beside the archive</string>
     <string name="same_folder">Always the same folder</string>
@@ -426,7 +423,7 @@
     <string name="help_add_about">Choose files and folders to make an archive of them. With an open archive, it adds files to it.</string>
     <string name="help_delete_about">Deletes what you chose, after a question. Files of the phone wait in the bin, in the side menu. Out of an archive they are gone at once.</string>
     <string name="help_more_about">Test, repair, convert, rename, send and info. Also jobs, benchmark and settings.</string>
-    <string name="help_menu_about">Phone and memory card, the bin, what fills the phone, your favorite folders, and where you were last.</string>
+    <string name="help_menu_about">The main screen, phone and memory card, the bin, Clean phone, what fills the phone, your favorite folders, and where you were last.</string>
     <plurals name="are_chosen">
         <item quantity="one">%1$d chosen</item>
         <item quantity="other">%1$d chosen</item>
@@ -546,7 +543,6 @@
     <string name="big_files_about">500 MB and more</string>
     <string name="double_files">Double files</string>
     <string name="can_free">You can free %1$s</string>
-    <string name="free_room">Free up space</string>
     <string name="free_about">Cache, bin, double files and more</string>
     <string name="cache">Cache of all apps</string>
     <string name="cache_about">Android asks once more</string>
@@ -650,5 +646,20 @@
     <plurals name="bin_or_gone">
         <item quantity="one">In the bin it waits for %1$d day, and takes room until then. Deleted for good, the room is free now, and there is no undo.</item>
         <item quantity="other">In the bin it waits for %1$d days, and takes room until then. Deleted for good, the room is free now, and there is no undo.</item>
+    </plurals>
+    <string name="search_all">Search all files</string>
+    <string name="recent">Recent</string>
+    <string name="see_all">See all</string>
+    <string name="downloads">Downloads</string>
+    <string name="apps">Apps</string>
+    <string name="clean_phone">Clean phone</string>
+    <string name="can_be_free">can be free again</string>
+    <string name="main_screen">Main screen</string>
+    <string name="remove_app">Remove</string>
+    <string name="nothing_here">There are no such files on your phone.</string>
+    <string name="no_recent">Your newest files come here.</string>
+    <plurals name="app_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
     </plurals>
 </resources>

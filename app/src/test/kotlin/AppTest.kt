@@ -93,10 +93,14 @@ class AppTest {
 
     @Before fun warmUp() = readOnePhotoFirst()
 
-    private fun begin(fill: (File) -> Unit) {
+    private fun begin(
+        isHome: Boolean = false,
+        fill: (File) -> Unit,
+    ) {
         fill(download)
         shadowOf(app).grantPermissions(READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE)
         compose.activityRule.scenario.recreate()
+        if (!isHome) press("Downloads")
     }
 
     /** The texts have signs that nobody sees, which hold a name together. */
@@ -116,6 +120,88 @@ class AppTest {
     private fun press(text: String) {
         shows(text)
         compose.onAllNodes(has(text)).onLast().performClick() // the button is under a title with the same word
+    }
+
+    private fun here() = (app as CleanFolderApp).desk.state.value
+
+    @Test
+    fun `the main screen leads to every photo, and Back leads to it again`() {
+        begin(isHome = true) {
+            it
+                .resolve("Deep")
+                .apply { mkdirs() }
+                .resolve("sea.jpg")
+                .writeBytes(ByteArray(9))
+        }
+        find("Photos")
+        shows("1 file")
+        assertEquals(
+            "sea.jpg",
+            here()
+                .items
+                ?.single()
+                ?.file
+                ?.name,
+        )
+        back()
+        shows("Clean phone")
+    }
+
+    @Test
+    fun `Back from a folder leads up only to where the main screen led, and then to it`() {
+        begin {
+            it
+                .resolve("Work")
+                .apply { mkdirs() }
+                .resolve("a.txt")
+                .writeText("x")
+        }
+        press("Work")
+        shows("a.txt")
+        back()
+        compose.waitUntil(10_000) { here().folder?.name == "Download" }
+        back()
+        shows("Clean phone")
+    }
+
+    @Test
+    fun `what was searched from the main screen is shown in its folder`() {
+        begin(isHome = true) {
+            it
+                .resolve("Work")
+                .apply { mkdirs() }
+                .resolve("Deep")
+                .mkdirs()
+        }
+        press("Search all files")
+        compose.onNode(hasSetTextAction()).performTextInput("Deep")
+        press("Deep")
+        compose.waitUntil(10_000) { here().folder?.name == "Deep" }
+        back()
+        shows("Clean phone")
+    }
+
+    @Test
+    fun `the main screen leads to Clean phone, the apps and the bin, and Back from each of them`() {
+        begin(isHome = true) { it.resolve("a.txt").writeText("x") }
+        listOf("Clean phone" to "can be free again", "Apps" to "Apps", "Bin" to "Bin").forEach { (name, sign) ->
+            shows("Recent")
+            find(name)
+            shows(sign)
+            compose.waitUntil(10_000) { compose.onAllNodes(has("Recent")).fetchSemanticsNodes().isEmpty() }
+            back()
+        }
+        shows("Recent")
+    }
+
+    /** For what can be below the edge of the screen. */
+    private fun find(text: String) {
+        shows(text)
+        compose
+            .onAllNodes(has(text))
+            .onFirst() // the menu on the side has the same words, out of sight
+            .performScrollTo()
+            .performClick()
     }
 
     @Test
@@ -402,7 +488,7 @@ class AppTest {
         press("Always for .txt files")
         compose
             .onAllNodes(has("Writer"))
-            .onLast()
+            .onFirst() // the menu on the side has the same words, out of sight
             .performScrollTo()
             .performClick()
         assertEquals("com.example.writer", opened().component?.packageName)
@@ -679,7 +765,7 @@ class AppTest {
         shows("Deep")
         touch("Menu")
         press("Add this folder") // the menu stays, and shows it
-        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
+        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.start() }
         compose.onNode(has("Deep")).performScrollTo().performClick()
         compose.waitUntil(10_000) {
             (app as CleanFolderApp)
@@ -814,9 +900,8 @@ class AppTest {
         val old = arrayOfNulls<File>(1)
         begin { old[0] = it.resolve("Old app").apply { mkdir() }.apply { setLastModified(1_000_000) } }
         touch("Menu")
-        press("What fills the phone")
-        press("Free up space")
-        press("Leftovers")
+        press("Clean phone")
+        find("Leftovers")
         press("Tick all")
         press("Delete 1")
         press("Delete for good")
@@ -892,7 +977,7 @@ class AppTest {
         press("Work")
         press("Trip.zip")
         shows("a.txt")
-        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
+        compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.start() }
         shows("Download")
         touch("Menu")
         press("Trip.zip")

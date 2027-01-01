@@ -27,6 +27,9 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- "Remove" beside an app. Android asks the person each time, and removes it itself -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <!-- To show the icon of the app that opens a file, and to let the person choose one. It is no permission -->
     <queries>
         <!-- Which apps are on the phone, to find their old installers and to show their size -->

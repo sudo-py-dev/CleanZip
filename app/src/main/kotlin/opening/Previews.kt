@@ -34,6 +34,7 @@ enum class Detail(
     val dots: Long,
 ) {
     SMALL(144, MOST_DOTS),
+    TILE(360, MOST_DOTS),
     SCREEN(1_440, MOST_DOTS),
 
     /** For who looks at it closely. */

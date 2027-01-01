@@ -27,6 +27,8 @@ data class Fill(
     val alike: List<List<Item>> = emptyList(),
     /** What can go. Known at the end. */
     val spare: Map<Spare, List<Item>> = emptyMap(),
+    /** For the main screen. Known at the end. */
+    val sight: Sight = Sight(),
     val isDone: Boolean = false,
 ) {
     /** What no app is shown: the apps, their data, and Android. Known at the end. */
@@ -74,6 +76,7 @@ private class Counter(
     private val huge = ArrayList<Item>()
     private val bySize = HashMap<Long, MutableList<Item>>()
     private val spare = SpareFinder(storage, System.currentTimeMillis())
+    private val seen = Seen(storage.toPath())
     private var files = 0 // why: it counts
     private var bin = 0L // why: the same
 
@@ -82,6 +85,7 @@ private class Counter(
         facts: BasicFileAttributes,
     ): FileVisitResult {
         spare.enter(path, facts.lastModifiedTime().toMillis())
+        seen.enter(path)
         return FileVisitResult.CONTINUE
     }
 
@@ -105,15 +109,17 @@ private class Counter(
         files++
         sums[kind.ordinal] += size
         val file = path.toFile()
-        spare.file(Item(file, Kind.of(name), size, facts.lastModifiedTime().toMillis()))
+        val item = Item(file, Kind.of(name), size, facts.lastModifiedTime().toMillis())
+        spare.file(item)
+        seen.file(item, kind)
         val best = biggest[kind.ordinal]
         val isBig = best.size < Fill.MOST || size > (best.peek()?.amount ?: 0)
         if (isBig || size >= Fill.WORTH) {
-            val item = Item(file, Kind.of(file), size, facts.lastModifiedTime().toMillis())
-            if (isBig) best += item
+            val sure = item.copy(kind = Kind.of(file))
+            if (isBig) best += sure
             if (best.size > Fill.MOST) best.poll()
-            if (size >= Fill.HUGE) huge += item
-            if (size >= Fill.WORTH) bySize.getOrPut(size) { ArrayList(1) } += item
+            if (size >= Fill.HUGE) huge += sure
+            if (size >= Fill.WORTH) bySize.getOrPut(size) { ArrayList(1) } += sure
         }
         if (files % STEP == 0) onStep(fill(isDone = false))
     }
@@ -130,6 +136,7 @@ private class Counter(
     ): FileVisitResult {
         if (problem != null) spare.touch()
         spare.leave()
+        seen.leave(path)
         return FileVisitResult.CONTINUE
     }
 
@@ -145,6 +152,7 @@ private class Counter(
             bin,
             if (isDone) bySize.values.filter { it.size > 1 } else emptyList(),
             if (isDone) spare.all() else emptyMap(),
+            if (isDone) seen.sight() else Sight(),
             isDone,
         )
     }

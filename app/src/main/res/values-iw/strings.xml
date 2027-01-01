@@ -426,9 +426,6 @@
     <string name="sizes_of_files">גדלים</string>
     <string name="hidden_files">קבצים מוסתרים</string>
     <string name="only_names">רק שמות</string>
-    <string name="first_folder">התיקייה הראשונה</string>
-    <string name="download_folder">הורדות</string>
-    <string name="last_folder">האחרונה</string>
     <string name="extracting_page">חילוץ</string>
     <string name="beside_archive">ליד הארכיון</string>
     <string name="same_folder">תמיד אותה תיקייה</string>
@@ -445,7 +442,7 @@
     <string name="help_add_about">סימון קבצים ותיקיות יוצר מהם ארכיון. כשארכיון פתוח, אפשר להוסיף לו קבצים.</string>
     <string name="help_delete_about">מוחק את מה שסימנת, אחרי שאלה. קבצים מהטלפון מחכים בפח, שבתפריט הצד. מתוך ארכיון הם נמחקים מיד.</string>
     <string name="help_more_about">בדיקה, תיקון, המרה, שינוי שם, שליחה ומידע. וגם עבודות, מבחן ביצועים והגדרות.</string>
-    <string name="help_menu_about">הטלפון וכרטיס הזיכרון, הפח, מה ממלא את הטלפון, התיקיות המועדפות, והמקומות האחרונים.</string>
+    <string name="help_menu_about">המסך הראשי, הטלפון וכרטיס הזיכרון, הפח, ניקוי הטלפון, מה תופס מקום, התיקיות המועדפות, והמקומות האחרונים.</string>
     <plurals name="are_chosen">
         <item quantity="one">אחד מסומן</item>
         <item quantity="two">שניים מסומנים</item>
@@ -583,7 +580,6 @@
     <string name="big_files_about">500 MB ומעלה</string>
     <string name="double_files">קבצים כפולים</string>
     <string name="can_free">אפשר לפנות %1$s</string>
-    <string name="free_room">פינוי מקום</string>
     <string name="free_about">מטמון, פח, קבצים כפולים ועוד</string>
     <string name="cache">המטמון של כל האפליקציות</string>
     <string name="cache_about">Android ישאל פעם נוספת</string>
@@ -690,5 +686,21 @@
         <item quantity="one">בפח זה ממתין יום אחד, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
         <item quantity="two">בפח זה ממתין יומיים, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
         <item quantity="other">בפח זה ממתין %1$d ימים, ועד אז תופס מקום. במחיקה לצמיתות המקום מתפנה מיד, ואין דרך חזרה.</item>
+    </plurals>
+    <string name="search_all">חיפוש בכל הקבצים</string>
+    <string name="recent">אחרונים</string>
+    <string name="see_all">הכול</string>
+    <string name="downloads">הורדות</string>
+    <string name="apps">אפליקציות</string>
+    <string name="clean_phone">ניקוי הטלפון</string>
+    <string name="can_be_free">אפשר לפנות</string>
+    <string name="main_screen">המסך הראשי</string>
+    <string name="remove_app">הסרה</string>
+    <string name="nothing_here">אין קבצים כאלה בטלפון.</string>
+    <string name="no_recent">הקבצים החדשים יופיעו כאן.</string>
+    <plurals name="app_count">
+        <item quantity="one">אפליקציה אחת</item>
+        <item quantity="two">שתי אפליקציות</item>
+        <item quantity="other">%1$d אפליקציות</item>
     </plurals>
 </resources>

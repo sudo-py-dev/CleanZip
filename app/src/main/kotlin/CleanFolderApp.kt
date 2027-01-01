@@ -20,8 +20,8 @@ import com.cleanzip.app.opening.PhoneApps
 import com.cleanzip.app.opening.PhoneFaces
 import com.cleanzip.app.passwords.Passwords
 import com.cleanzip.app.quick.Jump
-import com.cleanzip.app.settings.FirstFolder
 import com.cleanzip.app.settings.History
+import com.cleanzip.app.settings.SavedHome
 import com.cleanzip.app.settings.SavedMarks
 import com.cleanzip.app.settings.SavedSpeed
 import com.cleanzip.app.settings.SavedTray
@@ -58,7 +58,7 @@ class CleanFolderApp : Application() {
     /** An archive from another app. Null: it was taken already. */
     val link = MutableStateFlow<Uri?>(null)
 
-    val folders by lazy { Folders(borrowed::isIn, { settings.state.value.listing.look }, ::firstFolder, ::storages) }
+    val folders by lazy { Folders(borrowed::isIn, { settings.state.value.listing.look }, ::storages) }
 
     val history by lazy { History(getSharedPreferences("history", MODE_PRIVATE)) }
 
@@ -70,15 +70,8 @@ class CleanFolderApp : Application() {
 
     private val lastSpeed by lazy { SavedSpeed(getSharedPreferences("benchmark", MODE_PRIVATE)) }
 
-    private fun firstFolder(): File? =
-        when (settings.state.value.listing.first) {
-            FirstFolder.PHONE -> storages().firstOrNull()
-            FirstFolder.DOWNLOAD -> null
-            FirstFolder.LAST -> history.last
-        }
-
     private val traces =
-        Traces({ history.last = it }) { if (settings.state.value.listing.hasHistory) history.add(it) }
+        Traces { if (settings.state.value.listing.hasHistory) history.add(it) }
 
     val desk by lazy {
         val jobs = Jobs(scope, Dispatchers.IO, SystemClock::elapsedRealtime)
@@ -97,6 +90,7 @@ class CleanFolderApp : Application() {
             traces,
             lastSpeed,
             SavedTray(getSharedPreferences("tray", MODE_PRIVATE)),
+            SavedHome(getSharedPreferences("home", MODE_PRIVATE)),
             PhoneInstalled(this),
             marks = marks,
         )

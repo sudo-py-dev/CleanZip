@@ -14,6 +14,7 @@ import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.desk.Job
 import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Item
+import com.cleanzip.app.home.icon
 import com.cleanzip.app.inside.Node
 import com.cleanzip.app.live.Live
 import com.cleanzip.app.live.LocalLive
@@ -50,6 +51,8 @@ class FoldersActions(
     val more: MoreActions = MoreActions(),
     /** Null at the top, where nothing is above. */
     val onUp: (() -> Unit)? = null,
+    /** In the place of the menu. Null: the menu is there. */
+    val onBack: (() -> Unit)? = null,
 )
 
 /** The way to the open folder, as people call it. [name] is its last part, and [above] is the way without it. */
@@ -71,7 +74,17 @@ fun FoldersScreen(
     list: LazyListState = rememberLazyListState(),
 ) = CompositionLocalProvider(LocalLive provides live) {
     // At the top the first line says where it is
-    val title = titleOf(state, if (actions.onUp == null) stringResource(R.string.app_name) else short(way.name))
+    val title =
+        titleOf(
+            state,
+            if (actions.onUp == null &&
+                state.group == null
+            ) {
+                stringResource(R.string.app_name)
+            } else {
+                short(way.name)
+            },
+        )
     Page(
         title,
         // Who chooses files for an archive has one thing to do
@@ -82,7 +95,12 @@ fun FoldersScreen(
                 onClick = actions.onLeavePicking,
             )
         },
-        bar = if (state.adding == null) ({ FilesBar(title, live, state, actions, usable) }) else null,
+        bar =
+            if (state.adding == null) {
+                { FilesBar(title, live, state, actions, usable, onBack = actions.onBack) }
+            } else {
+                null
+            },
         foot = { Foot(state, actions, live) },
         isWide = true,
     ) { modifier ->
@@ -94,7 +112,8 @@ fun FoldersScreen(
             if (items == null) {
                 Centered(rest) { LateLoading(stringResource(R.string.reading)) }
             } else {
-                Message(R.drawable.ic_folder, stringResource(R.string.empty_folder), rest)
+                val text = if (state.group == null) R.string.empty_folder else R.string.nothing_here
+                Message(state.group?.icon ?: R.drawable.ic_folder, stringResource(text), rest)
             }
         }
     }

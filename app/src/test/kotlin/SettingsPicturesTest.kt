@@ -45,7 +45,7 @@ class SettingsPicturesTest(
     fun intoSettings() {
         var isIn by mutableStateOf(false) // why: the test goes on to the next page
         draw("way-0") {
-            Stage(isIn, if (isIn) 1 else 0, home = false) {
+            Stage(isIn, if (isIn) 1 else 0, hasMenu = !isIn) {
                 if (isIn) {
                     SettingsScreen(Settings(), SettingsActions(), passwords = 2)
                 } else {

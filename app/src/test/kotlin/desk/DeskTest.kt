@@ -57,11 +57,11 @@ class DeskTest : OnDesk() {
         val file = download.sample("rar5-hidden.rar")
         tap(file)
         assertFalse((until { it.question != null }.question as Question.Password).wasWrong)
-        desk.unlock("wrong")
+        desk.answering.unlock("wrong")
         assertTrue(
             (until { (it.question as? Question.Password)?.wasWrong == true }.question as Question.Password).wasWrong,
         )
-        desk.unlock(PASSWORD)
+        desk.answering.unlock(PASSWORD)
         until { it.opened?.inside != null }
         assertEquals(9, work().run { done().files }) // it does not ask a second time
     }
@@ -70,7 +70,7 @@ class DeskTest : OnDesk() {
     fun `a locked archive that shows its names asks when it is extracted`() {
         open(download.sample("rar4-locked.rar"))
         assertTrue(work().question is Question.Password)
-        desk.unlock(PASSWORD)
+        desk.answering.unlock(PASSWORD)
         assertEquals(9, until { it.fresh != null }.run { done().files })
     }
 
@@ -78,7 +78,7 @@ class DeskTest : OnDesk() {
     fun `without a password the list is as before`() {
         tap(download.sample("rar5-hidden.rar"))
         until { it.question != null }
-        desk.leaveQuestion()
+        desk.answering.leaveQuestion()
         assertNull(desk.state.value.opened)
         assertNull(desk.state.value.question)
     }
@@ -320,9 +320,9 @@ class DeskTest : OnDesk() {
     fun `a job that fails far away says its name`() {
         open(download.sample("rar4-locked.rar"))
         desk.extract()
-        desk.leaveQuestion()
+        desk.answering.leaveQuestion()
         until { it.jobs.isEmpty() }
-        desk.unlock("wrong")
+        desk.answering.unlock("wrong")
         desk.go(phone)
         val state = until { it.notice != null }
         assertEquals("rar4-locked.rar", (state.notice as Notice.Failed).name)
@@ -357,13 +357,13 @@ class DeskTest : OnDesk() {
         GZIPOutputStream(bomb.outputStream()).use { out -> repeat(3) { out.write(ByteArray(4_000_000)) } }
         tap(bomb)
         assertTrue(until { it.question != null }.question is Question.Huge)
-        desk.leaveQuestion()
+        desk.answering.leaveQuestion()
         assertNull(desk.state.value.opened)
         val file = download.zip("big.zip", "a.bin" to ByteArray(12_000_000))
         open(file)
         assertEquals(12_000_000L, (work().question as Question.Huge).size)
         assertFalse(download.resolve("big").exists())
-        desk.allowHuge()
+        desk.answering.allowHuge()
         until { it.fresh != null || it.opened == null }
         assertEquals(12_000_000L, download.resolve("big/a.bin").length())
     }
