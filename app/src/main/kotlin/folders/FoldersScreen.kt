@@ -22,6 +22,7 @@ import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.LateLoading
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
+import com.cleanzip.app.ui.short
 
 /** What a person can press here. */
 class FoldersActions(
@@ -69,8 +70,10 @@ fun FoldersScreen(
     /** Where the person is in the list. */
     list: LazyListState = rememberLazyListState(),
 ) = CompositionLocalProvider(LocalLive provides live) {
+    // At the top the first line says where it is
+    val title = titleOf(state, if (actions.onUp == null) stringResource(R.string.app_name) else short(way.name))
     Page(
-        titleOf(state),
+        title,
         // Who chooses files for an archive has one thing to do
         start = {
             IconAction(
@@ -79,8 +82,8 @@ fun FoldersScreen(
                 onClick = actions.onLeavePicking,
             )
         },
-        bar = if (state.adding == null) ({ FilesBar(titleOf(state), live, state, actions, usable) }) else null,
-        foot = { Foot(way.path, state, actions, live) },
+        bar = if (state.adding == null) ({ FilesBar(title, live, state, actions, usable) }) else null,
+        foot = { Foot(state, actions, live) },
         isWide = true,
     ) { modifier ->
         val items = state.items
@@ -98,13 +101,16 @@ fun FoldersScreen(
 }
 
 @Composable
-private fun titleOf(state: DeskState): String {
+private fun titleOf(
+    state: DeskState,
+    place: String,
+): String {
     val count = state.ticked
     return when {
         state.isCarrying -> stringResource(R.string.where_to)
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
         state.isChoosing -> stringResource(R.string.choose_files)
-        else -> stringResource(R.string.app_name)
+        else -> place
     }
 }
 

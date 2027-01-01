@@ -128,7 +128,7 @@ You open CleanFolder and see the folder Download, like in WinRAR. You tap Trip.r
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the path at the bottom; an archive opens like a folder | Extract |
+| Folders | Bar with Search, the tools for what is chosen or open, and the three dots: first what is always there, then only what can be done now; "Up one level" with the space of the phone; a box on every line, but only while a person chooses; the name of the folder in the bar, and no path below (0.8.0); an archive opens like a folder | Extract |
 | Side menu | Refresh, Up, Top, Help; the storages, favorites, history | none |
 | Extract | Where to, a file that is already there, more options, save them | Extract |
 | Inside an archive | On top: two bars, how big it is now and when extracted, its kind, how many files, and if there is room. Then its files and folders as in every folder, search, choosing | Extract |

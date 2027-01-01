@@ -98,7 +98,6 @@ class WorkPicturesTest(
             InsideScreen(
                 Scene.inside.start,
                 state.copy(opened = opened, jobs = listOf(making, waiting)),
-                way,
                 actions,
             ) {}
         }

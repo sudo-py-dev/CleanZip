@@ -23,7 +23,6 @@
     <string name="phone">טלפון</string>
     <string name="memory_card">כרטיס זיכרון</string>
     <string name="from_other_app">ממקום אחר</string>
-    <string name="goes_to_download">חילוץ אל Download</string>
     <string name="fetching">הארכיון מגיע מהאפליקציה האחרת</string>
     <string name="storages">כל האחסונים</string>
     <string name="reading">קריאת התיקייה</string>

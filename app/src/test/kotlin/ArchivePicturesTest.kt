@@ -28,7 +28,7 @@ class ArchivePicturesTest(
     look: Look,
 ) : Pictures(look) {
     @Composable
-    private fun Inside(state: DeskState) = InsideScreen(inside.start, state, way, actions) {}
+    private fun Inside(state: DeskState) = InsideScreen(inside.start, state, actions) {}
 
     @Test fun opened() = draw("opened") { Inside(state.copy(opened = opened)) }
 
@@ -52,7 +52,6 @@ class ArchivePicturesTest(
             InsideScreen(
                 checkNotNull(Tree.find(inside.root, "Trip/Day 2")),
                 state.copy(opened = opened),
-                way,
                 actions,
             ) {}
         }

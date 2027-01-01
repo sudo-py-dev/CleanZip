@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import com.cleanzip.app.desk.DeskState
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.ui.boxesOf
+import com.cleanzip.app.ui.roomBelow
 import com.cleanzip.app.ui.theme.Motion
 import java.io.File
 
@@ -27,7 +28,7 @@ internal fun Items(
         val at = made?.let { lineOf(items, it) } ?: -1
         if (at >= 0 && list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.animateScrollToItem(at)
     }
-    LazyColumn(modifier, list) {
+    LazyColumn(modifier, list, roomBelow()) {
         if (state.folder != null) item(UP) { UpRow(way, state, actions) }
         items(items, key = { it.file.path }) { item ->
             ItemRow(item, state, actions, boxes, Modifier.animateItem(placementSpec = Motion.open()))

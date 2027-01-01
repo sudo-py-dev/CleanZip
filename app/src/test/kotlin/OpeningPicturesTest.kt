@@ -96,7 +96,7 @@ class OpeningPicturesTest(
     @Test fun facesInside() =
         draw("faces-inside") {
             CompositionLocalProvider(LocalFaces provides faces) {
-                InsideScreen(Scene.inside.start, state.copy(opened = opened), way, actions) {}
+                InsideScreen(Scene.inside.start, state.copy(opened = opened), actions) {}
             }
         }
 

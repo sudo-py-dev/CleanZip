@@ -113,7 +113,7 @@ internal fun Files(
                     }
                 }
                 BackHandler(onBack = up)
-                InsideScreen(node, state, way, actions, usable(state), live, up)
+                InsideScreen(node, state, actions, usable(state), live, up)
             } else {
                 BackHandler(opened != null || state.picked != null || canGoUp) { desk.back() }
                 SidePart(

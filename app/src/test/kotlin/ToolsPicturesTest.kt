@@ -65,7 +65,7 @@ class ToolsPicturesTest(
     look: Look,
 ) : Pictures(look) {
     @Composable
-    private fun Behind() = InsideScreen(Scene.inside.start, state.copy(opened = opened), way, actions) {}
+    private fun Behind() = InsideScreen(Scene.inside.start, state.copy(opened = opened), actions) {}
 
     /** Only its lines. A menu has a window of its own, and that cannot be drawn here. */
     private fun menu(
@@ -199,7 +199,7 @@ class ToolsPicturesTest(
     @Test fun testing() =
         draw("testing") {
             val job = Job(1, JobKind.TEST, trip, Work(402_000_000, 0.42f, 9, 5))
-            InsideScreen(Scene.inside.start, state.copy(opened = opened, jobs = listOf(job)), way, actions) {}
+            InsideScreen(Scene.inside.start, state.copy(opened = opened, jobs = listOf(job)), actions) {}
         }
 
     @Test fun tested() =
@@ -207,7 +207,6 @@ class ToolsPicturesTest(
             InsideScreen(
                 Scene.inside.start,
                 state.copy(opened = opened, notice = Notice.Tested("Trip.rar", 12, 0)),
-                way,
                 actions,
             ) {
             }

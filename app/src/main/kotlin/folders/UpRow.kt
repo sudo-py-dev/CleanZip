@@ -16,12 +16,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.DeskState
+import com.cleanzip.app.desk.isCarrying
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.ui.IconAction
 import com.cleanzip.app.ui.KindIcon
 import com.cleanzip.app.ui.SmoothBar
 import com.cleanzip.app.ui.ThingRow
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.sizeText
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
@@ -40,10 +42,12 @@ internal fun UpRow(
         IconAction(R.drawable.ic_select_all, stringResource(R.string.choose_all), onClick = actions.onPickAll)
     }
     val room = state.space
+    // The bar says the name, unless it asks for something
+    val place = if (state.isCarrying || state.isChoosing || state.ticked > 0) short(way.name) else way.storage
     ThingRow(
         { if (up == null) KindIcon(Kind.PHONE) else UpIcon() },
         if (up == null) way.name else stringResource(R.string.up),
-        listOfNotNull(way.storage.takeIf { up != null }, room?.let { usedText(it) }).joinToString(" \u00B7 "),
+        listOfNotNull(place.takeIf { up != null }, room?.let { usedText(it) }).joinToString(" \u00B7 "),
         Modifier
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .lineBelow()

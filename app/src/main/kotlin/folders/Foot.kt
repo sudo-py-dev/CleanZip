@@ -3,7 +3,6 @@ package com.cleanzip.app.folders
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,17 +19,14 @@ import com.cleanzip.app.live.Stage
 import com.cleanzip.app.live.stage
 import com.cleanzip.app.ui.ButtonJob
 import com.cleanzip.app.ui.Buttons
-import com.cleanzip.app.ui.PlaceOf
 import com.cleanzip.app.ui.WorkButton
 import com.cleanzip.app.ui.lineBelow
 import com.cleanzip.app.ui.short
-import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 
-/** Below the list: what happened, what runs, what comes next, and where the person is. */
+/** Below the list: what happened, what runs, and what comes next. */
 @Composable
 internal fun ColumnScope.Foot(
-    path: String,
     state: DeskState,
     actions: FoldersActions,
     live: Live,
@@ -43,9 +39,6 @@ internal fun ColumnScope.Foot(
     }
     TrayPart(state, actions.tray, actions.onStopJob)
     if (state.tray == null) nextFor(state, actions)?.let { Buttons { WorkButton(it) } }
-    Box(Modifier.fillMaxWidth().heightIn(min = Size.choice).padding(horizontal = Space.l), Alignment.CenterStart) {
-        PlaceOf(path)
-    }
 }
 
 @Composable

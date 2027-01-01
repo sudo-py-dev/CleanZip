@@ -14,6 +14,7 @@
 - If you want, you also see how big each app and its cache is. Android asks you to allow that first.
 - PDF files open inside the app, also from inside an archive. All pages are below each other, and the number at the side is a handle: pull it, and the pages fly by.
 - In a PDF: come closer with two fingers, dark paper, print, links, passwords, and one page as a picture. Search and copy text on Android 15, and on Android 12 to 14 with the newest updates. It goes on where you stopped.
+- The bar shows the name of the open folder. The path at the bottom is gone, so there is more room for your files.
 - An HTML page is only shown. Nothing in it runs, and nothing comes from the internet.
 
 ## 0.7.0

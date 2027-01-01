@@ -25,16 +25,15 @@ import com.cleanzip.app.folders.FilesBar
 import com.cleanzip.app.folders.FoldersActions
 import com.cleanzip.app.folders.Foot
 import com.cleanzip.app.folders.Usable
-import com.cleanzip.app.folders.Way
 import com.cleanzip.app.live.Live
 import com.cleanzip.app.live.LocalLive
 import com.cleanzip.app.ui.Message
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.SearchField
 import com.cleanzip.app.ui.lineBelow
+import com.cleanzip.app.ui.roomBelow
 import com.cleanzip.app.ui.short
 import com.cleanzip.app.ui.theme.Space
-import com.cleanzip.app.ui.wayText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -43,8 +42,6 @@ import kotlinx.coroutines.withContext
 fun InsideScreen(
     node: Node,
     state: DeskState,
-    /** Where the archive is. */
-    way: Way,
     actions: FoldersActions,
     usable: Usable = Usable(),
     live: Live = remember { Live() },
@@ -62,7 +59,7 @@ fun InsideScreen(
                 val title = titleOf(node, opened, isSearching = text != null)
                 FilesBar(title, live, state, actions, usable, { text = "" }, if (text != null) leave else onBack)
             },
-            foot = { Foot(placeOf(way, opened, node, state.isGuest), state, actions, live) },
+            foot = { Foot(state, actions, live) },
             isWide = true,
         ) { modifier ->
             Column(modifier) {
@@ -114,20 +111,6 @@ private fun titleOf(
     }
 }
 
-private fun placeOf(
-    way: Way,
-    opened: Opened,
-    node: Node,
-    isGuest: Boolean,
-): String {
-    if (node.path == opened.inside?.start?.path) {
-        // The place of a lent archive is only a sentence
-        return if (isGuest) way.path else way.path + wayText(listOf(opened.item.name))
-    }
-    val steps = listOf(opened.item.name) + node.path.split('/').filter { it.isNotEmpty() }
-    return way.path + wayText(steps)
-}
-
 @Composable
 private fun Nodes(
     nodes: List<Node>,
@@ -137,7 +120,7 @@ private fun Nodes(
     head: (@Composable () -> Unit)? = null,
     placeOf: (Node) -> String? = { null },
     onOpen: (Node) -> Unit = actions.onInside,
-) = LazyColumn(modifier) {
+) = LazyColumn(modifier, contentPadding = roomBelow()) {
     if (head != null) item(HEAD) { head() }
     // Two files can have one name, so the number is a part of the key
     itemsIndexed(nodes, key = { at, node -> "$at ${node.path}" }) { _, node ->

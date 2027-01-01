@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -19,13 +20,14 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -76,14 +78,35 @@ fun Page(
         content(most.fillMaxSize())
     }
     if (under == null) return@Column
-    HorizontalDivider()
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        val low = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(free))
         // Makes room for what comes, and never jumps
-        val grows = low.animateContentSize(Motion.calm())
+        val grows = Modifier.fillMaxWidth().animateContentSize(Motion.calm()).aboveBars()
         Column(if (foot == null) grows.risesUp() else grows, content = under)
     }
 }
+
+/** With nothing in it there is no strip at all, and the list goes down to the edge. */
+@Composable
+private fun Modifier.aboveBars(): Modifier {
+    val bars = WindowInsets.safeDrawing
+    val line = MaterialTheme.colorScheme.outlineVariant
+    return drawBehind {
+        if (size.height >
+            0
+        ) {
+            drawRect(line, size = size.copy(height = DividerDefaults.Thickness.toPx()))
+        }
+    }.windowInsetsPadding(bars.only(WindowInsetsSides.Horizontal))
+        .layout { measurable, limits ->
+            val placed = measurable.measure(limits)
+            val below = if (placed.height == 0) 0 else bars.getBottom(this)
+            layout(placed.width, placed.height + below) { placed.place(0, 0) }
+        }
+}
+
+/** For a list that goes behind the bar of Android: its last line can still be pulled above it. */
+@Composable
+internal fun roomBelow() = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom).asPaddingValues()
 
 @Composable
 private fun BackArrow(onBack: () -> Unit) = LineIcon(Lines.BACK, stringResource(R.string.back), onBack)

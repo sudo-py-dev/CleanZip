@@ -129,7 +129,7 @@ class AppTest {
         begin { it.zip("Trip.zip", "a.txt" to ByteArray(9), "b/c.txt" to ByteArray(7)) }
         press("Trip.zip")
         extract()
-        shows("/Phone/Download/Trip")
+        shows("Trip")
         shows("b")
         assertEquals(9L, download.resolve("Trip/a.txt").length())
     }
@@ -139,7 +139,7 @@ class AppTest {
         begin { it.zip("a.zip", "a.txt" to ByteArray(9)).renameTo(it.resolve("Notes.skill")) }
         press("Notes.skill")
         extract()
-        shows("/Phone/Download/Notes")
+        shows("Notes")
         assertEquals(9L, download.resolve("Notes/a.txt").length())
     }
 
@@ -214,7 +214,7 @@ class AppTest {
         jump(2)
         shows("Nothing is at work. What you extract or compress is shown here.")
         jump(0)
-        shows("/Phone/Download")
+        shows("Download")
     }
 
     private fun back() = compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -280,7 +280,7 @@ class AppTest {
         compose.activityRule.scenario.recreate()
         showsPage("Page 1 of 2")
         back()
-        shows("/Phone/Download")
+        shows("Download")
         press("Trip.zip")
         press("b.pdf")
         showsPage("Page 1 of 3")
@@ -358,14 +358,14 @@ class AppTest {
             file.readText() == "one two"
         }
         back()
-        shows("/Phone/Download")
+        shows("Download")
         press("a.txt")
         write(" three")
         shows("Save")
         back()
         shows("Save it first?")
         press("Do not save")
-        shows("/Phone/Download")
+        shows("Download")
         assertEquals("one two", file.readText())
     }
 
@@ -447,11 +447,11 @@ class AppTest {
         settings()
         shows("Settings")
         visit(app.cacheDir.zip("mail.zip", "Trip/b.txt" to ByteArray(5)), "1")
-        shows("Extracts to Download")
+        shows("b.txt")
         assertEquals(listOf("a.txt"), download.list()?.asList())
         touch("Extract")
         press("Extract")
-        shows("/Phone/Download/archive files")
+        shows("archive files")
         assertEquals(5, download.resolve("archive files/Trip/b.txt").length())
     }
 
@@ -491,7 +491,7 @@ class AppTest {
         touch("Search")
         compose.onNode(hasSetTextAction()).performTextInput("trip hol")
         press("Holiday Trip.zip")
-        shows("/Phone/Download/b/c/Holiday Trip.zip")
+        shows("Holiday Trip.zip")
         shows("x.txt")
         assertFalse(download.resolve("b/c/Holiday Trip").exists())
     }
@@ -676,7 +676,7 @@ class AppTest {
         begin { it.resolve("Work/Deep").mkdirs() }
         press("Work")
         press("Deep")
-        shows("/Phone/Download/Work/Deep")
+        shows("Deep")
         touch("Menu")
         press("Add this folder") // the menu stays, and shows it
         compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
@@ -756,7 +756,7 @@ class AppTest {
         press("01, 02, 03")
         shows("Trip 02.txt")
         press("Rename 2 items")
-        shows("CleanFolder") // back in the folder, and nothing is chosen
+        shows("Download") // back in the folder, and nothing is chosen
         shows("Trip 01.txt")
         assertEquals(listOf("Trip 01.txt", "Trip 02.txt"), download.list()?.sorted())
     }
@@ -806,7 +806,7 @@ class AppTest {
         press("Documents")
         shows("b.txt")
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        shows("/Phone/Download")
+        shows("Download")
     }
 
     @Test
@@ -839,7 +839,7 @@ class AppTest {
         shows("2 chosen")
         press("a.txt")
         press("b.txt")
-        shows("CleanFolder")
+        shows("Download")
         assertEquals(0, boxes())
     }
 
@@ -859,11 +859,11 @@ class AppTest {
         compose.onNodeWithContentDescription("Compress").assertIsDisplayed()
         none(listOf("Extract", "Search")) // nothing there can be extracted
         touch("Stop choosing")
-        shows("CleanFolder")
+        shows("Download")
         hold("Trip.zip")
         compose.onNodeWithContentDescription("Extract").assertIsDisplayed()
         touch("Stop choosing")
-        shows("CleanFolder")
+        shows("Download")
         press("Trip.zip")
         shows("a.txt")
         listOf("Add", "Extract", "Search").forEach { compose.onNodeWithContentDescription(it).assertIsDisplayed() }
@@ -893,10 +893,10 @@ class AppTest {
         press("Trip.zip")
         shows("a.txt")
         compose.activityRule.scenario.onActivity { (app as CleanFolderApp).desk.home() }
-        shows("/Phone/Download")
+        shows("Download")
         touch("Menu")
         press("Trip.zip")
-        shows("/Phone/Download/Work/Trip.zip")
+        shows("Trip.zip")
         shows("a.txt")
     }
 

@@ -69,7 +69,7 @@ class SwipeTest {
         compose.swipeAtRandom {
             val opened = Opened(place.resolve("a.zip"), inside)
             AppTheme(Appearance.LIGHT) {
-                InsideScreen(inside.start, start.copy(opened = opened), Way("a", "a"), FoldersActions()) {}
+                InsideScreen(inside.start, start.copy(opened = opened), FoldersActions()) {}
             }
         }
 
