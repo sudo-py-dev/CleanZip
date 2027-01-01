@@ -19,9 +19,12 @@ import com.cleanfolder.app.pdf.Pdf
 import com.cleanfolder.app.pdf.PdfLocked
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import org.junit.After
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
@@ -72,10 +75,14 @@ abstract class OnDesk {
         }
     protected val safe by lazy { Safe({ listOf(phone) }, Halves(folder.root.resolve("halves")), rounds = 10) }
     protected val finger = FakeFinger()
+    private val scope = CoroutineScope(Dispatchers.Unconfined)
+
+    /** The folder goes after each test, and nothing may still work in it then. */
+    @After fun rest() = runBlocking { withTimeout(20_000) { scope.coroutineContext.job.cancelAndJoin() } }
+
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
-        val scope = CoroutineScope(Dispatchers.Unconfined)
         val halves = Halves(folder.root.resolve("halves"))
         Desk(
             Folders(borrowed::isIn) { listOf(phone) },
