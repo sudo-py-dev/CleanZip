@@ -5,12 +5,15 @@ import com.cleanzip.app.engine.Borrowed
 import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
+import com.cleanzip.app.engine.Safe
+import com.cleanzip.app.engine.SafeKey
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.AppUse
 import com.cleanzip.app.files.Folders
 import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
+import com.cleanzip.app.passwords.Finger
 import com.cleanzip.app.pdf.FakePdf
 import com.cleanzip.app.pdf.Pdf
 import com.cleanzip.app.pdf.PdfLocked
@@ -26,6 +29,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 import java.io.IOException
+import javax.crypto.Cipher
 
 /** The real engine and real files, from a tap to the end. */
 @RunWith(RobolectricTestRunner::class)
@@ -66,6 +70,8 @@ abstract class OnDesk {
         object : KeptHome {
             override var home: Home? = null // why: it is the store
         }
+    protected val safe by lazy { Safe({ listOf(phone) }, Halves(folder.root.resolve("halves")), rounds = 10) }
+    protected val finger = FakeFinger()
     protected val desk by lazy {
         download
         val archives = Archives(folder.root.resolve("inner"), freely = 10_000_000)
@@ -86,6 +92,8 @@ abstract class OnDesk {
             installed = installed,
             pdfs = { file, password -> pdfOf(file, password) },
             marks = marks,
+            safe = safe,
+            finger = finger,
         ).apply { refresh() }
     }
 
@@ -123,4 +131,28 @@ class SomeApps : Installed {
     override fun sizes() = uses
 
     override fun apps() = uses ?: names.map { AppUse(it, it) }
+}
+
+/** A finger that Android always knows. */
+class FakeFinger : Finger {
+    var kept: SafeKey? = null // why: it is the chip of the phone
+    override val isReady = true
+    override val isOn get() = kept != null
+
+    override fun toClose(): Cipher = Cipher.getInstance("AES/GCM/NoPadding")
+
+    override fun toOpen() = if (isOn) toClose() else null
+
+    override fun keep(
+        key: SafeKey,
+        cipher: Cipher,
+    ) {
+        kept = key
+    }
+
+    override fun open(cipher: Cipher) = kept
+
+    override fun forget() {
+        kept = null
+    }
 }

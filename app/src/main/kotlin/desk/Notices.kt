@@ -34,6 +34,9 @@ internal fun NoticeLine(notice: Notice) {
             notice is Notice.Restored ||
             notice is Notice.Freed ||
             notice is Notice.OnlyWords ||
+            notice is Notice.LockChanged ||
+            notice is Notice.TakeOutFirst ||
+            (notice is Notice.Hidden && notice.left == 0) ||
             (notice is Notice.Carried && notice.left == 0) ||
             (notice is Notice.PutBack && notice.left == 0) ||
             (notice is Notice.Deleted && notice.left == 0) ||
@@ -44,7 +47,8 @@ internal fun NoticeLine(notice: Notice) {
             notice !is Notice.Stopped &&
             notice !is Notice.Unfinished &&
             notice !is Notice.Restored &&
-            notice !is Notice.OnlyWords
+            notice !is Notice.OnlyWords &&
+            notice !is Notice.TakeOutFirst
     val (icon, tint) =
         when {
             isDone -> R.drawable.ic_check to colors.tertiary
@@ -105,6 +109,13 @@ internal fun textOf(notice: Notice): String =
                 notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.not_put_back, it, it) },
             ).joinToString(" ")
         is Notice.Carried -> carriedText(notice)
+        is Notice.Hidden ->
+            listOfNotNull(
+                pluralStringResource(R.plurals.hidden_items, notice.files, notice.files),
+                notice.left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.left_behind, it, it) },
+            ).joinToString(" ")
+        Notice.LockChanged -> stringResource(R.string.lock_changed)
+        Notice.TakeOutFirst -> stringResource(R.string.take_out_first)
         is Notice.Unfinished -> stringResource(R.string.unfinished, short(notice.name))
         Notice.NoApp -> stringResource(R.string.no_app)
         Notice.TickFirst -> stringResource(R.string.tick_first)

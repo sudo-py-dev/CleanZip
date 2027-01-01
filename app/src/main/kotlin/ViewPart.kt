@@ -24,6 +24,9 @@ import com.cleanzip.app.view.ViewActions
 import com.cleanzip.app.view.ViewScreen
 import java.io.File
 
+/** What is out of the safe folder goes to no other app. */
+internal fun (() -> Unit).unlessSecret(isSecret: Boolean) = takeUnless { isSecret }
+
 /** Photos, videos, texts, PDF files and those of an office open here, unless the person chose an app for them. */
 internal fun CleanFolderApp.isOurs(file: File) =
     (
@@ -67,15 +70,17 @@ internal fun ViewPart(
         desk.filling.leave()
         onTaken()
     }
+    val isSecret = desk.guarding.owns(shown.item.file)
     val actions =
         ViewActions(
             onTurn = showing::turnTo,
-            onSend = { if (!context.send(listOf(shown.item.file))) desk.say(Notice.NoApp) },
+            onSend =
+                { if (!context.send(listOf(shown.item.file))) desk.say(Notice.NoApp) }.unlessSecret(isSecret),
             onRename = { isNaming = true },
             onMove = { take(true) },
             onCopy = { take(false) },
             onDelete = showing::delete,
-            onOpenWith = { app.openings.open(context, shown.item.file, asks = true) },
+            onOpenWith = { app.openings.open(context, shown.item.file, asks = true) }.unlessSecret(isSecret),
             onBack = showing::leave,
         )
     ViewScreen(shown, notice, actions)

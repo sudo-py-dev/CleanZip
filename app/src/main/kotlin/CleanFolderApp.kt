@@ -19,6 +19,7 @@ import com.cleanzip.app.jobs.keepAlive
 import com.cleanzip.app.opening.PhoneApps
 import com.cleanzip.app.opening.PhoneFaces
 import com.cleanzip.app.passwords.Passwords
+import com.cleanzip.app.passwords.PhoneFinger
 import com.cleanzip.app.quick.Jump
 import com.cleanzip.app.settings.History
 import com.cleanzip.app.settings.SavedHome
@@ -93,6 +94,7 @@ class CleanFolderApp : Application() {
             SavedHome(getSharedPreferences("home", MODE_PRIVATE)),
             PhoneInstalled(this),
             marks = marks,
+            finger = PhoneFinger(getSharedPreferences("finger", MODE_PRIVATE), this),
         )
     }
 
@@ -105,6 +107,7 @@ class CleanFolderApp : Application() {
             archives.forgetAll()
             borrowed.clean()
             viewed.clean()
+            viewed.forgetSecrets()
             drafts.clean()
         }
     }

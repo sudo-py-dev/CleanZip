@@ -143,11 +143,21 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Clean phone (0.8.0) | One page. First what can go, one line for each thing with its size and its own button, then what fills the phone. A line opens in its place, and nothing goes without a tick or a question. The big number counts only what is safe | `FillingTest`, `FillPicturesTest` |
 | New double files since the last look (0.8.0) | Only the new ones are compared | `FillingTest` |
 | Apps (0.8.0) | All apps with their icon, and their size once the person allowed it. Remove asks Android, which asks the person. Apps of the phone itself have no Remove | `HomingTest`, `HomePicturesTest` |
+| The safe folder is opened the first time (0.8.0) | A password of 6 signs or more, written twice. Then the rescue code, this one time. It counts only after "I wrote it down". Then the finger, if the person wants | `GuardingTest`, `AppTest`, `SafePicturesTest` |
+| Files go into the safe folder (0.8.0) | With + in it, or from the three dots when files are chosen. Each is encrypted with its name, read again and compared, and only then deleted from its place. Not into the bin. Half of one never stays | `SafeTest`, `GuardingTest`, `AppTest` |
+| The person leaves the safe folder, or the app goes to the back (0.8.0) | It is locked. What was open from it closes, and its plain copy is deleted. A job that runs goes on | `GuardingTest`, `AppTest` |
+| A file in the safe folder is touched (0.8.0) | Photos, videos, PDF, office files and text open here, only to look at. No send, no print, no other app, no pictures of the screen. Anything else has to come out first | `GuardingTest`, `AppTest` |
+| A wrong password (0.8.0) | It says so. Each try takes a moment, so guessing takes for ever | `SafeTest`, `GuardingTest` |
+| The password is forgotten (0.8.0) | The rescue code opens it, with a new password. Without both nobody can open it | `SafeTest`, `GuardingTest` |
+| Another finger was added to the phone (0.8.0) | The finger opens it no more, until the password did and it is turned on again | `GuardingTest` |
+| Take out (0.8.0) | Back to where it was, also when that folder is gone. A taken name keeps both | `SafeTest`, `GuardingTest` |
+| The app is removed and installed again (0.8.0) | The files are still there, locked. The password or the code opens them | `SafeTest` |
+| A private file in lists, search, jobs, notifications, history (0.8.0) | Its name is nowhere. What fills the phone counts only the sum | `GuardingTest`, `FillTest` |
 
 ## Screens
 | Screen | What is on it | Main button |
 |---|---|---|
-| Main screen (0.8.0) | Search on top with the three dots: jobs, history, benchmark, settings, help. Recent files, an even grid with each kind of file, Apps and Bin, Clean phone, favorites, phone and card | Clean phone |
+| Main screen (0.8.0) | Search on top with the three dots: jobs, history, benchmark, settings, help. Recent files, an even grid with each kind of file, Apps and Bin, Clean phone, favorites, phone and card, safe folder | Clean phone |
 | Clean phone (0.8.0) | How much can go and how full the phone is, then "Can go" and "What fills the phone" | One on each line, then Delete with what it frees |
 | Folders | The name, Search and the three dots: new folder, favorites, refresh. Files, then folders, without lines between them | none, or the tools for what is chosen |
 | History (0.8.0) | The folders and archives that were opened last | none |
@@ -157,6 +167,7 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Jobs | Running, waiting, done | Stop |
 | Tray (0.7.0) | At the bottom of Folders: the files, how many and how big, the cross | Move here or Copy here, then Stop, then Undo |
 | Bin (0.7.0) | From the main screen: each file, where it was, the days left, a box | Put back, and Delete beside it |
+| Safe folder (0.8.0) | Locked: the finger, the password, "Forgot the password?". Open: a card with how much is in it, files, then folders, in the bar +, search and the three dots: finger, new password, new code | Open, then Take out with Delete beside it |
 | New names (0.7.0) | One name, the kind of number, and all new names below | Rename |
 | Big view (0.7.0) | Photo or video on the full screen, small pictures below, Send, Rename, Move, Delete | none |
 | Text (0.8.0) | To write: line numbers, colors, the signs above the keyboard, undo and redo. To read: Markdown and HTML clean. In the bar Save once something changed, the eye or the pencil, and the three dots: search, wrap lines, size, save a copy, send, open with | Save |
@@ -184,6 +195,8 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Files being written | Where they are, so a half one can be removed | Finished, or the next start | No |
 | Tray (0.7.0) | The paths of its files | Moved, copied, or the cross | No |
 | Bin (0.7.0) | The deleted files, in a hidden folder on their own storage, with where they were and when | 7 days | No |
+| Safe folder (0.8.0) | The encrypted files and their encrypted names, in `.CleanFolderSafe` on the phone. Its key is there too, closed with the password and with the code, and for the finger in the private files, closed by the chip of the phone. Neither password nor code is saved | Taken out or deleted by the person | No |
+| A private file that is looked at (0.8.0) | A plain copy in the private cache | It locks, or the next start | No |
 | Crash report | The last one: error text without file names | Deleted, or the next one | Only with one tap |
 | Updates | The number and news of the newest version, and when it asked | The next answer | It asks GitHub for that number, and nothing else. Not in the Play version |
 
@@ -199,6 +212,7 @@ PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number 
 
 Main screen: "A. Search and tiles", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. Clean phone had cards and a second page beside it, and is one page with lines since the new look. The app always opens on it. With favorites, apps, the bin, and a safe folder
 Word, Excel and PowerPoint: "A. Fits your phone", chosen 2027-01-01 (`docs/design/office.png`), with all four extras: copy, dark paper, print, bigger and smaller
+Safe folder: "A. Like every folder", chosen 2027-01-01 (`docs/design/safe.png`), with an own password and the finger, a rescue code on paper, and files that stay when the app is removed
 "You can free" was one line that opens in what fills the phone (`docs/design/free.png`). Since the main screen it is the page Clean phone
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the card is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
@@ -240,6 +254,8 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 - The size "after" compressing is a guess until the work is done.
 - `Android/data` and `Android/obb` stay closed: Android shows them to no app.
 - The bin is in the storage itself. If the app is removed, its hidden folder `.CleanFolder` stays, so that no file is lost.
+- Safe folder: only files on this phone go in. Copies in a cloud or in another app stay there. A memory chip can keep bits of a deleted file for a while, and only a laboratory could find them.
+- Safe folder: who can use the phone can delete its encrypted files with another app, but not read them.
 
 ## Versions
 | Version | What | Done when |
@@ -257,5 +273,5 @@ Icon 2: a white folder with a zipper on cobalt (`docs/design/icon.svg`). Setting
 | 0.5.1 | ZST and TAR.ZST open. The first update that comes inside the app | The update is tried on a real phone |
 | 0.6.0 | A new name, CleanFolder. Makes TAR.GZ and TAR.XZ. Motion and a clean icon in every part | Every line above for them has a test |
 | 0.7.0 | A file explorer: copy, move, paste, new folder, a bin that keeps deleted files for 7 days, a new name for many files at once, photos and videos in a big view, and what fills the phone. Only phone, card and USB, no clouds and no network (chosen 2026-12-31). Built in five steps, each with a test app: 1. tray, copy, move, new folder, 2. bin, 3. many names, 4. big view, 5. what fills the phone | Every line above for them has a test, and it was tried on a real phone |
-| 0.8.0 | Reads and writes what AnyRead does, in steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read. Then, chosen 2027-01-01: 4. the main screen, Clean phone and Apps, and the new white look for all pages, 5. a safe folder that opens only with the finger or a password | The same |
+| 0.8.0 | Reads and writes what AnyRead does, in steps with a test app each (chosen 2026-12-31): 1. text, code, Markdown and HTML, also inside archives, 2. PDF, 3. Word, Excel, PowerPoint, OpenDocument and RTF, only to read. Then, chosen 2027-01-01: 4. the main screen, Clean phone and Apps, and the new white look for all pages, 5. a safe folder that opens only with the finger, an own password or its rescue code | The same |
 | 1.0.0 | Google Play too | Approved and published |

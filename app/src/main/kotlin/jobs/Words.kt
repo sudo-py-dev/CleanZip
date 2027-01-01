@@ -1,5 +1,6 @@
 package com.cleanzip.app.jobs
 
+import android.content.res.Resources
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +43,8 @@ internal val JobKind.title get() =
         JobKind.DELETE -> R.string.deleting
         JobKind.MOVE -> R.string.moving
         JobKind.COPY -> R.string.copying
+        JobKind.HIDE -> R.string.work_hide
+        JobKind.UNHIDE -> R.string.work_unhide
     }
 
 /** Without it, for a locked phone. */
@@ -55,6 +58,8 @@ internal val JobKind.shortTitle get() =
         JobKind.DELETE -> R.string.work_delete
         JobKind.MOVE -> R.string.work_move
         JobKind.COPY -> R.string.work_copy
+        JobKind.HIDE -> R.string.work_hide
+        JobKind.UNHIDE -> R.string.work_unhide
     }
 
 @get:DrawableRes
@@ -69,7 +74,13 @@ internal val JobKind.icon get() =
         JobKind.DELETE -> R.drawable.ic_delete
         JobKind.MOVE -> R.drawable.ic_move
         JobKind.COPY -> R.drawable.ic_copy
+        JobKind.HIDE -> R.drawable.ic_lock
+        JobKind.UNHIDE -> R.drawable.ic_extract
     }
 
+/** Of the safe folder nobody gets to know a file. */
+internal fun Resources.nameOf(job: Job) = if (job.isSecret) getString(R.string.safe_folder) else job.file.name
+
 @Composable
-internal fun titleOf(job: Job) = stringResource(job.kind.title, short(job.file.name))
+internal fun titleOf(job: Job) =
+    if (job.isSecret) stringResource(job.kind.shortTitle) else stringResource(job.kind.title, short(job.file.name))

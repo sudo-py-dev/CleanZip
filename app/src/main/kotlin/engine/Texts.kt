@@ -10,9 +10,13 @@ class Paper(
     internal val letters: Letters = Letters.usual,
     internal val lineEnd: String = "\n",
     val stamp: Stamp = Stamp(0, 0),
+    /** Whoever opened it may only read. */
+    val isFixed: Boolean = false,
 ) {
     /** A person can write in it. In a longer one every letter would come late. */
-    val canWrite = text.length <= MOST_TO_WRITE && longestLine(text) <= MOST_IN_LINE
+    val canWrite = !isFixed && text.length <= MOST_TO_WRITE && longestLine(text) <= MOST_IN_LINE
+
+    fun fixed() = Paper(text, letters, lineEnd, stamp, isFixed = true)
 
     companion object {
         const val MOST_TO_WRITE = 300_000

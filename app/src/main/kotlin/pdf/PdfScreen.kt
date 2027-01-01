@@ -43,6 +43,8 @@ class PdfActions(
     val onDark: (Boolean) -> Unit = {},
     val onSavePage: (Int) -> Unit = {},
     val onSendPage: (Int) -> Unit = {},
+    /** It is out of the safe folder, and nobody else gets it. */
+    val isSecret: Boolean = false,
     /** Null: this one cannot be printed. */
     val onPrint: (() -> Unit)? = null,
     val onSend: () -> Unit = {},

@@ -20,9 +20,10 @@ internal class FirstLook(
     fun read(
         file: File,
         way: String?,
+        isFixed: Boolean,
     ): Pair<Written, Boolean> {
         val goal = goalOf(file, way)
-        val paper = texts.read(file)
+        val paper = texts.read(file).let { if (isFixed) it.fixed() else it }
         val draft = if (paper.canWrite) drafts.find(goal.origin)?.takeIf { it != paper.text } else null
         val script = if (paper.canWrite) Script(draft ?: paper.text, paper.text) else Script("")
         val kind = TextKind.of(goal.name) ?: TextKind.PLAIN

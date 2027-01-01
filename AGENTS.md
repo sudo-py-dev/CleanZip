@@ -18,7 +18,7 @@ An archive app that opens and extracts, and never loses or damages a file. What 
 ```
 app/src/main/kotlin/
   CleanFolderApp               what lives as long as the app
-  AppRoot, Screens          the access first, then the screens with the desk and Android. Track is the way from the main screen and back. HomePart, Files, Dots (what the three dots do and when), ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, PdfPart, OfficePart, FillPart,
+  AppRoot, Screens          the access first, then the screens with the desk and Android. Track is the way from the main screen and back. HomePart, Files, Dots (what the three dots do and when), ExtractPart, SettingsPart, NamesPart, ViewPart, WritePart, PdfPart, OfficePart, FillPart, SafePart (SafeKeeper locks it, and shows a file of it),
                             SearchPart, OpenPart (Openings decides and remembers), OpenersPart, ToolsPart and PasswordsPart connect their screens, NoteQuestion asks for notifications. Sharing sends files to other apps
   engine/                   everything that touches 7-Zip. Archives opens, Extractor and Unpacker write files, Compressor makes
                             archives and Writer writes them (a TAR.GZ in two steps), Originals deletes what was compressed, Halves removes what was not finished, Changer adds and deletes, Remover deletes
@@ -26,6 +26,7 @@ app/src/main/kotlin/
                             Viewed takes one file out to be looked at,
                             Mover copies and moves (Haul is one trip, Carbon writes and compares one file),
                             Bin keeps deleted files for 7 days,
+                            Safe is the safe folder: SafeLock has its key, RescueCode the code for paper, Sealed writes and reads one encrypted file (Kept), Pass is one trip in or out,
                             NewNames gives many files one name with a number,
                             Texts reads and writes one text, Letters knows its kind of letters, Drafts keeps what is not saved, PagePictures writes a page of a PDF as a picture,
                             Tester, Mender (repairs a ZIP with ZipScan and ZipList) and Benchmark are the tools.
@@ -33,11 +34,12 @@ app/src/main/kotlin/
                             OldLetters reads Hebrew names from before Unicode
   files/                    Folders lists, Storages finds the phone and its cards, Kind is the type of a file, TextKind is the kind of a text, Fill counts a storage (Stuffing: its kinds, SpareFinder: what can go), Twins finds double files, Installed knows the apps, Group is one kind of file wherever it is (Seen gathers it, and counts for the main screen)
   desk/                     Desk is what a person does. Shelf reads a folder, Opening an archive. Extracting and
-                            Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Homing the main screen, Filling what fills the phone and what can go (Clearing: the cache), Answering a question of an archive, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, Reading the open PDF and the slides, Studying the open Word or Excel file, Choosing files in an archive, After shows how it ended.
+                            Compressing begin the work, Tools, Changing and Picking the rare work, Carrying the tray, Binning the bin, Homing the main screen, Guarding the safe folder (Walking: its folders and files, SafeWork: in, out, delete), Filling what fills the phone and what can go (Clearing: the cache), Answering a question of an archive, Viewing a file inside an archive, Showing the big view, Writing the open text (Written) with FirstLook and Saver, Reading the open PDF and the slides, Studying the open Word or Excel file, Choosing files in an archive, Views closes what is open, After shows how it ended.
                             Jobs runs it one after the other. DeskState is what the screens show
   home/                     the main screen: HomeBar with the search and the three dots, Tiles for each kind, RecentFiles, and the lines to Clean phone and the places. HistoryScreen is where a person was. Groups has the name and icon of a Group
   folders/                  the list of files. FilesBar is the top of it and of an open archive, Foot what is below: the tools, the work, or what comes next. Wall shows photos and videos beside each other. TrayPart and its Pile, for what comes along. MoreMenu for the three dots
   bin/                      the page of the bin
+  safe/                     the safe folder: LockPages (locked, a new password), CodeScreen, and SafeScreen with its SafeLines
   fill/                     CleanScreen is the page Clean phone: FillHead on top, Cans what can go, and a Share for each kind that fills the phone. A line opens with its files. AppsScreen the page of all apps (AppRows)
   names/                    the page with one name for many files
   view/                     photos and videos on the whole screen: Zoom, Film plays a video, Shots are the small pictures below
@@ -55,7 +57,7 @@ app/src/main/kotlin/
   inside/                   Tree sorts an archive into folders. InsideScreen shows them, ArchiveHead the card with its sizes, NodeRow one line
   compress/                 what the chosen files become. Draft is what was chosen until now
   tools/                    the sheets and screens of the three dots: info, a new name or folder, and the benchmark: Dial flies, Print has the rays, Told the result
-  passwords/                the saved ones. Vault closes them, Unlock asks for the finger
+  passwords/                the saved ones. Vault closes them, Unlock asks for the finger, Finger keeps the key of the safe folder behind it, NoPictures forbids pictures of the screen
   jobs/                     the list of jobs, JobButton which fills while one runs, and the notification with its service
   quick/                    the long press on the icon, and the live notification
   settings/                 what a person chose (Settings, kept by SettingsStore), SavedHome the last count of the main screen, Settings, About, History, and what can be read there: news, privacy, licenses

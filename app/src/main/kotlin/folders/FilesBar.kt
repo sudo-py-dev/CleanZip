@@ -57,6 +57,6 @@ internal fun FilesBar(
                 onSearch?.let { IconAction(R.drawable.ic_search, stringResource(R.string.search), onClick = it) }
             }
         }
-        if (state.adding == null) MoreIcon(usable, actions.more, onSearch.takeIf { isChoosing })
+        if (!state.isGathering) MoreIcon(usable, actions.more, onSearch.takeIf { isChoosing })
     }, color)
 }

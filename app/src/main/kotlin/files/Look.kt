@@ -1,6 +1,7 @@
 package com.cleanzip.app.files
 
 import com.cleanzip.app.engine.Bin
+import com.cleanzip.app.engine.Safe
 import java.io.File
 
 /** Files come first in each, and folders below them. */
@@ -23,8 +24,8 @@ data class Look(
             }.then(names)
         }
 
-    /** The bin has a page of its own. */
-    internal fun shows(name: String) = name != Bin.FOLDER && (hasHidden || !name.startsWith("."))
+    /** The bin and the safe folder have a page of their own. */
+    internal fun shows(name: String) = name != Bin.FOLDER && name != Safe.FOLDER && (hasHidden || !name.startsWith("."))
 }
 
 /** How full a storage is, in bytes. */

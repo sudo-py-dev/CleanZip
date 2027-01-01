@@ -65,7 +65,7 @@ internal fun BigPhoto(
     item: Item,
     isCurrent: Boolean,
     onTouch: () -> Unit,
-    onOpenWith: () -> Unit,
+    onOpenWith: (() -> Unit)?,
 ) {
     val zoom = remember(item.file) { Zoom() }
     LaunchedEffect(isCurrent) { if (!isCurrent) zoom.rest() }

@@ -48,7 +48,7 @@ private fun toolsFor(
     state: DeskState,
     actions: FoldersActions,
 ): List<Tool>? {
-    if (state.ticked == 0 || state.adding != null) return null
+    if (state.ticked == 0 || state.isGathering) return null
     val extract = Tool(R.drawable.ic_extract, stringResource(R.string.extract), actions.onExtract)
     val delete = Tool(R.drawable.ic_delete, stringResource(R.string.delete), actions.onDelete)
     if (state.opened != null) return listOfNotNull(extract, delete.takeUnless { state.isGuest })
@@ -71,8 +71,12 @@ private fun nextFor(
     val fresh = state.fresh
     val count = state.picked.orEmpty().size
     return when {
-        adding != null && count == 0 ->
+        state.isGathering && count == 0 ->
             ButtonJob(stringResource(R.string.choose_files), R.drawable.ic_add, isOn = false) {}
+        state.isHiding -> {
+            val text = pluralStringResource(R.plurals.hide_items, count, count)
+            ButtonJob(text, R.drawable.ic_lock, onPress = actions.onPut)
+        }
         adding != null -> {
             val text = pluralStringResource(R.plurals.add_items, count, count, short(adding.archive.name))
             ButtonJob(text, R.drawable.ic_add, onPress = actions.onPut)

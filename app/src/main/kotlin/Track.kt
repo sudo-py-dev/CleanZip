@@ -23,6 +23,7 @@ internal enum class Screen {
     NAMES,
     CLEAN,
     APPS,
+    SAFE,
 }
 
 /** The way from the main screen to where the person is. Back goes the same way. */
@@ -47,6 +48,11 @@ internal class Track(
 
     fun back() {
         if (steps.size > 1) steps = steps.dropLast(1)
+    }
+
+    /** From the main screen, or back after files were chosen for it. */
+    fun toSafe() {
+        steps = listOf(Screen.HOME, Screen.SAFE)
     }
 
     fun toFolders(from: File? = entry?.let(::File)) {

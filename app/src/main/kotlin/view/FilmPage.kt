@@ -66,7 +66,7 @@ internal fun FilmPage(
     film: Film?,
     showsTools: Boolean,
     onTouch: () -> Unit,
-    onOpenWith: () -> Unit,
+    onOpenWith: (() -> Unit)?,
 ) {
     if (film?.isBroken == true) return CannotShow(R.string.no_film, item.kind, onTouch, onOpenWith)
     val first = pictureOf(item, Detail.SCREEN)
@@ -157,7 +157,7 @@ internal fun CannotShow(
     @StringRes text: Int,
     kind: Kind,
     onTouch: () -> Unit,
-    onOpenWith: () -> Unit,
+    onOpenWith: (() -> Unit)?,
 ) = BoxWithConstraints(
     Modifier
         .fillMaxSize()
@@ -170,7 +170,7 @@ internal fun CannotShow(
     Centered(Modifier.widthIn(max = Size.contentMax)) {
         if (isRoomy) KindIcon(kind)
         Text(stringResource(text), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
-        SideButton(R.drawable.ic_apps, stringResource(R.string.open_with), onOpenWith)
+        if (onOpenWith != null) SideButton(R.drawable.ic_apps, stringResource(R.string.open_with), onOpenWith)
     }
 }
 

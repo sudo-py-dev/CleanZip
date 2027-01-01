@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.cleanzip.app.R
 import com.cleanzip.app.desk.Ending
@@ -77,6 +78,7 @@ private fun JobRow(
 ) {
     val colors = MaterialTheme.colorScheme
     val made = job.ending?.made.orEmpty()
+    val name = LocalResources.current.nameOf(job)
     val (icon, color) =
         when (job.ending) {
             null -> (if (job.work.isWaiting) R.drawable.ic_schedule else job.kind.icon) to colors.secondary
@@ -86,12 +88,12 @@ private fun JobRow(
         }
     val open = if (made.isEmpty()) Modifier else Modifier.clickable { actions.onOpen(job) }
     val remove = @Composable {
-        val text = stringResource(R.string.remove, job.file.name)
+        val text = stringResource(R.string.remove, name)
         IconAction(R.drawable.ic_close, text) { actions.onStop(job) }
     }
     ThingRow(
         { ChangingIcon(icon, null, Modifier.size(Size.icon), color) },
-        job.file.name,
+        name,
         null,
         modifier.then(open),
         under = {

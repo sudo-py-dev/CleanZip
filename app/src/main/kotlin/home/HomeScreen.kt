@@ -26,6 +26,7 @@ import com.cleanzip.app.ui.Buttons
 import com.cleanzip.app.ui.NameRow
 import com.cleanzip.app.ui.Page
 import com.cleanzip.app.ui.Part
+import com.cleanzip.app.ui.PressRow
 import com.cleanzip.app.ui.theme.Size
 import com.cleanzip.app.ui.theme.Space
 import java.io.File
@@ -44,6 +45,7 @@ class HomeActions(
     val onGroup: (Group) -> Unit = {},
     val onDownloads: () -> Unit = {},
     val onApps: () -> Unit = {},
+    val onSafe: () -> Unit = {},
     val onBin: () -> Unit = {},
     val onClean: () -> Unit = {},
     val onFolder: (File) -> Unit = {},
@@ -92,6 +94,12 @@ fun HomeScreen(
         }
         Part(stringResource(R.string.places))
         around.storages.forEach { StorageRow(it) { actions.onFolder(it.folder) } }
+        PressRow(
+            R.drawable.ic_lock,
+            stringResource(R.string.safe_folder),
+            value = stringResource(R.string.safe_line),
+            onClick = actions.onSafe,
+        )
         Spacer(Modifier.height(Space.l))
     }
 }

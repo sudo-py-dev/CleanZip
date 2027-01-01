@@ -74,6 +74,7 @@ internal fun HomePart(
             },
             onDownloads = { app.folders.start()?.let(open) },
             onApps = { track.go(Screen.APPS) },
+            onSafe = track::toSafe,
             onBin = { track.go(Screen.BIN) },
             onClean = { track.go(Screen.CLEAN) },
             onFolder = open,
@@ -91,16 +92,20 @@ internal fun HomePart(
         around,
         state.notice,
         actions,
-        state.nextJob?.let { job ->
-            {
-                JobButton(
-                    job,
-                    state.jobs.count { it.isOpen } - 1,
-                    { track.go(Screen.JOBS) },
-                ) { desk.jobs.stop(job.id) }
-            }
-        },
+        nextJob(desk, state, track),
     )
+}
+
+/** The button of what runs now. Null: nothing does. */
+internal fun nextJob(
+    desk: Desk,
+    state: DeskState,
+    track: Track,
+): (@Composable () -> Unit)? {
+    val job = state.nextJob ?: return null
+    return {
+        JobButton(job, state.jobs.count { it.isOpen } - 1, { track.go(Screen.JOBS) }) { desk.jobs.stop(job.id) }
+    }
 }
 
 /** A folder or an archive of the phone. Back leads out of it to the main screen. */

@@ -51,9 +51,10 @@ internal fun Files(
     val back: () -> Unit = {
         // As it is now, also when Back is pressed faster than the page is drawn
         val now = desk.state.value
-        val isQuiet = now.opened == null && now.picked == null && now.adding == null
+        val isQuiet = now.opened == null && now.picked == null && !now.isGathering
         val isEntry = isQuiet && now.folder != null && now.folder.path == track.entry
         if (isEntry || !desk.back()) track.go(Screen.HOME)
+        if (now.isHiding && !desk.state.value.isHiding) track.toSafe()
     }
     val actions =
         FoldersActions(
@@ -81,8 +82,19 @@ internal fun Files(
             },
             onPick = { desk.compressing.run { if (state.picked == null) begin(it.file) else turn(it.file) } },
             onPickAll = desk.compressing::turnAll,
-            onLeavePicking = { if (state.picked != null) desk.changing.leave() else desk.choosing.none() },
-            onPut = { desk.changing.add().also { askForNotes() } },
+            onLeavePicking = {
+                if (state.picked != null) desk.changing.leave() else desk.choosing.none()
+                if (state.isHiding) track.toSafe()
+            },
+            onPut = {
+                if (state.isHiding) {
+                    desk.guarding.put(state.picked.orEmpty().toList())
+                    track.toSafe()
+                } else {
+                    desk.changing.add()
+                }
+                askForNotes()
+            },
             onStopJob = { desk.jobs.stop(it.id) },
             more = moreActions(desk, state, { over = it }, onScreen),
             onBack = back,

@@ -700,4 +700,57 @@
         <item quantity="two">שתי אפליקציות</item>
         <item quantity="other">%1$d אפליקציות</item>
     </plurals>
+
+    <!-- התיקייה הבטוחה -->
+    <string name="safe_folder">תיקייה בטוחה</string>
+    <string name="safe_line">קבצים פרטיים, נעולים</string>
+    <string name="safe_about">הקבצים כאן מוצפנים. הם נפתחים רק עם הסיסמה או עם האצבע, ואף אפליקציה אחרת לא יכולה לקרוא אותם.\n\nרק הקבצים שבטלפון הזה נכנסים. עותקים באפליקציות אחרות או בענן נשארים שם.</string>
+    <string name="safe_empty">עדיין אין כאן כלום. געו ב-+ כדי להכניס קבצים.</string>
+    <string name="locks_again">ננעלת שוב כשיוצאים</string>
+    <string name="touch_to_open">געו כדי לפתוח</string>
+    <string name="touch_to_open_about">עם האצבע, או עם הסיסמה.</string>
+    <string name="safe_is_locked">היא נעולה</string>
+    <string name="is_locked_about">כתבו את הסיסמה כדי לפתוח.</string>
+    <string name="open_safe">פתיחת התיקייה הבטוחה</string>
+    <string name="forgot_password">שכחתם את הסיסמה?</string>
+    <string name="forgot_password_about">כתבו את קוד ההצלה מהדף שלכם ובחרו סיסמה חדשה. הקבצים נשארים כמו שהם.</string>
+    <string name="rescue_code">קוד הצלה</string>
+    <string name="wrong_code">הקוד הזה לא מתאים</string>
+    <string name="new_password">סיסמה חדשה</string>
+    <string name="password_again">אותה סיסמה שוב</string>
+    <string name="not_the_same">שתי הסיסמאות לא זהות</string>
+    <plurals name="least_signs">
+        <item quantity="one">לפחות תו אחד</item>
+        <item quantity="two">לפחות שני תווים</item>
+        <item quantity="other">לפחות %1$d תווים</item>
+    </plurals>
+    <string name="one_moment">רק רגע…</string>
+    <string name="write_it_down">כתבו את זה על דף</string>
+    <string name="write_it_down_about">אם תשכחו את הסיסמה, רק הקוד הזה יפתח את הקבצים. הוא מוצג רק עכשיו, ואין אותו לאף אחד אחר, גם לא לאפליקציה.</string>
+    <string name="code_written">כתבתי אותו</string>
+    <string name="change_password">שינוי הסיסמה</string>
+    <string name="change_about">הסיסמה החדשה פותחת את אותם קבצים. קוד ההצלה נשאר.</string>
+    <string name="new_code">קוד הצלה חדש</string>
+    <string name="finger_on">פתיחה עם האצבע</string>
+    <string name="finger_off">בלי פתיחה עם האצבע</string>
+    <string name="add_files">הכנסת קבצים</string>
+    <string name="take_out">הוצאה</string>
+    <string name="into_safe">לתיקייה הבטוחה</string>
+    <string name="work_hide">מכניס קבצים לתיקייה הבטוחה</string>
+    <string name="work_unhide">מוציא קבצים מהתיקייה הבטוחה</string>
+    <string name="lock_changed">מעכשיו הסיסמה החדשה פותחת אותה.</string>
+    <string name="take_out_first">קודם הוציאו אותו. קובץ כזה נפתח רק באפליקציות אחרות, והן יכולות לשמור עותק.</string>
+    <string name="only_read_safe">בתיקייה הבטוחה אפשר רק לקרוא אותו. הוציאו אותו כדי לשנות.</string>
+    <string name="privacy_safe_about">הקבצים והשמות שלהם מוצפנים בטלפון הזה. הסיסמה לא נשמרת בשום מקום. בלעדיה ובלי קוד ההצלה אף אחד לא יכול לפתוח אותם, גם לא אנחנו.</string>
+    <string name="help_safe_about">במסך הראשי. מכניסים קבצים עם +, או בוחרים אותם בתיקייה ומשתמשים בשלוש הנקודות. היא ננעלת לבד כשיוצאים. אם מסירים את האפליקציה, הקבצים נשארים בטלפון, עדיין נעולים. מתקינים שוב, והסיסמה פותחת אותם.</string>
+    <plurals name="hide_items">
+        <item quantity="one">הכנסת קובץ לתיקייה הבטוחה</item>
+        <item quantity="two">הכנסת שניים לתיקייה הבטוחה</item>
+        <item quantity="other">הכנסת %1$d לתיקייה הבטוחה</item>
+    </plurals>
+    <plurals name="hidden_items">
+        <item quantity="one">קובץ אחד נמצא עכשיו בתיקייה הבטוחה.</item>
+        <item quantity="two">שני קבצים נמצאים עכשיו בתיקייה הבטוחה.</item>
+        <item quantity="other">%1$d קבצים נמצאים עכשיו בתיקייה הבטוחה.</item>
+    </plurals>
 </resources>

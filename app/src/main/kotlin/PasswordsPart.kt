@@ -1,9 +1,6 @@
 package com.cleanzip.app
 
-import android.view.WindowManager.LayoutParams.FLAG_SECURE
-import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,6 +10,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.QuestionActions
+import com.cleanzip.app.passwords.NoPictures
 import com.cleanzip.app.passwords.PasswordsScreen
 import com.cleanzip.app.passwords.Shown
 import com.cleanzip.app.passwords.hasLock
@@ -48,11 +46,7 @@ internal fun PasswordsPart(onBack: () -> Unit) {
     var shown by remember { mutableStateOf<Shown?>(null) }
     val unlock = rememberUnlock { shown = asked?.let { Shown(it, passwords.open(it)) } }
     LifecycleStartEffect(Unit) { onStopOrDispose { shown = null } }
-    val window = LocalActivity.current?.window
-    DisposableEffect(window) {
-        window?.addFlags(FLAG_SECURE)
-        onDispose { window?.clearFlags(FLAG_SECURE) }
-    }
+    NoPictures()
     PasswordsScreen(names, shown, {
         asked = it
         if (shown?.name == it) shown = null else unlock()

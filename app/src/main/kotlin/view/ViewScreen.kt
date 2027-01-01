@@ -35,12 +35,13 @@ import kotlinx.coroutines.launch
 
 class ViewActions(
     val onTurn: (Int) -> Unit = {},
-    val onSend: () -> Unit = {},
+    /** Null, as "open with": it is out of the safe folder. */
+    val onSend: (() -> Unit)? = {},
     val onRename: () -> Unit = {},
     val onMove: () -> Unit = {},
     val onCopy: () -> Unit = {},
     val onDelete: () -> Unit = {},
-    val onOpenWith: () -> Unit = {},
+    val onOpenWith: (() -> Unit)? = {},
     val onBack: () -> Unit = {},
 )
 

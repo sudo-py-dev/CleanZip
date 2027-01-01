@@ -17,16 +17,16 @@ class Compressing internal constructor(
 ) {
     /** With [first], when a long press on it began the choosing. */
     fun begin(first: File? = null) =
-        now.update { it.rested().copy(picked = setOfNotNull(first), opened = null, adding = null) }
+        now.update { it.rested().copy(picked = setOfNotNull(first), opened = null, adding = null, isHiding = false) }
 
-    fun leave() = now.update { it.copy(picked = null, adding = null) }
+    fun leave() = now.update { it.copy(picked = null, adding = null, isHiding = false) }
 
     fun turn(file: File) =
         now.update { state ->
             val picked = state.picked ?: return@update state
             val next = if (file in picked) picked - file else picked + file
-            // Without a tick nobody is choosing any more, unless files are looked for an archive
-            state.copy(picked = next.takeIf { it.isNotEmpty() || state.adding != null })
+            // Without a tick nobody is choosing any more, unless files are looked for
+            state.copy(picked = next.takeIf { it.isNotEmpty() || state.isGathering })
         }
 
     /** Everything here, or nothing when all is chosen already. */
@@ -39,7 +39,7 @@ class Compressing internal constructor(
                     .map(Item::file)
                     .toSet()
             val next = if (state.picked == all) emptySet() else all
-            state.copy(picked = next.takeIf { it.isNotEmpty() || state.adding != null }, opened = null, notice = null)
+            state.copy(picked = next.takeIf { it.isNotEmpty() || state.isGathering }, opened = null, notice = null)
         }
 
     fun start(recipe: Recipe) {

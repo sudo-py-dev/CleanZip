@@ -64,6 +64,7 @@ internal fun PdfPart(
                 },
             onSend = { if (!context.send(listOf(read.file))) desk.say(Notice.NoApp) },
             onOpenWith = { app.openings.open(context, read.file, asks = true) },
+            isSecret = desk.guarding.owns(read.file),
             onBack = reading::leave,
         )
     PdfScreen(read, settings.text.hasDarkPaper, notice, actions)

@@ -56,7 +56,7 @@ class HomePicturesTest(
                 else -> null
             }
         }
-    private val recent = Scene.items.drop(2).reversed()
+    private val recent = Scene.items.dropLast(2).reversed()
     private val sizes =
         mapOf(
             Group.PICTURES to 96_000_000_000,

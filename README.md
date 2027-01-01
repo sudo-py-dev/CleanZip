@@ -45,6 +45,7 @@ What comes next is in [PLAN.md](PLAN.md).
 - **Compresses** files and folders to ZIP, 7z, TAR, TAR.GZ or TAR.XZ, in parts, and as strong as you like. ZIP and 7z also with a password.
 - **Copies and moves** files and folders, also to a memory card or a USB stick, with Undo.
 - **Has a bin.** Deleted files wait 7 days, on their own storage, and go back to where they were.
+- **Has a safe folder** for private files. They are encrypted together with their names, and open only with your own password or your finger. A rescue code on paper helps when you forget the password. It locks itself when you leave.
 - **Renames many files at once,** with a number or the date, and shows all new names before.
 - **Shows photos and videos** big, with a swipe to the next one. Other apps can still open them.
 - **Reads PDF:** all pages below each other, with zoom, search, links, passwords, dark paper, copying text, printing, and a page as a picture. It goes on where you stopped. The PDF reader is the one of Android itself.
@@ -69,6 +70,7 @@ It opens RAR archives but never makes them, because their license does not allow
 - A small archive that becomes huge asks first. One that lies about its size is stopped on the way, and 100 MB always stay free.
 - Originals are deleted only if you ask for it, and only after the new archive was read again and every byte is the same.
 - A text is written beside the old file and read back before it takes its place. An HTML page runs nothing and loads nothing.
+- The safe folder uses AES-256. The key is made on your phone, and closed with your password (PBKDF2, 600,000 rounds). A file is read again and compared before the open one is deleted. Nobody can take a picture of it, and no other app gets a file from it.
 - It knows before it starts if there is too little space.
 
 ## Privacy
@@ -80,7 +82,7 @@ Your files never leave your phone. CleanFolder uses the internet for one thing: 
 | All files | To show your folders, and to put files beside their archive |
 | Remove apps | For the button Remove beside an app. Android asks you each time |
 | Notifications | To show long work with a Stop button. It works without it too |
-| Finger or face | To open a saved password. Android does the check, the app never sees your finger or face |
+| Finger or face | To open a saved password or the safe folder. Android does the check, the app never sees your finger or face |
 | Internet, install updates | To look for a new version on GitHub and give it to Android, which asks you. Not in the version for Google Play |
 | See if there is internet | Android wants it for the daily look. Not in the version for Google Play |
 | See how big apps are (usage access) | Only if you want to see the size of each app and its cache. It is off until you turn it on in the settings of Android |

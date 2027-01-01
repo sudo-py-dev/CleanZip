@@ -37,6 +37,8 @@ class MoreActions(
     /** In or out of the favorites. */
     val onFavorite: () -> Unit = {},
     val onRefresh: () -> Unit = {},
+    /** Into the safe folder. */
+    val onHide: () -> Unit = {},
 )
 
 /** What can be done with the open archive, or with what is chosen. The rest is not in the menu. */
@@ -53,6 +55,8 @@ class Usable(
     /** Null: what is open cannot be one. */
     val isFavorite: Boolean? = null,
     val canRefresh: Boolean = false,
+    /** Files of the phone are chosen. */
+    val canHide: Boolean = false,
 )
 
 /** The three dots, and what comes down from them. */
@@ -105,6 +109,7 @@ internal fun MoreLines(
     if (usable.canRename) MenuLine(R.drawable.ic_edit, R.string.rename, then(actions.onRename))
     if (usable.canOpenWith) MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
     if (usable.canSend) MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
+    if (usable.canHide) MenuLine(R.drawable.ic_lock, R.string.into_safe, then(actions.onHide))
     if (usable.hasArchive) MenuLine(R.drawable.ic_info, R.string.info, then(actions.onInfo))
 }
 

@@ -34,17 +34,17 @@ class Writing internal constructor(
     private val look = FirstLook(texts, drafts, folders) { desk.value.opened }
     private val now = MutableStateFlow<Written?>(null)
     val state: StateFlow<Written?> = now.asStateFlow()
-
     private var reading: Job? = null // why: another file makes the last one useless
     private var keeping: Job? = null // why: the next letter comes before the last one is kept
 
     /** The person pressed Save in the question before leaving. */
     private var isLeaving = false // why: saving can take a while, or need another answer
 
-    /** [way] is where it stands in the open archive. [onNoText]: this app cannot show it, but another one may. */
+    /** [way] is where it stands in the open archive. [isFixed]: only to read. [onNoText]: this app cannot show it, but another one may. */
     fun open(
         file: File,
         way: String? = null,
+        isFixed: Boolean = false,
         onNoText: () -> Unit = {},
     ) {
         reading?.cancel()
@@ -53,7 +53,7 @@ class Writing internal constructor(
         reading =
             scope.launch {
                 try {
-                    val (written, isRestored) = withContext(io) { look.read(file, way) }
+                    val (written, isRestored) = withContext(io) { look.read(file, way, isFixed) }
                     now.value = written
                     if (isRestored) say(Notice.Restored)
                 } catch (problem: Problem) {

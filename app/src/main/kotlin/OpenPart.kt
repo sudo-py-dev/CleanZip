@@ -63,7 +63,7 @@ internal fun OpenPart(
 
 /** Most files are out at once. Only a longer way is worth a window. */
 @Composable
-private fun TakingDialog(
+internal fun TakingDialog(
     taking: Coming,
     onStop: () -> Unit,
 ) {

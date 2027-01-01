@@ -49,6 +49,7 @@ internal fun OfficePart(
                 },
             onSend = { if (!context.send(listOf(study.file))) desk.say(Notice.NoApp) },
             onOpenWith = { app.openings.open(context, study.file, asks = true) },
+            isSecret = desk.guarding.owns(study.file),
             onBack = desk.studying::leave,
         )
     OfficeScreen(study, settings.text, notice, actions)

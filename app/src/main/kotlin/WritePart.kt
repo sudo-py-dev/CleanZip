@@ -42,9 +42,13 @@ internal fun WritePart(
             onTouched = writing::touched,
             onSave = writing::save,
             onTurn = writing::turn,
-            onCopy = writing::copy,
-            onSend = { if (!context.send(listOf(written.file))) desk.say(Notice.NoApp) },
-            onOpenWith = { app.openings.open(context, written.file, asks = true) },
+            onCopy = { writing.copy() }.unlessSecret(written.paper.isFixed),
+            onSend =
+                { if (!context.send(listOf(written.file))) desk.say(Notice.NoApp) }
+                    .unlessSecret(written.paper.isFixed),
+            onOpenWith =
+                { app.openings.open(context, written.file, asks = true) }
+                    .unlessSecret(written.paper.isFixed),
             onLook = { look -> app.settings.change { it.copy(text = look) } },
             onLink = { if (isAddress(it)) link = it },
             onTooMuch = { desk.say(Notice.TooMuch) },

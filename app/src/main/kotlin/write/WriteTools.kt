@@ -79,9 +79,9 @@ internal fun WriteMenu(
     onSearch: () -> Unit,
 ) = DotsMenu { then ->
     MenuLine(R.drawable.ic_search, R.string.search, then(onSearch))
-    MenuLine(R.drawable.ic_copy, R.string.save_copy, then(actions.onCopy))
-    MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
-    MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+    actions.onCopy?.let { MenuLine(R.drawable.ic_copy, R.string.save_copy, then(it)) }
+    actions.onSend?.let { MenuLine(R.drawable.ic_share, R.string.send, then(it)) }
+    actions.onOpenWith?.let { MenuLine(R.drawable.ic_apps, R.string.open_with, then(it)) }
     // The clean page has its own sizes
     if (written.canTurn && written.isReading) return@DotsMenu
     HorizontalDivider()

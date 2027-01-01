@@ -11,6 +11,7 @@ import android.graphics.Bitmap
 import android.os.Environment
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import android.widget.EditText
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
@@ -35,6 +37,7 @@ import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
 import androidx.core.view.children
+import androidx.lifecycle.Lifecycle
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.cleanzip.app.engine.Choice
 import com.cleanzip.app.engine.Manner
@@ -193,6 +196,73 @@ class AppTest {
         }
         shows("Recent")
     }
+
+    private fun write(
+        label: String,
+        text: String,
+    ) = compose
+        .onNode(hasSetTextAction() and hasText(label))
+        .performScrollTo()
+        .performTextInput(text)
+
+    @Test
+    fun `a file goes from a folder into the safe folder, is read there, and is locked behind the person`() {
+        begin { it.resolve("codes.txt").writeText("the secret") }
+        hold("codes.txt")
+        compose.onNodeWithContentDescription("More").performClick()
+        press("Into the safe folder")
+        shows("New password")
+        write("New password", "summer day")
+        write("The same again", "summer day")
+        press("Go on")
+        shows("Write this on paper")
+        press("I wrote it down")
+        press("Done")
+        press("codes.txt")
+        shows("In the safe folder you can only read it. Take it out to change it.")
+        assertFalse(download.resolve("codes.txt").exists())
+        compose.activityRule.scenario.onActivity {
+            assertTrue(it.window.attributes.flags and FLAG_SECURE != 0)
+        }
+        compose.onNodeWithContentDescription("More").performClick()
+        shows("Search")
+        listOf("Send", "Open with", "Save a copy").forEach { assertEquals(it, 0, count(it)) }
+        // Another app is in front now
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        shows("It is locked")
+        assertEquals(0, count("codes.txt"))
+        compose.onNode(hasSetTextAction()).performTextInput("summer day")
+        press("Open")
+        hold("codes.txt")
+        press("Take out")
+        shows("1 item is back in its place.")
+        assertEquals("the secret", download.resolve("codes.txt").readText())
+    }
+
+    @Test
+    fun `the plus of the safe folder leads to the files, and Back to it again`() {
+        begin(isHome = true) { it.resolve("a.txt").writeText("x") }
+        find("Safe folder")
+        shows("New password")
+        write("New password", "summer day")
+        write("The same again", "summer day")
+        press("Go on")
+        press("I wrote it down")
+        press("Done")
+        shows("Nothing is here yet. Touch + to put files in.")
+        compose.onNodeWithContentDescription("Put files in").performClick()
+        press("a.txt")
+        press("Put 1 into the safe folder")
+        shows("1 file is in the safe folder now.")
+        shows("a.txt")
+        back()
+        shows("Clean phone")
+        find("Safe folder")
+        shows("It is locked")
+    }
+
+    private fun count(text: String) = compose.onAllNodes(has(text)).fetchSemanticsNodes().size
 
     /** For what can be below the edge of the screen. */
     private fun find(text: String) {

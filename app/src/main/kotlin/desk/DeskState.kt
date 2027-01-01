@@ -38,6 +38,8 @@ data class DeskState(
     val guest: File? = null,
     /** What is [picked] goes into this archive. Null: into a new one. */
     val adding: Adding? = null,
+    /** What is [picked] goes into the safe folder. */
+    val isHiding: Boolean = false,
     /** What is copied or moved. */
     val tray: Tray? = null,
     /** All files of one kind, in the place of a folder. */
@@ -54,6 +56,9 @@ data class DeskState(
 
     /** How many files are ticked, in the folder or in the open archive. */
     val ticked get() = picked?.size ?: opened?.takeIf { it.work == null }?.chosen?.size ?: 0
+
+    /** Files are looked for, in any folder. */
+    val isGathering get() = adding != null || isHiding
 
     val isChoosing get() = picked != null || ticked > 0
 

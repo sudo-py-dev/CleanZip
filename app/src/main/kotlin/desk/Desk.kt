@@ -8,6 +8,7 @@ import com.cleanzip.app.engine.Drafts
 import com.cleanzip.app.engine.Halves
 import com.cleanzip.app.engine.Mover
 import com.cleanzip.app.engine.PagePictures
+import com.cleanzip.app.engine.Safe
 import com.cleanzip.app.engine.Texts
 import com.cleanzip.app.engine.Viewed
 import com.cleanzip.app.files.Folders
@@ -16,6 +17,8 @@ import com.cleanzip.app.files.Installed
 import com.cleanzip.app.files.Item
 import com.cleanzip.app.files.Kind
 import com.cleanzip.app.files.NothingInstalled
+import com.cleanzip.app.passwords.Finger
+import com.cleanzip.app.passwords.NoFinger
 import com.cleanzip.app.pdf.Pdf
 import com.cleanzip.app.pdf.PhonePdf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -42,7 +45,7 @@ class Desk(
     val jobs: Jobs,
     scope: CoroutineScope,
     io: CoroutineDispatcher,
-    /** This password opened this archive, and the person wants it to be kept. */
+    /** This password opened an archive, and is to be kept. */
     onFits: (File, String) -> Unit = { _, _ -> },
     private val traces: Traces = Traces(),
     lastSpeed: LastSpeed = Forgotten,
@@ -51,10 +54,11 @@ class Desk(
     installed: Installed = NothingInstalled,
     pdfs: (File, String?) -> Pdf = PhonePdf::open,
     marks: Marks = NoMarks,
+    safe: Safe = Safe(folders.storages, halves),
+    finger: Finger = NoFinger,
 ) {
     private val now = MutableStateFlow(DeskState())
     val state: StateFlow<DeskState> = now.asStateFlow()
-
     private val shelf = Shelf(folders, now, scope, io, ::enter)
     val visiting = Visiting(now, folders, borrowed, scope, io, ::show, shelf::again)
     private val opening = Opening(now, archives, borrowed, jobs, scope, io, visiting::leave, onFits, ::remember)
@@ -78,13 +82,15 @@ class Desk(
     val clearing = Clearing(now, folders, scope, io, filling::again)
     val homing = Homing(folders, filling, installed, keptHome, scope, io)
     val showing = Showing(now, picking, carrying)
+    val guarding = Guarding(now, jobs, safe, finger, viewed, scope, io, after::ended, { closeViews() })
     val benchmark = Benchmarking(scope, io, lastSpeed)
     val finding = Finding(folders, scope, io)
 
     init {
         scope.launch { jobs.all.collect { all -> now.update { it.with(all) } } }
         scope.launch {
-            withContext(io) { halves.clean().also { bin.clean() } }.lastOrNull()?.let { say(Notice.Unfinished(it)) }
+            val halfDone = withContext(io) { halves.clean().also { bin.clean() }.also { safe.clean() } }
+            halfDone.lastOrNull()?.let { say(Notice.Unfinished(it)) }
         }
     }
 
@@ -114,7 +120,7 @@ class Desk(
         group: Group? = null,
     ) {
         opening.close()
-        now.update { it.copy(folder, items = null, picked = it.adding?.let { emptySet() }, group = group) }
+        now.update { it.copy(folder, items = null, picked = if (it.isGathering) emptySet() else null, group = group) }
         shelf.again()
     }
 
@@ -125,10 +131,7 @@ class Desk(
     fun up() = go(now.value.folder?.let(folders::parentOf))
 
     /** Where most archives are. */
-    fun start() {
-        compressing.leave()
-        go(folders.start())
-    }
+    fun start() = compressing.leave().also { go(folders.start()) }
 
     /** An archive that lies in a folder of the phone. Another app only pointed at it. */
     fun show(
@@ -154,9 +157,10 @@ class Desk(
         now.tell(job)
     }
 
-    /** False when there is nothing to go back from, and Android may close the screen. */
+    /** False when there is nothing to go back from. While files are chosen for the safe folder it walks as always. */
     fun back(): Boolean {
         when {
+            now.value.isHiding && folders.canGoUp(now.value.folder) -> up()
             now.value.picked != null || now.value.adding != null -> changing.leave()
             now.value.opened != null -> opening.close().also { visiting.leave() }
             folders.canGoUp(now.value.folder) -> up()

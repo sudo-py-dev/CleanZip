@@ -44,6 +44,8 @@ class OfficeActions(
     val onNear: (Float) -> Unit = {},
     /** Null: there is no printer service here. */
     val onPrint: ((Press) -> Unit)? = null,
+    /** It is out of the safe folder, and nobody else gets it. */
+    val isSecret: Boolean = false,
     val onSend: () -> Unit = {},
     val onOpenWith: () -> Unit = {},
     val onBack: () -> Unit = {},
@@ -131,9 +133,11 @@ internal fun OfficeFrame(
             DotsMenu { then ->
                 val paper = if (look.hasDarkPaper) R.string.light_paper else R.string.dark_paper
                 MenuLine(R.drawable.ic_dark, paper, then { actions.onDark(!look.hasDarkPaper) })
-                MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
-                actions.onPrint?.let { MenuLine(R.drawable.ic_print, R.string.print, then { it(onPrint()) }) }
-                MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+                if (!actions.isSecret) {
+                    MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
+                    actions.onPrint?.let { MenuLine(R.drawable.ic_print, R.string.print, then { it(onPrint()) }) }
+                    MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+                }
                 if (near == null) return@DotsMenu
                 HorizontalDivider()
                 SizeLine("${(near.now * 100).toInt()}%", { near.step(-1) }, { near.step(1) })

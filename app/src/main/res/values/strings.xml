@@ -659,4 +659,54 @@
         <item quantity="one">%1$d app</item>
         <item quantity="other">%1$d apps</item>
     </plurals>
+
+    <!-- The safe folder -->
+    <string name="safe_folder">Safe folder</string>
+    <string name="safe_line">Private files, locked</string>
+    <string name="safe_about">Files in here are encrypted. They open only with your password or your finger, and no other app can read them.\n\nOnly the files on this phone go in. Copies in other apps or in a cloud stay there.</string>
+    <string name="safe_empty">Nothing is here yet. Touch + to put files in.</string>
+    <string name="locks_again">Locked again when you leave</string>
+    <string name="touch_to_open">Touch to open</string>
+    <string name="touch_to_open_about">With your finger, or with the password.</string>
+    <string name="safe_is_locked">It is locked</string>
+    <string name="is_locked_about">Write your password to open it.</string>
+    <string name="open_safe">Open the safe folder</string>
+    <string name="forgot_password">Forgot the password?</string>
+    <string name="forgot_password_about">Write the rescue code from your paper, and choose a new password. Your files stay as they are.</string>
+    <string name="rescue_code">Rescue code</string>
+    <string name="wrong_code">This code does not fit</string>
+    <string name="new_password">New password</string>
+    <string name="password_again">The same again</string>
+    <string name="not_the_same">The two are not the same</string>
+    <plurals name="least_signs">
+        <item quantity="one">At least %1$d sign</item>
+        <item quantity="other">At least %1$d signs</item>
+    </plurals>
+    <string name="one_moment">One moment…</string>
+    <string name="write_it_down">Write this on paper</string>
+    <string name="write_it_down_about">If you forget the password, only this code opens your files. It is shown only now, and nobody else has it, not even this app.</string>
+    <string name="code_written">I wrote it down</string>
+    <string name="change_password">Change password</string>
+    <string name="change_about">The new password opens the same files. The rescue code stays.</string>
+    <string name="new_code">New rescue code</string>
+    <string name="finger_on">Open with the finger</string>
+    <string name="finger_off">Not with the finger any more</string>
+    <string name="add_files">Put files in</string>
+    <string name="take_out">Take out</string>
+    <string name="into_safe">Into the safe folder</string>
+    <string name="work_hide">Putting files into the safe folder</string>
+    <string name="work_unhide">Taking files out of the safe folder</string>
+    <string name="lock_changed">The new password opens it from now on.</string>
+    <string name="take_out_first">Take it out first. This kind of file opens only in other apps, and they could keep a copy.</string>
+    <string name="only_read_safe">In the safe folder you can only read it. Take it out to change it.</string>
+    <string name="privacy_safe_about">Its files and their names are encrypted on this phone. The password is saved nowhere. Without it and without the rescue code nobody can open them, not even we.</string>
+    <string name="help_safe_about">On the main screen. Put files in with +, or choose them in a folder and use the three dots. It locks itself when you leave. If you remove the app, the files stay on the phone, still locked. Install it again, and your password opens them.</string>
+    <plurals name="hide_items">
+        <item quantity="one">Put %1$d into the safe folder</item>
+        <item quantity="other">Put %1$d into the safe folder</item>
+    </plurals>
+    <plurals name="hidden_items">
+        <item quantity="one">%1$d file is in the safe folder now.</item>
+        <item quantity="other">%1$d files are in the safe folder now.</item>
+    </plurals>
 </resources>

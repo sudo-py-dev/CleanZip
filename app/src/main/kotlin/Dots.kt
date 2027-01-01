@@ -57,6 +57,10 @@ internal fun moreActions(
             }
         },
         onRefresh = desk::refresh,
+        onHide = {
+            desk.guarding.put(state.picked.orEmpty().toList())
+            onScreen(Screen.SAFE)
+        },
     )
 }
 
@@ -98,6 +102,7 @@ internal fun usable(
         canOpenWith = picked.singleOrNull()?.isFolder == false || state.opened?.chosen?.size == 1,
         isFavorite = own?.let { it.path in favorites },
         canRefresh = isQuiet,
+        canHide = !state.isGuest && picked.isNotEmpty() && picked.none { one -> state.jobs.any { it.needs(one.file) } },
         canSend = contents?.isOneFile ?: (picked.isNotEmpty() && picked.none { it.isFolder }),
     )
 }

@@ -77,8 +77,9 @@ internal fun ViewBar(
         val about = listOfNotNull(place, item.amount?.let { sizeText(it) }).joinToString(" · ")
         Text(about, style = MaterialTheme.typography.bodySmall)
     }
+    val openWith = actions.onOpenWith ?: return@Row
     DotsMenu { then ->
-        MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))
+        MenuLine(R.drawable.ic_apps, R.string.open_with, then(openWith))
         if (canChange) MenuLine(R.drawable.ic_copy, R.string.copy, then(actions.onCopy))
     }
 }
@@ -105,13 +106,13 @@ internal fun ViewFoot(
     above()
     Row(Modifier.widthIn(max = Size.contentMax).fillMaxWidth().padding(horizontal = Space.l)) {
         val each = Modifier.weight(1f)
-        Tool(R.drawable.ic_share, R.string.send, each, actions.onSend)
+        actions.onSend?.let { Tool(R.drawable.ic_share, R.string.send, each, it) }
         if (canChange) {
             Tool(R.drawable.ic_edit, R.string.rename, each, actions.onRename)
             Tool(R.drawable.ic_move, R.string.move, each, actions.onMove)
             Tool(R.drawable.ic_delete, R.string.delete, each, actions.onDelete)
         } else {
-            Tool(R.drawable.ic_apps, R.string.open_with, each, actions.onOpenWith)
+            actions.onOpenWith?.let { Tool(R.drawable.ic_apps, R.string.open_with, each, it) }
         }
     }
 }

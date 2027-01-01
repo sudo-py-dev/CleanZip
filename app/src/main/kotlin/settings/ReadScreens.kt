@@ -63,6 +63,7 @@ fun PrivacyScreen(onBack: () -> Unit) =
             Fact(R.drawable.ic_folder, R.string.privacy_files, R.string.privacy_files_about)
             Fact(R.drawable.ic_language, R.string.privacy_internet, R.string.privacy_internet_about)
             Fact(R.drawable.ic_lock, R.string.privacy_passwords, R.string.privacy_passwords_about)
+            Fact(R.drawable.ic_fingerprint, R.string.safe_folder, R.string.privacy_safe_about)
             Fact(R.drawable.ic_warning, R.string.privacy_crash, R.string.privacy_crash_about)
         }
     }
@@ -81,6 +82,7 @@ fun HelpScreen(onBack: () -> Unit) =
             Fact(R.drawable.ic_search, R.string.search, R.string.search_about)
             Fact(R.drawable.ic_more, R.string.more, R.string.help_more_about)
             Fact(R.drawable.ic_star, R.string.favorites, R.string.help_favorites_about)
+            Fact(R.drawable.ic_lock, R.string.safe_folder, R.string.help_safe_about)
         }
     }
 

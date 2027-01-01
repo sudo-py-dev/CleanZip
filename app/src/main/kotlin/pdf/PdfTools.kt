@@ -39,6 +39,7 @@ internal fun PdfBar(
     DotsMenu { then ->
         val paper = if (isDark) R.string.light_paper else R.string.dark_paper
         MenuLine(R.drawable.ic_dark, paper, then { actions.onDark(!isDark) })
+        if (actions.isSecret) return@DotsMenu
         MenuLine(R.drawable.ic_share, R.string.send, then(actions.onSend))
         actions.onPrint?.let { MenuLine(R.drawable.ic_print, R.string.print, then(it)) }
         MenuLine(R.drawable.ic_apps, R.string.open_with, then(actions.onOpenWith))

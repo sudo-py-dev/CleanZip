@@ -1,6 +1,7 @@
 package com.cleanzip.app.files
 
 import com.cleanzip.app.engine.Bin
+import com.cleanzip.app.engine.Safe
 import java.io.File
 import java.io.IOException
 import java.nio.file.FileVisitResult
@@ -71,6 +72,7 @@ private class Counter(
 ) : SimpleFileVisitor<Path>() {
     private val space = spaceOf(storage)
     private val inBin = storage.resolve(Bin.FOLDER).toPath()
+    private val inSafe = storage.resolve(Safe.FOLDER).toPath()
     private val sums = LongArray(Stuffing.entries.size)
     private val biggest = Stuffing.entries.map { PriorityQueue<Item>(compareBy { it.amount }) }
     private val huge = ArrayList<Item>()
@@ -94,7 +96,10 @@ private class Counter(
         facts: BasicFileAttributes,
     ): FileVisitResult {
         if (isStopped()) return FileVisitResult.TERMINATE
-        if (facts.isRegularFile && !path.startsWith(inBin)) count(path, facts) else spare.touch()
+        val isOwn = path.startsWith(inBin) || path.startsWith(inSafe)
+        if (facts.isRegularFile && !isOwn) count(path, facts) else spare.touch()
+        // It takes space, but no list shows what is in there, or somebody deletes it
+        if (path.startsWith(inSafe)) sums[Stuffing.OTHERS.ordinal] += facts.size()
         if (facts.isRegularFile && path.startsWith(inBin)) bin += facts.size()
         return FileVisitResult.CONTINUE
     }

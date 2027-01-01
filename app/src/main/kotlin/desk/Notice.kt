@@ -54,6 +54,18 @@ sealed interface Notice {
         val left: Int,
     ) : Notice
 
+    /** Into the safe folder. [left] could not be, and are still where they were. */
+    class Hidden(
+        val files: Int,
+        val left: Int,
+    ) : Notice
+
+    /** Another password or rescue code opens the safe folder now, or the finger does. */
+    data object LockChanged : Notice
+
+    /** Something in the safe folder that this app cannot show. */
+    data object TakeOutFirst : Notice
+
     /** Files were moved or copied. [left] could not be, or are still at their old place too. */
     class Carried(
         val files: Int,

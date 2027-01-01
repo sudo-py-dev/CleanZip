@@ -4,7 +4,7 @@ import com.cleanzip.app.engine.Arrived
 import com.cleanzip.app.engine.Problem
 import java.io.File
 
-enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE, MOVE, COPY }
+enum class JobKind { EXTRACT, COMPRESS, TEST, CONVERT, REPAIR, CHANGE, DELETE, MOVE, COPY, HIDE, UNHIDE }
 
 /** Work with one archive. [file] is the archive that is read or made. */
 data class Job(
@@ -20,6 +20,8 @@ data class Job(
     val showsFiles: Boolean = false,
     /** It waits for this answer. */
     val asks: Question.SameName? = null,
+    /** It is about files that nobody has to know of. */
+    val isSecret: Boolean = false,
     /** Null until it is over. */
     val ending: Ending? = null,
 ) {
@@ -30,7 +32,7 @@ data class Job(
     /** The archive that it reads. Null when it makes one out of files. */
     val archive: File? get() =
         when (kind) {
-            JobKind.COMPRESS, JobKind.DELETE, JobKind.MOVE, JobKind.COPY -> null
+            JobKind.COMPRESS, JobKind.DELETE, JobKind.MOVE, JobKind.COPY, JobKind.HIDE, JobKind.UNHIDE -> null
             JobKind.CONVERT, JobKind.REPAIR -> beside
             JobKind.EXTRACT, JobKind.TEST, JobKind.CHANGE -> file
         }

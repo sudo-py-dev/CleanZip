@@ -53,7 +53,7 @@ internal class WorkNotes(
         val percent = NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
         val far = percent.format(job.work.part)
         val word = NotificationCompat.Action(R.drawable.ic_stop, context.getString(R.string.stop), stop)
-        val detail = "${short(job.file.name)} \u00B7 $far"
+        val detail = "${short(context.resources.nameOf(job))} \u00B7 $far"
         return live.build(context.getString(job.kind.shortTitle), detail, job.work.part, far, open, word)
     }
 
@@ -78,7 +78,7 @@ internal class WorkNotes(
     ) = NotificationCompat
         .Builder(context, NEWS)
         .setSmallIcon(R.drawable.ic_archive)
-        .setContentTitle(context.getString(text, short(job.file.name)))
+        .setContentTitle(context.getString(text, short(context.resources.nameOf(job))))
         .setContentIntent(open)
         .setAutoCancel(true)
         .build()

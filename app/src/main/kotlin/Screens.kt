@@ -19,6 +19,7 @@ import com.cleanzip.app.crash.Place
 import com.cleanzip.app.desk.Desk
 import com.cleanzip.app.desk.Notice
 import com.cleanzip.app.desk.QuestionDialog
+import com.cleanzip.app.desk.closeViews
 import com.cleanzip.app.engine.Amount
 import com.cleanzip.app.engine.sizeOf
 import com.cleanzip.app.jobs.JobsActions
@@ -55,20 +56,14 @@ internal fun Screens(desk: Desk) {
             Jumps.JOBS -> track.go(Screen.JOBS)
         }
         desk.finding.leave()
-        desk.showing.leave()
-        desk.writing.leave()
-        desk.reading.leave()
-        desk.studying.leave()
+        desk.closeViews()
         desk.filling.leave()
         app.jump.value = null
     }
     val toFolders = { track.toFolders() }
     val back = track::back
     TakeLink(desk) {
-        desk.showing.leave()
-        desk.writing.leave()
-        desk.reading.leave()
-        desk.studying.leave()
+        desk.closeViews()
         desk.filling.leave()
         track.toFolders(null)
     }
@@ -135,6 +130,7 @@ internal fun Screens(desk: Desk) {
             screen == Screen.EXTRACT -> ExtractPart(desk, state, back) { toFolders().also { askForNotes() } }
             screen == Screen.CONVERT -> ConvertPart(desk, state, back) { toFolders().also { askForNotes() } }
             screen == Screen.BIN -> BinPart(desk, state.notice, back)
+            screen == Screen.SAFE -> SafePart(desk, state, track, askForNotes)
             screen == Screen.APPS -> AppsPart(desk, back)
             screen == Screen.HISTORY -> HistoryPart(desk, track)
             screen == Screen.CLEAN ->
@@ -168,6 +164,7 @@ internal fun Screens(desk: Desk) {
             }
         }
     }
+    SafeKeeper(desk, state, screen)
     OpenPart(desk, state)
     LockedPdf(desk)
     state.question?.let {

@@ -33,6 +33,22 @@ class Viewed(
         return folder.resolve(name)
     }
 
+    /** For a file out of the safe folder. It is gone as soon as that is closed. */
+    fun placeForSecret(name: String): File {
+        val folder = home.resolve("$SECRET${UUID.randomUUID()}")
+        folder.mkdirs()
+        return folder.resolve(SafeName.of(name))
+    }
+
+    fun isSecret(file: File) = isIn(file) && file.parentFile?.name?.startsWith(SECRET) == true
+
+    fun forgetSecrets() =
+        home
+            .listFiles()
+            .orEmpty()
+            .filter { it.name.startsWith(SECRET) }
+            .forEach { it.deleteRecursively() }
+
     /** Throws a [Problem]. Null when it was stopped. */
     fun take(
         contents: Contents,
@@ -70,6 +86,7 @@ class Viewed(
     }
 
     private companion object {
+        const val SECRET = "secret-"
         const val DAY = 24 * 60 * 60 * 1_000L
     }
 }

@@ -38,9 +38,10 @@ class WriteActions(
     val onTouched: () -> Unit = {},
     val onSave: () -> Unit = {},
     val onTurn: () -> Unit = {},
-    val onCopy: () -> Unit = {},
-    val onSend: () -> Unit = {},
-    val onOpenWith: () -> Unit = {},
+    /** Null in this and the next two: it is out of the safe folder. */
+    val onCopy: (() -> Unit)? = {},
+    val onSend: (() -> Unit)? = {},
+    val onOpenWith: (() -> Unit)? = {},
     val onLook: (TextLook) -> Unit = {},
     val onLink: (String) -> Unit = {},
     val onTooMuch: () -> Unit = {},
@@ -94,7 +95,10 @@ fun WriteScreen(
             val line = Modifier.fillMaxWidth().padding(Space.l, Space.m)
             if (notice != null) Column(line) { NoticeLine(notice) }
             when {
-                !canWrite -> Text(stringResource(R.string.only_read), line)
+                !canWrite -> {
+                    val why = if (written.paper.isFixed) R.string.only_read_safe else R.string.only_read
+                    Text(stringResource(why), line)
+                }
                 written.isReading -> Unit
                 else -> SignRow(script, written.pulse, signs, actions.onTouched)
             }
