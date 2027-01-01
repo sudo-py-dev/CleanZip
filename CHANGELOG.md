@@ -11,7 +11,7 @@
 - A text inside a ZIP or 7z can be changed right there.
 - Hebrew texts from before Unicode are read right, and stay as they were when you save.
 - Files such as Notes.skill open as an archive too: the first bytes of a file decide, not only its name. Also new: DEB, RPM, CPIO, CB7, CBT, GEM and CRATE.
-- A new main screen: search on top, your newest files as pictures, a tile for each kind of file, your favorite folders, the phone and its card. The setting for the first folder is gone.
+- A new main screen: search on top, your newest files as pictures, big tiles for each kind of file, two in a row, your favorite folders, the phone and its card. The setting for the first folder is gone.
 - Photos and videos from everywhere as a wall of pictures, a part for each month. Hold one to choose it.
 - A new look: white and quiet, no lines and no blue bar. All icons and names stand on one line, and the tools come up at the bottom, near your thumb.
 - A new search: the round field of the main screen stays where it is, your newest files are there at once, one touch shows only photos, videos, music, documents or archives, and what you write is blue in each name. The same field is in archives, the safe folder, PDF, Word, Excel and texts.

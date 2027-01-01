@@ -212,7 +212,7 @@ Search: "A. The same field", chosen 2027-01-01 (`docs/design/search.png`). The r
 The question before deleting: "A. Into the bin", chosen 2027-01-01 (`docs/design/delete.png`), everywhere something is deleted: blue for the bin, red for what is gone for good. A single name has a line of its own. With very big letters or on a low screen it has no picture
 PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
 
-Main screen: "A. Search and tiles", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. Clean phone had cards and a second page beside it, and is one page with lines since the new look. The app always opens on it. With favorites, apps, the bin, and a safe folder
+Main screen: "A. Search and tiles", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. Clean phone had cards and a second page beside it, and is one page with lines since the new look. The app always opens on it. The tiles stand two in a row, with the name beside the icon (before 0.8.0 came out: four). With favorites, apps, the bin, and a safe folder
 Word, Excel and PowerPoint: "A. Fits your phone", chosen 2027-01-01 (`docs/design/office.png`), with all four extras: copy, dark paper, print, bigger and smaller
 Safe folder: "A. Like every folder", chosen 2027-01-01 (`docs/design/safe.png`), with an own password and the finger, a rescue code on paper, and files that stay when the app is removed
 "You can free" was one line that opens in what fills the phone (`docs/design/free.png`). Since the main screen it is the page Clean phone

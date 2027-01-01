@@ -6,13 +6,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +48,7 @@ private class Tile(
     val onPress: () -> Unit,
 )
 
-/** Four beside each other, all equally wide. With big text two. */
+/** Two beside each other, all equally wide. */
 @Composable
 internal fun Tiles(
     home: Home,
@@ -86,12 +86,11 @@ internal fun Tiles(
                 bin?.let { gliding(it) } ?: stringResource(R.string.is_empty),
                 actions.onBin,
             )
-    val beside = if (LocalDensity.current.fontScale >= BIG_TEXT) 2 else 4
-    Column(Modifier.padding(horizontal = Space.l), Arrangement.spacedBy(Space.m)) {
-        all.chunked(beside).forEach { line ->
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Space.s),
-            ) { line.forEach { OneTile(it, Modifier.weight(1f)) } }
+    Column(Modifier.padding(horizontal = Space.l), Arrangement.spacedBy(Space.s)) {
+        all.chunked(2).forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                line.forEach { OneTile(it, Modifier.weight(1f)) }
+            }
         }
     }
 }
@@ -102,37 +101,49 @@ private fun OneTile(
     modifier: Modifier,
 ) {
     val touch = remember { MutableInteractionSource() }
-    Column(
+    val place =
         modifier
             .givesWay(touch)
             .clip(RoundedCornerShape(Corner.card))
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable(touch, LocalIndication.current, role = Role.Button, onClick = tile.onPress)
-            .padding(vertical = Space.xs),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        val back = MaterialTheme.colorScheme.surfaceContainer
-        Box(
-            Modifier.fillMaxWidth().height(Size.tile).background(back, RoundedCornerShape(Corner.card)),
-            Alignment.Center,
-        ) {
+            .heightIn(min = Size.tile)
+    // Big letters need the whole width
+    if (LocalDensity.current.fontScale >= BIG_TEXT) {
+        Column(place.padding(Space.m), Arrangement.Center) {
             PlainIcon(tile.icon, tile.color)
+            Words(tile)
         }
-        val style = MaterialTheme.typography.bodyMedium
-        Text(
-            tile.name,
-            Modifier.padding(top = Space.xs),
-            autoSize = TextAutoSize.StepBased(SMALLEST, style.fontSize, 1.sp),
-            maxLines = 1,
-            style = style,
-        )
-        // The place is kept, so nothing moves when it is known
-        Text(
-            tile.fact ?: "\u00A0",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            style = MaterialTheme.typography.bodySmall,
-        )
+    } else {
+        Row(place.padding(Space.l, Space.s), Arrangement.spacedBy(Space.m), Alignment.CenterVertically) {
+            PlainIcon(tile.icon, tile.color)
+            Words(tile, Modifier.weight(1f))
+        }
     }
+}
+
+@Composable
+private fun Words(
+    tile: Tile,
+    modifier: Modifier = Modifier,
+) = Column(modifier) {
+    val style = MaterialTheme.typography.bodyLarge
+    // A name with smaller letters takes the same line, so all tiles are equally high
+    val line = with(LocalDensity.current) { style.lineHeight.toDp() }
+    Text(
+        tile.name,
+        Modifier.height(line).wrapContentHeight(unbounded = true),
+        autoSize = TextAutoSize.StepBased(SMALLEST, style.fontSize, 1.sp),
+        maxLines = 1,
+        style = style,
+    )
+    // The place is kept, so nothing moves when it is known
+    Text(
+        tile.fact ?: "\u00A0",
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        style = MaterialTheme.typography.bodyMedium,
+    )
 }
 
 private val SMALLEST = 10.sp

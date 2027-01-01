@@ -77,8 +77,8 @@ object Size {
     val recentHigh = 84.dp
     val wallMin = 104.dp
 
-    /** The icon of each kind of file on the main screen. */
-    val tile = 52.dp
+    /** The height of a tile on the main screen. */
+    val tile = 64.dp
 
     /** The bin of the question before deleting, a file that stands in it, and the place of both. */
     val canWide = 144.dp
