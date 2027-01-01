@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.LruCache
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.core.content.ContextCompat
+import com.cleanzip.app.R
 import com.cleanzip.app.files.Kind
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +58,7 @@ class PhoneFaces(
 
     private val previews = LruCache<String, Found>(MOST)
     private val icons = ConcurrentHashMap<String, Found>()
+    private val ours by lazy { ContextCompat.getDrawable(context, R.mipmap.ic_launcher)?.small() }
 
     /** Another app was chosen, or one came to the phone meanwhile. */
     fun lookAgain() {
@@ -101,9 +104,17 @@ class PhoneFaces(
         ending: String,
     ): Face? {
         val own = chosen()[ending]?.let(apps::find)
-        val app = own ?: typeByName(name)?.let(apps::usual)?.let(apps::find)
-        return app?.let { Face(it.icon, isPreview = false) }
+        val icon =
+            when {
+                own != null -> own.icon
+                opensHere(name) -> ours
+                else -> typeByName(name)?.let(::firstFor)?.icon
+            }
+        return icon?.let { Face(it, isPreview = false) }
     }
+
+    /** The one that opens it without a question, or the first one that Android would offer. */
+    private fun firstFor(type: String) = apps.usual(type)?.let(apps::find) ?: apps.all(type).firstOrNull()
 
     private companion object {
         const val AT_ONCE = 3

@@ -176,7 +176,7 @@ PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number 
 "You can free" in what fills the phone: "A. One line that opens", chosen 2026-12-31 (`docs/design/free.png`)
 Benchmark: "A. The print", chosen 2026-12-31 (`docs/design/benchmark.png`). One number leads it: how far the bar is open. Each ray is a real measurement
 Text: "A. Write and read", chosen 2026-12-31: two pages, and the eye in the bar turns from one to the other. A file is only changed by Save
-Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them
+Icons in the list: "A. App icon", chosen 2026-12-31. Photos and films as a small preview, other files with the icon of the app that opens them: this app for what opens here (0.8.0), and without any choice the first one that Android offers
 Copy and move: "A. The tray", chosen 2026-12-31 (`docs/design/tray.png`). One number leads it: how far the tray is up. The files fly from their lines into it, and from it into the new folder
 Bin, new names, big view, side menu, and "C. Lines that open" for what fills the phone: chosen 2026-12-31 (`docs/design/explorer.png`)
 Learned from: ZArchiver is praised for its range but called dense (https://apkpure.net/articles/best-archive-apps-android); RAR for Android has ads (https://www.rarlab.com/rar_android_privacy.htm)

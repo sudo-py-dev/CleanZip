@@ -44,7 +44,7 @@ app/src/main/kotlin/
                             Pen the page to write, ReadPage and WebPage the pages to read, LongPage what is too long to change
   pdf/                      the PDF page. PhonePdf is the reader of Android, in its three ages (WordsPdf: the two newer ones, which know words). Leaves lets one ask after the other and keeps the drawn pages,
                             Paper is the list, Nearness how close it is, Leaf one page (LeafShape: where it is, LeafTouch: the fingers, LeafInk: the colors), Hunt the search, Choice the words, PageHandle the number, Printing the printer
-  opening/                  which app opens a file. FileType knows what it is, Apps asks Android, Opener decides, OpenSheet asks.
+  opening/                  which app opens a file. FileType knows what it is, OpensHere what needs no other app, Apps asks Android, Opener decides, OpenSheet asks.
                             Faces has the preview or the icon of each file
   live/                     the bar that opens. Live holds what moves, BarPlaces says where each thing is, Ring is the work
   extract/                  the page before files come out

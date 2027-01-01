@@ -10,11 +10,12 @@ import kotlin.math.roundToInt
 /** How close the person looks at the pages, and how far they are moved to the side. The [list] knows the height. */
 internal class Nearness(
     val list: LazyListState,
-    scale: Float = 1f,
-    side: Float = 0f,
+    // Names of their own, or the finger below would go on from the first place each time
+    firstScale: Float = 1f,
+    firstSide: Float = 0f,
 ) {
-    private val near = mutableFloatStateOf(scale)
-    private val away = mutableFloatStateOf(side)
+    private val near = mutableFloatStateOf(firstScale)
+    private val away = mutableFloatStateOf(firstSide)
     val scale get() = near.floatValue
 
     /** Where the pages begin. Never right of the edge of the screen. */
