@@ -283,10 +283,6 @@
         <item quantity="one">%1$d item was added.</item>
         <item quantity="other">%1$d items were added.</item>
     </plurals>
-    <plurals name="delete_title">
-        <item quantity="one">Delete %1$d file?</item>
-        <item quantity="other">Delete %1$d files?</item>
-    </plurals>
     <string name="delete_about">They are removed from %1$s. There is no undo.</string>
     <plurals name="deleted_files">
         <item quantity="one">%1$d file was deleted.</item>
@@ -388,8 +384,9 @@
     <string name="show_when_done">Show the files when done</string>
     <string name="save_default">Save as default</string>
     <string name="is_default">This is the default</string>
-    <string name="delete_one">Delete %1$s?</string>
-    <string name="delete_from_phone">It is deleted from the phone. There is no undo.</string>
+    <string name="delete_file">Delete this file?</string>
+    <string name="delete_folder">Delete this folder?</string>
+    <string name="delete_from_phone">Deleted from the phone. There is no undo.</string>
     <string name="delete_with_folders">Folders are deleted with everything in them. There is no undo.</string>
     <string name="deleting">Deleting %1$s</string>
     <string name="work_delete">Deleting files</string>
@@ -494,8 +491,8 @@
         <item quantity="other">They wait here for %1$d days</item>
     </plurals>
     <plurals name="into_bin">
-        <item quantity="one">It waits in the bin for %1$d day, and can be put back.</item>
-        <item quantity="other">It waits in the bin for %1$d days, and can be put back.</item>
+        <item quantity="one">Waits in the bin for %1$d day, and can be put back.</item>
+        <item quantity="other">Waits in the bin for %1$d days, and can be put back.</item>
     </plurals>
     <plurals name="days_left">
         <item quantity="one">%1$d day left</item>

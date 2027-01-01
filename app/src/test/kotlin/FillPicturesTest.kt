@@ -4,9 +4,6 @@ import com.cleanfolder.app.Scene.download
 import com.cleanfolder.app.desk.FillLine
 import com.cleanfolder.app.desk.Filled
 import com.cleanfolder.app.desk.Notice
-import com.cleanfolder.app.desk.Question
-import com.cleanfolder.app.desk.QuestionActions
-import com.cleanfolder.app.desk.QuestionDialog
 import com.cleanfolder.app.files.AppUse
 import com.cleanfolder.app.files.Fill
 import com.cleanfolder.app.files.Item
@@ -123,9 +120,4 @@ class FillPicturesTest(
     @Test fun comparing() = clean("clean-comparing", doubles.copy(part = 0.4f))
 
     @Test fun doubles() = clean("clean-doubles", doubles.copy(twins = twins, chosen = setOf(twins[0].items[1].file)))
-
-    @Test fun question() =
-        draw("fill-question") {
-            QuestionDialog(Question.Delete("Trip to the sea.mp4", 1, false, goForGood = {}) {}, QuestionActions())
-        }
 }

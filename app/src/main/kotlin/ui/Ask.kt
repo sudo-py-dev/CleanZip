@@ -20,8 +20,6 @@ fun Ask(
     onClose: () -> Unit,
     confirm: @Composable () -> Unit,
     dismiss: (@Composable () -> Unit)? = null,
-    /** Something is lost for ever. */
-    isGrave: Boolean = false,
     content: @Composable () -> Unit,
 ) = AlertDialog(
     onDismissRequest = onClose,
@@ -29,7 +27,7 @@ fun Ask(
     dismissButton = dismiss,
     icon =
         if (hasRoom()) {
-            { OnCircle(icon, Modifier.popsIn(), MaterialTheme.colorScheme.run { if (isGrave) error else secondary }) }
+            { OnCircle(icon, Modifier.popsIn(), MaterialTheme.colorScheme.secondary) }
         } else {
             null
         },
@@ -40,4 +38,4 @@ fun Ask(
 
 /** On a low screen the choices need the place of the icon. */
 @Composable
-private fun hasRoom() = LocalWindowInfo.current.containerDpSize.height >= Size.roomy
+internal fun hasRoom() = LocalWindowInfo.current.containerDpSize.height >= Size.roomy

@@ -9,6 +9,7 @@ import com.cleanfolder.app.engine.newFolder
 import com.cleanfolder.app.engine.newNames
 import com.cleanfolder.app.engine.rename
 import com.cleanfolder.app.files.Item
+import com.cleanfolder.app.opening.faced
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,8 +56,8 @@ class Picking internal constructor(
             if (files.isEmpty()) onEnd() else run(files, isForGood, onEnd)
         }
         val forGood = { go(true) }.takeIf { canBeForGood }
-        val hasFolders = items.any { it.isFolder }
-        now.ask(Question.Delete(items.first().file.name, items.size, hasFolders, goForGood = forGood) { go(false) })
+        val size = items.sumOf { it.amount ?: 0 }.takeIf { items.none(Item::isFolder) }
+        now.ask(Question.Delete(items.map(Item::faced), size, goForGood = forGood) { go(false) })
     }
 
     private fun run(

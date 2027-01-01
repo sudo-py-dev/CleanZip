@@ -11,7 +11,6 @@ import com.cleanfolder.app.engine.sample
 import com.cleanfolder.app.engine.zip
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -102,13 +101,13 @@ class ToolsTest : OnDesk() {
         assertNull(desk.state.value.question)
         choose("a.txt")
         desk.changing.delete()
-        val asked = desk.state.value.question as Question.Change
-        assertEquals(1, asked.deletes)
-        assertFalse(asked.isCopy)
+        val asked = desk.state.value.question as Question.Delete
+        assertEquals(listOf("a.txt") to "Trip.zip", asked.things.map { it.name } to asked.archive)
+        assertTrue(asked.isForGood)
         desk.answering.leaveQuestion()
         assertEquals(2, names()?.size)
         desk.changing.delete()
-        (desk.state.value.question as Question.Change).go()
+        (desk.state.value.question as Question.Delete).go()
         val state = ended()
         until {
             it.opened
@@ -175,7 +174,7 @@ class ToolsTest : OnDesk() {
         choose("smallfile1.bin")
         desk.changing.delete()
         val asked = desk.state.value.question as Question.Change
-        assertTrue(asked.isCopy)
+        assertTrue(asked.isDeleting)
         asked.go()
         assertEquals("rar4.zip", until { it.fresh != null }.fresh?.first?.name)
         assertEquals(before, rar.readBytes().toList())

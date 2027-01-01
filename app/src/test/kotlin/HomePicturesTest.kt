@@ -28,8 +28,6 @@ import com.cleanfolder.app.home.HomeMenu
 import com.cleanfolder.app.home.HomeScreen
 import com.cleanfolder.app.home.MenuLines
 import com.cleanfolder.app.home.Storage
-import com.cleanfolder.app.opening.Face
-import com.cleanfolder.app.opening.Faces
 import com.cleanfolder.app.opening.LocalFaces
 import com.cleanfolder.app.ui.Look
 import com.cleanfolder.app.ui.Pictures
@@ -40,22 +38,6 @@ import java.io.File
 class HomePicturesTest(
     look: Look,
 ) : Pictures(look) {
-    private val faces =
-        object : Faces {
-            override fun known(
-                name: String,
-                file: File,
-            ) = null
-
-            override suspend fun find(
-                name: String,
-                file: File,
-                isBig: Boolean,
-            ) = when (Kind.of(name)) {
-                Kind.PICTURE, Kind.MOVIE -> Face(Scene.opened.pictures[name.length % 4].picture, true)
-                else -> null
-            }
-        }
     private val recent = Scene.items.dropLast(2).reversed()
     private val sizes =
         mapOf(
@@ -86,7 +68,7 @@ class HomePicturesTest(
         notice: Notice? = null,
         hasMore: Boolean = true,
     ) = draw(name) {
-        CompositionLocalProvider(LocalFaces provides faces) {
+        CompositionLocalProvider(LocalFaces provides SceneFaces) {
             HomeScreen(home, around(hasMore), notice, HomeActions())
         }
     }
@@ -120,7 +102,9 @@ class HomePicturesTest(
     ) = draw(name) {
         val way = Way(stringResource(if (group == Group.PICTURES) R.string.photos else R.string.documents), "")
         val state = DeskState(items = items, group = group, picked = picked)
-        CompositionLocalProvider(LocalFaces provides faces) { FoldersScreen(way, state, FoldersActions(onBack = {})) }
+        CompositionLocalProvider(
+            LocalFaces provides SceneFaces,
+        ) { FoldersScreen(way, state, FoldersActions(onBack = {})) }
     }
 
     private val photos =

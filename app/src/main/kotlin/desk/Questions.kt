@@ -16,11 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.cleanfolder.app.R
 import com.cleanfolder.app.engine.Answer
-import com.cleanfolder.app.engine.Bin
 import com.cleanfolder.app.engine.Choice
 import com.cleanfolder.app.ui.Ask
 import com.cleanfolder.app.ui.PasswordField
@@ -50,7 +48,7 @@ fun QuestionDialog(
     is Question.Password -> PasswordDialog(question.wasWrong, actions)
     is Question.SameName -> SameNameDialog(question, actions.onStop)
     is Question.Change -> ChangeDialog(question, actions.onLeave)
-    is Question.Delete -> DeleteDialog(question, actions.onLeave)
+    is Question.Delete -> DeleteSheet(question, actions.onLeave)
     is Question.Huge ->
         Ask(
             R.drawable.ic_warning,
@@ -68,25 +66,15 @@ private fun Cancel(onLeave: () -> Unit) = QuietButton(stringResource(R.string.ca
 private fun ChangeDialog(
     question: Question.Change,
     onLeave: () -> Unit,
+) = Ask(
+    R.drawable.ic_copy,
+    stringResource(R.string.copy_title),
+    onLeave,
+    { QuietButton(stringResource(R.string.make_copy), question.go) },
+    { Cancel(onLeave) },
 ) {
-    val count = question.deletes
-    val isDeleting = count > 0
-    val button = if (question.isCopy) R.string.make_copy else R.string.delete
-    val title = if (question.isCopy) null else pluralStringResource(R.plurals.delete_title, count, count)
-    val about =
-        when {
-            !question.isCopy -> R.string.delete_about
-            isDeleting -> R.string.copy_without
-            else -> R.string.copy_with
-        }
-    Ask(
-        if (question.isCopy) R.drawable.ic_copy else R.drawable.ic_delete,
-        title ?: stringResource(R.string.copy_title),
-        onLeave,
-        { QuietButton(stringResource(button), question.go) },
-        { Cancel(onLeave) },
-        isGrave = !question.isCopy,
-    ) { Text(stringResource(about, short(question.name))) }
+    val about = if (question.isDeleting) R.string.copy_without else R.string.copy_with
+    Text(stringResource(about, short(question.name)))
 }
 
 @Composable
@@ -146,48 +134,3 @@ private fun SameNameDialog(
         }
     }
 }
-
-/** Files of the phone. It says if anything can bring them back. */
-@Composable
-private fun DeleteDialog(
-    question: Question.Delete,
-    onLeave: () -> Unit,
-) {
-    val count = question.count
-    val title =
-        if (count == 1) {
-            stringResource(R.string.delete_one, short(question.name))
-        } else {
-            pluralStringResource(R.plurals.delete_items, count, count)
-        }
-    val about =
-        when {
-            !question.isForGood -> pluralStringResource(R.plurals.into_bin, Bin.DAYS, Bin.DAYS)
-            question.hasFolders -> stringResource(R.string.delete_with_folders)
-            else -> stringResource(R.string.delete_from_phone)
-        }
-    if (question.goForGood != null) return BinOrGoneDialog(title, question.go, question.goForGood, onLeave)
-    Ask(
-        R.drawable.ic_delete,
-        title,
-        onLeave,
-        { QuietButton(stringResource(R.string.delete), question.go) },
-        { Cancel(onLeave) },
-        isGrave = question.isForGood,
-    ) { Text(about) }
-}
-
-/** The bin is safe, but only what is gone for good frees room at once. */
-@Composable
-private fun BinOrGoneDialog(
-    title: String,
-    onBin: () -> Unit,
-    onGone: () -> Unit,
-    onLeave: () -> Unit,
-) = Ask(R.drawable.ic_delete, title, onLeave, {
-    Column(horizontalAlignment = Alignment.End) {
-        QuietButton(stringResource(R.string.move_to_bin), onBin)
-        QuietButton(stringResource(R.string.delete_for_good), onGone)
-        Cancel(onLeave)
-    }
-}) { Text(pluralStringResource(R.plurals.bin_or_gone, Bin.DAYS, Bin.DAYS)) }

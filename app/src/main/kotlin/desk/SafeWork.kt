@@ -5,6 +5,8 @@ import com.cleanfolder.app.engine.Remover
 import com.cleanfolder.app.engine.Safe
 import com.cleanfolder.app.engine.SafeKey
 import com.cleanfolder.app.engine.Watcher
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Faced
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File
@@ -43,7 +45,12 @@ class SafeWork internal constructor(
     fun delete() {
         val chosen = ticked().ifEmpty { return }
         now.ask(
-            Question.Delete(chosen.first().name, chosen.size, hasFolders = false, isForGood = true) {
+            // Closed, so there is nothing to see of them
+            Question.Delete(
+                chosen.map { Faced(it.name, Kind.of(it.name), file = null) },
+                chosen.sumOf { it.size },
+                isForGood = true,
+            ) {
                 now.ask(null)
                 run(JobKind.DELETE, 0) { Remover().remove(chosen.map { it.file }, it).toEnding(isInBin = false) }
             },

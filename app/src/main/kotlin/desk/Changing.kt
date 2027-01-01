@@ -7,6 +7,8 @@ import com.cleanfolder.app.engine.Problem
 import com.cleanfolder.app.engine.Recipe
 import com.cleanfolder.app.engine.SafeName
 import com.cleanfolder.app.engine.rename
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Faced
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File
@@ -39,7 +41,7 @@ class Changing internal constructor(
         show(adding.archive, adding.password)
         val change = Change(more = more, into = adding.into)
         if (adding.contents.format != null) return run(adding, change)
-        ask(adding, change) { run(adding, change) }
+        askForCopy(adding, change)
     }
 
     /** Nothing goes in. The archive is shown again. */
@@ -55,7 +57,16 @@ class Changing internal constructor(
         if (opened.chosen.isEmpty()) return
         val from = Adding(opened.item, contents, "", opening.password)
         val change = Change(without = opened.chosen)
-        ask(from, change) { run(from, change) }
+        if (contents.format == null) return askForCopy(from, change)
+        val files = contents.files.filter { it.index in opened.chosen }
+        val things = files.map { Faced(it.way.substringAfterLast('/'), Kind.of(it.way), file = null) }
+        val size = files.sumOf { it.size ?: 0 }
+        now.ask(
+            Question.Delete(things, size, isForGood = true, archive = from.archive.name) {
+                now.ask(null)
+                run(from, change)
+            },
+        )
     }
 
     /**
@@ -77,14 +88,13 @@ class Changing internal constructor(
         }
     }
 
-    private fun ask(
+    private fun askForCopy(
         from: Adding,
         change: Change,
-        go: () -> Unit,
     ) = now.ask(
-        Question.Change(from.archive.name, change.more.size, change.without.size, from.contents.format == null) {
+        Question.Change(from.archive.name, isDeleting = change.without.isNotEmpty()) {
             now.ask(null)
-            go()
+            run(from, change)
         },
     )
 

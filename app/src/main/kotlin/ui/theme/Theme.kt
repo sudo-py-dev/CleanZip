@@ -42,6 +42,9 @@ private class Palette(
     val error: Color,
 )
 
+/** Filled, for what is lost for ever. Text on it is white, in both themes. */
+private val Danger = Color(0xFFC5303A)
+
 private val Light =
     Palette(
         background = Color(0xFFFFFFFF),
@@ -101,8 +104,8 @@ private fun Palette.colors() =
         inverseOnSurface = background,
         error = error,
         onError = background,
-        errorContainer = error,
-        onErrorContainer = background,
+        errorContainer = Danger,
+        onErrorContainer = Color.White,
         outline = quietText,
         outlineVariant = line,
         scrim = Color.Black,

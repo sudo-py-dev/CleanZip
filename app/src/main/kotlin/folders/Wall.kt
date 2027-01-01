@@ -35,8 +35,9 @@ import androidx.compose.ui.state.ToggleableState
 import com.cleanfolder.app.R
 import com.cleanfolder.app.desk.DeskState
 import com.cleanfolder.app.files.Item
-import com.cleanfolder.app.home.BigFace
 import com.cleanfolder.app.home.icon
+import com.cleanfolder.app.opening.BigFace
+import com.cleanfolder.app.opening.faced
 import com.cleanfolder.app.ui.ComingBox
 import com.cleanfolder.app.ui.Hint
 import com.cleanfolder.app.ui.RowCheck
@@ -117,7 +118,7 @@ private fun Picture(
     Box(modifier.then(touch).semantics { contentDescription = name }, Alignment.BottomEnd) {
         val chosen = boxes.value.takeIf { isPicked } ?: 0f
         BigFace(
-            item,
+            item.faced(),
             Modifier.fillMaxSize().graphicsLayer {
                 scaleX = 1 - chosen * SMALLER
                 scaleY = scaleX

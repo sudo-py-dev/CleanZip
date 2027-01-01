@@ -8,6 +8,7 @@ import com.cleanfolder.app.files.Item
 import com.cleanfolder.app.files.Kind
 import com.cleanfolder.app.files.Space
 import com.cleanfolder.app.inside.Node
+import com.cleanfolder.app.opening.Faced
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import java.io.File
@@ -119,27 +120,28 @@ sealed interface Question {
         val answer: (Answer) -> Unit,
     ) : Question
 
-    /** Files go into an archive or out of it, and then there is no way back. */
+    /** The archive cannot be changed, so a ZIP is made that has the change. */
     class Change(
         val name: String,
-        val adds: Int,
-        val deletes: Int,
-        /** The archive cannot be changed, so a ZIP is made that has the change. */
-        val isCopy: Boolean,
+        val isDeleting: Boolean,
         val go: () -> Unit,
     ) : Question
 
-    /** Files and folders of the phone. [name] is the first of them. */
+    /** Files and folders, of the phone or of an [archive]. */
     class Delete(
-        val name: String,
-        val count: Int,
-        val hasFolders: Boolean,
-        /** Out of the bin. Otherwise into it. */
+        val things: List<Faced>,
+        /** Of all of them. Null: nobody counted it, because a folder is one of them. */
+        val size: Long? = null,
+        /** There is no way back. Otherwise they go into the bin. */
         val isForGood: Boolean = false,
+        /** The name of the one they are in. */
+        val archive: String? = null,
         /** The other way, for who needs the room at once. Null: it is not offered. */
         val goForGood: (() -> Unit)? = null,
         val go: () -> Unit,
-    ) : Question
+    ) : Question {
+        val hasFolders get() = things.any { it.kind == Kind.FOLDER }
+    }
 
     /** A small archive that becomes huge can fill the phone on purpose. */
     class Huge(

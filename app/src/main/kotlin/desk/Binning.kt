@@ -3,6 +3,8 @@ package com.cleanfolder.app.desk
 import com.cleanfolder.app.engine.Bin
 import com.cleanfolder.app.engine.Binned
 import com.cleanfolder.app.engine.Watcher
+import com.cleanfolder.app.files.Kind
+import com.cleanfolder.app.opening.Faced
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -110,7 +112,7 @@ class Binning internal constructor(
     ) {
         if (files.isEmpty()) return then()
         now.ask(
-            Question.Delete(files.first().home.name, files.size, files.any { it.isFolder }, isForGood = true) {
+            Question.Delete(files.map { it.faced() }, files.sumOf { it.size }, isForGood = true) {
                 now.ask(null)
                 run(files, JobKind.DELETE, then) { bin.remove(files, it).toEnding(isInBin = false) }
             },
@@ -128,3 +130,5 @@ class Binning internal constructor(
         then()
     })
 }
+
+private fun Binned.faced() = Faced(home.name, if (isFolder) Kind.FOLDER else Kind.of(home.name), file)

@@ -30,11 +30,9 @@ class QuestionPicturesTest(
 
     @Test fun huge() = ask("huge", Question.Huge(4_800_000_000_000))
 
-    @Test fun delete() = ask("delete", Question.Change("Invoices.zip", 0, 3, false) {})
+    @Test fun copyWithout() = ask("copy-without", Question.Change("Trip.rar", isDeleting = true) {})
 
-    @Test fun copyWithout() = ask("copy-without", Question.Change("Trip.rar", 0, 3, true) {})
-
-    @Test fun copyWith() = ask("copy-with", Question.Change("Trip.rar", 2, 0, true) {})
+    @Test fun copyWith() = ask("copy-with", Question.Change("Trip.rar", isDeleting = false) {})
 
     @Test fun crash() = draw("crash") { CrashScreen("App: 0.0.1 (1)\nAndroid: 15 (API 35)", {}, {}) { true } }
 }

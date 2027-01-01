@@ -295,11 +295,6 @@
         <item quantity="two">שני פריטים נוספו.</item>
         <item quantity="other">%1$d פריטים נוספו.</item>
     </plurals>
-    <plurals name="delete_title">
-        <item quantity="one">למחוק קובץ אחד?</item>
-        <item quantity="two">למחוק שני קבצים?</item>
-        <item quantity="other">למחוק %1$d קבצים?</item>
-    </plurals>
     <string name="delete_about">המחיקה היא מתוך %1$s, ואי אפשר לבטל אותה.</string>
     <plurals name="deleted_files">
         <item quantity="one">קובץ אחד נמחק.</item>
@@ -407,7 +402,8 @@
     <string name="show_when_done">להציג את הקבצים בסיום</string>
     <string name="save_default">שמירה כברירת מחדל</string>
     <string name="is_default">זו ברירת המחדל</string>
-    <string name="delete_one">למחוק את %1$s?</string>
+    <string name="delete_file">למחוק את הקובץ?</string>
+    <string name="delete_folder">למחוק את התיקייה?</string>
     <string name="delete_from_phone">המחיקה היא מהטלפון. אי אפשר לבטל אותה.</string>
     <string name="delete_with_folders">תיקיות נמחקות עם כל מה שבתוכן. אי אפשר לבטל את זה.</string>
     <string name="deleting">מחיקת %1$s</string>

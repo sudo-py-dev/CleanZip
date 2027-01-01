@@ -117,7 +117,7 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | Too little space, or a file too big for the card (4 GB on FAT32) | It says so before it starts | `MoverTest` for the space. The 4 GB only on a real card |
 | Undo after a move | All goes back. What is gone by then, or whose old place is taken, stays, and it says so | `MoverTest`, `CarryingTest` |
 | New folder | Asks for the name, makes it, and shows it. A name that is taken or not allowed is said at once | `CarryingTest`, `AppTest` |
-| Files of the phone are deleted | Asks as before. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | `BinTest`, `BinningTest`, `AppTest` |
+| Files of the phone are deleted | A sheet asks, with the first three of them in an open bin. After a yes they fall in, the lid closes, the sheet goes down, and only then the work begins, once. They wait in the bin for 7 days, on their own storage, so it takes no time and no space | `BinTest`, `BinningTest`, `AppTest` |
 | Put back from the bin | To where it was, also when that folder is gone. A taken name keeps both | `BinTest`, `BinningTest`, `AppTest` |
 | The 7 days are over | Gone at the next start of the app. The bin says how many days are left | `BinTest` |
 | Deleted in the bin, or the bin is emptied | Asks first. No undo | `BinTest`, `BinningTest` |
@@ -208,6 +208,7 @@ Its own thing: the one button at the bottom that fills evenly, whatever the work
 An open archive: opens exactly like a folder, with one card on top. What is chosen changes its size
 Motion: "Light and short", chosen 2027-01-01. The tools slide in from below, the button fills. No icons that fly, and no ring. Before that the bar opened like a drawer (`docs/design/living-bar.png`)
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the arrow turns into the cross, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
+The question before deleting: "A. Into the bin", chosen 2027-01-01 (`docs/design/delete.png`), everywhere something is deleted: blue for the bin, red for what is gone for good. A single name has a line of its own. With very big letters or on a low screen it has no picture
 PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
 
 Main screen: "A. Search and tiles", chosen 2027-01-01 (`docs/design/home.png`), after the Files app of Google. Clean phone had cards and a second page beside it, and is one page with lines since the new look. The app always opens on it. With favorites, apps, the bin, and a safe folder

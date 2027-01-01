@@ -14,6 +14,7 @@
 - A new main screen: search on top, your newest files as pictures, a tile for each kind of file, your favorite folders, the phone and its card. The setting for the first folder is gone.
 - Photos and videos from everywhere as a wall of pictures, a part for each month. Hold one to choose it.
 - A new look: white and quiet, no lines and no blue bar. All icons and names stand on one line, and the tools come up at the bottom, near your thumb.
+- A new question before deleting: your files stand in a bin, fall in, and the lid closes. Blue means that they can be put back, red that they are gone for good.
 - Files come first in a folder, and folders below them.
 - The side menu is gone. All is on the main screen: settings, jobs, history, benchmark and help are in its three dots. A folder becomes a favorite in its own three dots.
 - While work runs, its button fills evenly, with Stop beside it. Nothing flies any more.

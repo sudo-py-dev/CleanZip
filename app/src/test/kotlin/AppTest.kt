@@ -807,7 +807,7 @@ class AppTest {
         hold("a.txt")
         shows("1 chosen")
         touch("Delete")
-        shows("Delete 1 file?")
+        shows("They are removed from Trip.zip. There is no undo.")
         press("Delete")
         shows("1 file was deleted.")
         more("Rename")
@@ -885,7 +885,7 @@ class AppTest {
         }
         hold("a.txt")
         touch("Delete")
-        shows("Delete a.txt?")
+        shows("Delete this file?")
         press("Delete")
         shows("1 item is in the bin now.")
         assertEquals(listOf("b.txt"), download.list()?.asList())
@@ -952,7 +952,7 @@ class AppTest {
         ) { compose.onAllNodes(hasContentDescription("Photo a.png")).fetchSemanticsNodes().any() }
         compose.activityRule.scenario.recreate()
         press("Delete")
-        shows("Delete a.png?")
+        shows("Delete this file?")
         press("Delete")
         compose.waitUntil(
             10_000,
@@ -977,7 +977,7 @@ class AppTest {
         press("Move to the bin")
         shows("1 item is in the bin now.")
         down("Empty") // the bin can go now
-        shows("Delete a.mp4?")
+        shows("Delete this file?")
         press("Cancel")
         down("Documents")
         shows("b.txt")

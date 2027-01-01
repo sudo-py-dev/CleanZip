@@ -80,6 +80,13 @@ object Size {
     /** The icon of each kind of file on the main screen. */
     val tile = 52.dp
 
+    /** The bin of the question before deleting, a file that stands in it, and the place of both. */
+    val canWide = 144.dp
+    val canHigh = 88.dp
+    val paperWide = 68.dp
+    val paperHigh = 84.dp
+    val canStage = 172.dp
+
     val contentMax = 640.dp
     val menu = 232.dp
 }
