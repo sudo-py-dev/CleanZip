@@ -97,8 +97,8 @@ You open CleanFolder. The main screen shows your newest files as pictures, a til
 | A text in another archive is saved | A copy beside the archive, or in Download | `WritingTest` |
 | An HTML page wants to load or run something | Nothing runs and nothing comes from the internet. A link asks first and shows its address | `PenTest` |
 | A text is very long (more than 300 000 signs), or its line is too long | It opens to read, with line numbers, and says why it cannot be changed. More than 16 MB: other apps are offered | `TextsTest`, `WritePicturesTest` |
-| Something is searched | By any part of the name, below this folder or on the whole phone, the nearest first. At most 500, and it says when there are more. A folder or archive is shown in its place | yes |
-| Something is searched in an open archive | In all its folders. What is chosen stays chosen | yes |
+| Something is searched | By any part of the name, below this folder or on the whole phone, all kinds or only photos, videos, music, documents or archives, the nearest first. What was written is blue in each name. Before that the newest files are there. At most 500, and it says when there are more. A folder or archive is shown in its place | yes |
+| Something is searched in an open archive or in the safe folder | In all its folders. Until something is written the open folder stays. How many are chosen stands above the list. What is chosen stays chosen | yes |
 | A new version is there (GitHub only) | It looks each day at about 10:00, also when the app is closed, and tells it with one notification. In the app a sheet from below, with Update, Ignore (until the next one) and Later (a day). A new install looks at once. Settings says the hour and the last check | yes |
 | Android does not allow it to install yet | The sheet says why and opens the switch. Once it is on, the update begins by itself, also when Android closed the app in between | yes |
 | The download ends too early, or Stop | Nothing of it stays. Try again, or open it in the browser | yes |
@@ -208,6 +208,7 @@ Its own thing: the one button at the bottom that fills evenly, whatever the work
 An open archive: opens exactly like a folder, with one card on top. What is chosen changes its size
 Motion: "Light and short", chosen 2027-01-01. The tools slide in from below, the button fills. No icons that fly, and no ring. Before that the bar opened like a drawer (`docs/design/living-bar.png`)
 Every other part speaks the same language: the bar stays still, a page comes from the side to which the person goes and Back from the other one, the arrow turns into the cross, buttons rise to the thumb. Questions, empty pages and messages have an icon on a soft circle that grows a little into its place. All of it is light: a short way, no swing, and a page waits until its lines are there. It floats only while something is at work
+Search: "A. The same field", chosen 2027-01-01 (`docs/design/search.png`). The round field of the main screen is in the place of the bar, with the arrow in it, and is the same in every search of the app. Before that it was a square box under a title
 The question before deleting: "A. Into the bin", chosen 2027-01-01 (`docs/design/delete.png`), everywhere something is deleted: blue for the bin, red for what is gone for good. A single name has a line of its own. With very big letters or on a low screen it has no picture
 PDF: "A. One long paper", chosen 2026-12-31 (`docs/design/pdf.png`). One number leads it: how close it is
 

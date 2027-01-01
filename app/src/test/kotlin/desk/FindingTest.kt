@@ -1,6 +1,7 @@
 package com.cleanfolder.app.desk
 
 import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.Group
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -45,6 +46,20 @@ class FindingTest {
         assertEquals(emptyList<String>(), done().names())
         finding.type(" ")
         assertFalse(done().isBusy)
+    }
+
+    @Test
+    fun `only the chosen kind is found, and all of them again`() {
+        folder.newFolder("sun")
+        listOf("sun.jpg", "sun.pdf", "sun.zip").forEach { folder.root.resolve(it).writeText("x") }
+        finding.begin(null)
+        finding.only(Group.PICTURES)
+        finding.type("sun")
+        assertEquals(listOf("sun.jpg"), done().names())
+        finding.only(Group.DOCUMENTS)
+        assertEquals(listOf("sun.pdf"), done().names())
+        finding.only(null)
+        assertEquals(setOf("sun", "sun.jpg", "sun.pdf", "sun.zip"), done().names().toSet())
     }
 
     @Test

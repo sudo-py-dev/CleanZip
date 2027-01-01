@@ -13,11 +13,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.cleanfolder.app.files.Wanted
 import com.cleanfolder.app.ui.theme.Size
 import com.cleanfolder.app.ui.theme.Space
 
@@ -62,18 +67,30 @@ fun ThingRow(
     end?.invoke(this)
 }
 
+/** What a person searches now. Each name shows it in another color. */
+val LocalWanted = compositionLocalOf<Wanted?> { null }
+
 /** The name of a file on one line. What does not fit is left out in the middle, so its kind stays. */
 @Composable
 fun NameLine(
     name: String,
     color: Color = Color.Unspecified,
-) = Text(
-    together(name),
-    color = color,
-    overflow = TextOverflow.MiddleEllipsis,
-    maxLines = 1,
-    style = MaterialTheme.typography.bodyLarge,
-)
+) {
+    val shown = together(name)
+    val mark = SpanStyle(MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+    val marks =
+        LocalWanted.current
+            ?.placesIn(shown)
+            .orEmpty()
+            .map { AnnotatedString.Range(mark, it.first, it.last + 1) }
+    Text(
+        AnnotatedString(shown, marks),
+        color = color,
+        overflow = TextOverflow.MiddleEllipsis,
+        maxLines = 1,
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
 
 /** Where something is, when its name alone does not tell. The end of the way says the most. */
 @Composable

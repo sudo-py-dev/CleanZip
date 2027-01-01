@@ -2,6 +2,7 @@ package com.cleanfolder.app.ui
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.WindowInsets
@@ -60,7 +61,11 @@ abstract class Pictures(
         }
         compose.mainClock.advanceTimeBy(OPENED) // opening animations are over
         press(compose)
-        compose.mainClock.advanceTimeBy(OPENED)
+        // What was written is told only then, because the clock stands still
+        repeat(2) {
+            compose.runOnUiThread { Snapshot.sendApplyNotifications() }
+            compose.mainClock.advanceTimeBy(OPENED / 2)
+        }
         save(name)
         assertEquals("$name on $look", emptyList<String>(), compose.crooked().filterNot { it.startsWith(REPORT) })
     }

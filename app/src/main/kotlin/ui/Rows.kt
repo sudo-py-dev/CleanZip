@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
@@ -29,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -40,28 +43,44 @@ import com.cleanfolder.app.R
 import com.cleanfolder.app.ui.theme.Size
 import com.cleanfolder.app.ui.theme.Space
 
-/** Rows that belong together, under their name. [end] stands beside the name. */
+/** Rows that belong together, under their name. */
 @Composable
 fun Group(
     title: String,
-    end: (@Composable () -> Unit)? = null,
     rows: @Composable ColumnScope.() -> Unit,
 ) = Column(Modifier.fillMaxWidth().padding(vertical = Space.xs)) {
-    Part(title, end)
+    Part(title)
     rows()
 }
 
-/** The name of what stands below it. [end] ends where the page does. */
+/** The name of what stands below it. The words [link] can be pressed, and end where the page does. */
 @Composable
 fun Part(
     title: String,
-    end: (@Composable () -> Unit)? = null,
+    link: String? = null,
+    onLink: () -> Unit = {},
 ) = Row(
     Modifier.fillMaxWidth().heightIn(min = Size.touchMin).padding(horizontal = Space.l),
+    Arrangement.spacedBy(Space.m),
     verticalAlignment = Alignment.CenterVertically,
 ) {
     Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-    end?.invoke()
+    if (link != null) {
+        Box(
+            Modifier.sizeIn(Size.touchMin, Size.touchMin).clickable(role = Role.Button, onClick = onLink),
+            Alignment.CenterEnd,
+        ) { Text(link, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge) }
+    }
+}
+
+/** Over what was found, because the field is in the place of the title. */
+@Composable
+fun ChosenPart(
+    count: Int,
+    onLeave: () -> Unit,
+) {
+    if (count == 0) return
+    Part(pluralStringResource(R.plurals.are_chosen, count, count), stringResource(R.string.leave_choosing), onLeave)
 }
 
 /** The same without a name. */

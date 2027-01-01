@@ -55,4 +55,10 @@ class FinderTest {
         folders.find(phone, Wanted("a"), 100, { steps.size == 2 }) { steps += it.size }
         assertEquals(listOf(1, 2), steps)
     }
+
+    @Test
+    fun `each word is marked wherever it stands`() {
+        assertEquals(listOf(0..2, 8..10, 4..6), Wanted("sun sea").placesIn("Sun sea SUN.jpg"))
+        assertEquals(emptyList<IntRange>(), Wanted("").placesIn("Sun.jpg"))
+    }
 }

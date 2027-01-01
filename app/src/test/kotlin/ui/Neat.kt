@@ -132,7 +132,10 @@ private fun brokenText(node: SemanticsNode): String? {
     val lines = 0 until layout.lineCount
     val isEllipsized = lines.any(layout::isLineEllipsized)
     val slides = SemanticsProperties.HorizontalScrollAxisRange in node.config
-    val isWider = !slides && lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }
+    // Without an end, as in a line that moves to the side, every word has the room it needs
+    val hasEnd = layout.layoutInput.constraints.hasBoundedWidth
+    val isWider =
+        !slides && hasEnd && lines.any { layout.getLineRight(it) - layout.getLineLeft(it) > node.size.width + 1 }
     val isHigher = layout.getLineBottom(layout.lineCount - 1) > node.size.height + 1
     val isInWord = { at: Int ->
         at in 1 until text.length &&

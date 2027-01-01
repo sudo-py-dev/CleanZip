@@ -1,9 +1,11 @@
 package com.cleanfolder.app.write
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import com.cleanfolder.app.R
 import com.cleanfolder.app.ui.IconAction
 import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.theme.Size
 import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -52,22 +55,23 @@ internal fun FindBar(
     isDone: Boolean = true,
 ) = Column(Modifier.fillMaxWidth().padding(Space.xs, Space.s)) {
     Box(Modifier.padding(horizontal = Space.m)) {
-        SearchField(word, stringResource(R.string.search_word), onType = onWord)
+        SearchField(word, stringResource(R.string.search_word), onWord, onClose)
     }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    if (word.isEmpty()) return@Column
+    val about =
+        when {
+            count == 0 && !isDone -> stringResource(R.string.is_searching)
+            count == 0 -> stringResource(R.string.nothing_found)
+            else -> stringResource(R.string.place_of, now + 1, count)
+        }
+    Row(Modifier.fillMaxWidth().heightIn(min = Size.touchMin), Arrangement.Center, Alignment.CenterVertically) {
         if (count > 0) {
             IconAction(R.drawable.ic_fold, stringResource(R.string.last_one)) { onNow((now + count - 1) % count) }
+        }
+        Text(about, Modifier.padding(horizontal = Space.m), style = MaterialTheme.typography.bodyMedium)
+        if (count > 0) {
             IconAction(R.drawable.ic_down, stringResource(R.string.next_one)) { onNow((now + 1) % count) }
         }
-        val about =
-            when {
-                word.isEmpty() -> ""
-                count == 0 && !isDone -> stringResource(R.string.is_searching)
-                count == 0 -> stringResource(R.string.nothing_found)
-                else -> stringResource(R.string.place_of, now + 1, count)
-            }
-        Text(about, Modifier.weight(1f).padding(horizontal = Space.m), style = MaterialTheme.typography.bodyMedium)
-        IconAction(R.drawable.ic_close, stringResource(R.string.close_search), onClick = onClose)
     }
 }
 

@@ -1,12 +1,11 @@
 package com.cleanfolder.app.inside
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -23,12 +22,13 @@ import com.cleanfolder.app.folders.FilesBar
 import com.cleanfolder.app.folders.FoldersActions
 import com.cleanfolder.app.folders.Foot
 import com.cleanfolder.app.folders.Usable
+import com.cleanfolder.app.ui.ChosenPart
+import com.cleanfolder.app.ui.LocalWanted
 import com.cleanfolder.app.ui.Message
 import com.cleanfolder.app.ui.Page
-import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.SearchBar
 import com.cleanfolder.app.ui.roomBelow
 import com.cleanfolder.app.ui.short
-import com.cleanfolder.app.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -46,12 +46,13 @@ fun InsideScreen(
     var text by rememberSaveable { mutableStateOf<String?>(null) } // why: what is written stays over a turn
     val leave = { text = null }
     BackHandler(text != null, leave)
-    val title = titleOf(node, opened, isSearching = text != null)
+    val title = titleOf(node, opened)
     Page(
         title,
         bar = {
-            if (text != null) {
-                FilesBar(title, state, actions, usable, leave, onAll = null, onSearch = null)
+            val written = text
+            if (written != null) {
+                SearchBar(written, stringResource(R.string.search_in, short(opened.item.name)), { text = it }, leave)
             } else {
                 FilesBar(title, state, actions, usable, onBack, { actions.onChoose(node) }) { text = "" }
             }
@@ -62,8 +63,8 @@ fun InsideScreen(
         Column(modifier) {
             val written = text
             if (written != null) {
-                Box(Modifier.padding(Space.l, Space.s)) { SearchField(written) { text = it } }
-                InsideResults(inside.root, written, opened, actions, leave, Modifier.weight(1f))
+                ChosenPart(opened.chosen.size, actions.onLeavePicking)
+                InsideResults(inside.root, node.children, written, opened, actions, leave, Modifier.weight(1f))
                 return@Column
             }
             if (node.children.isEmpty()) {
@@ -90,12 +91,10 @@ fun InsideScreen(
 private fun titleOf(
     node: Node,
     opened: Opened,
-    isSearching: Boolean,
 ): String {
     val count = opened.chosen.size
     return when {
         count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
-        isSearching -> stringResource(R.string.search)
         // Its first page is the archive, also when all of it is in one folder
         node.path ==
             opened.inside
@@ -135,6 +134,8 @@ private const val HEAD = "head"
 @Composable
 private fun InsideResults(
     root: Node,
+    /** What is in the open folder, until something is written. */
+    before: List<Node>,
     text: String,
     opened: Opened,
     actions: FoldersActions,
@@ -146,13 +147,23 @@ private fun InsideResults(
         value = if (wanted.isEmpty) null else withContext(Dispatchers.Default) { Tree.search(root, wanted).toList() }
     }
     val nodes = found
+    val open = { node: Node ->
+        onLeave()
+        actions.onInside(node)
+    }
     when {
-        nodes == null -> Message(R.drawable.ic_search, stringResource(R.string.search_about), modifier)
+        nodes == null -> Nodes(before, opened, actions, modifier, onOpen = open)
         nodes.isEmpty() -> Message(R.drawable.ic_search, stringResource(R.string.nothing_found), modifier)
         else ->
-            Nodes(nodes, opened, actions, modifier, placeOf = { it.path.substringBeforeLast('/', "") }) {
-                onLeave()
-                actions.onInside(it)
+            CompositionLocalProvider(LocalWanted provides Wanted(text)) {
+                Nodes(
+                    nodes,
+                    opened,
+                    actions,
+                    modifier,
+                    placeOf = { it.path.substringBeforeLast('/', "") },
+                    onOpen = open,
+                )
             }
     }
 }

@@ -40,7 +40,9 @@
 
     <!-- Search -->
     <string name="search">חיפוש</string>
-    <string name="part_of_name">חלק מהשם</string>
+    <string name="search_in">חיפוש בתוך %1$s</string>
+    <string name="only_in">רק %1$s</string>
+    <string name="all_kinds">הכול</string>
     <string name="everywhere">כל הטלפון</string>
     <string name="search_about">אפשר לכתוב חלק מהשם של קובץ, תיקייה או ארכיון</string>
     <string name="searching">מחפש</string>

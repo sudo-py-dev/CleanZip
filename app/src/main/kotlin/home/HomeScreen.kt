@@ -1,20 +1,13 @@
 package com.cleanfolder.app.home
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.cleanfolder.app.R
 import com.cleanfolder.app.desk.Home
 import com.cleanfolder.app.desk.Notice
@@ -27,7 +20,6 @@ import com.cleanfolder.app.ui.NameRow
 import com.cleanfolder.app.ui.Page
 import com.cleanfolder.app.ui.Part
 import com.cleanfolder.app.ui.PressRow
-import com.cleanfolder.app.ui.theme.Size
 import com.cleanfolder.app.ui.theme.Space
 import java.io.File
 
@@ -71,17 +63,8 @@ fun HomeScreen(
 ) { modifier ->
     Column(modifier.verticalScroll(rememberScrollState())) {
         val recent = home.sight?.recent
-        val all: (@Composable () -> Unit)? =
-            if (recent.isNullOrEmpty()) {
-                null
-            } else {
-                (
-                    {
-                        SeeAll { actions.onGroup(Group.RECENT) }
-                    }
-                )
-            }
-        Part(stringResource(R.string.recent), all)
+        val seeAll = stringResource(R.string.see_all).takeIf { !recent.isNullOrEmpty() }
+        Part(stringResource(R.string.recent), seeAll) { actions.onGroup(Group.RECENT) }
         RecentFiles(recent, actions.onItem)
         Part(stringResource(R.string.list_of_files))
         Tiles(home, around.bin, actions)
@@ -103,17 +86,3 @@ fun HomeScreen(
         Spacer(Modifier.height(Space.l))
     }
 }
-
-/** It ends where the pictures below it do. */
-@Composable
-private fun SeeAll(onPress: () -> Unit) =
-    Box(
-        Modifier.sizeIn(Size.touchMin, Size.touchMin).clickable(role = Role.Button, onClick = onPress),
-        Alignment.CenterEnd,
-    ) {
-        Text(
-            stringResource(R.string.see_all),
-            color = MaterialTheme.colorScheme.secondary,
-            style = MaterialTheme.typography.labelLarge,
-        )
-    }

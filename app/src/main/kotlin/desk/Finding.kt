@@ -1,6 +1,7 @@
 package com.cleanfolder.app.desk
 
 import com.cleanfolder.app.files.Folders
+import com.cleanfolder.app.files.Group
 import com.cleanfolder.app.files.Item
 import com.cleanfolder.app.files.Wanted
 import com.cleanfolder.app.files.find
@@ -23,11 +24,18 @@ data class Found(
     val folder: File?,
     val isEverywhere: Boolean = folder == null,
     val text: String = "",
+    /** Null: of every kind, and folders too. */
+    val group: Group? = null,
     val items: List<Item> = emptyList(),
     val isBusy: Boolean = false,
     /** Only the first ones are shown. */
     val hasMore: Boolean = false,
-)
+) {
+    fun holds(item: Item) = group == null || !item.isFolder && group.holds(item.file.name)
+
+    /** It is where the person searches, and of this kind. */
+    fun reaches(item: Item) = holds(item) && (isEverywhere || folder == null || item.file.startsWith(folder))
+}
 
 /** Looks for files by their names. */
 class Finding internal constructor(
@@ -53,11 +61,14 @@ class Finding internal constructor(
 
     fun everywhere(isOn: Boolean) = look { it.copy(isEverywhere = isOn) }
 
+    fun only(group: Group?) = look { it.copy(group = group) }
+
     private fun look(change: (Found) -> Found) {
         looking?.cancel()
         val found = change(now.value ?: return)
         val wanted = Wanted(found.text)
-        val items = if (wanted.isEmpty) emptyList() else found.items // the old ones stay until there are new ones
+        // The old ones stay until there are new ones
+        val items = if (wanted.isEmpty) emptyList() else found.items.filter(found::holds)
         now.update { found.copy(items = items, isBusy = !wanted.isEmpty, hasMore = false) }
         if (wanted.isEmpty) return
         looking = scope.launch(io) { search(found, wanted) }
@@ -70,12 +81,20 @@ class Finding internal constructor(
         // Never into the answer for a newer word
         fun tell(change: (Found) -> Found) =
             now.update {
-                val isSame = it?.text == asked.text && it.isEverywhere == asked.isEverywhere
+                val isSame =
+                    it?.text == asked.text && it.isEverywhere == asked.isEverywhere && it.group == asked.group
                 if (it != null && isSame) change(it) else it
             }
         delay(TYPING_MS)
         val start = if (asked.isEverywhere) null else asked.folder
-        val all = folders.find(start, wanted, MOST, { !isActive }) { items -> tell { it.copy(items = items) } }
+        val all =
+            folders.find(
+                start,
+                wanted,
+                MOST,
+                { !isActive },
+                asked::holds,
+            ) { items -> tell { it.copy(items = items) } }
         if (isActive) tell { it.copy(items = all.take(MOST), isBusy = false, hasMore = all.size > MOST) }
     }
 

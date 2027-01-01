@@ -1,30 +1,20 @@
 package com.cleanfolder.app.home
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.cleanfolder.app.R
 import com.cleanfolder.app.folders.DotsMenu
 import com.cleanfolder.app.folders.MenuLine
-import com.cleanfolder.app.ui.PlainIcon
-import com.cleanfolder.app.ui.theme.Size
+import com.cleanfolder.app.ui.PillBar
+import com.cleanfolder.app.ui.SearchHint
+import com.cleanfolder.app.ui.SearchSign
 import com.cleanfolder.app.ui.theme.Space
 
 /** What is in the three dots of the main screen, and nowhere else. */
@@ -42,32 +32,10 @@ class HomeMenu(
 internal fun HomeBar(
     onSearch: () -> Unit,
     menu: HomeMenu,
-) {
-    val top = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-    Box(Modifier.fillMaxWidth().windowInsetsPadding(top), Alignment.TopCenter) {
-        Surface(
-            onSearch,
-            Modifier.widthIn(max = Size.contentMax).padding(Space.l, Space.s).fillMaxWidth(),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-        ) {
-            Row(
-                Modifier.heightIn(min = Size.touchMin).padding(start = Space.l),
-                Arrangement.spacedBy(Space.m),
-                Alignment.CenterVertically,
-            ) {
-                val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-                PlainIcon(R.drawable.ic_search, quiet)
-                Text(
-                    stringResource(R.string.search_all),
-                    Modifier.weight(1f),
-                    quiet,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                DotsMenu { then -> MenuLines(menu, then) }
-            }
-        }
-    }
+) = PillBar(Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onSearch)) {
+    SearchSign()
+    SearchHint(stringResource(R.string.search_all), Modifier.weight(1f))
+    Box(Modifier.padding(end = Space.xs)) { DotsMenu { then -> MenuLines(menu, then) } }
 }
 
 @Composable

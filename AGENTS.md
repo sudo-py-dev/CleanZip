@@ -63,7 +63,7 @@ app/src/main/kotlin/
   settings/                 what a person chose (Settings, kept by SettingsStore), SavedHome the last count of the main screen, Settings, About, History, and what can be read there: news, privacy, licenses
   access/                   the access to the files
   crash/                    the screen after a crash, in a process of its own. Crashes keeps the last report for About
-  ui/                       parts used by two screens or more, and theme/. Stage and Arrive bring in a page, Ask is every question, ToolRow the tools at the bottom
+  ui/                       parts used by two screens or more, and theme/. Stage and Arrive bring in a page, Ask is every question, ToolRow the tools at the bottom, SearchField every search (SearchBar: in the place of the bar)
 app/src/github/             updates inside the app, with the internet. app/src/play/ has the same functions, empty
 ```
 

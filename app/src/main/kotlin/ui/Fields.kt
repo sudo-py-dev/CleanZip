@@ -1,6 +1,7 @@
 package com.cleanfolder.app.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.text.KeyboardOptions
@@ -33,6 +35,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import com.cleanfolder.app.ui.theme.Motion
 import com.cleanfolder.app.ui.theme.Size
 import com.cleanfolder.app.ui.theme.Space
@@ -55,12 +58,26 @@ fun <T> Chips(
     }
 }
 
+/** As many as there are, in one line that moves to the side and reaches the edges. */
+@Composable
+fun <T> ChipLine(
+    choices: List<Pair<T, String>>,
+    chosen: T,
+    onChoose: (T) -> Unit,
+) = Row(
+    Modifier.horizontalScroll(rememberScrollState()).selectableGroup().padding(Space.l, Space.xs),
+    Arrangement.spacedBy(Space.s),
+) {
+    choices.forEach { (value, text) -> OneChip(text, value == chosen, { onChoose(value) }, sides = Space.l) }
+}
+
 @Composable
 private fun OneChip(
     text: String,
     isChosen: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
+    sides: Dp = Space.xs,
 ) {
     val colors = MaterialTheme.colorScheme
     val touch = remember { MutableInteractionSource() }
@@ -76,7 +93,7 @@ private fun OneChip(
         interactionSource = touch,
     ) {
         Row(
-            Modifier.heightIn(min = Size.choice).padding(Space.xs, Space.s),
+            Modifier.heightIn(min = Size.choice).padding(sides, Space.s),
             Arrangement.Center,
             Alignment.CenterVertically,
         ) {

@@ -1,11 +1,10 @@
 package com.cleanfolder.app.safe
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,15 +21,17 @@ import com.cleanfolder.app.files.Wanted
 import com.cleanfolder.app.folders.DotsMenu
 import com.cleanfolder.app.folders.MenuLine
 import com.cleanfolder.app.ui.Buttons
+import com.cleanfolder.app.ui.ChosenPart
 import com.cleanfolder.app.ui.ComesUp
 import com.cleanfolder.app.ui.IconAction
+import com.cleanfolder.app.ui.LocalWanted
 import com.cleanfolder.app.ui.Message
 import com.cleanfolder.app.ui.Page
-import com.cleanfolder.app.ui.SearchField
+import com.cleanfolder.app.ui.PageBar
+import com.cleanfolder.app.ui.SearchBar
 import com.cleanfolder.app.ui.Tool
 import com.cleanfolder.app.ui.ToolRow
 import com.cleanfolder.app.ui.short
-import com.cleanfolder.app.ui.theme.Space
 
 class SafeActions(
     /** Files of the phone are chosen for it. */
@@ -62,16 +63,25 @@ fun SafeScreen(
     val title =
         when {
             count > 0 -> pluralStringResource(R.plurals.are_chosen, count, count)
-            text != null -> stringResource(R.string.search)
             safe.way.isNotEmpty() -> short(safe.way.substringAfterLast('/'))
             else -> stringResource(R.string.safe_folder)
         }
-    val isSearching = text != null && count == 0
-    BackHandler(isSearching, leave)
+    BackHandler(text != null && count == 0, leave)
     Page(
         title,
-        onBack = if (isSearching) leave else actions.onBack,
-        end = { if (!isSearching) Icons(safe, actions) { text = "" } },
+        bar = {
+            val written = text
+            if (written == null) {
+                PageBar(title, actions.onBack) { Icons(safe, actions) { text = "" } }
+            } else {
+                SearchBar(
+                    written,
+                    stringResource(R.string.search_in, stringResource(R.string.safe_folder)),
+                    { text = it },
+                    leave,
+                )
+            }
+        },
         foot = {
             if (notice != null) Buttons { NoticeLine(notice) }
             jobs?.let { Buttons(it) }
@@ -86,13 +96,16 @@ fun SafeScreen(
                 Lines(safe, safe.lines, actions, rest, hasHead = safe.way.isEmpty())
                 return@Column
             }
-            Box(Modifier.padding(Space.l, Space.s)) { SearchField(written) { text = it } }
+            ChosenPart(count, actions.onBack)
             val wanted = Wanted(written)
             val found = remember(safe.kept, written) { if (wanted.isEmpty) null else safe.search(wanted::fits) }
             when {
-                found == null -> Message(R.drawable.ic_search, stringResource(R.string.search_about), rest)
+                found == null -> Lines(safe, safe.lines, actions, rest)
                 found.isEmpty() -> Message(R.drawable.ic_search, stringResource(R.string.nothing_found), rest)
-                else -> Lines(safe, found, actions, rest, hasPlace = true)
+                else ->
+                    CompositionLocalProvider(LocalWanted provides wanted) {
+                        Lines(safe, found, actions, rest, hasPlace = true)
+                    }
             }
         }
     }

@@ -30,6 +30,12 @@ internal fun SearchPart(
     val context = LocalContext.current
     val app = context.applicationContext as CleanFolderApp
     val finding = desk.finding
+    val home by desk.homing.state.collectAsStateWithLifecycle()
+    val recent =
+        home.sight
+            ?.recent
+            .orEmpty()
+            .filter { found.reaches(it) }
     SideEffect { Place.screen = "search" }
     BackHandler(onBack = finding::leave)
     val show = { folder: File? ->
@@ -37,15 +43,15 @@ internal fun SearchPart(
         if (folder != null) onFolder(folder)
     }
     val actions =
-        SearchActions(finding::type, finding::everywhere, { item ->
+        SearchActions(finding::type, finding::everywhere, finding::only, { item ->
             when {
                 item.isFolder -> desk.go(item.file).also { show(item.file) }
                 item.kind == Kind.ARCHIVE -> desk.show(item.file).also { show(item.file.parentFile) }
-                else -> app.open(context, item, found.items, canChange = true)
+                else -> app.open(context, item, found.items.ifEmpty { recent }, canChange = true)
             }
         }, finding::leave)
     val settings by app.settings.state.collectAsStateWithLifecycle()
     CompositionLocalProvider(LocalListing provides settings.listing) {
-        SearchScreen(found, wayTo(found.folder).name, notice, actions)
+        SearchScreen(found, wayTo(found.folder).name, recent, notice, actions)
     }
 }

@@ -15,6 +15,7 @@ import com.cleanfolder.app.desk.Coming
 import com.cleanfolder.app.desk.Found
 import com.cleanfolder.app.desk.Notice
 import com.cleanfolder.app.engine.Problem
+import com.cleanfolder.app.files.Group
 import com.cleanfolder.app.folders.FoldersScreen
 import com.cleanfolder.app.folders.SearchActions
 import com.cleanfolder.app.folders.SearchScreen
@@ -63,13 +64,18 @@ class PicturesTest(
     private fun search(
         name: String,
         found: Found,
-    ) = draw(name) { SearchScreen(found, "Download", null, SearchActions()) }
+    ) = draw(name) { SearchScreen(found, "Download", Scene.items.take(4), null, SearchActions()) }
 
     @Test fun search() = search("search", Found(Scene.download, text = "o", items = Scene.items, hasMore = false))
 
     @Test fun searchEmpty() = search("search-empty", Found(Scene.download))
 
     @Test fun searchNothing() = search("search-nothing", Found(Scene.download, text = "xyz"))
+
+    @Test fun searchPhone() =
+        search("search-phone", Found(null, text = "s", group = Group.PICTURES, items = Scene.items.take(3)))
+
+    @Test fun searchRecent() = search("search-recent", Found(null))
 
     @Test fun insideSearch() =
         draw("inside-search", {

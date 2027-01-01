@@ -40,7 +40,9 @@
 
     <!-- Search -->
     <string name="search">Search</string>
-    <string name="part_of_name">Part of the name</string>
+    <string name="search_in">Search in %1$s</string>
+    <string name="only_in">Only %1$s</string>
+    <string name="all_kinds">All</string>
     <string name="everywhere">Whole phone</string>
     <string name="search_about">Write a part of the name of a file, folder or archive</string>
     <string name="searching">Searching</string>
